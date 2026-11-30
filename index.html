@@ -693,6 +693,7 @@ details.todos summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--
 .sp-n{display:block;font-size:13px;font-weight:700;text-align:center;padding:7px 8px;border-top:1px solid #e3ece6;color:#0d5c34;line-height:1.25}
 a.sp .sp-n:after{content:" ↗";color:#d7262e}
 @media(max-width:480px){.spons{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+#clas img.esc{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin:-3px 9px -1px 0}
 </style>
 </head>
 <body>
@@ -3967,6 +3968,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   [26,"2027-04-25","","San Pedro B","Arbuio","Galindo 1"]
  ];
  const esA=n=>n==="Arbuio";
+ const ESC={"Gallarta B":"gallarta-b","Begoñako Arteagabe":"begonako-arteagabe","Arbuio":"arbuio","Peña Ath. Santurtzi":"pena-ath-santurtzi","San Pedro B":"san-pedro-b","Inter Trapa Minero":"inter-trapa-minero","Larramendi B":"larramendi-b","La Arboleda":"la-arboleda","Somorrostro B":"somorrostro-b","Menes":"menes","Ortuella B":"ortuella-b","Sodupe B":"sodupe-b","Kastretxetxua":"kastretxetxua","Aranguren B":"aranguren-b"};
+ const esc=n=>ESC[n]?`<img class="esc" src="fotos/escudos/${ESC[n]}.webp" alt="" width="24" height="24" loading="lazy">`:'';
  const fmt=(f,o)=>new Date(f+"T12:00:00").toLocaleDateString('es-ES',o);
  const jugado=p=>p[6]!=null;
  const res=p=>{const [gl,gv]=[p[6],p[7]];const a=esA(p[3])?gl:gv,b=esA(p[3])?gv:gl;return a>b?'G':a<b?'P':'E'};
@@ -3991,8 +3994,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const L={G:'Ganado',E:'Empatado',P:'Perdido'};
   const forma=s=>[...s].map(c=>`<i class="fm ${c}" title="${L[c]}">${c==='G'?'G':c==='E'?'E':'P'}</i>`).join('');
   $('clas').innerHTML=clasif.map(([pos,n,pts,gf,gc,f,pj0,g0,e0,p0])=>{const g=g0??[...f].filter(c=>c==='G').length,e=e0??[...f].filter(c=>c==='E').length,p=p0??[...f].filter(c=>c==='P').length,pj=pj0??(g+e+p);
-   return `<tr class="${esA(n)?'yo':''}"><td>${pos}</td><td class="eq">${n}</td><td>${pj}</td><td class="hs">${g}</td><td class="hs">${e}</td><td class="hs">${p}</td><td>${gf}</td><td>${gc}</td><td class="pt">${pts}</td><td class="fo">${forma(f)}</td></tr>`}).join('')
-   +`<tr class="ret"><td>–</td><td class="eq">Aranguren B</td><td colspan="8">No puntúa en la clasificación</td></tr>`;
+   return `<tr class="${esA(n)?'yo':''}"><td>${pos}</td><td class="eq">${esc(n)}${n}</td><td>${pj}</td><td class="hs">${g}</td><td class="hs">${e}</td><td class="hs">${p}</td><td>${gf}</td><td>${gc}</td><td class="pt">${pts}</td><td class="fo">${forma(f)}</td></tr>`}).join('')
+   +`<tr class="ret"><td>–</td><td class="eq">${esc("Aranguren B")}Aranguren B</td><td colspan="8">No puntúa en la clasificación</td></tr>`;
   $('t-act').textContent='Datos de la Federación Vizcaína de Fútbol '+actualizado+'.';
   $('cal').innerHTML=cal.map(p=>{const [j,f,h,lo,vi,c]=p;const yo=p===prox;
    const r=jugado(p)?`<b class="mk ${res(p)}">${p[6]} - ${p[7]}</b>`:(f?`<span class="hr">${h?h+' h':'Hora por fijar'}</span>`:`<span class="hr">Sin fecha</span>`);
