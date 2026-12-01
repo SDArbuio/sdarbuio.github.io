@@ -158,6 +158,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-bet
 footer small{font-size:14px}
 .sample{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:900px){.strip,.pp,.team,.inst{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{position:relative}.links .nav-socio{position:absolute;right:0;top:12px}}
 @media(max-width:600px){
  .links{margin-left:0;width:100%;gap:2px 14px;padding-bottom:8px;font-size:15px}
  .ticket{grid-template-columns:minmax(0,1fr)}
@@ -767,7 +768,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
  <div class="wrap">
   <a class="brand" href="#inicio"><img src="escudo.png" alt="" width="34" height="37">S.D. Arbuio</a>
   <div class="links">
-   <a href="#temporada">Temporada</a><a href="#equipo">Equipo</a><a href="#historia-completa">Historia</a><a href="#pachuco-prats">Pachuco Prats</a><a href="#instalaciones">Instalaciones</a><a href="#patrocinadores">Patrocinadores</a><a class="nav-socio" href="#hazte-socio">Hazte socio</a>
+   <a href="#temporada">Temporada</a><a href="#equipo">Equipo</a><a href="#historia-completa">Historia</a><a href="#cromos">Cromos</a><a href="#pachuco-prats">Pachuco Prats</a><a href="#instalaciones">Instalaciones</a><a href="#patrocinadores">Patrocinadores</a><a class="nav-socio" href="#hazte-socio">Hazte socio</a>
   </div>
  </div>
 </nav>
@@ -4220,7 +4221,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   document.body.classList.toggle('vb',bal);
   document.body.classList.toggle('vn',ins);
   if(hist){show(isCap(h)?h:caps[0].id);window.scrollTo(0,0);}
-  else if(soc||pat||cro||leg||bal||ins){window.scrollTo(0,0);if(cro&&window.albumVer)window.albumVer(h.slice(7)||'actual');}
+  else if(soc||pat||cro||leg||bal||ins){window.scrollTo(0,0);if(cro&&window.albumVer)window.albumVer(h.slice(7));}
   else{const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else window.scrollTo(0,0);}
  };
  ruta();
@@ -4491,8 +4492,9 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   $('alb-tabs').innerHTML='<span>Temporadas:</span><button type="button" data-t="actual" aria-pressed="true">2026-27</button>'+HIST.map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('');
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
   $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
-  window.albumVer=verT;
-  {const h0=location.hash.slice(1);verT(h0.startsWith('cromos-')&&HIST.some(T=>T.t===h0.slice(7))?h0.slice(7):'actual')}
+  const DEF=PLANTILLA.length?'actual':HIST[HIST.length-1].t;
+  window.albumVer=t=>verT(t&&t!=='actual'&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
+  {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
  }
 }
 </script>
