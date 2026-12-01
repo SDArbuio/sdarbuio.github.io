@@ -648,11 +648,27 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-prueba{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font:600 13px/1 "Barlow",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .sobre-prueba button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#ffd23f;color:#222;cursor:pointer}
 
-.sobre-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;font:800 16px/1 "Barlow",system-ui,sans-serif;color:#fff;background:#d7262e;border:3px solid #fff;border-radius:999px;padding:10px 18px 10px 10px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;animation:sfLat 2.4s ease-in-out infinite}
+.sobre-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 22px 10px 12px;border:0;border-radius:18px;cursor:pointer;color:#fff;text-align:left;background:linear-gradient(135deg,#0f7a3e,#064022);box-shadow:0 0 0 2px #ffd23f,0 0 0 5px rgba(255,210,63,.25),0 12px 28px rgba(0,0,0,.45),0 0 32px rgba(53,255,154,.35);animation:sfSalta 3.2s ease-in-out infinite;isolation:isolate;overflow:visible}
 .sobre-fab[hidden]{display:none}
-.sf-ic{width:34px;height:42px;border-radius:4px;background:linear-gradient(135deg,#0d5c34 0 45%,#d7262e 45% 55%,#0d5c34 55%);border:2px solid #fff;position:relative}
-.sf-ic::after{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px dashed rgba(255,255,255,.8)}
-@keyframes sfLat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sobre-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:brillo 2.6s linear infinite}
+.sobre-fab::after{content:"";position:absolute;inset:-6px;border-radius:22px;z-index:-2;border:2px solid #ffd23f;animation:sfOnda 2s ease-out infinite}
+.sf-pack{position:relative;flex:none;width:46px;height:64px;margin:-22px 0 -8px;transform:rotate(-10deg);border-radius:3px;background:radial-gradient(120% 90% at 30% 25%,#4be38c 0,#13a052 30%,#073d20 80%);box-shadow:0 6px 12px rgba(0,0,0,.45),0 0 14px rgba(80,255,160,.6);overflow:hidden;animation:sfPack 3.2s ease-in-out infinite}
+.sf-pack::before{content:"";position:absolute;inset:-30%;background:conic-gradient(#ff3b5c,#ffd23f,#35ff9a,#3bc8ff,#b46bff,#ff3b5c);opacity:.35;mix-blend-mode:color-dodge;filter:blur(6px);animation:giro 5s linear infinite}
+.sf-pack::after{content:"";position:absolute;left:0;right:0;top:9px;border-top:1.5px dashed rgba(255,255,255,.85);box-shadow:0 -9px 0 0 #d7262e}
+.sf-pack img{position:absolute;left:50%;top:24px;width:22px;height:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+.sf-txt{display:flex;flex-direction:column;line-height:1}
+.sf-txt b{font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#ffe9a3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.sf-txt small{margin-top:4px;font:700 12px/1 "Barlow",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f}
+.sf-badge{position:absolute;top:-10px;left:36px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#d7262e;color:#fff;font:800 13px/24px "Barlow",system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.4);animation:pulso 1.4s ease-in-out infinite}
+.sf-est{position:absolute;width:10px;height:10px;pointer-events:none;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:sfEst 1.8s ease-in-out infinite}
+.sf-est.e1{top:-14px;right:22px}.sf-est.e2{bottom:-8px;right:-6px;animation-delay:.6s;width:8px;height:8px}.sf-est.e3{top:4px;left:-10px;animation-delay:1.2s;background:#ffd23f}
+.sobre-fab:hover{filter:brightness(1.08)}.sobre-fab:hover .sf-pack{animation:tiembla .5s linear infinite}
+@keyframes sfSalta{0%,70%,100%{transform:translateY(0) scale(1)}76%{transform:translateY(-10px) scale(1.04)}82%{transform:translateY(0) scale(.98)}88%{transform:translateY(-5px) scale(1.02)}94%{transform:translateY(0)}}
+@keyframes sfPack{0%,70%,100%{transform:rotate(-10deg)}75%{transform:rotate(-18deg) scale(1.08)}80%{transform:rotate(-2deg)}85%{transform:rotate(-14deg)}90%{transform:rotate(-8deg)}}
+@keyframes sfOnda{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.4)}}
+@keyframes sfEst{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.2) rotate(90deg);opacity:1}}
+@media(max-width:600px){.sobre-prueba{bottom:96px}}
+@media(max-width:480px){.sobre-fab{right:12px;bottom:12px;padding:8px 16px 8px 10px;gap:10px}.sf-txt b{font-size:19px}.sf-pack{width:40px;height:56px}}
 /* ventana del sobre */
 .sobre-ov{position:fixed;inset:0;z-index:70;overflow-x:hidden;background:rgba(3,22,11,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .sobre-ov[hidden]{display:none}
@@ -713,7 +729,7 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-acc button{font:800 16px/1 "Barlow",system-ui,sans-serif;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;background:#d7262e;color:#fff}
 .sobre-acc button.sec{background:#fff;color:#0d5c34}
 @media(max-width:480px){.sobre-cartas{gap:22px 12px}.sc{width:calc(50% - 8px)}.sc.foto{width:100%}.sobre-escena{min-height:300px}.col-acc{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.sobre,.sobre-fab,.sobre-rayos,.s-cuerpo::before,.s-cuerpo::after,.sobre-tira::before{animation:none}.chispa{display:none}.sc{animation:none;opacity:1;transform:none}.sobre-tira,.sobre.fuera{transition:none}}
+@media(prefers-reduced-motion:reduce){.sobre,.sobre-fab,.sobre-fab::before,.sobre-fab::after,.sf-pack,.sf-pack::before,.sf-badge,.sf-est,.sobre-rayos,.s-cuerpo::before,.s-cuerpo::after,.sobre-tira::before{animation:none}.chispa{display:none}.sc{animation:none;opacity:1;transform:none}.sobre-tira,.sobre.fuera{transition:none}}
 /* cromos modernos (temporadas recientes) */
 .alb-grid.mod{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
 .cm{position:relative;aspect-ratio:3/4;container-type:inline-size;border-radius:14px;overflow:hidden;background:#fff;padding:2.6%;box-shadow:0 10px 22px rgba(0,0,0,.35)}
@@ -4221,7 +4237,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   </details>
  </div>
 </section>
-<button type="button" class="sobre-fab" id="sobre-fab" hidden><span class="sf-ic" aria-hidden="true"></span><span>¡Tienes un sobre!</span></button>
+<button type="button" class="sobre-fab" id="sobre-fab" hidden aria-label="Tienes un sobre de cromos: ábrelo"><span class="sf-pack" aria-hidden="true"><img src="escudo.png" alt="" width="70" height="75"></span><span class="sf-txt" aria-hidden="true"><b>¡Tienes un sobre!</b><small>Toca para abrirlo</small></span><span class="sf-badge" aria-hidden="true">1</span><span class="sf-est e1"></span><span class="sf-est e2"></span><span class="sf-est e3"></span></button>
 <div class="sobre-ov" id="sobre-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sobre-t">
  <div class="sobre-caja">
   <button type="button" class="sobre-x" id="sobre-x" aria-label="Cerrar">×</button>
