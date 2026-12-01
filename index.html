@@ -4782,7 +4782,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const nn=sale.filter(x=>x.nuevo).length;
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
    const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.foto?t.foto.t:t.t;
-   if(sale.codNuevo)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><p>Este es tu <strong>código de coleccionista</strong>:</p><b id="sobre-codtxt">${COL.s.cod}</b><p>Apúntalo o hazle una captura. Con él recuperas tus cromos si cambias de móvil.</p></div>`);
+   if(sale.codNuevo||EN_PRUEBA)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><p>Este es tu <strong>código de coleccionista</strong>${EN_PRUEBA?' (ejemplo de prueba)':''}:</p><b id="sobre-codtxt">${EN_PRUEBA?nuevoCod():COL.s.cod}</b><p>Apúntalo o hazle una captura. Con él recuperas tus cromos si cambias de móvil.</p></div>`);
    $('sobre-acc').innerHTML=`<button type="button" data-a="ir" data-t="${dest}">Ver mi álbum</button><button type="button" class="sec" data-a="cerrar">Cerrar</button>`;
   };
   const cerrar=()=>{$('sobre-ov').hidden=true;document.body.style.overflow=''};
