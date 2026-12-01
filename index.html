@@ -4734,7 +4734,9 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    load(){try{const o=JSON.parse(localStorage.getItem(this.K)||'null');if(o&&typeof o.c==='object')this.s=Object.assign(this.s,o)}catch(e){}},
    save(){try{localStorage.setItem(this.K,JSON.stringify(this.s))}catch(e){}},
    has(id){return (this.s.c[id]||0)>0},add(id){this.s.c[id]=(this.s.c[id]||0)+1}};
-  COL.load();if(COL.s.cod&&COL.s.codOk===undefined)COL.s.codOk=true;let MODO=COL.s.modo==='todo'?'todo':'mia';
+  COL.load();if(COL.s.cod&&COL.s.codOk===undefined)COL.s.codOk=true;
+  const VT=(()=>{const m=location.search.match(/[?&]verlotodo(=([^&]*))?/);try{if(m){if(m[2]==='no')localStorage.removeItem('arbuioVerTodo');else localStorage.setItem('arbuioVerTodo','1')}return localStorage.getItem('arbuioVerTodo')==='1'}catch(_){return !!m&&m[2]!=='no'}})();
+  let MODO=VT&&COL.s.modo==='todo'?'todo':'mia';
   const POOL=[];HIST.forEach(T=>prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x})));PLANTILLA.forEach(p=>POOL.push({id:ACTID(p),t:'2026-27',p}));
   const FOTOS=[...HIST.map(T=>({id:'foto/'+T.t,t:T.t,src:T.foto})),{id:'foto/2026-27',t:'2026-27',src:'fotos/equipo-2026-27.jpg'}];
   const POOLID=new Set(POOL.map(x=>x.id));
@@ -4743,10 +4745,10 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const PRUEBA=/[?&]sobreprueba/.test(location.search);let EN_PRUEBA=false,PRUEBA_ESP=false;
   const disp=()=>COL.s.sem!==SEM(new Date());
   const rnd=n=>Math.floor(Math.random()*n);
-  const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo. Si quieres ver todos los cromos sin coleccionar, pulsa «Álbum completo».</p>`:'';
+  const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo.</p>`:'';
   const barra=()=>{
    const r=nRepes(),falta=POOL.length-nTengo();
-   $('col-bar').innerHTML=`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    $('sobre-fab').hidden=!(PRUEBA||disp());
   };
   const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
@@ -4799,7 +4801,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    mostrar([it],'Has cambiado 3 repetidos por este cromo.');albumVer(CUR);
   };
   $('col-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.m){MODO=b.dataset.m;COL.s.modo=MODO;COL.save();albumVer(CUR)}
+   if(b.dataset.m&&VT){MODO=b.dataset.m;COL.s.modo=MODO;COL.save();albumVer(CUR)}
    else if(b.dataset.a==='sobre')verSobre();else if(b.dataset.a==='cambio')cambiar()});
   $('col-bar').addEventListener('click',e=>{const a=e.target.closest('a[data-a=cod]');if(a){e.preventDefault();const d=$('col-copia');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
   $('sobre-fab').addEventListener('click',()=>PRUEBA?verSobre(true,Math.random()<.25):verSobre());
