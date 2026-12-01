@@ -613,8 +613,13 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .col-btn{font:700 14px/1 "Barlow",system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:0;background:#d7262e;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .col-btn.sec{background:#fff;color:#0d5c34;border:2px solid #0d5c34;box-shadow:none}
 .col-btn:disabled{opacity:.5;cursor:default}
-.col-prox{font-size:13px;color:#4a5d52}
-#cromos.vint .col-prox{color:#6b5230}
+.col-prox{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:12px;background:#0d5c34;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.col-prox .cp-ic{width:22px;height:30px;flex:none;border-radius:3px;transform:rotate(-8deg);background:radial-gradient(120% 90% at 30% 25%,#4be38c 0,#13a052 30%,#073d20 80%);box-shadow:0 0 0 2px #ffd23f;position:relative}
+.col-prox .cp-ic::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:1.5px dashed rgba(255,255,255,.85)}
+.col-prox span{display:flex;flex-direction:column;line-height:1}
+.col-prox small{font:700 11px/1 "Barlow",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f}
+.col-prox b{font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin-top:3px}
+.col-prox em{font:600 12px/1 "Barlow",system-ui,sans-serif;font-style:normal;opacity:.85;margin-top:3px}
 .cvh{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:5/7;border:2px dashed #b89c6a;border-radius:4px;background:rgba(246,238,219,.55);color:#8a6a3c;text-align:center;gap:4px;padding:8px}
 .cvh b{font:700 34px/1 Georgia,"Times New Roman",serif}
 .cvh span{font:900 17px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
@@ -4741,7 +4746,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo. Si quieres ver todos los cromos sin coleccionar, pulsa «Álbum completo».</p>`:'';
   const barra=()=>{
    const r=nRepes(),falta=POOL.length-nTengo();
-   $('col-bar').innerHTML=`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':'<span class="col-prox">Próximo sobre: el lunes</span>'}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   $('col-bar').innerHTML=`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    $('sobre-fab').hidden=!(PRUEBA||disp());
   };
   const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
