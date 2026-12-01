@@ -821,6 +821,17 @@ body.vc #cromos.vint{--papel:#e8dcbc;background:#e8dcbc url("data:image/svg+xml,
 .cv-b .pie{margin-top:auto;font-size:11px;font-style:italic;color:#6b5230}
 .alb-leer{text-align:center;margin:30px auto 0;max-width:none}
 .alb-leer a{display:inline-block;font-weight:700;color:#f6eedb;background:#1f5a34;padding:10px 18px;border-radius:999px;text-decoration:none}
+.alb-tro{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cvt .cv-f,.cvt .cv-b{background:#f3e7c4;border-color:#b8923a;box-shadow:0 0 0 3px #f6eedb,0 0 0 5px #c9a03a,0 4px 10px rgba(70,45,10,.35)}
+.cvt .cv-club{color:#8a6408}
+.cvt-ph{background:radial-gradient(ellipse at 50% 40%,#1f6a40 0,#0d3d22 70%,#08281a 100%)!important}
+.cvt-ph img.cvt-img{position:absolute;inset:8% 10%;width:80%;height:84%;object-fit:contain;filter:sepia(.25) contrast(1.05) drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.cvt .cv-rol{background:#c9a03a;color:#3a2600}
+.cvt .cv-nom{color:#6b4c06;border-top-color:#c9a03a}
+.cvt-rev{display:block;width:90px;height:90px;object-fit:contain;margin:4px auto}
+.cvth{aspect-ratio:5/7;border-color:#c9a03a;background:rgba(243,231,196,.6)}
+.cvth em{font-style:normal;font-size:12px;color:#8a6408;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:480px){.alb-tro{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.alb-vg{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.cv-nom{font-size:19px}.cv-nom.lg{font-size:15px;padding:9px 2px 10px}.cv-b{font-size:11.5px;padding:9px}.cv-b b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.cv-in{transition:none}}
 .curioso{margin:34px 0;padding:20px 24px 22px;border-radius:10px;background:light-dark(#fdf1f1,#2a1316);border:2px solid var(--red);border-left:10px solid var(--red);clear:both}
@@ -4835,7 +4846,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   /* ÁLBUM HISTÓRICO: una entrada por temporada. Cada cromo: n (nombre del pie de foto), f (archivo en fotos/cromos/AAAA-AA/), fila y rol opcional */
   const HIST=[
    {t:"1929-30",cat:"Tercera Regional",cap:"fundacion",foto:"fotos/equipo-1929-30-recorte.jpg",fuente:"libro del club",sinCara:1,
-    c:[["Víctor Ochoa"],["Isasi"],["Blanquillo"],["Batanero"],["Pérez"],["Otaola"],["Mentxaka"],["Intxausti"],["Barrios"],["La Fuente"],["Eguren|Baltasar Eguren"],["R. Maeso|Ramón Maeso"],["M. Maeso|Miguel Maeso"]]},
+    c:[["Víctor Ochoa"],["Isasi"],["Blanquillo"],["Batanero"],["Pérez"],["Otaola"],["Mentxaka"],["Intxausti"],["Barrios"],["La Fuente"],["Eguren|Baltasar Eguren"],["R. Maeso|Ramón Maeso"],["M. Maeso|Miguel Maeso"]],
+    tro:[["Copa de campeón","fotos/trofeo-serie-c-1930.jpg","La copa de campeón de Bizkaia de la serie «C», el primer trofeo del club, ganado en su primera temporada."],["Medalla de la F.V.F.","fotos/medalla-1930-reverso.png","Medalla de la Federación Vizcaína de Fútbol, conmemorativa del campeonato de la serie «C» 1929-30. Grabado: «F.V.F. · Campeonato 3.ª Categoría Ordinaria · Club Deportivo Arbuyo · 1929-30».","fotos/medalla-1930-anverso.png"]]},
    {t:"1962-63",cat:"Segunda Regional",cap:"anos-60",foto:"fotos/arbuyo-1962-63.jpg",fuente:"",
     c:[["Gorín|Goyo Pérez «Gorín»","gorin","pie","Entrenador"],["Bayón","bayon","pie"],["García","garcia","pie"],["Bolita","bolita","pie"],["Chicharro","chicharro","pie"],["Martín","martin","pie"],["Felipe","felipe","pie"],["Zamora","zamora","pie"],
        ["Ateca","ateca","ag"],["Soira","soira","ag"],["Garma","garma","ag"],["Lekue","lekue","ag"],["Cenzano","cenzano","ag"]]},
@@ -4869,6 +4881,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const prepH=T=>{if(T._cr)return T._cr;const cr=T.c.map(x=>{const[n,nl]=x[0].split('|');return{n,nl:nl||n,f:x[1]||'',fila:x[2]||'pie',rol:x[3]||'',salta:x[4]||0}});
    const pos={};cr.forEach(x=>{pos[x.fila]=(pos[x.fila]||0)+1+x.salta;x.pos=pos[x.fila];x.id=T.t+'/'+(x.f||x.n)});[...cr.filter(x=>!x.rol),...cr.filter(x=>x.rol&&!'?-'.includes(x.rol)).sort((a,b)=>(a.rol==='Presidente'?0:1)-(b.rol==='Presidente'?0:1)),...cr.filter(x=>'?-'.includes(x.rol)&&x.rol)].forEach((x,i)=>x.num=i+1);
    return T._cr=cr};
+  const troH=T=>{if(T._tr)return T._tr;const n0=(T.c||[]).length;return T._tr=(T.tro||[]).map((x,i)=>({n:x[0],src:x[1],txt:x[2],rev:x[3]||'',num:n0+i+1,id:T.t+'/trofeo-'+(i+1)}))};
+  const cardT=(T,x)=>`<button type="button" class="cv cvt" aria-pressed="false" aria-label="Cromo especial ${x.num}: ${esc(x.n)}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="cv-club"><span>S.D. ARBUYO</span><span>${T.t}</span></span><span class="cv-ph cvt-ph"><img class="cv-esc" src="escudo.png" alt="" width="70" height="75"><img class="cvt-img" src="${x.src}" alt="" loading="lazy"><span class="cv-rol">Trofeo</span></span><span class="cv-nom">${esc(x.n)}</span></span><span class="cv-b"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="cv-bn">${x.num}</span><span class="k">Cromo especial · ${T.t}</span><b>${esc(x.n)}</b>${x.rev?`<img class="cvt-rev" src="${x.rev}" alt="La otra cara de la medalla" loading="lazy">`:''}<span>${x.txt}</span><span class="pie">Del archivo del club.</span></span></span></button>`;
   let CUR='';
   const verT=t=>{
    const sec=$('cromos'),T=HIST.find(x=>x.t===t);
@@ -4877,12 +4891,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    sec.classList.toggle('vint',!!T);
    CUR=T?t:'actual';barra();
    if(!T){const A=renderActual();$('alb-sub').textContent='S.D. Arbuio · Temporada 2026-27';$('alb').innerHTML=intro()+A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
-   const cr=prepH(T);const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
+   const cr=prepH(T),tr=troH(T),todos=[...cr,...tr];const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
    const card=x=>cardH(T,x);
    const jug=cr.filter(x=>!x.rol),esp=cr.filter(x=>x.rol&&!'?-'.includes(x.rol)).sort((a,b)=>(a.rol==='Presidente'?0:1)-(b.rol==='Presidente'?0:1)),otr=cr.filter(x=>'?-'.includes(x.rol)&&x.rol);
    $('alb-sub').textContent=`S.D. Arbuyo · Temporada ${T.t} · ${T.cat}`;
-   $('alb-cont').innerHTML=todo?`<b>${cr.length}</b><span>cromos</span>`:`<b>${cr.filter(x=>COL.has(x.id)).length}/${cr.length}</b><span>pegados</span>`;
-   $('alb').innerHTML=intro()+`${(todo||COL.has('foto/'+T.t))?`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>${T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres, pero no quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.'}</p></figure>`:`<figure class="alb-foto falta"><b>Foto del equipo ${T.t}</b><p>Sale en el sobre especial, cada 4 semanas.</p></figure>`}<h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
+   $('alb-cont').innerHTML=todo?`<b>${todos.length}</b><span>cromos</span>`:`<b>${todos.filter(x=>COL.has(x.id)).length}/${todos.length}</b><span>pegados</span>`;
+   $('alb').innerHTML=intro()+`${(todo||COL.has('foto/'+T.t))?`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>${T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres, pero no quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.'}</p></figure>`:`<figure class="alb-foto falta"><b>Foto del equipo ${T.t}</b><p>Sale en el sobre especial, cada 4 semanas.</p></figure>`}<h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}${tr.length?`<h3 class="alb-sub">Trofeos</h3><div class="alb-vg alb-tro">${tr.map(x=>(todo||COL.has(x.id))?cardT(T,x):`<div class="cvh cvth" aria-label="Te falta el cromo especial ${x.num}: ${esc(x.n)}"><b>${x.num}</b><span>${esc(x.n)}</span><em>Cromo especial</em></div>`).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta. ¿Sales en el álbum tú o alguien de tu familia, o ves un nombre que no es? <a href="mailto:sdarbuio@hotmail.com?subject=%C3%81lbum%20de%20cromos" target="_blank" rel="noopener">Escríbenos</a>.';
   };
 
@@ -4895,7 +4909,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   COL.load();if(COL.s.cod&&COL.s.codOk===undefined)COL.s.codOk=true;
   const VT=(()=>{const m=location.search.match(/[?&]verlotodo(=([^&]*))?/);try{if(m){if(m[2]==='no')localStorage.removeItem('arbuioVerTodo');else localStorage.setItem('arbuioVerTodo','1')}return localStorage.getItem('arbuioVerTodo')==='1'}catch(_){return !!m&&m[2]!=='no'}})();
   let MODO=VT&&COL.s.modo==='todo'?'todo':'mia';
-  const POOL=[];HIST.forEach(T=>prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x})));PLANTILLA.forEach(p=>POOL.push({id:ACTID(p),t:'2026-27',p}));
+  const POOL=[];HIST.forEach(T=>{prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x}));troH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x,tro:1}))});PLANTILLA.forEach(p=>POOL.push({id:ACTID(p),t:'2026-27',p}));
   const FOTOS=[...HIST.map(T=>({id:'foto/'+T.t,t:T.t,src:T.foto})),{id:'foto/2026-27',t:'2026-27',src:'fotos/equipo-2026-27.jpg'}];
   const POOLID=new Set(POOL.map(x=>x.id));
   const nTengo=()=>POOL.filter(x=>COL.has(x.id)).length;
@@ -4910,7 +4924,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    $('sobre-fab').hidden=!(PRUEBA||disp());
   };
   const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
-   if(it.p)return lleno(it.p,0);return cardH(it.T,it.x)};
+   if(it.p)return lleno(it.p,0);if(it.tro)return cardT(it.T,it.x);return cardH(it.T,it.x)};
   let ULT=null;
   const verSobre=(prueba,pesp)=>{
    EN_PRUEBA=!!prueba;PRUEBA_ESP=!!pesp;
