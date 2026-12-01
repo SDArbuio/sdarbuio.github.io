@@ -636,6 +636,14 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .cc-fila input{flex:1;min-width:0;font:13px/1.2 ui-monospace,monospace;padding:8px;border:1px solid #9bb3a5;border-radius:8px}
 .cc-fila button{font:700 14px/1 "Barlow",system-ui,sans-serif;padding:8px 12px;border-radius:8px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
 .cc-msg{font-weight:600;min-height:1.2em}
+.cc-cod{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#0d5c34;color:#fff}
+.cc-cod b{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em}
+.cc-cod button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#fff;color:#0d5c34;cursor:pointer}
+.col-cod{font-size:13px;font-weight:600}
+.col-cod a{color:inherit}
+.sobre-cod{margin:18px auto 0;max-width:460px;background:#fff;color:#0b1a12;border-radius:12px;padding:14px 16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.sobre-cod b{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:#0d5c34;margin:6px 0}
+.sobre-cod p{margin:0;font-size:14px}
 /* botón flotante */
 .sobre-prueba{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font:600 13px/1 "Barlow",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .sobre-prueba button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#ffd23f;color:#222;cursor:pointer}
@@ -652,7 +660,7 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-caja h2{font-size:clamp(30px,5vw,46px);margin:0}
 .sobre-sub{margin:6px auto 18px;opacity:.9;max-width:none;text-align:center}
 .sobre-x{position:absolute;right:4px;top:4px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
-.sobre-escena{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center;perspective:1100px}
+.sobre-escena{position:relative;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1100px}
 .sobre-rayos{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(60,255,140,.16) 0 6deg,transparent 6deg 18deg,rgba(255,70,80,.12) 18deg 22deg,transparent 22deg 30deg);-webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 0,#000 18%,transparent 62%);animation:giro 26s linear infinite;transition:opacity .4s,transform .6s}
 .sobre-escena.esp .sobre-rayos{background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.22) 0 6deg,transparent 6deg 18deg,rgba(60,255,140,.12) 18deg 22deg,transparent 22deg 30deg)}
 .sobre-escena.boom .sobre-rayos{opacity:1;transform:scale(1.8);animation-duration:4s}
@@ -4205,10 +4213,10 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   <div id="alb"></div>
   <p class="alb-nota" id="alb-nota"></p>
   <details class="col-copia" id="col-copia">
-   <summary>Pasar mi colección a otro móvil u ordenador</summary>
-   <p>Tu colección se guarda en este navegador. Para llevarla a otro aparato, copia este código y pégalo allí, en este mismo apartado.</p>
-   <div class="cc-fila"><input id="cc-mio" readonly aria-label="Código de tu colección"><button type="button" id="cc-copiar">Copiar</button></div>
-   <div class="cc-fila"><input id="cc-otro" placeholder="Pega aquí un código" aria-label="Código de otra colección"><button type="button" id="cc-pegar">Recuperar</button></div>
+   <summary>Mi código de coleccionista · recuperar mi colección</summary>
+   <div id="cc-tengo"></div>
+   <p>¿Has cambiado de móvil o se ha borrado tu colección? Escribe tu código y recuperarás tus cromos. Si en este aparato ya tienes otros, se juntan.</p>
+   <div class="cc-fila"><input id="cc-otro" placeholder="Por ejemplo: VERDE-BALON-4729" aria-label="Código de coleccionista" autocapitalize="characters" autocomplete="off" spellcheck="false"><button type="button" id="cc-pegar">Recuperar</button></div>
    <p class="cc-msg" id="cc-msg" role="status"></p>
   </details>
  </div>
@@ -4258,7 +4266,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 
   <h3>4. Cookies</h3>
   <p>Esta web <b>no usa cookies</b> de análisis ni de publicidad, ni propias ni de otras empresas. Los tipos de letra y las imágenes se sirven desde la propia web. El servicio que la aloja (GitHub Pages) puede registrar datos técnicos de las visitas, como la dirección IP, por motivos de seguridad.</p>
-  <p>El <b>álbum de cromos</b> guarda tu colección (qué cromos tienes y cuándo abriste el último sobre) en el propio navegador de tu móvil u ordenador, con el almacenamiento local del navegador. Esa información no sale de tu aparato, no se envía al club ni a nadie, y no incluye ningún dato personal. Si borras los datos del navegador, la colección se pierde.</p>
+  <p>El <b>álbum de cromos</b> guarda tu colección (qué cromos tienes y cuándo abriste el último sobre) en el propio navegador de tu móvil u ordenador, con el almacenamiento local del navegador. Esa información no sale de tu aparato, no se envía al club ni a nadie, y no incluye ningún dato personal. Al abrir el primer sobre se te asigna un <b>código de coleccionista</b> al azar (por ejemplo, VERDE-BALON-4729) y una copia de tu colección se guarda con ese código en un servidor de Supabase situado en la Unión Europea (Irlanda), para que puedas recuperarla en otro aparato. Solo se guarda el código y la lista de cromos; ningún nombre, correo ni otro dato personal. Nadie puede ver la lista de códigos. Si quieres que borremos tu colección, escríbenos con tu código.</p>
  </div>
 </section>
 
@@ -4717,7 +4725,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 2 a 5 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo. Si quieres ver todos los cromos sin coleccionar, pulsa «Álbum completo».</p>`:'';
   const barra=()=>{
    const r=nRepes(),falta=POOL.length-nTengo();
-   $('col-bar').innerHTML=`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span><span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':'<span class="col-prox">Próximo sobre: el lunes</span>'}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   $('col-bar').innerHTML=`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':'<span class="col-prox">Próximo sobre: el lunes</span>'}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    $('sobre-fab').hidden=!disp();
   };
   const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
@@ -4741,7 +4749,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    for(let i=0;i<k&&bolsa.length;i++)sale.push(bolsa.splice(rnd(bolsa.length),1)[0]);
    if(esp){const f=FOTOS.filter(f=>!COL.has(f.id));sale.push({foto:(f.length?f:FOTOS)[rnd(f.length||FOTOS.length)]})}
    sale.forEach(it=>{const id=it.foto?it.foto.id:it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA)COL.add(id)});
-   if(!EN_PRUEBA){COL.s.sem=SEM(new Date());COL.s.n++;COL.save()}ULT=sale;
+   let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();codNuevo=true}COL.s.sem=SEM(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
    if(red){mostrar(sale)}else{
@@ -4758,6 +4766,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const nn=sale.filter(x=>x.nuevo).length;
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
    const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.foto?t.foto.t:t.t;
+   if(sale.codNuevo)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><p>Este es tu <strong>código de coleccionista</strong>:</p><b>${COL.s.cod}</b><p>Apúntalo o hazle una captura. Con él recuperas tus cromos si cambias de móvil.</p></div>`);
    $('sobre-acc').innerHTML=`<button type="button" data-a="ir" data-t="${dest}">Ver mi álbum</button><button type="button" class="sec" data-a="cerrar">Cerrar</button>`;
   };
   const cerrar=()=>{$('sobre-ov').hidden=true;document.body.style.overflow=''};
@@ -4771,19 +4780,36 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   $('col-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.m){MODO=b.dataset.m;COL.s.modo=MODO;COL.save();albumVer(CUR)}
    else if(b.dataset.a==='sobre')verSobre();else if(b.dataset.a==='cambio')cambiar()});
-  $('sobre-fab').addEventListener('click',verSobre);
+  $('col-bar').addEventListener('click',e=>{const a=e.target.closest('a[data-a=cod]');if(a){e.preventDefault();const d=$('col-copia');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
+  $('sobre-fab').addEventListener('click',()=>verSobre());
   $('sobre-x').addEventListener('click',cerrar);
   $('sobre-ov').addEventListener('click',e=>{if(e.target.id==='sobre-ov')cerrar();const b=e.target.closest('button');if(!b)return;
    if(b.id==='sobre-btn')abrir();else if(b.dataset.a==='cerrar')cerrar();
    else if(b.dataset.a==='ir'){cerrar();MODO='mia';location.hash='#cromos-'+b.dataset.t;albumVer(b.dataset.t)}
    else if(b.classList.contains('cv')){b.classList.toggle('on')}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sobre-ov').hidden)cerrar()});
-  const codigo=()=>{try{return btoa(unescape(encodeURIComponent(JSON.stringify({c:COL.s.c,sem:COL.s.sem,n:COL.s.n}))))}catch(e){return ''}};
-  $('col-copia').addEventListener('toggle',()=>{$('cc-mio').value=codigo()});
-  $('cc-copiar').addEventListener('click',()=>{$('cc-mio').value=codigo();$('cc-mio').select();try{navigator.clipboard.writeText($('cc-mio').value);$('cc-msg').textContent='Código copiado.'}catch(e){$('cc-msg').textContent='Selecciona el código y cópialo.'}});
-  $('cc-pegar').addEventListener('click',()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('cc-otro').value.trim()))));if(!o||typeof o.c!=='object')throw 0;
-   Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});
-   if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(o.sem&&o.sem>COL.s.sem)COL.s.sem=o.sem;COL.save();$('cc-msg').textContent='¡Colección recuperada!';$('cc-otro').value='';albumVer(CUR)}catch(e){$('cc-msg').textContent='Ese código no es válido.'}});
+  /* copia en la nube con código de coleccionista (Supabase) */
+  const NUBE={u:'https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',k:'sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC',
+   async rpc(f,b){const r=await fetch(this.u+f,{method:'POST',headers:{apikey:this.k,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}};
+  const P1=['VERDE','ROJO','BALON','GOL','CAMPO','CROMO','ESCUDO','CORNER','PENALTI','POSTE','LARGUERO','GRADA','FOCO','DERBI','CANTERA','CAPITAN','DORSAL','REGATE','CHILENA','VOLEA'];
+  const P2=['ARBUIO','GUIA','KADAGUA','RICA','ALONSOTEGI','ERMITA','TXOKO','BARRIO','PUENTE','MONTE','RIO','FABRICA','TRIBUNA','BANQUILLO','VESTUARIO','TALUD','PRADO','PEÑA','TXIKI','AMA'].map(w=>w.replace('Ñ','N'));
+  const nuevoCod=()=>{const a=new Uint32Array(3);crypto.getRandomValues(a);return P1[a[0]%P1.length]+'-'+P2[a[1]%P2.length]+'-'+String(a[2]%10000).padStart(4,'0')};
+  const CODRX=/^[A-Z]+-[A-Z]+-[0-9]{4}$/;
+  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n});
+  const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem};
+  let subT=0;const subir=()=>{if(!COL.s.cod)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
+  const _save=COL.save.bind(COL);COL.save=()=>{_save();subir()};
+  const pintaCod=()=>{const c=COL.s.cod;$('cc-tengo').innerHTML=c?`<div class="cc-cod"><span>Tu código:</span><b id="cc-mio">${c}</b><button type="button" id="cc-copiar">Copiar</button></div><p>Apúntalo o hazle una captura de pantalla: con él recuperas tus cromos si cambias de móvil o se borran los datos del navegador. Tu colección se guarda sola cada vez que abres un sobre.</p>`:'<p>Cuando abras tu primer sobre te daremos un código de coleccionista para que nunca pierdas tus cromos.</p>'};
+  $('col-copia').addEventListener('click',e=>{if(e.target.id==='cc-copiar'){const t=COL.s.cod;try{navigator.clipboard.writeText(t);$('cc-msg').textContent='Código copiado.'}catch(_){$('cc-msg').textContent='Apúntalo: '+t}}});
+  $('cc-otro').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')});
+  $('cc-pegar').addEventListener('click',async()=>{const c=$('cc-otro').value.trim().toUpperCase();
+   if(!CODRX.test(c)){$('cc-msg').textContent='El código tiene esta forma: PALABRA-PALABRA-1234.';return}
+   $('cc-msg').textContent='Buscando tu colección…';
+   try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o){$('cc-msg').textContent='No encontramos ninguna colección con ese código. Revisa que esté bien escrito.';return}
+    mezcla(o);COL.s.cod=c;COL.save();$('cc-otro').value='';pintaCod();$('cc-msg').textContent=`¡Colección recuperada! Tienes ${nTengo()} cromos.`;albumVer(CUR)}
+   catch(_){$('cc-msg').textContent='No se ha podido conectar. Inténtalo dentro de un rato.'}});
+  pintaCod();
+  if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);_save();albumVer(CUR)}subir()}).catch(()=>{});
   if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="e">Sobre especial</button>';document.body.appendChild(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='e')})}
   $('sobre-fab').hidden=!disp();
