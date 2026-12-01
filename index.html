@@ -601,6 +601,28 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .c2-pie b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:20px;line-height:1.05}
 .c2-pie span{font-size:13px;color:#4a5d52}
 .c2-num{display:none;position:absolute;left:8px;bottom:56px;font-style:normal;font-size:11px;font-weight:700;color:#0d5c34;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:999px}
+/* cromos modernos (temporadas recientes) */
+.alb-grid.mod{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.cm{position:relative;aspect-ratio:3/4;container-type:inline-size;border-radius:14px;overflow:hidden;background:#fff;padding:2.6%;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.cm-in{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:radial-gradient(110% 80% at 50% 28%,#21a457 0%,#0d6a37 38%,#06361d 75%,#03200f 100%);isolation:isolate}
+.cm-in::before{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.cm-in::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-6%;height:22%;z-index:0;background:linear-gradient(180deg,transparent,rgba(215,38,46,.18) 60%,rgba(215,38,46,.32));filter:blur(6px)}
+.cm-marca{position:absolute;z-index:0;left:-14%;top:4%;width:62%;opacity:.13;transform:rotate(-12deg);filter:grayscale(1) brightness(2.2)}
+.cm-sup{position:absolute;z-index:4;top:3.2%;left:0;right:0;text-align:center;font:700 3.3cqw/1 "Barlow",system-ui,sans-serif;letter-spacing:.42em;color:#fff;text-transform:uppercase;padding-left:.42em}
+.cm-firma{position:absolute;z-index:1;top:9%;right:6%;font:900 italic 9cqw/0.9 "Big Shoulders Display",Impact,sans-serif;color:#2fd06f;opacity:.55;transform:rotate(-8deg);text-align:right}
+.cm-jug{position:absolute;z-index:2;left:50%;bottom:0;height:84%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 10px rgba(80,255,150,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.cm-nom{position:absolute;z-index:3;left:5%;right:5%;bottom:25%;line-height:.82;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))}
+.cm-nom i{display:block;font:800 normal 6.4cqw/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.18em;color:#eeeae2;margin-bottom:1.5cqw}
+.cm-nom b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;color:#eeeae2;background:#eeeae2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .52 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.01em;white-space:nowrap;line-height:.95;padding-top:.12em;margin-bottom:-.06em}
+.cm-num{position:absolute;z-index:4;right:7%;bottom:4.5%;font:900 21cqw/.8 "Big Shoulders Display",Impact,sans-serif;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.55);text-align:center}
+.cm-num::after{content:"";display:block;margin:3cqw auto 0;width:120%;margin-left:-10%;height:3.2cqw;background:linear-gradient(#d7262e 0 40%,transparent 40% 60%,#1f9a52 60%);transform:skewX(-20deg)}
+.cm-esc{position:absolute;z-index:4;left:6%;bottom:5%;text-align:center;font:800 3.1cqw/1.05 "Barlow",system-ui,sans-serif;color:#fff}
+.cm-esc img{display:block;width:12cqw;height:auto;margin:0 auto 1.2cqw;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.cm-esc em{display:block;font-style:normal;color:#ff5a60}
+.cm.vacio{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:4px;padding:0}
+.cm.vacio b{font:900 18cqw/1 "Big Shoulders Display",Impact,sans-serif;opacity:.8}
+.cm.vacio span{font-size:13px;opacity:.85}
+@media(max-width:480px){.alb-grid.mod{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .cromo2.vacio{background:rgba(255,255,255,.12);box-shadow:none;border:2px dashed rgba(255,255,255,.55);align-items:center;justify-content:center;color:#fff;text-align:center;gap:4px}
 .cromo2.vacio b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:56px;line-height:1;opacity:.8}
 .cromo2.vacio span{font-size:13px;opacity:.85}
@@ -4483,19 +4505,19 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
  {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const lleno=(p,i)=>`<article class="cromo2"><div class="c2-top"><img src="escudo.png" alt="" width="20" height="21"><span>S.D. Arbuio 26-27</span></div><div class="c2-foto">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:`<svg viewBox="0 0 100 110" aria-hidden="true"><use href="#shirt2"/></svg>`}${p.dorsal!=null?`<b class="c2-dor">${esc(p.dorsal)}</b>`:''}</div><div class="c2-pie"><b>${esc(p.nombre)}</b><span>${esc(p.pos||'')}</span></div><i class="c2-num">${i+1}</i></article>`;
-  const hueco=i=>`<div class="cromo2 vacio" aria-label="Hueco para el cromo número ${i+1}"><b>${i+1}</b><span>Cromo por pegar</span></div>`;
+  const lleno=(p,i)=>{const w=String(p.nombre).trim().split(/\s+/),nom=w.length>1?w[0]:'',ape=w.length>1?w.slice(1).join(' '):w[0],fs=Math.min(28,150/Math.max(ape.length,4));return `<article class="cm" aria-label="${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}"><div class="cm-in"><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="cm-sup">Sociedad Deportiva Arbuyo</span><span class="cm-firma">SD<br>Arbuyo</span><span class="cm-nom">${nom?`<i>${esc(nom)}</i>`:''}<b style="font-size:${fs.toFixed(1)}cqw">${esc(ape)}</b></span>${p.foto?`<img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${p.dorsal!=null?`<b class="cm-num">${esc(p.dorsal)}</b>`:''}<span class="cm-esc"><img src="escudo.png" alt="" width="70" height="75">SD ARBUYO<em>1929</em></span></div></article>`};
+  const hueco=i=>`<div class="cm vacio" aria-label="Hueco para el cromo número ${i+1}"><b>${i+1}</b><span>Cromo por pegar</span></div>`;
   const orden=['Porteros','Defensas','Centrocampistas','Delanteros','Cuerpo técnico'];
   let html='',n=0;
   if(PLANTILLA.length){
    const grupos=orden.map(g=>[g,PLANTILLA.filter(p=>(p.grupo||'Plantilla')===g)]).filter(([,l])=>l.length);
    const otros=PLANTILLA.filter(p=>!orden.includes(p.grupo));if(otros.length)grupos.push(['Plantilla',otros]);
-   html=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid">${l.map(p=>lleno(p,n++)).join('')}</div>`).join('');
-   if(PLANTILLA.length<HUECOS)html+=`<h3 class="alb-g">Por pegar</h3><div class="alb-grid">${Array.from({length:HUECOS-PLANTILLA.length},(_,i)=>hueco(PLANTILLA.length+i)).join('')}</div>`;
+   html=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid mod">${l.map(p=>lleno(p,n++)).join('')}</div>`).join('');
+   if(PLANTILLA.length<HUECOS)html+=`<h3 class="alb-g">Por pegar</h3><div class="alb-grid mod">${Array.from({length:HUECOS-PLANTILLA.length},(_,i)=>hueco(PLANTILLA.length+i)).join('')}</div>`;
    $('alb-cont').innerHTML=`<b>${PLANTILLA.length}/${HUECOS}</b><span>cromos</span>`;
    $('alb-nota').textContent='El álbum se irá llenando con el resto de jugadores y el cuerpo técnico de esta temporada.';
   }else{
-   html=`<div class="alb-grid">${Array.from({length:HUECOS},(_,i)=>hueco(i)).join('')}</div>`;
+   html=`<div class="alb-grid mod">${Array.from({length:HUECOS},(_,i)=>hueco(i)).join('')}</div>`;
    $('alb-cont').innerHTML=`<b>0/${HUECOS}</b><span>cromos</span>`;
    $('alb-nota').textContent='El álbum se irá llenando con los jugadores y el cuerpo técnico de esta temporada.';
   }
