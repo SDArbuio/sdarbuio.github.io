@@ -4479,7 +4479,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
     c:[["Joma","joma","pie"],["Martín","martin","pie"],["Bolita","bolita","pie"],["Rafa","rafa","pie"],["Puskás","puskas","pie"],["Pichaco|Gómez «Pichaco»","pichaco","pie"],["Rafa II","rafa-ii","pie"],
        ["Roberto","roberto","ag"],["Lara","lara","ag"],["Modesto","modesto","ag"],["Eusebio","eusebio","ag"],["Julito","julito","ag"]]},
    {t:"1965-66",cat:"Segunda Regional",cap:"anos-60",foto:"fotos/arbuyo-1965-66.jpg",fuente:"",
-    c:[["Blanco","blanco","pie"],["Joma","joma","pie"],["Peña","pena","pie"],["Pernas","pernas","pie"],["Pichaco|Gómez «Pichaco»","pichaco","pie"],["Marcel","marcel","pie"],["Lara","lara","pie"],["Pepe Luis","pepe-luis","pie"],["Joselu","joselu","pie","Entrenador"],["Atienza","atienza","pie"],
+    c:[["Pepe Blanco","blanco","pie","Presidente"],["Joma","joma","pie"],["Peña","pena","pie"],["Pernas","pernas","pie"],["Pichaco|Gómez «Pichaco»","pichaco","pie"],["Marcel","marcel","pie"],["Lara","lara","pie"],["Pepe Luis","pepe-luis","pie"],["Joselu","joselu","pie","Entrenador"],["Atienza","atienza","pie"],
        ["Julito","julito","ag"],["Rafa","rafa","ag"],["Eusebio","eusebio","ag"],["Cholo","cholo","ag"],["Roberto","roberto","ag"]]},
    {t:"1966-67",cat:"Segunda Regional",cap:"ascenso",foto:"fotos/ascenso-1966-67-libro.jpg",fuente:"libro del club",
     c:[["Joma","joma","pie"],["Márquez","marquez","pie"],["Sesúmaga","sesumaga","pie"],["Lemus","lemus","pie"],["Ferrero","ferrero","pie"],["Pepe Blanco","pepe-blanco","pie","Presidente"],["Zamora","zamora","pie"],["Mazorriaga","mazorriaga","pie"],
@@ -4501,7 +4501,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const jug=cr.filter(x=>!x.rol),esp=cr.filter(x=>x.rol);
    $('alb-sub').textContent=`S.D. Arbuyo · Temporada ${T.t} · ${T.cat}`;
    $('alb-cont').innerHTML=`<b>${cr.length}</b><span>cromos</span>`;
-   $('alb').innerHTML=`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>El equipo de ${T.t}. De esta foto salen los cromos.</p></figure><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(card).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].join(' y ')}</h3><div class="alb-vg">${esp.map(card).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
+   $('alb').innerHTML=`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>El equipo de ${T.t}. De esta foto salen los cromos.</p></figure><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(card).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(card).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta. ¿Sales en el álbum tú o alguien de tu familia, o ves un nombre que no es? <a href="mailto:sdarbuio@hotmail.com?subject=%C3%81lbum%20de%20cromos" target="_blank" rel="noopener">Escríbenos</a>.';
   };
   $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';
