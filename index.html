@@ -637,6 +637,9 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .cc-fila button{font:700 14px/1 "Barlow",system-ui,sans-serif;padding:8px 12px;border-radius:8px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
 .cc-msg{font-weight:600;min-height:1.2em}
 /* botón flotante */
+.sobre-prueba{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font:600 13px/1 "Barlow",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.sobre-prueba button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#ffd23f;color:#222;cursor:pointer}
+
 .sobre-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;font:800 16px/1 "Barlow",system-ui,sans-serif;color:#fff;background:#d7262e;border:3px solid #fff;border-radius:999px;padding:10px 18px 10px 10px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;animation:sfLat 2.4s ease-in-out infinite}
 .sobre-fab[hidden]{display:none}
 .sf-ic{width:34px;height:42px;border-radius:4px;background:linear-gradient(135deg,#0d5c34 0 45%,#d7262e 45% 55%,#0d5c34 55%);border:2px solid #fff;position:relative}
@@ -4708,6 +4711,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const POOLID=new Set(POOL.map(x=>x.id));
   const nTengo=()=>POOL.filter(x=>COL.has(x.id)).length;
   const nRepes=()=>Object.entries(COL.s.c).reduce((a,[id,c])=>a+(POOLID.has(id)?Math.max(0,c-1):0),0);
+  const PRUEBA=/[?&]sobreprueba/.test(location.search);let EN_PRUEBA=false,PRUEBA_ESP=false;
   const disp=()=>COL.s.sem!==SEM(new Date());
   const rnd=n=>Math.floor(Math.random()*n);
   const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 2 a 5 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo. Si quieres ver todos los cromos sin coleccionar, pulsa «Álbum completo».</p>`:'';
@@ -4719,11 +4723,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
    if(it.p)return lleno(it.p,0);return cardH(it.T,it.x)};
   let ULT=null;
-  const verSobre=()=>{
+  const verSobre=(prueba,pesp)=>{
+   EN_PRUEBA=!!prueba;PRUEBA_ESP=!!pesp;
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
-   const esp=(COL.s.n+1)%4===0;
+   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0;
    $('sobre-t').textContent=esp?'¡Sobre especial!':'Tu sobre de la semana';
-   $('sobre-sub').textContent=COL.s.n===0?'El primero es de bienvenida: trae 5 cromos.':esp?'Este trae, además, la foto de un equipo completo.':'Trae entre 2 y 5 cromos. Tócalo para abrirlo.';
+   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 5 cromos.':esp?'Este trae, además, la foto de un equipo completo.':'Trae entre 2 y 5 cromos. Tócalo para abrirlo.';
    $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo"><span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp?'★ ESPECIAL · CON FOTO ★':COL.s.n===0?'BIENVENIDA · 5 CROMOS':'2 A 5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
@@ -4731,12 +4736,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    $('sobre-btn').focus();
   };
   const abrir=()=>{
-   if(!disp())return;
-   const k=COL.s.n===0?5:2+rnd(4),esp=(COL.s.n+1)%4===0,bolsa=[...POOL],sale=[];
+   if(!EN_PRUEBA&&!disp())return;
+   const k=EN_PRUEBA?2+rnd(4):COL.s.n===0?5:2+rnd(4),esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0,bolsa=[...POOL],sale=[];
    for(let i=0;i<k&&bolsa.length;i++)sale.push(bolsa.splice(rnd(bolsa.length),1)[0]);
    if(esp){const f=FOTOS.filter(f=>!COL.has(f.id));sale.push({foto:(f.length?f:FOTOS)[rnd(f.length||FOTOS.length)]})}
-   sale.forEach(it=>{const id=it.foto?it.foto.id:it.id;it.nuevo=!COL.has(id);COL.add(id)});
-   COL.s.sem=SEM(new Date());COL.s.n++;COL.save();ULT=sale;
+   sale.forEach(it=>{const id=it.foto?it.foto.id:it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA)COL.add(id)});
+   if(!EN_PRUEBA){COL.s.sem=SEM(new Date());COL.s.n++;COL.save()}ULT=sale;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
    if(red){mostrar(sale)}else{
@@ -4779,6 +4784,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   $('cc-pegar').addEventListener('click',()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('cc-otro').value.trim()))));if(!o||typeof o.c!=='object')throw 0;
    Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});
    if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(o.sem&&o.sem>COL.s.sem)COL.s.sem=o.sem;COL.save();$('cc-msg').textContent='¡Colección recuperada!';$('cc-otro').value='';albumVer(CUR)}catch(e){$('cc-msg').textContent='Ese código no es válido.'}});
+  if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="e">Sobre especial</button>';document.body.appendChild(d);
+   d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='e')})}
   $('sobre-fab').hidden=!disp();
   $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
