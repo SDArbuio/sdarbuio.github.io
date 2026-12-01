@@ -4489,10 +4489,10 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    $('alb').innerHTML=`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>El equipo de ${T.t}. De esta foto salen los cromos.</p></figure><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(card).join('')}</div><h3 class="alb-sub">Presidente y entrenador</h3><div class="alb-vg">${esp.map(card).join('')}</div><p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta. ¿Sales en el álbum tú o alguien de tu familia, o ves un nombre que no es? <a href="mailto:sdarbuio@hotmail.com?subject=%C3%81lbum%20de%20cromos" target="_blank" rel="noopener">Escríbenos</a>.';
   };
-  $('alb-tabs').innerHTML='<span>Temporadas:</span><button type="button" data-t="actual" aria-pressed="true">2026-27</button>'+HIST.map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('');
+  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
   $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
-  const DEF=PLANTILLA.length?'actual':HIST[HIST.length-1].t;
+  const DEF=PLANTILLA.length?'actual':[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).pop().t;
   window.albumVer=t=>verT(t&&t!=='actual'&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
   {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
  }
