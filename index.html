@@ -734,7 +734,7 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 @keyframes brillo{from{background-position:150% 0}to{background-position:-100% 0}}
 .sobre-cartas{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:100%}
 .scd{position:relative;display:flex;flex-direction:column;align-items:center;width:180px;opacity:0;transform:translateY(40px) rotateY(90deg);animation:scIn .55s cubic-bezier(.2,1.3,.4,1) forwards}
-.scd.foto{width:min(420px,90vw)}
+.scd.foto{width:min(270px,70vw)}
 .scd>.cm,.scd>.cv,.scd>.cf{width:100%;flex:none}
 .sc-et{position:absolute;z-index:6;top:-10px;left:50%;transform:translateX(-50%);font:800 12px/1 "Barlow",system-ui,sans-serif;letter-spacing:.08em;padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .sc-et.n{background:#ffd23f;color:#3b2d00}
@@ -748,7 +748,7 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .sobre-acc button{font:800 16px/1 "Barlow",system-ui,sans-serif;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;background:#d7262e;color:#fff}
 .sobre-acc button.sec{background:#fff;color:#0d5c34}
-@media(max-width:480px){.sobre-cartas{gap:22px 12px}.scd{width:calc(50% - 8px)}.scd.foto{width:100%}.sobre-escena{min-height:300px}.col-acc{margin-left:0}}
+@media(max-width:480px){.sobre-cartas{gap:22px 12px}.scd{width:calc(50% - 8px)}.scd.foto{width:calc(50% - 8px)}.sobre-escena{min-height:300px}.col-acc{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.sobre,.sobre-fab,.sobre-fab::before,.sobre-fab::after,.sf-pack,.sf-pack::before,.sf-badge,.sf-est,.sobre-rayos,.s-cuerpo::before,.s-cuerpo::after,.sobre-tira::before{animation:none}.chispa{display:none}.scd{animation:none;opacity:1;transform:none}.sobre-tira,.sobre.fuera{transition:none}}
 /* cromos modernos (temporadas recientes) */
 .alb-grid.mod{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
@@ -923,6 +923,68 @@ body.vc #cromos.vint{--papel:#e8dcbc;background:#e8dcbc url("data:image/svg+xml,
 .est-v80 .yl small{font:700 3.8cqw/1.2 Barlow,sans-serif;letter-spacing:.12em}
 .est-v80 .fx-esc{right:8cqw;bottom:15cqw;width:20cqw;background:#fff;border-radius:50%;padding:2cqw;border:1cqw solid #111}
 .est-v80 .cv-rol{bottom:6cqw}
+/* Raros: escudo, destacados, trozos, fondo (02/12/2026) */
+.cve .ee{position:absolute;left:19%;top:13%;width:62%;height:auto;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.cve .et{position:absolute;right:5%;top:4%;z-index:3;background:#c9272e;color:#fff;font:900 4.6cqw/1 Barlow,sans-serif;letter-spacing:.12em;padding:1.4cqw 2.6cqw}
+.cve .el{position:absolute;left:7%;right:7%;bottom:6%;z-index:3;background:#f2d32c;border:1px solid #8a6a10;text-align:center;font:700 6.4cqw/1.2 Georgia,serif;letter-spacing:.06em;color:#2a1c02;padding:1.6cqw 0}
+.cve .el small{display:block;font:700 3.8cqw/1.3 Barlow,sans-serif;letter-spacing:.2em}
+.esc-ray .fx{background:repeating-linear-gradient(135deg,var(--c1) 0 11%,var(--c2) 11% 22%);box-shadow:inset 0 0 0 3cqw #fbf6e8,0 3px 6px rgba(70,45,10,.32)}
+.esc-oro .fx{background:radial-gradient(circle at 50% 38%,#fff6da,#e9d6a3 70%);box-shadow:inset 0 0 0 2cqw #f1e6c8,inset 0 0 0 3cqw #9c7a2c,inset 0 0 0 5cqw #f1e6c8,inset 0 0 0 5.6cqw #9c7a2c,0 3px 6px rgba(70,45,10,.32)}
+.esc-oro .ee{filter:sepia(1) saturate(3) hue-rotate(-8deg) brightness(1.25) contrast(1.05) drop-shadow(0 2px 2px rgba(80,50,0,.6))}
+.esc-oro .el{background:none;border:0;border-top:1px solid #9c7a2c;font-style:italic;color:#5a4520}
+.esc-oro .et{background:#9c7a2c}
+.esc-lau .fx{background:radial-gradient(circle at 50% 38%,#227a45,#0b3a1f 75%);box-shadow:inset 0 0 0 2.4cqw #e2bd4e,0 3px 6px rgba(70,45,10,.32)}
+.esc-lau .lau{position:absolute;left:4%;top:4%;width:92%;z-index:1}
+.esc-lau .ee{left:27%;top:19%;width:46%}
+.esc-lau .el{background:#c9272e;border:0;color:#fff;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.esc-lau .el small{color:#f1d98a}
+.esc-ban .fx{background:repeating-conic-gradient(from 0deg at 50% 42%,#1e7a3e 0 10deg,#f6efdd 10deg 20deg);box-shadow:inset 0 0 0 3cqw #fff,0 3px 6px rgba(70,45,10,.32)}
+.esc-ban .el{background:#111;color:#f6e23a;border:0}
+.cvd .cv-f.fx{border-radius:3px;box-shadow:inset 0 0 0 2.4cqw #e9c046,inset 0 0 0 3.2cqw #8a6a10,0 4px 12px rgba(0,0,0,.45)}
+.cvd .fx img.fx-img{inset:2.4cqw;width:calc(100% - 4.8cqw);height:calc(100% - 4.8cqw)}
+.cvd .holo{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 22%,rgba(255,0,170,.22) 36%,rgba(0,255,225,.24) 46%,rgba(255,240,0,.24) 56%,transparent 70%);background-size:260% 260%;background-position:var(--mx,0%) var(--my,0%);mix-blend-mode:color-dodge;animation:holo 4s linear infinite}
+.cvd .holo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 1px,transparent 1px 5px);mix-blend-mode:overlay}
+.cvd:hover .holo{animation:none}
+@keyframes holo{0%{background-position:0% 0%}100%{background-position:260% 260%}}
+@media(prefers-reduced-motion:reduce){.cvd .holo{animation:none}}
+.cvd .st{position:absolute;left:6%;top:5%;width:17cqw;height:17cqw;z-index:3;background:#f3cf4a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);filter:drop-shadow(0 1px 2px #000)}
+.cvd .nb{position:absolute;left:2.4cqw;right:2.4cqw;bottom:2.4cqw;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.88));padding:20cqw 4cqw 4cqw;color:#fff}
+.cvd .nb small{font:700 4.4cqw/1.2 Barlow,sans-serif;letter-spacing:.22em;color:#f3cf4a}
+.cvd .nb b{font:900 13cqw/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvd .cv-b.dk{background:linear-gradient(160deg,#2a2210,#4a3a12 60%,#2a2210);color:#f6e9c4;border-color:#8a6a10}
+.cvd .cv-b.dk b,.cvd .cv-b.dk .k,.cvd .cv-b.dk .cv-bn{color:#f3cf4a}.cvd .cv-b.dk .pie{color:#d9c48a}
+.cveh img{width:40%;height:auto;opacity:.35;filter:grayscale(1) sepia(.6)}
+.cveh em,.cvdh em{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cvdh{border-color:#c9a03a!important;background:linear-gradient(135deg,rgba(243,231,196,.7),rgba(233,192,70,.25))!important}
+.cvdh b{color:#c9a03a}
+.f4w{transform:none}
+.f4{display:grid;grid-template-columns:1fr 1fr;gap:5px;aspect-ratio:3/2}
+.f4 .tz{background-image:var(--f);background-size:200% 200%;border:3px solid #fbf6e8;box-shadow:0 2px 5px rgba(0,0,0,.3);filter:sepia(.3) saturate(.9);animation:tzin .5s ease-out}
+.alb-foto.mod .f4 .tz{filter:none}
+@keyframes tzin{from{transform:scale(.92);opacity:0}}
+.f4 .tzh{border:2px dashed #b89c6a;background:rgba(246,238,219,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a6a3c;gap:2px}
+.f4 .tzh b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif}
+.f4 .tzh em{font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+.f4-ok{display:block;text-align:center;font:900 19px/1 "Big Shoulders Display",Impact,sans-serif;color:#1f5a34;letter-spacing:.05em;margin-top:8px}
+.cf.ctz .tz1{display:block;width:100%;aspect-ratio:3/2;background-size:200% 200%;border:3px solid #fbf6e8;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.scd.brill{filter:drop-shadow(0 0 14px rgba(243,207,74,.85))}
+#cromos{position:relative;isolation:isolate}
+#cromos>.alb-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:clip}
+#cromos>.alb-fondo[hidden]{display:none}
+.alb-fondo .fz{position:sticky;top:0;height:100vh;width:100%}
+.alb-fondo .l,.alb-fondo .r{position:absolute;top:0;bottom:0}
+.alb-fondo .l{left:0;width:calc((100% - 1100px)/2 + 140px);background:url(fotos/fondo-campo-arbuyo.svg) 72% 60%/1250px auto no-repeat;opacity:.6;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
+.alb-fondo .r{right:0;width:calc((100% - 1100px)/2 + 160px);-webkit-mask:linear-gradient(270deg,#000 50%,transparent);mask:linear-gradient(270deg,#000 50%,transparent)}
+.alb-fondo .eq{position:absolute;inset:0;background:center 30%/cover no-repeat;filter:sepia(.85) blur(3px) contrast(.9);opacity:.33}
+.alb-fondo .rec{position:absolute;width:220px;height:auto;opacity:.42;filter:sepia(.6) blur(.5px);box-shadow:0 2px 6px rgba(0,0,0,.25);transform:rotate(4deg)}
+.alb-fondo .rec.a{right:30px;top:16%}.alb-fondo .rec.b{right:70px;top:56%;width:190px;transform:rotate(-5deg)}
+.alb-fondo .rec[hidden]{display:none}
+@media(max-width:1279px){
+ .alb-fondo .l,.alb-fondo .r{width:100%;-webkit-mask:none;mask:none}
+ .alb-fondo .l{background-position:center 62%;background-size:max(160%,900px) auto;opacity:.3;z-index:1}
+ .alb-fondo .eq{opacity:.2;filter:sepia(.9) blur(2px)}
+ .alb-fondo .rec{display:none}
+}
 .cvt-rev{display:block;width:90px;height:90px;object-fit:contain;margin:4px auto}
 .cvth{aspect-ratio:5/7;border-color:#c9a03a;background:rgba(243,231,196,.6)}
 .cvth em{font-style:normal;font-size:12px;color:#8a6408;letter-spacing:.08em;text-transform:uppercase}
@@ -5037,7 +5099,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const todo=MODO==='todo';let n=0;
    const tiene=PLANTILLA.filter(p=>COL.has(ACTID(p))).length;
    const fid='foto/2026-27',tf=COL.has(fid);
-   let html=(todo||tf)?`<figure class="alb-foto mod"><img src="fotos/equipo-2026-27.jpg" alt="Foto de la plantilla de 2026-27" loading="lazy"><p>Foto del equipo · temporada 2026-27</p></figure>`:`<figure class="alb-foto mod falta"><b>Foto del equipo 2026-27</b><p>Sale en el sobre especial, cada 4 semanas.</p></figure>`;
+   let html=fotoH(fid,'fotos/equipo-2026-27.jpg','2026-27','Foto del equipo · temporada 2026-27',1);
    const grupos=orden.map(g=>[g,PLANTILLA.filter(p=>(p.grupo||'Plantilla')===g)]).filter(([,l])=>l.length);
    const otros=PLANTILLA.filter(p=>!orden.includes(p.grupo));if(otros.length)grupos.push(['Plantilla',otros]);
    html+=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid mod">${l.map(p=>(todo||COL.has(ACTID(p)))?lleno(p,n++):`<div class="cm vacio" aria-label="Te falta el cromo de ${esc(p.nombre)}"><b>${p.dorsal!=null?esc(p.dorsal):'?'}</b><i>${esc(p.nombre)}</i></div>`).join('')}</div>`).join('');
@@ -5066,17 +5128,21 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
     c:[["Pepe Blanco","blanco","pie","Presidente"],["Joma","joma","pie"],["Peña","pena","pie"],["Pernas","pernas","pie"],["Pichaco|Gómez «Pichaco»","pichaco","pie"],["Marcel","marcel","pie"],["Lara","lara","pie"],["Pepe Luis","pepe-luis","pie"],["Joselu","joselu","pie","Entrenador"],
        ["Julito","julito","ag"],["Rafa","rafa","ag"],["Eusebio","eusebio","ag"],["Cholo","cholo","ag"],["Roberto","roberto","ag"]]},
    {t:"1966-67",cat:"Segunda Regional",cap:"ascenso",foto:"fotos/ascenso-1966-67-libro.jpg",fuente:"libro del club",
+    dest:[["Piru", "piru", "El Hierro lo llamó «verdadero motor» del equipo que subió a Primera Regional."], ["Joma", "joma", "Portero del ascenso. Uno de los jugadores más recordados del Arbuyo de los 60."]],
     c:[["Joma","joma","pie"],["Márquez","marquez","pie"],["Sesúmaga","sesumaga","pie"],["Lemus","lemus","pie"],["Ferrero","ferrero","pie"],["Pepe Blanco","pepe-blanco","pie","Presidente"],["Zamora","zamora","pie"],["Mazorriaga","mazorriaga","pie"],
        ["Eusebio","eusebio","ag"],["Javi","javi","ag"],["Cuesta","cuesta","ag"],["Piru|Asensio «Piru»","piru","ag"],["Gento|Cenzano «Gento»","gento","ag",null,1]]},
    {t:"1967-68",cat:"Primera Categoría Regional",cap:"primera-67-70",foto:"fotos/arbuyo-1967-68.jpg",fuente:"libro del club",
     filas:{pie:"De pie",ag:"Agachado"},
+    dest:[["Ariño", "arino", "Medio incansable: el periódico lo citó una y otra vez entre los mejores del equipo."], ["Lemus", "lemus", "Defensa fijo durante toda la temporada y entre los mejores de varias crónicas."]],
     c:[["Antonio","antonio","pie",null,1],["Dios","dios","pie"],["Román","roman","pie"],["Gotzon","gotzon","pie"],["Salva","salva","pie"],["Vivanco","vivanco","pie"],["Lemus","lemus","pie"],["Pardo","pardo","pie"],["Pedro","pedro","pie"],["Pepe Blanco","pepe-blanco","pie","Presidente"],
        ["Ariño","arino","ag"],["Aurelio","aurelio","ag"],["Rigo","rigo","ag"],["Luisito","luisito","ag"],["Sarria","sarria","ag"],["Moraleja","moraleja","ag"],["Raúl Ruiz","raul","ag","Entrenador"]]},
    {t:"1968-69",cat:"Primera Regional",cap:"primera-67-70",foto:"fotos/arbuyo-1968-69.jpg",fuente:"",
+    dest:[["Cuesta", "cuesta", "Goleador del equipo que llegó a ir líder y que ganó el Trofeo Pachuco Prats."], ["Salva", "salva", "Jugó lesionado domingo tras domingo; el Hierro lo destacó en el 3-4 al Larramendi."]],
     c:[["Joma","joma","pie",null,1],["Salva","salva","pie"],["Lubián","lubian","pie"],["Márquez","marquez","pie"],["Lemus","lemus","pie"],["Aurelio","aurelio","pie"],["Pardo","pardo","pie"],
        ["Luisito","luisito","ag",null,1],["Chache","chache","ag"],["Cuesta","cuesta","ag"],["Sarria","sarria","ag"],["Beaskoetxea","beaskoetxea","ag"],
        ["Pepe Blanco","fotos/entrenador-60.jpg","ret","Presidente"],["Raúl Ruiz","fotos/raul-ruiz.jpg","ret","Entrenador"]]},
    {t:"1969-70",cat:"Primera Regional",cap:"primera-67-70",foto:"fotos/arbuyo-1969-70.jpg",fuente:"libro del club",
+    dest:[["Trujillo", "trujillo", "Portero destacado por el Hierro en varias crónicas de la temporada."], ["Aurelio", "aurelio", "Uno de los fijos del equipo y entre los mejores de muchas crónicas."]],
     c:[["Quintana|José Quintana","quintana","pie","Entrenador"],["Pepe Blanco","blanco","pie","Presidente"],["Trujillo","trujillo","pie"],["Pradera","pradera","pie"],["Lubián","lubian","pie"],["Román","roman","pie"],["Lemus","lemus","pie"],["Salva","salva","pie"],["Joserra","joserra","pie"],
        ["Souto|Emilio Souto","souto","ag"],["Sarria","sarria","ag"],["Peña","pena","ag",null,1],["Aurelio","aurelio","ag"],["Arri","arri","ag"]]},
   ];
@@ -5106,22 +5172,38 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const troH=T=>{if(T._tr)return T._tr;const n0=(T.c||[]).length;return T._tr=(T.tro||[]).map((x,i)=>({n:x[0],src:x[1],txt:x[2],rev:x[3]||'',num:n0+i+1,id:T.t+'/trofeo-'+(i+1)}))};
   const cardT=(T,x)=>`<button type="button" class="cv cvt" aria-pressed="false" aria-label="Cromo especial ${x.num}: ${esc(x.n)}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="cv-club"><span>S.D. ARBUYO</span><span>${T.t}</span></span><span class="cv-ph cvt-ph"><img class="cv-esc" src="escudo.png" alt="" width="70" height="75"><img class="cvt-img" src="${x.src}" alt="" loading="lazy"><span class="cv-rol">Trofeo</span></span><span class="cv-nom">${esc(x.n)}</span></span><span class="cv-b"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="cv-bn">${x.num}</span><span class="k">Cromo especial · ${T.t}</span><b>${esc(x.n)}</b>${x.rev?`<img class="cvt-rev" src="${x.rev}" alt="La otra cara de la medalla" loading="lazy">`:''}<span>${x.txt}</span><span class="pie">Del archivo del club.</span></span></span></button>`;
   let CUR='';
+  const fondo=T=>{let f=document.querySelector('#cromos>.alb-fondo');if(!f){f=document.createElement('div');f.className='alb-fondo';f.setAttribute('aria-hidden','true');f.innerHTML='<div class="fz"><div class="l"></div><div class="r"><div class="eq"></div><img class="rec a" alt=""><img class="rec b" alt=""></div></div>';$('cromos').prepend(f)}
+   f.hidden=!T;if(!T)return;f.querySelector('.eq').style.backgroundImage=`url('${T.foto}')`;const r=REC[T.t]||[];f.querySelectorAll('.rec').forEach((im,i)=>{if(r[i]){im.src='fotos/'+r[i];im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}})};
+  const REC={"1961-62": ["hierro-1962-04-11-copa-sodupe.jpg", "hoja-lunes-1962-01-29-san-pedro.jpg"], "1962-63": ["hierro-1962-11-13-la-arboleda.jpg", "hierro-1963-03-20-burcena.jpg"], "1963-64": ["hierro-1963-10-21-gallarta.jpg", "hierro-1964-04-27-clasificacion.jpg"], "1964-65": ["hierro-1964-10-20-abanto.jpg", "hierro-1965-06-17-partidos.jpg"], "1965-66": ["hierro-1965-10-18-irala.jpg", "hierro-1966-01-12-resbalon.jpg"], "1966-67": ["hierro-1966-09-19-larramendi-2.jpg", "hierro-1967-04-10-clasificacion.jpg"], "1967-68": ["hierro-1967-12-19-aficionados.jpg", "hierro-1968-04-17-raul-ruiz.jpg"], "1968-69": ["hierro-1969-01-raul-ruiz.jpg", "hierro-1969-05-16-final-pachuco-prats.jpg"], "1969-70": ["hierro-1969-10-29-moraza.jpg", "hierro-1970-03-16-clasificacion.jpg"]};
+  const LAU='<svg class="lau" viewBox="0 0 200 200" aria-hidden="true"><g fill="#e2bd4e" stroke="#8a6a1c" stroke-width=".8"><ellipse cx="90" cy="157" rx="4" ry="9" transform="rotate(225 90 157)"/><ellipse cx="88" cy="169" rx="4" ry="9" transform="rotate(155 88 169)"/><ellipse cx="76" cy="153" rx="4" ry="9" transform="rotate(239 76 153)"/><ellipse cx="72" cy="164" rx="4" ry="9" transform="rotate(169 72 164)"/><ellipse cx="64" cy="146" rx="4" ry="9" transform="rotate(253 64 146)"/><ellipse cx="57" cy="155" rx="4" ry="9" transform="rotate(183 57 155)"/><ellipse cx="54" cy="136" rx="4" ry="9" transform="rotate(267 54 136)"/><ellipse cx="45" cy="143" rx="4" ry="9" transform="rotate(197 45 143)"/><ellipse cx="47" cy="124" rx="4" ry="9" transform="rotate(281 47 124)"/><ellipse cx="36" cy="128" rx="4" ry="9" transform="rotate(211 36 128)"/><ellipse cx="43" cy="110" rx="4" ry="9" transform="rotate(295 43 110)"/><ellipse cx="31" cy="112" rx="4" ry="9" transform="rotate(225 31 112)"/><ellipse cx="42" cy="96" rx="4" ry="9" transform="rotate(309 42 96)"/><ellipse cx="30" cy="95" rx="4" ry="9" transform="rotate(239 30 95)"/><ellipse cx="45" cy="82" rx="4" ry="9" transform="rotate(323 45 82)"/><ellipse cx="33" cy="78" rx="4" ry="9" transform="rotate(253 33 78)"/><ellipse cx="51" cy="69" rx="4" ry="9" transform="rotate(337 51 69)"/><ellipse cx="41" cy="63" rx="4" ry="9" transform="rotate(267 41 63)"/><ellipse cx="60" cy="58" rx="4" ry="9" transform="rotate(351 60 58)"/><ellipse cx="51" cy="50" rx="4" ry="9" transform="rotate(281 51 50)"/><ellipse cx="110" cy="157" rx="4" ry="9" transform="rotate(135 110 157)"/><ellipse cx="112" cy="169" rx="4" ry="9" transform="rotate(205 112 169)"/><ellipse cx="124" cy="153" rx="4" ry="9" transform="rotate(121 124 153)"/><ellipse cx="128" cy="164" rx="4" ry="9" transform="rotate(191 128 164)"/><ellipse cx="136" cy="146" rx="4" ry="9" transform="rotate(107 136 146)"/><ellipse cx="143" cy="155" rx="4" ry="9" transform="rotate(177 143 155)"/><ellipse cx="146" cy="136" rx="4" ry="9" transform="rotate(93 146 136)"/><ellipse cx="155" cy="143" rx="4" ry="9" transform="rotate(163 155 143)"/><ellipse cx="153" cy="124" rx="4" ry="9" transform="rotate(79 153 124)"/><ellipse cx="164" cy="128" rx="4" ry="9" transform="rotate(149 164 128)"/><ellipse cx="157" cy="110" rx="4" ry="9" transform="rotate(65 157 110)"/><ellipse cx="169" cy="112" rx="4" ry="9" transform="rotate(135 169 112)"/><ellipse cx="158" cy="96" rx="4" ry="9" transform="rotate(51 158 96)"/><ellipse cx="170" cy="95" rx="4" ry="9" transform="rotate(121 170 95)"/><ellipse cx="155" cy="82" rx="4" ry="9" transform="rotate(37 155 82)"/><ellipse cx="167" cy="78" rx="4" ry="9" transform="rotate(107 167 78)"/><ellipse cx="149" cy="69" rx="4" ry="9" transform="rotate(23 149 69)"/><ellipse cx="159" cy="63" rx="4" ry="9" transform="rotate(93 159 63)"/><ellipse cx="140" cy="58" rx="4" ry="9" transform="rotate(9 140 58)"/><ellipse cx="149" cy="50" rx="4" ry="9" transform="rotate(79 149 50)"/></g></svg>';
+  const ESCST=e=>({a30:'oro',dip:'lau',a70:'ban',b80:'ban',v80:'ban'})[e]||'ray';
+  const RAYC={'1961-62':['#1e7a3e','#f3d24b'],'1962-63':['#1e7a3e','#fbf6e8'],'1963-64':['#1e7a3e','#d9eef6'],'1964-65':['#c9272e','#f6efdd'],'1965-66':['#1e6b3a','#fdf8ea']};
+  const escH=T=>({id:T.t+'/escudo',t:T.t});
+  const destH=T=>(T.dest||[]).map((d,i)=>({id:T.t+'/dest-'+(i+1),n:d[0],f:d[1],txt:d[2],k:i+1,nl:(prepH(T).find(x=>x.f===d[1])||{}).nl||d[0]}));
+  const cardE=T=>{const st=ESCST(EST[T.t]),c=RAYC[T.t]||['#1e7a3e','#f6efdd'];return `<button type="button" class="cv cve esc-${st}" aria-pressed="false" aria-label="Cromo del escudo, temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx" style="--c1:${c[0]};--c2:${c[1]}">${st==='lau'?LAU:''}<img class="ee" src="escudo.png" alt="" width="70" height="75"><span class="et">ESCUDO</span><span class="el">S.D. ARBUYO<small>${T.t}</small></span></span><span class="cv-b"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="k">Cromo raro · ${T.t}</span><b>El escudo</b><span>El escudo de la Sociedad Deportiva Arbuyo, fundada en 1929, con el acabado de los cromos de la temporada ${T.t}.</span><span class="pie">Es de los que cuestan de conseguir.</span></span></span></button>`};
+  const cardD=(T,d)=>`<button type="button" class="cv cvd" aria-pressed="false" aria-label="Cromo brillante de ${esc(d.nl)}, destacado de la temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx"><img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg" alt="" width="360" height="480" loading="lazy"><span class="holo"></span><span class="st"></span><span class="nb"><small>DESTACADO · ${T.t}</small><b>${esc(d.n)}</b></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Cromo brillante · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`;
+  const FPOS=['0% 0%','100% 0%','0% 100%','100% 100%'];
+  const fotoH=(fid,src,t,txt,mod)=>{const todo=MODO==='todo',has=[1,2,3,4].map(k=>todo||COL.has(fid+'/'+k)),n=has.filter(Boolean).length;
+   if(n===4)return `<figure class="alb-foto${mod?' mod':''}"><img src="${src}" alt="Foto del equipo de la temporada ${t}, de la que salen los cromos" loading="lazy">${todo?'':'<span class="f4-ok">★ Foto completa ★</span>'}<p>${txt}</p></figure>`;
+   return `<figure class="alb-foto f4w${mod?' mod':''}"><div class="f4" style="--f:url('${src}')">${has.map((h,i)=>h?`<span class="tz" style="background-position:${FPOS[i]}"></span>`:`<span class="tzh"><b>${i+1}</b><em>Trozo ${i+1} de 4</em></span>`).join('')}</div><p>Foto del equipo ${t}: tienes ${n} de 4 trozos. Salen en los sobres especiales y, de vez en cuando, en los normales.</p></figure>`};
   const verT=t=>{
    const sec=$('cromos'),T=HIST.find(x=>x.t===t);
    document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T?t:'actual'))));
    {const on=document.querySelector('#alb-tabs [aria-pressed="true"]');if(on){const c=$('alb-tabs');c.scrollLeft=on.offsetLeft-c.offsetLeft-c.clientWidth/2+on.offsetWidth/2}}
    sec.classList.toggle('vint',!!T);
    CUR=T?t:'actual';barra();
-   if(!T){const A=renderActual();$('alb-sub').textContent='S.D. Arbuio · Temporada 2026-27';$('alb').innerHTML=intro()+A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
-   const cr=prepH(T),tr=troH(T),todos=[...cr,...tr];const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
+   if(!T){fondo(null);const A=renderActual();$('alb-sub').textContent='S.D. Arbuio · Temporada 2026-27';$('alb').innerHTML=intro()+A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
+   const cr=prepH(T),tr=troH(T),todos=[...cr,...tr,escH(T),...destH(T)];const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
    const card=x=>cardH(T,x);
    const jug=cr.filter(x=>!x.rol),esp=cr.filter(x=>x.rol&&!'?-'.includes(x.rol)).sort((a,b)=>(a.rol==='Presidente'?0:1)-(b.rol==='Presidente'?0:1)),otr=cr.filter(x=>'?-'.includes(x.rol)&&x.rol);
    $('alb-sub').textContent=`S.D. Arbuyo · Temporada ${T.t} · ${T.cat}`;
    $('alb-cont').innerHTML=todo?`<b>${todos.length}</b><span>cromos</span>`:`<b>${todos.filter(x=>COL.has(x.id)).length}/${todos.length}</b><span>pegados</span>`;
-   $('alb').innerHTML=intro()+`${(todo||COL.has('foto/'+T.t))?`<figure class="alb-foto"><img src="${T.foto}" alt="Foto del equipo de la temporada ${T.t}, de la que salen los cromos" loading="lazy"><p>${T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres, pero no quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.'}</p></figure>`:`<figure class="alb-foto falta"><b>Foto del equipo ${T.t}</b><p>Sale en el sobre especial, cada 4 semanas.</p></figure>`}<h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}${tr.length?`<h3 class="alb-sub">Trofeos</h3><div class="alb-vg alb-tro">${tr.map(x=>(todo||COL.has(x.id))?cardT(T,x):`<div class="cvh cvth" aria-label="Te falta el cromo especial ${x.num}: ${esc(x.n)}"><b>${x.num}</b><span>${esc(x.n)}</span><em>Cromo especial</em></div>`).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
+   const E=escH(T),DS=destH(T);fondo(T);
+   $('alb').innerHTML=intro()+fotoH('foto/'+T.t,T.foto,T.t,T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres, pero no quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.')+`<h3 class="alb-sub">El escudo</h3><div class="alb-vg">${(todo||COL.has(E.id))?cardE(T):`<div class="cvh cveh" aria-label="Te falta el escudo de ${T.t}"><img src="escudo.png" alt="" width="70" height="75"><span>Escudo</span><em>Cromo raro</em></div>`}</div><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}${DS.length?`<h3 class="alb-sub">Los destacados</h3><div class="alb-vg">${DS.map(d=>(todo||COL.has(d.id))?cardD(T,d):`<div class="cvh cvdh" aria-label="Te falta el cromo brillante de ${esc(d.nl)}"><b>★</b><span>${esc(d.n)}</span><em>Destacado</em></div>`).join('')}</div>`:''}${tr.length?`<h3 class="alb-sub">Trofeos</h3><div class="alb-vg alb-tro">${tr.map(x=>(todo||COL.has(x.id))?cardT(T,x):`<div class="cvh cvth" aria-label="Te falta el cromo especial ${x.num}: ${esc(x.n)}"><b>${x.num}</b><span>${esc(x.n)}</span><em>Cromo especial</em></div>`).join('')}</div>`:''}<p class="alb-leer"><a href="#${T.cap}">Leer la historia de la temporada ${T.t}</a></p>`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta. ¿Sales en el álbum tú o alguien de tu familia, o ves un nombre que no es? <a href="mailto:sdarbuio@hotmail.com?subject=%C3%81lbum%20de%20cromos" target="_blank" rel="noopener">Escríbenos</a>.';
   };
 
+  document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.cvd');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(0)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(0)+'%')},{passive:true});
   /* ===== COLECCIÓN Y SOBRES (se guarda en este navegador) ===== */
   const SEM=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);const y=t.getUTCFullYear();const f=new Date(Date.UTC(y,0,4));return y+'-'+String(1+Math.round(((t-f)/864e5-3+((f.getUTCDay()+6)%7))/7)).padStart(2,'0')};
   const COL={K:'arbuioColeccion',s:{v:1,c:{},sem:'',n:0,modo:'mia'},
@@ -5133,28 +5215,35 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   let MODO=VT&&COL.s.modo==='todo'?'todo':'mia';
   const POOL=[];HIST.forEach(T=>{prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x}));troH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x,tro:1}))});PLANTILLA.forEach(p=>POOL.push({id:ACTID(p),t:'2026-27',p}));
   const FOTOS=[...HIST.map(T=>({id:'foto/'+T.t,t:T.t,src:T.foto})),{id:'foto/2026-27',t:'2026-27',src:'fotos/equipo-2026-27.jpg'}];
-  const POOLID=new Set(POOL.map(x=>x.id));
-  const nTengo=()=>POOL.filter(x=>COL.has(x.id)).length;
+  const ESCS=HIST.map(T=>({...escH(T),T,esc:1}));
+  const DESTS=[];HIST.forEach(T=>destH(T).forEach(d=>DESTS.push({id:d.id,t:T.t,T,d,dest:1})));
+  const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
+  const RAROS=[...ESCS,...TROZOS];
+  const CROMOS=[...POOL,...ESCS,...DESTS];
+  const fotoOk=f=>[1,2,3,4].every(k=>COL.has(f.id+'/'+k));
+  const migra=()=>{FOTOS.forEach(f=>{if(COL.has(f.id))[1,2,3,4].forEach(k=>{if(!COL.has(f.id+'/'+k))COL.s.c[f.id+'/'+k]=1})})};migra();
+  const POOLID=new Set([...CROMOS,...TROZOS].map(x=>x.id));
+  const nTengo=()=>CROMOS.filter(x=>COL.has(x.id)).length;
   const nRepes=()=>Object.entries(COL.s.c).reduce((a,[id,c])=>a+(POOLID.has(id)?Math.max(0,c-1):0),0);
   const PRUEBA=/[?&]sobreprueba/.test(location.search);let EN_PRUEBA=false,PRUEBA_ESP=false;
   const disp=()=>COL.s.sem!==SEM(new Date());
   const rnd=n=>Math.floor(Math.random()*n);
-  const intro=()=>MODO==='mia'&&!nTengo()?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres, uno especial trae también la foto de un equipo completo.</p>`:'';
+  const intro=()=>MODO==='mia'&&!nTengo()&&!TROZOS.some(x=>COL.has(x.id))?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres llega uno especial: unas veces trae trozos de la foto de un equipo, y otras, un escudo y un cromo brillante de un jugador destacado. ¡Esos cuestan de conseguir!</p>`:'';
   const barra=()=>{
-   const r=nRepes(),falta=POOL.length-nTengo();
-   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${POOL.length} cromos · ${FOTOS.filter(f=>COL.has(f.id)).length} de ${FOTOS.length} fotos de equipo${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   const r=nRepes(),falta=[...POOL,...RAROS].filter(x=>!COL.has(x.id)).length;
+   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${CROMOS.length} cromos · ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos de equipo (${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos)${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    if($('sobre-fab'))$('sobre-fab').hidden=!(PRUEBA||disp());
   };
-  const cartaHTML=it=>{if(it.foto)return `<div class="cf"><em>Foto del equipo</em><img src="${it.foto.src}" alt="" width="600" height="400"><span>S.D. Arbuyo ${it.foto.t}</span></div>`;
+  const cartaHTML=it=>{if(it.trozo)return `<div class="cf ctz"><em>Foto del equipo · trozo ${it.k} de 4</em><span class="tz1" style="background-image:url('${it.foto.src}');background-position:${FPOS[it.k-1]}"></span><span>S.D. Arbuyo ${it.foto.t}</span></div>`;if(it.esc)return cardE(it.T);if(it.dest)return cardD(it.T,it.d);
    if(it.p)return lleno(it.p,0);if(it.tro)return cardT(it.T,it.x);return cardH(it.T,it.x)};
   let ULT=null;
   const verSobre=(prueba,pesp)=>{
-   EN_PRUEBA=!!prueba;PRUEBA_ESP=!!pesp;
+   EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
-   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0;
+   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
    $('sobre-t').textContent=esp?'¡Sobre especial!':'Tu sobre de la semana';
-   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp?'Este trae, además, la foto de un equipo completo.':'Trae entre 3 y 6 cromos. Tócalo para abrirlo.';
-   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo"><span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp?'★ ESPECIAL · CON FOTO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'3 A 6 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
+   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de la foto de un equipo.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae entre 3 y 6 cromos. Tócalo para abrirlo.';
+   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo"><span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO DEL EQUIPO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'3 A 6 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
    $('sobre-acc').innerHTML='';
@@ -5162,10 +5251,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   };
   const abrir=()=>{
    if(!EN_PRUEBA&&!disp())return;
-   const k=EN_PRUEBA?3+rnd(4):COL.s.n===0?6:3+rnd(4),esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0,bolsa=[...POOL],sale=[];
-   for(let i=0;i<k&&bolsa.length;i++)sale.push(bolsa.splice(rnd(bolsa.length),1)[0]);
-   if(esp){const f=FOTOS.filter(f=>!COL.has(f.id));sale.push({foto:(f.length?f:FOTOS)[rnd(f.length||FOTOS.length)]})}
-   sale.forEach(it=>{const id=it.foto?it.foto.id:it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA)COL.add(id)});
+   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?3+rnd(4):COL.s.n===0?6:esp?3+rnd(2):3+rnd(4),bolsa=[...POOL],sale=[];
+   const pref=L=>{const f=L.filter(x=>!COL.has(x.id)&&!sale.includes(x));return (f.length?f:L)[rnd((f.length?f:L).length)]};
+   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.025)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else sale.push(bolsa.splice(rnd(bolsa.length),1)[0])}
+   if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
+   if(esp===2){sale.push(pref(ESCS));sale.push(pref(DESTS))}
+   sale.forEach(it=>{const id=it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA)COL.add(id)});
    let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}COL.s.sem=SEM(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5179,7 +5270,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    barra();
   };
   const mostrar=(sale,txt)=>{
-   $('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><div class="sobre-cartas">${sale.map((it,i)=>`<div class="scd${it.foto?' foto':''}" style="animation-delay:${i*.28}s"><span class="sc-et ${it.nuevo?'n':'r'}">${it.nuevo?'¡NUEVO!':'REPETIDO'}</span>${cartaHTML(it)}<span class="sc-t">${it.foto?'':it.t}</span></div>`).join('')}</div>`;
+   $('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><div class="sobre-cartas">${sale.map((it,i)=>`<div class="scd${it.trozo?' foto':''}${it.dest?' brill':''}" style="animation-delay:${i*.28}s"><span class="sc-et ${it.nuevo?'n':'r'}">${it.nuevo?'¡NUEVO!':'REPETIDO'}</span>${cartaHTML(it)}<span class="sc-t">${it.trozo?'':it.t}</span></div>`).join('')}</div>`;
    const nn=sale.filter(x=>x.nuevo).length;
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
    const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.foto?t.foto.t:t.t;
@@ -5188,7 +5279,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   };
   const cerrar=()=>{$('sobre-ov').hidden=true;document.body.style.overflow=''};
   const cambiar=()=>{
-   const falta=POOL.filter(x=>!COL.has(x.id));if(nRepes()<3||!falta.length)return;
+   let falta=POOL.filter(x=>!COL.has(x.id));if(!falta.length)falta=RAROS.filter(x=>!COL.has(x.id));if(nRepes()<3||!falta.length)return;
    let q=3;Object.entries(COL.s.c).filter(([id,c])=>POOLID.has(id)&&c>1).sort((a,b)=>b[1]-a[1]).forEach(([id])=>{while(q&&COL.s.c[id]>1){COL.s.c[id]--;q--}});
    const it=falta[rnd(falta.length)];COL.add(it.id);it.nuevo=true;COL.save();
    $('sobre-ov').hidden=false;document.body.style.overflow='hidden';$('sobre-t').textContent='Cambio hecho';
@@ -5223,13 +5314,13 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    if(!CODRX.test(c)){$('cc-msg').textContent='El código tiene esta forma: PALABRA-PALABRA-1234.';return}
    $('cc-msg').textContent='Buscando tu colección…';
    try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o){$('cc-msg').textContent='No encontramos ninguna colección con ese código. Revisa que esté bien escrito.';return}
-    mezcla(o);COL.s.cod=c;COL.s.codOk=true;COL.save();$('cc-otro').value='';pintaCod();$('cc-msg').textContent=`¡Colección recuperada! Tienes ${nTengo()} cromos.`;albumVer(CUR)}
+    mezcla(o);migra();COL.s.cod=c;COL.s.codOk=true;COL.save();$('cc-otro').value='';pintaCod();$('cc-msg').textContent=`¡Colección recuperada! Tienes ${nTengo()} cromos.`;albumVer(CUR)}
    catch(_){$('cc-msg').textContent='No se ha podido conectar. Inténtalo dentro de un rato.'}});
   pintaCod();
   if(COL.s.cod&&!COL.s.codOk){const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra()})}
-  else if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);_save();albumVer(CUR)}subir()}).catch(()=>{});
-  if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="e">Sobre especial</button>';document.body.appendChild(d);
-   d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='e')})}
+  else if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);migra();_save();albumVer(CUR)}subir()}).catch(()=>{});
+  if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="1">Especial: foto</button><button type="button" data-p="2">Especial: destacado</button>';document.body.appendChild(d);
+   d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='n'?0:+b.dataset.p)})}
   $('sobre-fab').hidden=!(PRUEBA||disp());
   $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
