@@ -5298,7 +5298,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const ppBack=(x,k)=>`<span class="cv-b ppb"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="cv-bn">${ppNum(x.id)}</span><span class="k">${k}</span><b>${esc(x.nl||x.n)}</b><span>${x.txt}</span><span class="pie">I Trofeo Pachuco Prats · Lasesarre, 1969</span></span>`;
   const cardPP=x=>{
    if(x.id==='pachuco/trofeo')return `<button type="button" class="cv cvpp ppt" aria-pressed="false" aria-label="Cromo del Trofeo Pachuco Prats. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><img src="${x.src}" alt="" loading="lazy"><span class="ppn">${ppNum(x.id)}</span><span class="ppr">MUY DIFÍCIL</span></span>${ppBack(x,'El trofeo · el más difícil del álbum')}</span></button>`;
-   if(x.hz)return `<button type="button" class="cv cvpp pph" aria-pressed="false" aria-label="Cromo de ${esc(x.nl)}, héroe de la final del Pachuco Prats. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="rays"></span><span class="pptop">CAMPEONES · 1969</span><span class="ppph"><img src="${x.src}" alt="" loading="lazy" width="360" height="480"></span><span class="ppst">★</span><span class="pplau">${LAU}</span><span class="ppnm"><b>${esc(x.n)}</b><small>${esc(x.hz)}</small></span><span class="ppn">${ppNum(x.id)}</span><span class="holo"></span></span>${ppBack(x,'Héroe de la final')}</span></button>`;
+   if(x.hz)return `<button type="button" class="cv cvpp pph" aria-pressed="false" aria-label="Cromo de ${esc(x.nl)}, héroe de la final del Pachuco Prats. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="rays"></span><span class="pptop">CAMPEONES · 1969</span><span class="ppph"><img src="${x.src}" alt="" loading="lazy" width="360" height="480"></span><span class="ppst">★</span><span class="pplau">${LAU}</span><span class="ppnm"><b>${esc(x.n)}</b><small>${esc(x.hz)}</small></span><span class="ppn">${ppNum(x.id)}</span><span class="holo"></span></span>${ppBack(x,'Héroe de la final · de los más difíciles')}</span></button>`;
    if(x.rol)return `<button type="button" class="cv cvpp pph ppho2" aria-pressed="false" aria-label="Cromo de ${esc(x.nl)}, el homenajeado. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="rays"></span><span class="pptop">EL HOMENAJEADO</span><span class="ppph"><img src="${x.src}" alt="" loading="lazy"></span><span class="ppst">★</span><span class="pplau">${LAU}</span><span class="ppnm"><b class="lg">${esc(x.n)}</b><small>1902 – 1976</small></span><span class="ppn">${ppNum(x.id)}</span><span class="holo"></span></span>${ppBack(x,'El homenajeado')}</span></button>`;
    return `<button type="button" class="cv cvpp pprec" aria-pressed="false" aria-label="Cromo de recorte: ${esc(x.n)}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><span class="ppph"><img src="${x.src}" alt="" loading="lazy"></span><span class="ppnm"><b>${esc(x.n)}</b><small>Mayo de 1969</small></span><span class="ppn">${ppNum(x.id)}</span><i class="cinta"></i></span>${ppBack(x,'Recorte de la época')}</span></button>`};
   const ppHueco=(x,cl,k)=>`<div class="cvh ${cl}" aria-label="Te falta el cromo ${ppNum(x.id)}: ${esc(x.n)}"><b>${ppNum(x.id)}</b><span>${esc(x.n)}</span><em>${k}</em></div>`;
@@ -5308,7 +5308,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    $('alb-cont').innerHTML=todo?`<b>${all.length}</b><span>cromos</span>`:`<b>${all.filter(H).length}/${all.length}</b><span>pegados</span>`;
    $('alb').innerHTML=`<div class="pp-cab"><span class="pp-k">Página especial</span><h3>I Trofeo Pachuco Prats</h3><p>Lasesarre, 15 de mayo de 1969. Barakaldo 0 – Arbuyo 0, y el Arbuyo campeón en los penaltis ante 4.000 personas. Santiago Bernabéu entregó la copa. Probablemente el día más grande de la historia del club.</p></div>
    <h3 class="alb-sub">El trofeo</h3><div class="alb-vg alb-tro pp-tro">${H(PPD.trofeo)?cardPP(PPD.trofeo):ppHueco(PPD.trofeo,'cvth','Muy difícil')}</div>
-   <h3 class="alb-sub">Los héroes de la final</h3><div class="alb-vg pp-big">${PPD.heroes.map(x=>H(x)?cardPP(x):ppHueco(x,'cvdh','Héroe')).join('')}</div>
+   <h3 class="alb-sub">Los héroes de la final</h3><div class="alb-vg pp-big">${PPD.heroes.map(x=>H(x)?cardPP(x):ppHueco(x,'cvdh','Héroe · difícil')).join('')}</div>
    <h3 class="alb-sub">El homenajeado</h3><div class="alb-vg pp-big">${H(PPD.prats)?cardPP(PPD.prats):ppHueco(PPD.prats,'cvdh','Homenajeado')}</div>
    <h3 class="alb-sub">Recortes de la época</h3><div class="alb-vg alb-tro">${PPD.recs.map(x=>H(x)?cardPP(x):ppHueco(x,'cvth pprh','Recorte')).join('')}</div>
    <p class="vermas"><a class="btn" href="#pachuco-prats">Leer la historia del torneo</a></p>`;
@@ -5377,11 +5377,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const ESCS=HIST.map(T=>({...escH(T),T,esc:1}));
   const DESTS=[];HIST.forEach(T=>destH(T).forEach(d=>DESTS.push({id:d.id,t:T.t,T,d,dest:1})));
   const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
-  const PPI=[];[PPD.prats,...PPD.heroes].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
-  TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);ESCS.push(...PPR);
+  const PPI=[];[PPD.prats].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
+  TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);
+  const CAMP=PPD.heroes.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));ESCS.push(...PPR);
   ESCS.push(...CPRECS.map(x=>({id:x.id,t:CPD[x.pg].foto.lbl,go:x.pg,x,cp:1})));
   const RAROS=[...ESCS,...TROZOS];
-  const CROMOS=[...POOL,...TROS,...ESCS,...DESTS];
+  const CROMOS=[...POOL,...TROS,...CAMP,...ESCS,...DESTS];
   const fotoOk=f=>[1,2,3,4].every(k=>COL.has(f.id+'/'+k));
   const migra=()=>{if(COL.has('1968-69/trofeo-1')&&!COL.has('pachuco/trofeo'))COL.s.c['pachuco/trofeo']=COL.s.c['1968-69/trofeo-1'];FOTOS.forEach(f=>{if(COL.has(f.id))[1,2,3,4].forEach(k=>{if(!COL.has(f.id+'/'+k))COL.s.c[f.id+'/'+k]=1})})};migra();
   const POOLID=new Set([...CROMOS,...TROZOS].map(x=>x.id));
@@ -5416,9 +5417,9 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    if(!EN_PRUEBA&&!disp())return;
    const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?3+rnd(4):COL.s.n===0?6:esp?3+rnd(2):3+rnd(4),bolsa=[...POOL],sale=[];
    const pref=L=>{const f=L.filter(x=>!COL.has(x.id)&&!sale.includes(x));return (f.length?f:L)[rnd((f.length?f:L).length)]};
-   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.029)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else sale.push(bolsa.splice(rnd(bolsa.length),1)[0])}
+   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else sale.push(bolsa.splice(rnd(bolsa.length),1)[0])}
    if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
-   if(esp===2){sale.push(pref(ESCS));sale.push(Math.random()<.08?pref(TROS):pref(DESTS))}
+   if(esp===2){sale.push(pref(ESCS));{const q=Math.random();sale.push(q<.08?pref(TROS):q<.25?pref(CAMP):pref(DESTS))}}
    sale.forEach(it=>{const id=it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA)COL.add(id)});
    let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}COL.s.sem=SEM(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
