@@ -1051,6 +1051,7 @@ body.vc #cromos.vint.ppg,#cromos.vint.ppg{color:#f1e3b8;background:radial-gradie
 .pph .ppn{bottom:auto!important;top:12%;right:5%!important}
 .pph .holo{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,0,170,.22) 34%,rgba(0,255,225,.24) 44%,rgba(255,240,0,.28) 54%,transparent 68%);background-size:260% 260%;background-position:var(--mx,0%) var(--my,0%);mix-blend-mode:color-dodge;animation:holo 4.5s linear infinite;border-radius:5px}
 .pph:hover .holo{animation:none}
+@media(min-width:601px){.alb-vg.pp-big{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 24px}.alb-vg.pp-big>*{width:228px;flex:none}}
 .cvpp .ppb{background:linear-gradient(160deg,#173f26,#0d2a18);color:#f1e3b8;border-color:#8a6514}
 .cvpp .ppb b,.cvpp .ppb .k,.cvpp .ppb .cv-bn{color:#f3cf4a}.cvpp .ppb .pie{color:#cdb77a}
 #cromos.ppg .cvh{background:rgba(243,207,74,.08);border-color:#b8923a;color:#e9d9a8}
@@ -5291,8 +5292,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    $('alb-cont').innerHTML=todo?`<b>${all.length}</b><span>cromos</span>`:`<b>${all.filter(H).length}/${all.length}</b><span>pegados</span>`;
    $('alb').innerHTML=`<div class="pp-cab"><span class="pp-k">Página especial</span><h3>I Trofeo Pachuco Prats</h3><p>Lasesarre, 15 de mayo de 1969. Barakaldo 0 – Arbuyo 0, y el Arbuyo campeón en los penaltis ante 4.000 personas. Santiago Bernabéu entregó la copa. Probablemente el día más grande de la historia del club.</p></div>
    <h3 class="alb-sub">El trofeo</h3><div class="alb-vg alb-tro pp-tro">${H(PPD.trofeo)?cardPP(PPD.trofeo):ppHueco(PPD.trofeo,'cvth','Muy difícil')}</div>
-   <h3 class="alb-sub">Los héroes de la final</h3><div class="alb-vg">${PPD.heroes.map(x=>H(x)?cardPP(x):ppHueco(x,'cvdh','Héroe')).join('')}</div>
-   <h3 class="alb-sub">El homenajeado</h3><div class="alb-vg">${H(PPD.prats)?cardPP(PPD.prats):ppHueco(PPD.prats,'cvdh','Homenajeado')}</div>
+   <h3 class="alb-sub">Los héroes de la final</h3><div class="alb-vg pp-big">${PPD.heroes.map(x=>H(x)?cardPP(x):ppHueco(x,'cvdh','Héroe')).join('')}</div>
+   <h3 class="alb-sub">El homenajeado</h3><div class="alb-vg pp-big">${H(PPD.prats)?cardPP(PPD.prats):ppHueco(PPD.prats,'cvdh','Homenajeado')}</div>
    <h3 class="alb-sub">Recortes de la época</h3><div class="alb-vg alb-tro">${PPD.recs.map(x=>H(x)?cardPP(x):ppHueco(x,'cvth pprh','Recorte')).join('')}</div>
    <p class="vermas"><a class="btn" href="#pachuco-prats">Leer la historia del torneo</a></p>`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta.'};
