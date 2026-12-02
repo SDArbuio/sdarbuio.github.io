@@ -727,6 +727,32 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .s-badge{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) translateZ(25px);white-space:nowrap;font:900 15px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.08em;padding:8px 16px;border-radius:4px;background:linear-gradient(180deg,#ff4a52,#b81e26);box-shadow:0 4px 0 #6d0d12,0 8px 14px rgba(0,0,0,.4)}
 .sobre.esp .s-badge{background:linear-gradient(180deg,#ffe08a,#c9971f);color:#3a2600;box-shadow:0 4px 0 #6b4c06,0 8px 14px rgba(0,0,0,.4)}
 .s-num{position:absolute;right:20px;top:70px;font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;opacity:.25}
+/* ===== Sobre especial de destacado: antiguo y moderno a la vez ===== */
+.sobre.e2{--pan:#0f4a2a;--pap:#efe0bb;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(255,200,80,.55))}
+.sobre.e2 .s-cuerpo{background:
+ radial-gradient(120% 100% at 50% 50%,transparent 62%,rgba(90,55,10,.38) 100%),
+ radial-gradient(circle at 1px 1px,rgba(60,35,5,.16) .9px,transparent 1.25px) 0 0/5px 5px,
+ radial-gradient(40% 25% at 82% 88%,rgba(150,100,30,.18),transparent 70%),
+ radial-gradient(30% 20% at 12% 70%,rgba(150,100,30,.14),transparent 70%),
+ repeating-conic-gradient(from 0deg at 50% 32%,rgba(243,207,74,.20) 0 6deg,transparent 6deg 12deg),
+ radial-gradient(90% 60% at var(--mx) var(--my),rgba(255,236,170,.30),transparent 60%),
+ linear-gradient(180deg,var(--pan) 0 56%,var(--pap) 56% 100%)}
+.sobre.e2 .s-cuerpo::before{opacity:.22;mix-blend-mode:overlay}
+.sobre.e2 .s-rayas{left:-10%;right:-10%;top:54.5%;height:16px;transform:rotate(-6deg);opacity:1;mix-blend-mode:normal;background:linear-gradient(90deg,#a77a1c,#ffe9a3 30%,#c9971f 55%,#fff3c4 75%,#a77a1c);box-shadow:0 2px 0 rgba(0,0,0,.18),0 -1px 0 rgba(255,255,255,.4)}
+.sobre.e2 .s-marco{inset:22px 12px;border:2px solid #d9b44a;border-radius:10px;box-shadow:inset 0 0 0 4px rgba(0,0,0,0),inset 0 0 0 5px rgba(217,180,74,.55),0 0 14px rgba(243,207,74,.25)}
+.sobre.e2 .s-marco::before,.sobre.e2 .s-marco::after{content:"★";position:absolute;font:16px/1 serif;color:#f3cf4a;text-shadow:0 0 6px rgba(255,220,120,.8)}
+.sobre.e2 .s-marco::before{left:8px;top:6px}.sobre.e2 .s-marco::after{right:8px;bottom:6px;color:#a77a1c;text-shadow:none}
+.sobre.e2 .s-top{color:#f3cf4a;top:56px}
+.s-foto{display:none}
+.sobre.e2 .s-foto::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,225,130,.13) 0 6deg,transparent 6deg 12deg)}
+.sobre.e2 .s-foto{display:block;position:absolute;left:-6px;right:-6px;top:-6px;height:62%;background:var(--sfoto,url(fotos/inauguracion-1929.jpg)) center 35%/cover;filter:grayscale(1) blur(1.1px) contrast(1.25) brightness(1.05);opacity:.9;mix-blend-mode:luminosity;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
+.sobre.e2 .s-num{color:#f3cf4a;opacity:.4;font-style:italic}
+.sobre.e2 .s-escudo{width:104px;top:80px;filter:sepia(.15) drop-shadow(0 4px 0 rgba(0,0,0,.3)) drop-shadow(0 0 16px rgba(255,220,120,.6))}
+.sobre.e2 .s-tit{top:214px;font-size:42px;background:none;-webkit-text-fill-color:currentColor;color:#0f4a2a;text-shadow:2px 2px 0 #d9a93a,3px 3px 0 rgba(0,0,0,.18);filter:none}
+.sobre.e2 .s-sub{top:260px;color:#6b4a2a;font-weight:800;opacity:1}
+.sobre.e2 .s-badge{bottom:30px;border-radius:0;padding:8px 20px;background:linear-gradient(100deg,#c9971f,#ffe9a3 35%,#e0b34a 60%,#fff3c4 80%,#c9971f);background-size:200% 100%;animation:brillo 3s linear infinite;color:#2a1b00;box-shadow:0 3px 0 #6b4c06;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.sobre.e2 .sobre-tira{color:#f3cf4a;border-bottom-color:rgba(243,207,74,.8)}
+
 .sobre-tira{position:absolute;left:0;right:0;top:0;height:42px;z-index:3;display:flex;align-items:center;justify-content:center;padding-top:6px;font:800 10px/1 "Barlow",system-ui,sans-serif;letter-spacing:.3em;color:#fff;border-bottom:2px dashed rgba(255,255,255,.75);transition:transform .7s cubic-bezier(.25,1.5,.5,1),opacity .7s}
 .sobre-tira::before{content:"";position:absolute;left:12px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:pulso 1.2s ease-in-out infinite}
 .sobre:hover .sobre-tira::before{animation-duration:.6s}
@@ -5407,7 +5433,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
    $('sobre-t').textContent=esp?'¡Sobre especial!':'Tu sobre de la semana';
    $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae entre 3 y 6 cromos. Tócalo para abrirlo.';
-   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo"><span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'3 A 6 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
+   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'3 A 6 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
    $('sobre-acc').innerHTML='';
