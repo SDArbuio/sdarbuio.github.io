@@ -5417,7 +5417,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const PRUEBA=/[?&]sobreprueba/.test(location.search);let EN_PRUEBA=false,PRUEBA_ESP=false;
   const disp=()=>COL.s.sem!==SEM(new Date());
   const rnd=n=>Math.floor(Math.random()*n);
-  const intro=()=>MODO==='mia'&&!nTengo()&&!TROZOS.some(x=>COL.has(x.id))?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 3 a 6 cromos de cualquier temporada. Cada 4 sobres llega uno especial: unas veces trae trozos de la foto de un equipo, y otras, un escudo y un cromo brillante de un jugador destacado. ¡Esos cuestan de conseguir!</p>`:'';
+  const intro=()=>MODO==='mia'&&!nTengo()&&!TROZOS.some(x=>COL.has(x.id))?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 5 cromos de cualquier temporada. Cada 4 sobres llega uno especial: unas veces trae trozos de la foto de un equipo o de una inauguración, y otras, un escudo y un cromo brillante de un jugador destacado. ¡Esos cuestan de conseguir!</p>`:'';
   let STATS='';
   const barra=()=>{
    const r=nRepes(),falta=[...POOL,...RAROS].filter(x=>!COL.has(x.id)).length;
@@ -5432,8 +5432,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
    const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
    $('sobre-t').textContent=esp?'¡Sobre especial!':'Tu sobre de la semana';
-   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae entre 3 y 6 cromos. Tócalo para abrirlo.';
-   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'3 A 6 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
+   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
+   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
    $('sobre-acc').innerHTML='';
@@ -5441,7 +5441,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   };
   const abrir=()=>{
    if(!EN_PRUEBA&&!disp())return;
-   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?3+rnd(4):COL.s.n===0?6:esp?3+rnd(2):3+rnd(4),bolsa=[...POOL],sale=[];
+   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?5:COL.s.n===0?6:esp?4:5,bolsa=[...POOL],sale=[];
    const pref=L=>{const f=L.filter(x=>!COL.has(x.id)&&!sale.includes(x));return (f.length?f:L)[rnd((f.length?f:L).length)]};
    for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else sale.push(bolsa.splice(rnd(bolsa.length),1)[0])}
    if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
