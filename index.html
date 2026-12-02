@@ -664,6 +664,15 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-cod{margin:18px auto 0;max-width:460px;background:#fff;color:#0b1a12;border-radius:12px;padding:14px 16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .sobre-cod b{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:#0d5c34;margin:6px 0}
 .sobre-cod p{margin:0;font-size:14px}
+.sobre-cod{border:3px dashed #f3d36a}
+.sobre-cod .sc-pin{display:inline-block;margin-bottom:6px;background:#c9272e;color:#fff;font:700 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.sobre-cod button{margin:8px 0 6px;font:700 14px/1 "Barlow",system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
+.cod-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-6px 0 18px;padding:10px 14px;border-radius:12px;background:#fff6d6;border:2px dashed #c9a23a;color:#3b2d1a;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.cod-aviso[hidden]{display:none}
+.cod-aviso b{font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:#0d5c34}
+.cod-aviso span{flex:1 1 220px}
+.cod-aviso button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
+.cod-aviso button.sec{background:transparent;color:#3b2d1a;border:1px solid #b89c6a}
 /* botón flotante */
 .sobre-prueba{position:fixed;left:12px;bottom:12px;z-index:65;display:flex;gap:6px;align-items:center;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font:600 13px/1 "Barlow",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .sobre-prueba button{font:700 13px/1 "Barlow",system-ui,sans-serif;padding:7px 10px;border-radius:6px;border:0;background:#ffd23f;color:#222;cursor:pointer}
@@ -4737,6 +4746,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    <div class="alb-cont" id="alb-cont"></div>
   </div>
   <div class="col-bar" id="col-bar"></div>
+  <div class="cod-aviso" id="cod-aviso" role="note" hidden></div>
   <div class="alb-tabs" id="alb-tabs" role="group" aria-label="Elige la temporada del álbum"></div>
   <div id="alb"></div>
   <p class="alb-nota" id="alb-nota"></p>
@@ -5393,7 +5403,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    const nn=sale.filter(x=>x.nuevo).length;
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
    const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.foto?t.foto.t:t.t;
-   if(sale.codNuevo||EN_PRUEBA)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><p>Este es tu <strong>código de coleccionista</strong>${EN_PRUEBA?' (ejemplo de prueba)':''}:</p><b id="sobre-codtxt">${EN_PRUEBA?nuevoCod():COL.s.cod}</b><p>Apúntalo o hazle una captura. Con él recuperas tus cromos si cambias de móvil.</p></div>`);
+   if(sale.codNuevo||EN_PRUEBA)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><span class="sc-pin">📌 ¡Guárdalo!</span><p>Este es tu <strong>código de coleccionista</strong>${EN_PRUEBA?' (ejemplo de prueba)':''}:</p><b id="sobre-codtxt">${EN_PRUEBA?nuevoCod():COL.s.cod}</b><button type="button" data-a="copcod">Copiar código</button><p>Apúntalo o hazle una captura de pantalla. <strong>Sin él no podrás recuperar tus cromos</strong> si cambias de móvil o se borran los datos del navegador.</p></div>`);
    $('sobre-acc').innerHTML=`<button type="button" data-a="ir" data-t="${dest}">Ver mi álbum</button><button type="button" class="sec" data-a="cerrar">Cerrar</button>`;
   };
   const cerrar=()=>{$('sobre-ov').hidden=true;document.body.style.overflow=''};
@@ -5413,6 +5423,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   $('sobre-ov').addEventListener('click',e=>{if(e.target.id==='sobre-ov')cerrar();const b=e.target.closest('button');if(!b)return;
    if(b.id==='sobre-btn')abrir();else if(b.dataset.a==='cerrar')cerrar();
    else if(b.dataset.a==='ir'){cerrar();MODO='mia';location.hash='#cromos-'+b.dataset.t;albumVer(b.dataset.t)}
+   else if(b.dataset.a==='copcod'){const t=($('sobre-codtxt')||{}).textContent||'';copia(t).then(ok=>{b.textContent=ok?'¡Copiado!':'Apúntalo a mano'})}
    else if(b.classList.contains('cv')){b.classList.toggle('on')}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sobre-ov').hidden)cerrar()});
   /* copia en la nube con código de coleccionista (Supabase) */
@@ -5436,14 +5447,22 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem};
   let subT=0;const subir=()=>{if(!COL.s.cod||!COL.s.codOk)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
   const _save=COL.save.bind(COL);COL.save=()=>{_save();subir()};
-  const pintaCod=()=>{const c=COL.s.cod;$('cc-tengo').innerHTML=c?`<div class="cc-cod"><span>Tu código:</span><b id="cc-mio">${c}</b><button type="button" id="cc-copiar">Copiar</button></div><p>Apúntalo o hazle una captura de pantalla: con él recuperas tus cromos si cambias de móvil o se borran los datos del navegador. Tu colección se guarda sola cada vez que abres un sobre.</p>`:'<p>Cuando abras tu primer sobre te daremos un código de coleccionista para que nunca pierdas tus cromos.</p>'};
-  $('col-copia').addEventListener('click',e=>{if(e.target.id==='cc-copiar'){const t=COL.s.cod;try{navigator.clipboard.writeText(t);$('cc-msg').textContent='Código copiado.'}catch(_){$('cc-msg').textContent='Apúntalo: '+t}}});
+  const copia=t=>{try{return navigator.clipboard.writeText(t).then(()=>true,()=>false)}catch(_){return Promise.resolve(false)}};
+  const CODG='arbuioCodGuardado',codGuardado=()=>{try{return localStorage.getItem(CODG)===COL.s.cod}catch(_){return false}};
+  const marcaGuardado=()=>{try{localStorage.setItem(CODG,COL.s.cod)}catch(_){}};
+  const pintaAviso=()=>{const a=$('cod-aviso'),c=COL.s.cod;if(!a)return;if(!c||codGuardado()){a.hidden=true;a.innerHTML='';return}
+   a.innerHTML=`<span>📌 <strong>No olvides guardar tu código de coleccionista.</strong> Con él recuperas tus cromos si cambias de móvil.</span><b>${c}</b><button type="button" data-a="cop">Copiar</button><button type="button" class="sec" data-a="ok">Ya lo tengo guardado</button>`;a.hidden=false};
+  $('cod-aviso').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.a==='cop')copia(COL.s.cod).then(ok=>{b.textContent=ok?'¡Copiado!':'Apúntalo a mano'});
+   else if(b.dataset.a==='ok'){marcaGuardado();pintaAviso()}});
+  const pintaCod=()=>{pintaAviso();const c=COL.s.cod;$('cc-tengo').innerHTML=c?`<div class="cc-cod"><span>Tu código:</span><b id="cc-mio">${c}</b><button type="button" id="cc-copiar">Copiar</button></div><p>Apúntalo o hazle una captura de pantalla: con él recuperas tus cromos si cambias de móvil o se borran los datos del navegador. Tu colección se guarda sola cada vez que abres un sobre.</p>`:'<p>Cuando abras tu primer sobre te daremos un código de coleccionista para que nunca pierdas tus cromos.</p>'};
+  $('col-copia').addEventListener('click',e=>{if(e.target.id==='cc-copiar'){const t=COL.s.cod;copia(t).then(ok=>{$('cc-msg').textContent=ok?'Código copiado.':'Apúntalo: '+t})}});
   $('cc-otro').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')});
   $('cc-pegar').addEventListener('click',async()=>{const c=$('cc-otro').value.trim().toUpperCase();
    if(!CODRX.test(c)){$('cc-msg').textContent='El código tiene esta forma: PALABRA-PALABRA-1234.';return}
    $('cc-msg').textContent='Buscando tu colección…';
    try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o){$('cc-msg').textContent='No encontramos ninguna colección con ese código. Revisa que esté bien escrito.';return}
-    mezcla(o);migra();COL.s.cod=c;COL.s.codOk=true;COL.save();$('cc-otro').value='';pintaCod();$('cc-msg').textContent=`¡Colección recuperada! Tienes ${nTengo()} cromos.`;albumVer(CUR)}
+    mezcla(o);migra();COL.s.cod=c;COL.s.codOk=true;COL.save();marcaGuardado();$('cc-otro').value='';pintaCod();$('cc-msg').textContent=`¡Colección recuperada! Tienes ${nTengo()} cromos.`;albumVer(CUR)}
    catch(_){$('cc-msg').textContent='No se ha podido conectar. Inténtalo dentro de un rato.'}});
   pintaCod();
   if(COL.s.cod&&!COL.s.codOk){const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra()})}
