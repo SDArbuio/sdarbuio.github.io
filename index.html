@@ -825,6 +825,20 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 
 .pp-anuncio{float:right;max-width:280px;margin:4px 0 14px 24px}
 @media (max-width:640px){.pp-anuncio{float:none;max-width:100%;margin:0 auto 18px}}
+/* Reverso de los cromos de 2026-27 */
+.cmv{all:unset;display:block;cursor:pointer;perspective:1000px}
+.cmv:focus-visible{outline:3px solid #f3cf4a;outline-offset:4px;border-radius:14px}
+.cmv-in{position:relative;display:grid;transition:transform .6s;transform-style:preserve-3d}
+.cmv.on .cmv-in{transform:rotateY(180deg)}
+.cmv-in>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cmv .cm,.cmv .cm-in{display:block}
+.cm-r{position:relative;transform:rotateY(180deg);aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:14px 13px 12px;background:#efe4c8 repeating-linear-gradient(#efe4c8 0 18px,#e2d3b0 18px 19px);border:6px solid #0d6a37;box-shadow:0 10px 22px rgba(0,0,0,.35);font:12.5px/1.45 Georgia,"Times New Roman",serif;color:#3b2d1a;text-align:left}
+.cm-r b{font:900 24px/1 "Big Shoulders Display",Impact,sans-serif;color:#1f5a34;text-transform:uppercase;padding-right:40px}
+.cm-r .k{padding-right:40px;font-size:10.5px;font-weight:700;color:#a3242a;letter-spacing:.08em;text-transform:uppercase}
+.cm-r .pie{margin-top:auto;font-size:11px;font-style:italic;color:#6b5230}
+.cm-r.ley{border-color:#c9971f;background:#1a1408 repeating-linear-gradient(#1a1408 0 18px,#241b0b 18px 19px);color:#efe2bd}
+.cm-r.ley b{color:#f3cf4a}.cm-r.ley .k,.cm-r.ley .cv-bn{color:#e6b94a}.cm-r.ley .pie{color:#c9b37a}.cm-r.ley .cv-agua{filter:sepia(1) saturate(3);opacity:.2}
+
 .cm.vacio{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:4px;padding:0}
 .cm.vacio b{font:900 18cqw/1 "Big Shoulders Display",Impact,sans-serif;opacity:.8}
 .cm.vacio span{font-size:13px;opacity:.85}
@@ -5425,7 +5439,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {dorsal:9,nombre:"Jokin Palacios",foto:"fotos/cromos/2026-27/jokin-palacios.webp"},
   {dorsal:14,nombre:"Aaron Alijo",foto:"fotos/cromos/2026-27/aaron-alijo.webp"},
   {dorsal:15,nombre:"Jon Ander Gordillo",ape:"Gordillo",foto:"fotos/cromos/2026-27/jon-ander-gordillo.webp"},
-  {dorsal:16,nombre:"Víctor Linares",foto:"fotos/cromos/2026-27/victor-linares.webp",leyenda:"1997-98"},
+  {dorsal:16,nombre:"Víctor Linares",foto:"fotos/cromos/2026-27/victor-linares.webp",leyenda:"1997-98",temps:28},
   {dorsal:17,nombre:"Endika Redondo",foto:"fotos/cromos/2026-27/endika-redondo.webp"},
   {dorsal:21,nombre:"Unai Allende",foto:"fotos/cromos/2026-27/unai-allende.webp"},
   {dorsal:22,nombre:"Raúl Suárez",foto:"fotos/cromos/2026-27/raul-suarez.webp"},
@@ -5436,8 +5450,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const ley=p=>{const w=String(p.nombre).trim().split(/\s+/),nom=w[0],ape=w.slice(1).join(' ')||w[0],n=2027-parseInt(p.leyenda);return `<article class="cm ley" aria-label="Cromo de leyenda: ${esc(p.nombre)}, dorsal ${esc(p.dorsal)}, en el Arbuyo desde ${esc(p.leyenda)}"><div class="cm-in"><i class="ly-rays"></i><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="ly-top">★ Leyenda ★</span><span class="ly-desde">Desde ${esc(p.leyenda)}</span><img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640"><span class="ly-nom"><i>${esc(nom)}</i><b>${esc(ape)}</b></span><b class="ly-num">${esc(p.dorsal)}</b><span class="ly-pie"><b>${n}</b> temporadas<br>de verdirrojo</span><i class="ly-brillo"></i></div></article>`};
-  const lleno=(p,i)=>{if(p.leyenda)return ley(p);const w=String(p.nombre).trim().split(/\s+/),nom=p.ape?String(p.nombre).replace(p.ape,'').trim():w.length>1?w[0]:'',ape=p.ape||(w.length>1?w.slice(1).join(' '):w[0]),fs=Math.min(28,150/Math.max(ape.length,4));return `<article class="cm" aria-label="${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}"><div class="cm-in"><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="cm-sup">Sociedad Deportiva Arbuyo</span><span class="cm-firma">SD<br>Arbuyo</span><span class="cm-nom">${nom?`<i>${esc(nom)}</i>`:''}<b style="font-size:${fs.toFixed(1)}cqw">${esc(ape)}</b></span>${p.foto?`<img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${p.dorsal!=null?`<b class="cm-num">${esc(p.dorsal)}</b>`:''}<span class="cm-esc"><img src="escudo.png" alt="" width="70" height="75">SD ARBUYO<em>1929</em></span></div></article>`};
+  const flip=(p,f)=>`<button type="button" class="cmv" aria-pressed="false" aria-label="${p.leyenda?'Cromo de leyenda':'Cromo'}: ${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}. Toca para darle la vuelta"><span class="cmv-in">${f}<span class="cm-r${p.leyenda?' ley':''}"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="cv-bn">${p.dorsal!=null?esc(p.dorsal):''}</span><span class="k">${p.leyenda?'Leyenda':'Cromo'} · 2026-27</span><b>${esc(p.nombre)}</b>${p.leyenda?`<span>En el primer equipo del Arbuyo desde la temporada ${esc(p.leyenda)}: ${p.temps||2027-parseInt(p.leyenda)} temporadas con el verde y rojo.</span><span>Una leyenda del club. Su cromo es de los difíciles de conseguir.</span>`:'<span>Jugador del Arbuyo en la temporada 2026-27, en Tercera División (3A), grupo 1, de la Federación Vizcaína.</span>'}<span class="pie">S.D. Arbuyo · desde 1929</span></span></span></button>`;
+  const ley=p=>{const w=String(p.nombre).trim().split(/\s+/),nom=w[0],ape=w.slice(1).join(' ')||w[0],n=p.temps||2027-parseInt(p.leyenda);return `<span class="cm ley" aria-label="Cromo de leyenda: ${esc(p.nombre)}, dorsal ${esc(p.dorsal)}, en el Arbuyo desde ${esc(p.leyenda)}"><span class="cm-in"><i class="ly-rays"></i><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="ly-top">★ Leyenda ★</span><span class="ly-desde">Desde ${esc(p.leyenda)}</span><img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640"><span class="ly-nom"><i>${esc(nom)}</i><b>${esc(ape)}</b></span><b class="ly-num">${esc(p.dorsal)}</b><span class="ly-pie"><b>${n}</b> temporadas<br>de verdirrojo</span><i class="ly-brillo"></i></span></span>`};
+  const lleno=(p,i)=>flip(p,llenoF(p,i));
+  const llenoF=(p,i)=>{if(p.leyenda)return ley(p);const w=String(p.nombre).trim().split(/\s+/),nom=p.ape?String(p.nombre).replace(p.ape,'').trim():w.length>1?w[0]:'',ape=p.ape||(w.length>1?w.slice(1).join(' '):w[0]),fs=Math.min(28,150/Math.max(ape.length,4));return `<span class="cm" aria-label="${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}"><span class="cm-in"><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="cm-sup">Sociedad Deportiva Arbuyo</span><span class="cm-firma">SD<br>Arbuyo</span><span class="cm-nom">${nom?`<i>${esc(nom)}</i>`:''}<b style="font-size:${fs.toFixed(1)}cqw">${esc(ape)}</b></span>${p.foto?`<img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${p.dorsal!=null?`<b class="cm-num">${esc(p.dorsal)}</b>`:''}<span class="cm-esc"><img src="escudo.png" alt="" width="70" height="75">SD ARBUYO<em>1929</em></span></span></span>`};
   const hueco=i=>`<div class="cm vacio" aria-label="Hueco para un cromo que aún no ha salido"><b>${i+1}</b><span>Próximamente</span></div>`;
   const orden=['Porteros','Defensas','Centrocampistas','Delanteros','Cuerpo técnico'];
   const ACTID=p=>'2026-27/'+(p.dorsal!=null?p.dorsal:p.nombre);
@@ -5716,7 +5732,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    if(b.id==='sobre-btn')abrir();else if(b.dataset.a==='cerrar')cerrar();
    else if(b.dataset.a==='ir'){cerrar();MODO='mia';location.hash='#cromos-'+b.dataset.t;albumVer(b.dataset.t)}
    else if(b.dataset.a==='copcod'){const t=($('sobre-codtxt')||{}).textContent||'';copia(t).then(ok=>{b.textContent=ok?'¡Copiado!':'Apúntalo a mano'})}
-   else if(b.classList.contains('cv')){b.classList.toggle('on')}});
+   else if(b.classList.contains('cv')||b.classList.contains('cmv')){b.classList.toggle('on')}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sobre-ov').hidden)cerrar()});
   /* copia en la nube con código de coleccionista (Supabase) */
   const NUBE={u:'https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',k:'sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC',
@@ -5767,7 +5783,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
-  $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
+  $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv,.cmv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
   const DEF=PLANTILLA.length?'actual':[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).pop().t;
   window.albumVer=t=>verT(t&&t!=='actual'&&t!=='pachuco'&&!Object.hasOwn(CPD,t)&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
   {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
