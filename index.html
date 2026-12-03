@@ -803,6 +803,26 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .cm-esc{position:absolute;z-index:4;left:6%;bottom:5%;text-align:center;font:800 3.1cqw/1.05 "Barlow",system-ui,sans-serif;color:#fff}
 .cm-esc img{display:block;width:12cqw;height:auto;margin:0 auto 1.2cqw;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .cm-esc em{display:block;font-style:normal;color:#ff5a60}
+/* Cromo de leyenda (Víctor Linares) */
+.cm.ley{background:linear-gradient(135deg,#6b4c0c,#f7e08a 22%,#b8892a 45%,#fff3c4 62%,#a77a1c 80%,#f0d27a);box-shadow:0 0 0 1px #5a4008,0 12px 28px rgba(0,0,0,.5),0 0 28px rgba(243,207,74,.45)}
+.cm.ley .cm-in{background:radial-gradient(120% 85% at 50% 30%,#3a2c0c 0%,#17120a 45%,#060504 100%)}
+.cm.ley .ly-rays{position:absolute;inset:-20%;z-index:0;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(243,207,74,.16) 0 5deg,transparent 5deg 12deg);-webkit-mask:radial-gradient(circle at 50% 38%,#000 0,transparent 62%);mask:radial-gradient(circle at 50% 38%,#000 0,transparent 62%)}
+.cm.ley .cm-marca{opacity:.12;filter:sepia(1) saturate(3) brightness(1.4)}
+.cm.ley .ly-top{position:absolute;z-index:5;top:3.5%;left:50%;transform:translateX(-50%);padding:1.6cqw 6cqw;font:900 5.4cqw/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#1c1405;background:linear-gradient(180deg,#fff1b8,#e6b94a 50%,#b5841f);box-shadow:0 2px 6px rgba(0,0,0,.5);clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);white-space:nowrap}
+.cm.ley .ly-desde{position:absolute;z-index:5;left:3.5%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;margin-left:4cqw;font:800 3.2cqw/1 "Barlow",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f3cf4a;white-space:nowrap;opacity:.9}
+.cm.ley .cm-jug{height:80%;bottom:9%;filter:drop-shadow(0 0 2px #f3cf4a) drop-shadow(0 0 14px rgba(243,207,74,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.6));-webkit-mask:radial-gradient(ellipse 50% 70% at 50% 34%,#000 72%,transparent 100%);mask:radial-gradient(ellipse 50% 70% at 50% 34%,#000 72%,transparent 100%)}
+.cm.ley .ly-nom{position:absolute;z-index:4;left:5%;right:5%;bottom:13%;text-align:center;line-height:.85;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))}
+.cm.ley .ly-nom i{display:block;font:700 italic 6.5cqw/1 "Barlow",system-ui,sans-serif;color:#fff6d6}
+.cm.ley .ly-nom b{display:block;font:900 16cqw/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;background:linear-gradient(180deg,#fff7d6 0,#ffd86b 42%,#a77a1c 55%,#ffe9a3 75%,#d4a53c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm.ley .ly-num{position:absolute;z-index:5;right:6%;top:12%;font:900 17cqw/.8 "Big Shoulders Display",Impact,sans-serif;color:transparent;-webkit-text-stroke:.5cqw #f3cf4a;text-shadow:0 0 12px rgba(243,207,74,.5)}
+.cm.ley .ly-pie{position:absolute;z-index:5;left:0;right:0;bottom:2.6%;text-align:center;font:700 3.1cqw/1.15 "Barlow",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e9d6a0}
+.cm.ley .ly-pie b{font:900 5cqw/1 "Big Shoulders Display",Impact,sans-serif;color:#ffd86b;letter-spacing:.04em}
+.cm.ley .ly-brillo{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,246,200,.28) 47%,rgba(255,255,255,.05) 53%,transparent 65%);background-size:250% 100%;animation:lyb 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes lyb{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.cm.ley .ly-brillo{animation:none}}
+.cm.vacio.ly-h{border-color:#d9b44a;background:rgba(243,207,74,.12)}
+.cm.vacio.ly-h em{font:900 13px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.2em;color:#f3cf4a;font-style:normal;text-transform:uppercase}
+
 .cm.vacio{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.55);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:4px;padding:0}
 .cm.vacio b{font:900 18cqw/1 "Big Shoulders Display",Impact,sans-serif;opacity:.8}
 .cm.vacio span{font-size:13px;opacity:.85}
@@ -5195,18 +5215,27 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
  const PLANTILLA=[
   // {dorsal:1,nombre:"Nombre Apellido",pos:"Portero",grupo:"Porteros",foto:"fotos/cromos/nombre.jpg"},
   {dorsal:2,nombre:"Aitor Pérez",foto:"fotos/cromos/2026-27/aitor-perez.webp"},
+  {dorsal:3,nombre:"Koldo Momoitio",foto:"fotos/cromos/2026-27/koldo-momoitio.webp"},
+  {dorsal:4,nombre:"Mikel Gamboa",foto:"fotos/cromos/2026-27/mikel-gamboa.webp"},
   {dorsal:5,nombre:"Iurgi Jiménez",foto:"fotos/cromos/2026-27/iurgi-jimenez.webp"},
+  {dorsal:6,nombre:"Jaime Anar",foto:"fotos/cromos/2026-27/jaime-anar.webp"},
   {dorsal:8,nombre:"Michael Robinson",foto:"fotos/cromos/2026-27/michael-robinson.webp"},
   {dorsal:9,nombre:"Jokin Palacios",foto:"fotos/cromos/2026-27/jokin-palacios.webp"},
   {dorsal:14,nombre:"Aaron Alijo",foto:"fotos/cromos/2026-27/aaron-alijo.webp"},
+  {dorsal:15,nombre:"Jon Ander Gordillo",ape:"Gordillo",foto:"fotos/cromos/2026-27/jon-ander-gordillo.webp"},
+  {dorsal:16,nombre:"Víctor Linares",foto:"fotos/cromos/2026-27/victor-linares.webp",leyenda:"1997-98"},
+  {dorsal:17,nombre:"Endika Redondo",foto:"fotos/cromos/2026-27/endika-redondo.webp"},
+  {dorsal:21,nombre:"Unai Allende",foto:"fotos/cromos/2026-27/unai-allende.webp"},
   {dorsal:22,nombre:"Raúl Suárez",foto:"fotos/cromos/2026-27/raul-suarez.webp"},
   {dorsal:23,nombre:"Eneko Arroyo",foto:"fotos/cromos/2026-27/eneko-arroyo.webp"},
+  {dorsal:24,nombre:"Ander Ulibarri",foto:"fotos/cromos/2026-27/ander-ulibarri.webp"},
  ];
  const HUECOS=25;
  {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const lleno=(p,i)=>{const w=String(p.nombre).trim().split(/\s+/),nom=w.length>1?w[0]:'',ape=w.length>1?w.slice(1).join(' '):w[0],fs=Math.min(28,150/Math.max(ape.length,4));return `<article class="cm" aria-label="${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}"><div class="cm-in"><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="cm-sup">Sociedad Deportiva Arbuyo</span><span class="cm-firma">SD<br>Arbuyo</span><span class="cm-nom">${nom?`<i>${esc(nom)}</i>`:''}<b style="font-size:${fs.toFixed(1)}cqw">${esc(ape)}</b></span>${p.foto?`<img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${p.dorsal!=null?`<b class="cm-num">${esc(p.dorsal)}</b>`:''}<span class="cm-esc"><img src="escudo.png" alt="" width="70" height="75">SD ARBUYO<em>1929</em></span></div></article>`};
+  const ley=p=>{const w=String(p.nombre).trim().split(/\s+/),nom=w[0],ape=w.slice(1).join(' ')||w[0],n=2027-parseInt(p.leyenda);return `<article class="cm ley" aria-label="Cromo de leyenda: ${esc(p.nombre)}, dorsal ${esc(p.dorsal)}, en el Arbuyo desde ${esc(p.leyenda)}"><div class="cm-in"><i class="ly-rays"></i><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="ly-top">★ Leyenda ★</span><span class="ly-desde">Desde ${esc(p.leyenda)}</span><img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640"><span class="ly-nom"><i>${esc(nom)}</i><b>${esc(ape)}</b></span><b class="ly-num">${esc(p.dorsal)}</b><span class="ly-pie"><b>${n}</b> temporadas<br>de verdirrojo</span><i class="ly-brillo"></i></div></article>`};
+  const lleno=(p,i)=>{if(p.leyenda)return ley(p);const w=String(p.nombre).trim().split(/\s+/),nom=p.ape?String(p.nombre).replace(p.ape,'').trim():w.length>1?w[0]:'',ape=p.ape||(w.length>1?w.slice(1).join(' '):w[0]),fs=Math.min(28,150/Math.max(ape.length,4));return `<article class="cm" aria-label="${esc(p.nombre)}${p.dorsal!=null?', dorsal '+esc(p.dorsal):''}"><div class="cm-in"><img class="cm-marca" src="escudo.png" alt="" width="70" height="75"><span class="cm-sup">Sociedad Deportiva Arbuyo</span><span class="cm-firma">SD<br>Arbuyo</span><span class="cm-nom">${nom?`<i>${esc(nom)}</i>`:''}<b style="font-size:${fs.toFixed(1)}cqw">${esc(ape)}</b></span>${p.foto?`<img class="cm-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${p.dorsal!=null?`<b class="cm-num">${esc(p.dorsal)}</b>`:''}<span class="cm-esc"><img src="escudo.png" alt="" width="70" height="75">SD ARBUYO<em>1929</em></span></div></article>`};
   const hueco=i=>`<div class="cm vacio" aria-label="Hueco para un cromo que aún no ha salido"><b>${i+1}</b><span>Próximamente</span></div>`;
   const orden=['Porteros','Defensas','Centrocampistas','Delanteros','Cuerpo técnico'];
   const ACTID=p=>'2026-27/'+(p.dorsal!=null?p.dorsal:p.nombre);
@@ -5217,7 +5246,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    let html=fotoH(fid,'fotos/equipo-2026-27.jpg','2026-27','Foto del equipo · temporada 2026-27',1);
    const grupos=orden.map(g=>[g,PLANTILLA.filter(p=>(p.grupo||'Plantilla')===g)]).filter(([,l])=>l.length);
    const otros=PLANTILLA.filter(p=>!orden.includes(p.grupo));if(otros.length)grupos.push(['Plantilla',otros]);
-   html+=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid mod">${l.map(p=>(todo||COL.has(ACTID(p)))?lleno(p,n++):`<div class="cm vacio" aria-label="Te falta el cromo de ${esc(p.nombre)}"><b>${p.dorsal!=null?esc(p.dorsal):'?'}</b><i>${esc(p.nombre)}</i></div>`).join('')}</div>`).join('');
+   html+=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid mod">${l.map(p=>(todo||COL.has(ACTID(p)))?lleno(p,n++):`<div class="cm vacio${p.leyenda?' ly-h':''}" aria-label="Te falta el cromo de ${esc(p.nombre)}${p.leyenda?' (leyenda, muy difícil)':''}">${p.leyenda?'<em>★ Leyenda ★</em>':''}<b>${p.dorsal!=null?esc(p.dorsal):'?'}</b><i>${esc(p.nombre)}</i></div>`).join('')}</div>`).join('');
    if(PLANTILLA.length<HUECOS)html+=`<h3 class="alb-g">Próximamente</h3><div class="alb-grid mod">${Array.from({length:HUECOS-PLANTILLA.length},(_,i)=>hueco(PLANTILLA.length+i)).join('')}</div>`;
    const cont=todo?`<b>${PLANTILLA.length}/${HUECOS}</b><span>cromos</span>`:`<b>${tiene}/${PLANTILLA.length}</b><span>pegados</span>`;
    return {html,cont,nota:'El álbum se irá llenando con el resto de jugadores y el cuerpo técnico de esta temporada.'};
@@ -5398,13 +5427,13 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
   COL.load();if(COL.s.cod&&COL.s.codOk===undefined)COL.s.codOk=true;
   const VT=(()=>{const m=location.search.match(/[?&]verlotodo(=([^&]*))?/);try{if(m){if(m[2]==='no')localStorage.removeItem('arbuioVerTodo');else localStorage.setItem('arbuioVerTodo','1')}return localStorage.getItem('arbuioVerTodo')==='1'}catch(_){return !!m&&m[2]!=='no'}})();
   let MODO=VT&&COL.s.modo==='todo'?'todo':'mia';
-  const POOL=[],TROS=[];HIST.forEach(T=>{prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x}));troH(T).forEach(x=>TROS.push({id:x.id,t:T.t,T,x,tro:1}))});PLANTILLA.forEach(p=>POOL.push({id:ACTID(p),t:'2026-27',p}));
+  const POOL=[],TROS=[];HIST.forEach(T=>{prepH(T).forEach(x=>POOL.push({id:x.id,t:T.t,T,x}));troH(T).forEach(x=>TROS.push({id:x.id,t:T.t,T,x,tro:1}))});PLANTILLA.forEach(p=>{if(!p.leyenda)POOL.push({id:ACTID(p),t:'2026-27',p})});
   const FOTOS=[...CPK.map(k=>CPD[k].foto),...HIST.map(T=>({id:'foto/'+T.t,t:T.t,src:T.foto})),{id:'foto/2026-27',t:'2026-27',src:'fotos/equipo-2026-27.jpg'}];
   const ESCS=HIST.map(T=>({...escH(T),T,esc:1}));
   const DESTS=[];HIST.forEach(T=>destH(T).forEach(d=>DESTS.push({id:d.id,t:T.t,T,d,dest:1})));
   const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
   const PPI=[];[PPD.prats].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
-  TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);
+  TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);PLANTILLA.filter(p=>p.leyenda).forEach(p=>DESTS.push({id:ACTID(p),t:'2026-27',p}));
   const CAMP=PPD.heroes.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));ESCS.push(...PPR);
   ESCS.push(...CPRECS.map(x=>({id:x.id,t:CPD[x.pg].foto.lbl,go:x.pg,x,cp:1})));
   const RAROS=[...ESCS,...TROZOS];
