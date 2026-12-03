@@ -1218,6 +1218,10 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 #j-local img.esc,#j-visit img.esc{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin:-6px 10px -4px 0}
 #clas img.esc{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin:-3px 9px -1px 0}
 </style>
+<script>/* Versión de Claude: las fotos que no caben como archivos sueltos van en paquetes JSON */
+{const B=['fotos/paquete-6869.json'];let P=null;const get=()=>P||(P=Promise.all(B.map(u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>Object.assign({},...a)));
+addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement)||im.dataset.pq)return;const k=(im.getAttribute('src')||'').split('?')[0];if(!k.startsWith('fotos/'))return;im.dataset.pq=1;get().then(m=>{if(!m[k])return;im.src=m[k];const a=im.closest('a');if(a&&a.getAttribute('href')===k)fetch(m[k]).then(r=>r.blob()).then(b=>{a.href=URL.createObjectURL(b)}).catch(()=>{})})},true)}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3037,7 +3041,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
     <p style="clear:both"><strong>Jugadores:</strong> Julián Pertiñez «Joma», Pardo «Cacheta», Javi Ferrero, Salva Bilbao, Alberto Lubián, Márquez, Ildefonso Lemus, Román Amezaga, José Ángel Ariño, Aurelio Tejada, Eulogio «Chache», Manolo Cuesta, Atxa, Mendoza, Luisito Agreda, Pedro Sarria, Beaskoetxea «Gallego», José Miguel Elordui «Arri» y Pedro Moraleja.</p>
    </aside>
    <p class="vermas"><a class="btn" href="#cromos-1968-69">Ver los cromos de 1968-69</a></p>
-   <p>En 1968 la liga comienza para la S.D. Arbuyo con un partido ante el Larramendi fuera de casa un 15 de septiembre. El encuentro termina con un resultado de 3-4 a favor del Arbuyo. Tras esta victoria vinieron más, como por ejemplo un cómodo 6-3 contra el Gernika, un 1-4 contra el Amaika y un 1-0 contra el Ugao. No sería hasta la jornada 5 cuando el Arbuyo empata su primer partido, contra el Ortuella, por un 1-1.</p>
+   <p>En 1968 la liga comienza para la S.D. Arbuyo con un partido ante el Larramendi fuera de casa un 15 de septiembre. El encuentro termina con un resultado de 3-4 a favor del Arbuyo. Tras esta victoria vinieron más, como por ejemplo un cómodo 6-3 contra el Gernika, un 1-5 contra el Amaika y un 1-0 contra el Ugao. No sería hasta la jornada 5 cuando el Arbuyo empata su primer partido, contra el Ortuella, por un 1-1.</p>
    <article class="cronica" aria-label="Crónica del partido Larramendi 3 - Arbuyo 4">
     <div class="eh"><span class="et">Crónica del partido</span><span class="eg">Primera Regional · 1.ª jornada · 15 sep. 1968</span></div>
     <div class="mt sinl"><span class="lo"><span>Larramendi</span></span><span class="sc G">3<i>-</i>4</span><span class="vi"><span class="a">Arbuyo</span></span></div>
@@ -3051,6 +3055,99 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
      <p class="src">Fuente: diario Hierro, 18 de septiembre de 1968. El periódico lo destacó como el resultado sorpresa de la primera jornada.</p>
     </div>
    </article>
+   <h4>Jornada a jornada, en el Hierro</h4>
+   <p>El Hierro publicó crónica de casi todos los partidos del Arbuyo. Estas son las de las primeras jornadas:</p>
+   <div class="rec-grid">
+    <article class="rcard">
+     <div class="rh"><span>22 sep. 1968 · J2</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">6<i>-</i>3</span><span>Guernica</span></div>
+     <p>En un campo en malas condiciones, Luis abrió el marcador, volvió a marcar tras el empate del Guernica y Cuesta puso el 3-1 antes del descanso. El Guernica se acercó dos veces en la segunda parte, pero Cuesta, Luis con su tercer gol y Sarria cerraron la goleada.</p>
+     <figure><a href="fotos/hierro-1968-09-25-guernica.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-09-25-guernica.jpg" alt="Crónica del diario Hierro del partido Arbuyo 6 - Guernica 3" width="525" height="209" loading="lazy"></a><figcaption>Hierro, 25 de septiembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>29 sep. 1968 · J3</span><span>Fuera</span></div>
+     <div class="rm"><span>Amaika</span><span class="sc G">1<i>-</i>5</span><span><span class="a">Arbuyo</span></span></div>
+     <p>El Amaika se adelantó con un remate de Santi a la salida de una falta y Sarria empató enseguida. En la segunda parte, con el central del Amaika lesionado, solo hubo un equipo en el campo: dos goles de Cuesta, uno de Luis y otro de Sarria. «Todos bien», resumió el cronista.</p>
+     <figure><a href="fotos/hierro-1968-10-02-amaika.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-02-amaika.jpg" alt="Crónica del diario Hierro del partido Amaika 1 - Arbuyo 5" width="809" height="548" loading="lazy"></a><figcaption>Hierro, 2 de octubre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>6 oct. 1968 · J4</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">1<i>-</i>0</span><span>Miravalles</span></div>
+     <p>El Miravalles salió a la contra y tuvo las mejores ocasiones de la primera parte. El Arbuyo dominó después, aunque sin orden, y el gol no llegó hasta el minuto 75: un disparo fuerte de Luis. Lubián, Luis, Cuesta y Aurelio, los mejores.</p>
+     <figure><a href="fotos/hierro-1968-10-09-miravalles.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-09-miravalles.jpg" alt="Crónica del diario Hierro del partido Arbuyo 1 - Miravalles 0" width="519" height="204" loading="lazy"></a><figcaption>Hierro, 9 de octubre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>13 oct. 1968 · J5</span><span>Fuera</span></div>
+     <div class="rm"><span>Ortuella</span><span class="sc E">1<i>-</i>1</span><span><span class="a">Arbuyo</span></span></div>
+     <p>En un campo seco y lleno de baches, el Arbuyo tuvo las ocasiones, pero fue el Ortuella el que marcó, a la hora de juego. El empate llegó de cabeza, a pase de Salva, en el minuto 75: primer punto perdido de la temporada. Joma, Márquez, Lemus y Cuesta, los mejores.</p>
+     <figure><a href="fotos/hierro-1968-10-16-ortuella.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-16-ortuella.jpg" alt="Crónica del diario Hierro del partido Ortuella 1 - Arbuyo 1" width="725" height="280" loading="lazy"></a><figcaption>Hierro, 16 de octubre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>20 oct. 1968 · J6</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">2<i>-</i>0</span><span>Apurtuarte</span></div>
+     <p>El Apurtuarte se encerró y su portero, Ibarra, lo paró casi todo. Hasta que, a los 75 minutos, un defensa desvió a su propia portería un pase de Cuesta a Aurelio; cinco minutos después, Luis resolvió un barullo para el 2-0.</p>
+     <figure><a href="fotos/hierro-1968-10-23-apurtuarte.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-23-apurtuarte.jpg" alt="Crónica del diario Hierro del partido Arbuyo 2 - Apurtuarte 0" width="735" height="293" loading="lazy"></a><figcaption>Hierro, 23 de octubre de 1968.</figcaption></figure>
+    </article>
+   </div>
+
+   <h4>«Tenemos equipo para quedar campeones»</h4>
+   <p>A finales de octubre, con el Arbuyo líder imbatido, el Hierro le dedicó un reportaje con foto del equipo. Raúl Ruiz contaba que de los 17 jugadores de la plantilla, 15 venían de Las Arenas, como él. Apenas se había fichado: Lubián llegó del Bermeo, Sarria vino cedido por el Arenas, y Salva y Arri, del Guecho. Con una plantilla tan corta, decía, «si las lesiones nos respetan, seremos campeones». El periodista añadía un dato curioso: los jugadores no cobraban nada, pero la directiva les daba una gratificación cada domingo, aunque perdieran.</p>
+   <div class="recortes-par">
+    <figure class="foto"><a href="fotos/hierro-1968-10-30-equipo-arbuyo.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-30-equipo-arbuyo.jpg" alt="Foto del equipo del Arbuyo publicada en el Hierro: líder imbatido de la Primera Regional" width="368" height="277" loading="lazy"></a><figcaption>«El equipo del Arbuyo, líder imbatido de la Primera Regional» (foto de Esparcia). Hierro, 30 de octubre de 1968.</figcaption></figure>
+    <figure class="foto"><a href="fotos/hierro-1968-10-30-raul-ruiz.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-10-30-raul-ruiz.jpg" alt="Reportaje del Hierro: Arbuyo, Tenemos equipo para quedar campeones (Raúl Ruiz)" width="533" height="988" loading="lazy"></a><figcaption>El reportaje. Hierro, 30 de octubre de 1968.</figcaption></figure>
+   </div>
+   <p>Ese mismo domingo llegó la primera derrota, en el campo del Moraza, y la semana siguiente la primera en casa. Aun así, el Arbuyo cerró el año en lo alto de la tabla:</p>
+   <div class="rec-grid">
+    <article class="rcard">
+     <div class="rh"><span>3 nov. 1968 · J7</span><span>Fuera</span></div>
+     <div class="rm"><span>Moraza</span><span class="sc P">1<i>-</i>0</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Primera derrota del curso, con un gol de Lubián en su propia puerta al intentar ceder el balón al portero. En la segunda parte el Arbuyo encerró al Moraza, pero su defensa no le dejó acercarse. Salva, Sarria y Cuesta, los mejores.</p>
+     <figure><a href="fotos/hierro-1968-11-06-moraza.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-11-06-moraza.jpg" alt="Crónica del diario Hierro del partido Moraza 1 - Arbuyo 0" width="525" height="256" loading="lazy"></a><figcaption>Hierro, 6 de noviembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>10 nov. 1968 · J8</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc P">2<i>-</i>3</span><span>Lemona</span></div>
+     <p>Primera derrota en casa, ante el Lemona, que acabaría segundo. Al descanso ganaba 0-1; Luis empató, pero el Lemona marcó dos más y Cuesta solo pudo acortar. La crónica cargó la derrota sobre los fallos del portero.</p>
+     <figure><a href="fotos/hierro-1968-11-13-lemona.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-11-13-lemona.jpg" alt="Crónica del diario Hierro del partido Arbuyo 2 - Lemona 3" width="733" height="272" loading="lazy"></a><figcaption>Hierro, 13 de noviembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>17 nov. 1968 · J9</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">3<i>-</i>2</span><span>Abanto</span></div>
+     <p>El Abanto se cerró bien en la primera parte. En la segunda marcaron Moraleja, Fernández de cabeza y Sarria con un chut desde fuera del área, y el Abanto respondió con dos goles. Buen partido de los dos.</p>
+     <figure><a href="fotos/hierro-1968-11-20-abanto.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-11-20-abanto.jpg" alt="Crónica del diario Hierro del partido Arbuyo 3 - Abanto 2" width="721" height="353" loading="lazy"></a><figcaption>Hierro, 20 de noviembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>24 nov. 1968 · J10</span><span>Fuera</span></div>
+     <div class="rm"><span>Sondica</span><span class="sc G">3<i>-</i>7</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Diez goles. El Sondica se adelantó, pero Sarria, Arri y Luis le dieron la vuelta en diez minutos y se llegó al descanso con 2-3. En la segunda parte Cuesta marcó dos goles en cinco minutos, Salva hizo el sexto y Luis el séptimo.</p>
+     <figure><a href="fotos/hierro-1968-11-27-sondica.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-11-27-sondica.jpg" alt="Crónica del diario Hierro del partido Sondica 3 - Arbuyo 7" width="730" height="283" loading="lazy"></a><figcaption>Hierro, 27 de noviembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>1 dic. 1968 · J11</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">1<i>-</i>0</span><span>San Ignacio</span></div>
+     <p>El San Ignacio retrasó a todos sus hombres y el Arbuyo tuvo que esperar hasta el minuto 75 para que Luis marcara el gol de la victoria. El cronista no tuvo buenas palabras para el árbitro.</p>
+     <figure><a href="fotos/hierro-1968-12-04-san-ignacio.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-12-04-san-ignacio.jpg" alt="Crónica del diario Hierro del partido Arbuyo 1 - San Ignacio 0" width="724" height="327" loading="lazy"></a><figcaption>Hierro, 4 de diciembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>8 dic. 1968 · J12</span><span>Fuera</span></div>
+     <div class="rm"><span>Padura</span><span class="sc E">1<i>-</i>1</span><span><span class="a">Arbuyo</span></span></div>
+     <p>En el campo del que acabaría campeón, Cuesta marcó en el minuto 27 tras ganar la acción al central y burlar al portero. El Padura apretó en la segunda parte y empató de cabeza tras un córner, a cinco minutos del final. Salva, el mejor.</p>
+     <figure><a href="fotos/hierro-1968-12-11-padura.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-12-11-padura.jpg" alt="Crónica del diario Hierro del partido Padura 1 - Arbuyo 1" width="723" height="293" loading="lazy"></a><figcaption>Hierro, 11 de diciembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>15 dic. 1968 · J13</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc E">2<i>-</i>2</span><span>Lujua</span></div>
+     <p>Según la crónica, el campo de Arbuyo, pequeño, ayudaba más a defender que a atacar. Luis le quitó el balón al portero para el 1-0, el Lujua dio la vuelta al marcador y Salva empató de tiro raso. Zabala jugó de portero.</p>
+     <figure><a href="fotos/hierro-1968-12-18-lujua.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1968-12-18-lujua.jpg" alt="Crónica del diario Hierro del partido Arbuyo 2 - Lujua 2" width="812" height="474" loading="lazy"></a><figcaption>Hierro, 18 de diciembre de 1968.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>29 dic. 1968 · J15</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">4<i>-</i>0</span><span>Santuchu</span></div>
+     <p>«Gran partido» del Arbuyo de principio a fin: Sarria marcó tres goles y Luis el cuarto. El cronista no quiso destacar a nadie, porque todos jugaron al primer toque y con mucho ardor.</p>
+     <figure><a href="fotos/hierro-1969-01-01-santuchu.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-01-01-santuchu.jpg" alt="Crónica del diario Hierro del partido Arbuyo 4 - Santuchu 0" width="1123" height="434" loading="lazy"></a><figcaption>Hierro, 1 de enero de 1969.</figcaption></figure>
+    </article>
+   </div>
+   <p>De la jornada 14, Gallarta-Arbuyo (22 de diciembre), el Hierro no dio el resultado. Por las clasificaciones de antes y de después, fue un empate a cero.</p>
    <figure class="mini"><img src="fotos/raul-ruiz.jpg" alt="Retrato de Raúl Ruiz con chaqueta y corbata" width="134" height="198" loading="lazy"><figcaption>Raúl Ruiz, entrenador.</figcaption></figure>
    <p>Tal fue el espectacular comienzo de temporada de la S.D. Arbuyo que, a 1 de enero de 1969, aún se encontraba líder de la competición y era uno de los claros favoritos a conseguir el ascenso directo a Primera Regional Preferente. Por esas fechas, Don Raúl Ruiz, entrenador de este brillante Arbuyo, fue entrevistado por la gran campaña que estaba realizando junto a sus jugadores.</p>
    <div class="entrevista">
@@ -3075,22 +3172,96 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
    <p>Tras la entrevista realizada a Don Raúl Ruiz por el diario El Hierro, se celebra en Arbuyo el 5 de enero de 1969 el partido que enfrentaba a la S.D. Arbuyo y al Larramendi, partido por el que preguntan al entrenador del Arbuyo esa misma semana. El encuentro cae del lado de los verdirrojos por un claro 5-0.</p>
    <article class="cronica" aria-label="Crónica del partido Arbuyo 5 - Larramendi 0"><div class="eh"><span class="et">Crónica del partido</span><span class="eg">Primera Regional · 5 ene. 1969 · En Arbuyo</span></div><div class="mt"><span class="ml"><b>Liga</b>2.ª vuelta</span><span class="lo"><span class="a">Arbuyo</span></span><span class="sc G">5<i>-</i>0</span><span class="vi"><span>Larramendi</span></span></div><div class="cb"><p class="gol"><b>Goles:</b> Sarría (30'), Beascoechea (50'), Luis (65', 75' y 80').</p><ul class="xi al"><li><b>Larramendi:</b> Melchi; Julio, Charroalde, Castro; Peña, Zárraga; Trápaga, Garay I, Peral, Garay II y Peiró.</li><li><b>Arbuyo:</b> Joma; Lubián, Márquez, Lemus; Aurelio, Salva; Luis, Chache, Cuesta, Sarría y Beascoechea.</li></ul><p>Buen arbitraje del señor Barbero. Otro buen partido del Arbuyo de principio a fin, pleno de fuerza y velocidad, dominando en todo momento a su rival; si bien es verdad que en el primer tiempo el Larramendi pudo contener al Arbuyo, debido al retraso de Garay, incrustado entre medios y defensas, aunque en el minuto 30 no pudieron evitar los defensores del Larramendi que los locales marcasen su primer gol en una jugada entre Aurelio y Sarría, en la que este último, de fuerte disparo, envió el cuero a la red. Jugando abiertamente el Larramendi en la segunda parte para buscar, sin duda alguna, el gol del empate, el dominio del Arbuyo se acentuó y, a los 5 minutos, Beascoechea marca nuevamente para su equipo; Luis, a los 20 minutos, elevó la cuenta, y este mismo jugador fue el autor del cuarto gol, en el minuto 30, para cerrar la cuenta cinco minutos después el propio Luis.</p></div></article>
    <p>Comienza la segunda parte de la temporada para el Arbuyo de la mejor manera posible. Tras la goleada al Larramendi, este equipo sigue luchando por el primer puesto de la tabla, y de esta manera por el ascenso directo a Regional Preferente. No obstante, este primer resultado no sería más que un pequeño rayo de esperanza para el equipo, ya que en las jornadas siguientes el Arbuyo se desinfla y consigue tres derrotas seguidas ante el Gernika por 2-1, el Amaika por 0-1 y el Ugao por 5-0.</p>
+   <div class="rec-grid">
+    <article class="rcard">
+     <div class="rh"><span>12 ene. 1969 · J17</span><span>Fuera</span></div>
+     <div class="rm"><span>Guernica</span><span class="sc P">2<i>-</i>1</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Dominó el Arbuyo, pero el Guernica marcó en dos contraataques antes del descanso y luego se cerró. Chache hizo el 2-1 en la segunda parte. Sarria se torció el tobillo y volvió al campo casi sin poder correr.</p>
+     <figure><a href="fotos/hierro-1969-01-15-guernica.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-01-15-guernica.jpg" alt="Crónica del diario Hierro del partido Guernica 2 - Arbuyo 1" width="535" height="259" loading="lazy"></a><figcaption>Hierro, 15 de enero de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>19 ene. 1969 · J18</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc P">0<i>-</i>1</span><span>Amaika</span></div>
+     <p>«El Amaika dio la sorpresa al vencer en Arbuyo», tituló el Hierro. Collado, el portero del Amaika, paró un penalti y poco después Santi marcó de cabeza a siete minutos del final. Lubián fue expulsado por protestar.</p>
+     <figure><a href="fotos/hierro-1969-01-22-amaika.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-01-22-amaika.jpg" alt="Crónica del diario Hierro del partido Arbuyo 0 - Amaika 1" width="736" height="314" loading="lazy"></a><figcaption>Hierro, 22 de enero de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>26 ene. 1969 · J19</span><span>Fuera</span></div>
+     <div class="rm"><span>Miravalles</span><span class="sc P">5<i>-</i>0</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Márquez marcó en propia puerta al intentar ceder al portero y se lesionó poco después. En la segunda parte el Miravalles, que acabaría tercero, marcó cuatro goles más.</p>
+     <figure><a href="fotos/hierro-1969-01-29-miravalles.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-01-29-miravalles.jpg" alt="Crónica del diario Hierro del partido Miravalles 5 - Arbuyo 0" width="518" height="262" loading="lazy"></a><figcaption>Hierro, 29 de enero de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>2 feb. 1969 · J20</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc E">1<i>-</i>1</span><span>Ortuella</span></div>
+     <p>El Ortuella se encerró con solo dos hombres arriba, y uno de ellos, Santamaría, marcó a los 25 minutos. Diez minutos después empató Joaquín. Salva, el mejor del partido.</p>
+     <figure><a href="fotos/hierro-1969-02-05-ortuella.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-02-05-ortuella.jpg" alt="Crónica del diario Hierro del partido Arbuyo 1 - Ortuella 1" width="731" height="226" loading="lazy"></a><figcaption>Hierro, 5 de febrero de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>9 feb. 1969 · J21</span><span>Fuera</span></div>
+     <div class="rm"><span>Apurtuarte</span><span class="sc P">5<i>-</i>3</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Ocho goles en un campo en muy mal estado. Joaquín y Luis respondieron a los dos primeros del Apurtuarte (2-2 al descanso), pero el equipo local marcó tres más y Sarria, de penalti, solo maquilló el resultado. Joserra jugó de portero.</p>
+     <figure><a href="fotos/hierro-1969-02-12-apurtuarte.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-02-12-apurtuarte.jpg" alt="Crónica del diario Hierro del partido Apurtuarte 5 - Arbuyo 3" width="720" height="464" loading="lazy"></a><figcaption>Hierro, 12 de febrero de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>16 feb. 1969 · J22</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">5<i>-</i>0</span><span>Moraza</span></div>
+     <p>Debutó Acha y marcó los dos primeros goles: uno por encima del portero y otro tras regatear a dos contrarios. En la segunda parte Cuesta hizo los otros tres. La lista de resultados del mismo periódico puso, por error, 6-0.</p>
+     <figure><a href="fotos/hierro-1969-02-19-moraza.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-02-19-moraza.jpg" alt="Crónica del diario Hierro del partido Arbuyo 5 - Moraza 0" width="726" height="387" loading="lazy"></a><figcaption>Hierro, 19 de febrero de 1969.</figcaption></figure>
+    </article>
+   </div>
+
    <p>Esta mala racha no sería la única de esta segunda vuelta, lo que hizo que el equipo poco a poco se fuese hundiendo en la tabla, perdiendo así los puestos que le otorgaban el ascenso directo para la siguiente temporada. El Arbuyo tuvo que luchar mucho para mantenerse en la pelea por el ascenso. Bajas como las de Márquez, Salva y Arri mermaron mucho la capacidad del equipo. No obstante, a partir de la jornada 24, y a falta únicamente de 7 jornadas para el final de temporada, la S.D. Arbuyo consiguió la cifra de 6 victorias y 1 derrota, que le posicionaba así en el puesto 5º de la clasificación. Esto no fue suficiente para promocionar a Primera Regional Preferente, ya que el golaverage en contra con el Ortuella frustró todas las opciones. Aun así, los jugadores de Raúl Ruiz pudieron estar muy orgullosos de los resultados conseguidos en esta temporada.</p>
+   <p>Las crónicas de la recta final:</p>
+   <div class="rec-grid">
+    <article class="rcard">
+     <div class="rh"><span>16 mar. 1969 · J25</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc G">2<i>-</i>1</span><span>Sondica</span></div>
+     <p>Sarria remató una falta de Lubián para el 1-0. El Sondica empató cuando un balón cedido a Joma se frenó en el barro, pero cinco minutos después Luis, de cabeza, dio la victoria. Amézaga y Chache, los mejores.</p>
+     <figure><a href="fotos/hierro-1969-03-19-sondica.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-03-19-sondica.jpg" alt="Crónica del diario Hierro del partido Arbuyo 2 - Sondica 1" width="518" height="212" loading="lazy"></a><figcaption>Hierro, 19 de marzo de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>23 mar. 1969 · J26</span><span>Fuera</span></div>
+     <div class="rm"><span>San Ignacio</span><span class="sc G">0<i>-</i>1</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Pernia, el portero del San Ignacio, lo paró todo en la primera parte, hasta que Acha remató de cabeza una falta de Sarria. Al final, Joma salvó el empate con una gran parada.</p>
+     <figure><a href="fotos/hierro-1969-03-26-san-ignacio.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-03-26-san-ignacio.jpg" alt="Crónica del diario Hierro del partido San Ignacio 0 - Arbuyo 1" width="535" height="260" loading="lazy"></a><figcaption>Hierro, 26 de marzo de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>30 mar. 1969 · J27</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc P">0<i>-</i>1</span><span>Padura</span></div>
+     <p>Ante el líder, Ormaza marcó a los 17 minutos y poco después Chache tuvo que irse a la clínica con un golpe en la nariz: el Arbuyo jugó con diez. Dominó toda la segunda parte, pero el Padura aguantó.</p>
+     <figure><a href="fotos/hierro-1969-04-02-padura.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-04-02-padura.jpg" alt="Crónica del diario Hierro del partido Arbuyo 0 - Padura 1" width="538" height="389" loading="lazy"></a><figcaption>Hierro, 2 de abril de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>6 abr. 1969 · J28</span><span>Fuera</span></div>
+     <div class="rm"><span>Lujua</span><span class="sc G">1<i>-</i>3</span><span><span class="a">Arbuyo</span></span></div>
+     <p>En un barrizal, Luis y Cuesta, con un durísimo disparo, pusieron el 0-2. El Lujua acortó, pero Luis marcó el tercero a centro de Cuesta. Joserra jugó de portero y Román en el centro del campo.</p>
+     <figure><a href="fotos/hierro-1969-04-09-lujua.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-04-09-lujua.jpg" alt="Crónica del diario Hierro del partido Lujua 1 - Arbuyo 3" width="523" height="231" loading="lazy"></a><figcaption>Hierro, 9 de abril de 1969.</figcaption></figure>
+    </article>
+    <article class="rcard">
+     <div class="rh"><span>20 abr. 1969 · J30</span><span>Fuera</span></div>
+     <div class="rm"><span>Santuchu</span><span class="sc G">0<i>-</i>1</span><span><span class="a">Arbuyo</span></span></div>
+     <p>Último partido de liga. Luis marcó de cabeza un córner de Arri en la primera parte y después el Arbuyo se limitó a guardar la ventaja. A cinco minutos del final el árbitro expulsó a Salva, «inexplicablemente» según el cronista.</p>
+     <figure><a href="fotos/hierro-1969-04-23-santuchu.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-04-23-santuchu.jpg" alt="Crónica del diario Hierro del partido Santuchu 0 - Arbuyo 1" width="530" height="282" loading="lazy"></a><figcaption>Hierro, 23 de abril de 1969.</figcaption></figure>
+    </article>
+   </div>
+   <p>De las jornadas 23 (Lemona 4-0 Arbuyo, 2 de marzo), 24 (Abanto 1-4 Arbuyo, 9 de marzo) y 29 (Arbuyo 2-1 Gallarta, 13 de abril), el Hierro solo dio el resultado.</p>
+
    <div class="scroll clas30"><table class="tabla">
     <caption>Así quedó la tabla clasificatoria a final de la temporada 1968-69 (la victoria valía 2 puntos). <span class="pos as">1</span> <span class="pos as">2</span> ascenso directo · <span class="pos pr">3</span> <span class="pos pr">4</span> promoción de ascenso · <span class="pos pr">13</span> <span class="pos pr">14</span> promoción de permanencia · <span class="pos de">15</span> <span class="pos de">16</span> descenso</caption>
     <thead><tr><th>#</th><th class="eq">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th></tr></thead>
     <tbody>
-     <tr><td><span class="pos as">1</span></td><td class="eq">Padura</td><td>30</td><td>19</td><td>5</td><td>5</td><td>70</td><td>37</td><td class="pt">43</td></tr>
-     <tr><td><span class="pos as">2</span></td><td class="eq">Lemona</td><td>30</td><td>19</td><td>3</td><td>7</td><td>66</td><td>36</td><td class="pt">41</td></tr>
-     <tr><td><span class="pos pr">3</span></td><td class="eq">Ugao</td><td>30</td><td>17</td><td>5</td><td>6</td><td>66</td><td>41</td><td class="pt">39</td></tr>
-     <tr><td><span class="pos pr">4</span></td><td class="eq">Ortuella</td><td>30</td><td>15</td><td>9</td><td>9</td><td>56</td><td>37</td><td class="pt">39</td></tr>
-     <tr class="yo"><td><span class="pos ">5</span></td><td class="eq">Arbuyo</td><td>30</td><td>17</td><td>5</td><td>10</td><td>67</td><td>43</td><td class="pt">39</td></tr>
-     <tr><td><span class="pos ">6</span></td><td class="eq">Amaika</td><td>30</td><td>13</td><td>10</td><td>10</td><td>57</td><td>51</td><td class="pt">36</td></tr>
+     <tr><td><span class="pos as">1</span></td><td class="eq">Padura</td><td>30</td><td>19</td><td>5</td><td>6</td><td>70</td><td>37</td><td class="pt">43</td></tr>
+     <tr><td><span class="pos as">2</span></td><td class="eq">Lemona</td><td>30</td><td>19</td><td>3</td><td>8</td><td>66</td><td>36</td><td class="pt">41</td></tr>
+     <tr><td><span class="pos pr">3</span></td><td class="eq">Ugao</td><td>30</td><td>17</td><td>5</td><td>8</td><td>66</td><td>41</td><td class="pt">39</td></tr>
+     <tr><td><span class="pos pr">4</span></td><td class="eq">Ortuella</td><td>30</td><td>15</td><td>9</td><td>6</td><td>56</td><td>37</td><td class="pt">39</td></tr>
+     <tr class="yo"><td><span class="pos ">5</span></td><td class="eq">Arbuyo</td><td>30</td><td>17</td><td>5</td><td>8</td><td>67</td><td>43</td><td class="pt">39</td></tr>
+     <tr><td><span class="pos ">6</span></td><td class="eq">Amaika</td><td>30</td><td>13</td><td>10</td><td>7</td><td>57</td><td>51</td><td class="pt">36</td></tr>
      <tr><td><span class="pos ">7</span></td><td class="eq">Larramendi</td><td>30</td><td>14</td><td>6</td><td>10</td><td>62</td><td>49</td><td class="pt">34</td></tr>
-     <tr><td><span class="pos ">8</span></td><td class="eq">Santutxu</td><td>30</td><td>12</td><td>7</td><td>10</td><td>61</td><td>62</td><td class="pt">31</td></tr>
-     <tr><td><span class="pos ">9</span></td><td class="eq">Moraza</td><td>30</td><td>11</td><td>6</td><td>12</td><td>51</td><td>60</td><td class="pt">28</td></tr>
-     <tr><td><span class="pos ">10</span></td><td class="eq">Gallarta</td><td>30</td><td>10</td><td>8</td><td>11</td><td>49</td><td>48</td><td class="pt">28</td></tr>
-     <tr><td><span class="pos ">11</span></td><td class="eq">Loiu</td><td>30</td><td>10</td><td>5</td><td>11</td><td>64</td><td>68</td><td class="pt">25</td></tr>
+     <tr><td><span class="pos ">8</span></td><td class="eq">Santutxu</td><td>30</td><td>12</td><td>7</td><td>11</td><td>61</td><td>62</td><td class="pt">31</td></tr>
+     <tr><td><span class="pos ">9</span></td><td class="eq">Moraza</td><td>30</td><td>11</td><td>6</td><td>13</td><td>51</td><td>60</td><td class="pt">28</td></tr>
+     <tr><td><span class="pos ">10</span></td><td class="eq">Gallarta</td><td>30</td><td>10</td><td>8</td><td>12</td><td>49</td><td>48</td><td class="pt">28</td></tr>
+     <tr><td><span class="pos ">11</span></td><td class="eq">Loiu</td><td>30</td><td>10</td><td>5</td><td>15</td><td>64</td><td>68</td><td class="pt">25</td></tr>
      <tr><td><span class="pos ">12</span></td><td class="eq">Gernika</td><td>30</td><td>8</td><td>8</td><td>14</td><td>44</td><td>51</td><td class="pt">24</td></tr>
      <tr><td><span class="pos pr">13</span></td><td class="eq">Apurtuarte</td><td>30</td><td>8</td><td>6</td><td>16</td><td>42</td><td>65</td><td class="pt">22</td></tr>
      <tr><td><span class="pos pr">14</span></td><td class="eq">San Ignacio</td><td>30</td><td>8</td><td>5</td><td>17</td><td>33</td><td>56</td><td class="pt">21</td></tr>
@@ -3098,6 +3269,29 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
      <tr><td><span class="pos de">16</span></td><td class="eq">Sondika</td><td>30</td><td>4</td><td>4</td><td>22</td><td>39</td><td>94</td><td class="pt">12</td></tr>
     </tbody>
    </table></div>
+   <figure class="foto" style="max-width:400px"><a href="fotos/hierro-1969-04-23-clasificacion.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-04-23-clasificacion.jpg" alt="Clasificación final de la Primera Regional 1968-69 publicada en el Hierro" width="396" height="288" loading="lazy"></a><figcaption>La clasificación final en el Hierro, 23 de abril de 1969. Miravalles, Ortuella y Arbuyo acabaron empatados a 39 puntos.</figcaption></figure>
+   <details class="todos">
+    <summary>Ver los 30 partidos de liga del Arbuyo</summary>
+    <ol class="res-lista"><li><span class="rj">1</span><span class="rf">15/09</span><span>Larramendi 3-4 Arbuyo</span></li><li><span class="rj">2</span><span class="rf">22/09</span><span>Arbuyo 6-3 Guernica</span></li><li><span class="rj">3</span><span class="rf">29/09</span><span>Amaika 1-5 Arbuyo</span></li><li><span class="rj">4</span><span class="rf">06/10</span><span>Arbuyo 1-0 Miravalles</span></li><li><span class="rj">5</span><span class="rf">13/10</span><span>Ortuella 1-1 Arbuyo</span></li><li><span class="rj">6</span><span class="rf">20/10</span><span>Arbuyo 2-0 Apurtuarte</span></li><li><span class="rj">7</span><span class="rf">03/11</span><span>Moraza 1-0 Arbuyo</span></li><li><span class="rj">8</span><span class="rf">10/11</span><span>Arbuyo 2-3 Lemona</span></li><li><span class="rj">9</span><span class="rf">17/11</span><span>Arbuyo 3-2 Abanto</span></li><li><span class="rj">10</span><span class="rf">24/11</span><span>Sondica 3-7 Arbuyo</span></li><li><span class="rj">11</span><span class="rf">01/12</span><span>Arbuyo 1-0 San Ignacio</span></li><li><span class="rj">12</span><span class="rf">08/12</span><span>Padura 1-1 Arbuyo</span></li><li><span class="rj">13</span><span class="rf">15/12</span><span>Arbuyo 2-2 Lujua</span></li><li><span class="rj">14</span><span class="rf">22/12</span><span>Gallarta 0-0 Arbuyo *</span></li><li><span class="rj">15</span><span class="rf">29/12</span><span>Arbuyo 4-0 Santuchu</span></li><li><span class="rj">16</span><span class="rf">05/01</span><span>Arbuyo 5-0 Larramendi</span></li><li><span class="rj">17</span><span class="rf">12/01</span><span>Guernica 2-1 Arbuyo</span></li><li><span class="rj">18</span><span class="rf">19/01</span><span>Arbuyo 0-1 Amaika</span></li><li><span class="rj">19</span><span class="rf">26/01</span><span>Miravalles 5-0 Arbuyo</span></li><li><span class="rj">20</span><span class="rf">02/02</span><span>Arbuyo 1-1 Ortuella</span></li><li><span class="rj">21</span><span class="rf">09/02</span><span>Apurtuarte 5-3 Arbuyo</span></li><li><span class="rj">22</span><span class="rf">16/02</span><span>Arbuyo 5-0 Moraza</span></li><li><span class="rj">23</span><span class="rf">02/03</span><span>Lemona 4-0 Arbuyo</span></li><li><span class="rj">24</span><span class="rf">09/03</span><span>Abanto 1-4 Arbuyo</span></li><li><span class="rj">25</span><span class="rf">16/03</span><span>Arbuyo 2-1 Sondica</span></li><li><span class="rj">26</span><span class="rf">23/03</span><span>San Ignacio 0-1 Arbuyo</span></li><li><span class="rj">27</span><span class="rf">30/03</span><span>Arbuyo 0-1 Padura</span></li><li><span class="rj">28</span><span class="rf">06/04</span><span>Lujua 1-3 Arbuyo</span></li><li><span class="rj">29</span><span class="rf">13/04</span><span>Arbuyo 2-1 Gallarta</span></li><li><span class="rj">30</span><span class="rf">20/04</span><span>Santuchu 0-1 Arbuyo</span></li></ol>
+    <p class="cnota">* Resultado deducido de las clasificaciones: el Hierro no lo publicó. Con los nombres de entonces: Miravalles es el actual Ugao, Lujua el Loiu, Santuchu el Santutxu, Guernica el Gernika y Sondica el Sondika.</p>
+   </details>
+   <h4>La Copa Vizcaya</h4>
+   <p>Con la liga terminada, el Arbuyo jugó la Copa Vizcaya. En la eliminatoria le tocó el Luchana, el mismo rival de la semifinal del <a href="#pachuco-prats">Trofeo Pachuco Prats</a>: en solo tres días se vieron dos veces, el jueves 1 de mayo en Lasesarre (4-2 para el Arbuyo, en el Pachuco) y el domingo 4 en el campo de la Sefanitro, donde empataron 1-1 en la ida de la Copa. En la vuelta, en Arbuyo, ganó el Luchana y el Arbuyo quedó eliminado.</p>
+   <div class="rec-grid">
+    <article class="rcard">
+     <div class="rh"><span>11 may. 1969 · Copa Vizcaya, vuelta</span><span>En Arbuyo</span></div>
+     <div class="rm"><span><span class="a">Arbuyo</span></span><span class="sc P">0<i>-</i>2</span><span>Luchana</span></div>
+     <p>Un mal partido, en un campo muy seco, con mucho calor y viento. Paco adelantó al Luchana en la primera parte y, en la segunda, aprovechó una cesión de Arri a su portero para hacer el 0-2. El Arbuyo dominó hasta el final, pero la defensa del Luchana no le dejó marcar.</p>
+     <figure><a href="fotos/hierro-1969-05-14-luchana.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-05-14-luchana.jpg" alt="Crónica del diario Hierro del partido Arbuyo 0 - Luchana 2 de la Copa Vizcaya" width="732" height="295" loading="lazy"></a><figcaption>Hierro, 14 de mayo de 1969.</figcaption></figure>
+    </article>
+   </div>
+   <aside class="curioso" aria-label="Curiosidad: Del Hoyo, de Alonsotegi">
+    <p class="ck">Curiosidad</p>
+    <h4>Del Hoyo, el portero de Alonsotegi</h4>
+    <p>En marzo de 1969 el Hierro entrevistó a Juan María del Hoyo, portero suplente del Larramendi, el vecino que jugaba en el campo de Arbuyo. Había nacido en Alonsotegi en 1950, jugó de infantil en la Academia Zorroza y después en el juvenil del Arbuyo, antes de fichar por el Larramendi. Era el único jugador del Larramendi nacido en Alonsotegi, y los sábados por la tarde jugaba con «Txikilara», un equipo de chavales del pueblo en una liguilla de seis. Del Arbuyo decía que había empezado muy bien, que el bache de la segunda vuelta le había quitado opciones y que empezaba a recuperarse.</p>
+    <figure class="foto" style="max-width:420px"><a href="fotos/hierro-1969-03-19-del-hoyo.jpg" target="_blank" rel="noopener"><img src="fotos/hierro-1969-03-19-del-hoyo.jpg" alt="Entrevista del Hierro: Del Hoyo, del Larramendi. Creo que el Miravalles será el campeón" width="532" height="1111" loading="lazy"></a><figcaption>Hierro, 19 de marzo de 1969.</figcaption></figure>
+   </aside>
+   <p class="src">Fuentes: diario Hierro: crónicas, resultados y clasificaciones de los miércoles de la temporada 1968-69 (18 y 25 de septiembre; 2, 9, 16, 23 y 30 de octubre; 6, 13, 20 y 27 de noviembre; 4, 11 y 18 de diciembre de 1968; 1, 8, 15, 22 y 29 de enero; 5, 12, 19 y 26 de febrero; 5, 12, 19 y 26 de marzo; 2, 9, 16 y 23 de abril; 7 y 14 de mayo de 1969).</p>
    </div>
    <div class="tsec">
    <h4 class="htemp">1969-70: firmes en Primera Regional</h4>
