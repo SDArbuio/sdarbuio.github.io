@@ -1266,6 +1266,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 /* App instalable (06/12/2026) */
 .av-btn[hidden],.j-av[hidden]{display:none}
 .j-av{margin:0 0 22px}
+#av-aviso b{font-size:18px;white-space:nowrap}#av-aviso span{font-size:13px}#av-aviso .app-si{padding:10px 12px;white-space:nowrap}
 .app-btn{margin-top:12px;padding:10px 16px;border:0;border-radius:10px;background:#fff;color:#0d5c34;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer}
 .app-btn[hidden]{display:none}
 .app-aviso{position:fixed;left:10px;right:10px;top:calc(var(--navh,64px) + 8px);z-index:70;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:14px;background:#fff;color:#0b1a12;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:520px;margin:0 auto}
@@ -6157,7 +6158,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
  const cod=()=>{try{const c=JSON.parse(localStorage.getItem('arbuioColeccion')||'{}');return c.cod||null}catch(_){return null}};
  let activos=false;
- const msg=t=>document.querySelectorAll('[data-avmsg]').forEach(m=>m.innerHTML=t);
+ const msg=t=>{document.querySelectorAll('[data-avmsg]').forEach(m=>m.innerHTML=t);const c=document.getElementById('av-aviso');if(c&&!c.hidden&&c.dataset.usado){c.querySelector('span').innerHTML=t;clearTimeout(c._t);c._t=setTimeout(()=>c.hidden=true,6000)}};
  window.avPinta=()=>{if(!oficial)return;
   document.querySelectorAll('[data-avbox],.av-btn').forEach(x=>x.hidden=false);
   document.querySelectorAll('[data-av]').forEach(b=>{b.innerHTML=activos?'<span aria-hidden="true">✓</span> Avisos activados · enviarme uno de prueba':(b.classList.contains('av-btn')?'<span aria-hidden="true">🔔</span> ':'')+'Activar avisos'});
@@ -6179,8 +6180,24 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    activos=true;avPinta();msg('¡Listo! Te avisaremos los lunes a las 10:00 con el sobre y a las 11:00 el día de la pregunta sorpresa.');
   }catch(e){msg('No se han podido activar los avisos. Inténtalo otra vez en un rato.')}
  };
- document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(b)activar()});
- if(oficial){avPinta();estado()}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const c=document.getElementById('av-aviso');if(c&&c.contains(b)){c.dataset.usado=1;c.querySelectorAll('button').forEach(x=>x.remove());c.querySelector('b').textContent='Avisos del Arbuio';c.querySelector('span').textContent='Un momento…'}activar()});
+ /* Tarjeta que pregunta sola si quieres los avisos: en la app instalada siempre (hasta que conteste);
+    en el navegador (Android/ordenador) solo a quien ya tiene colección. «Ahora no» la calla 7 días. */
+ const tarjeta=()=>{
+  if(!oficial||!vale||activos||Notification.permission!=='default')return;
+  if(!dentro&&(ios||!cod()))return;
+  let no=0;try{no=+localStorage.getItem('arbuioAvNo')||0}catch(_){}
+  if(Date.now()-no<7*864e5)return;
+  const c=document.createElement('div');c.className='app-aviso';c.id='av-aviso';c.hidden=true;c.setAttribute('role','region');c.setAttribute('aria-label','Avisos en tu móvil');
+  c.innerHTML='<img src="icono-192.png" alt="" width="44" height="44"><div><b>🔔 ¿Te avisamos?</b><span>Sobre nuevo y pregunta sorpresa, en tu móvil</span></div><button type="button" class="app-si" data-av="1">Sí, avisadme</button><button type="button" class="app-no" aria-label="Ahora no">×</button>';
+  c.querySelector('.app-no').addEventListener('click',()=>{c.hidden=true;try{localStorage.setItem('arbuioAvNo',Date.now())}catch(_){}});
+  document.body.appendChild(c);
+  let n=0;const prueba=()=>{if(activos||Notification.permission!=='default')return;
+   const ocupado=document.querySelector('.ps-ov:not([hidden]),#sobre-ov:not([hidden]),.app-ov:not([hidden])')||!(document.getElementById('app-aviso')||{hidden:true}).hidden;
+   if(ocupado){if(++n<24)setTimeout(prueba,5000);return}c.hidden=false};
+  setTimeout(prueba,dentro?2500:9000);
+ };
+ if(oficial){avPinta();estado().then(tarjeta)}
 })();
 </script>
 </body>
