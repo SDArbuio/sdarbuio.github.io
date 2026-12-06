@@ -1263,6 +1263,51 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 #cal img.esc{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin:-2px 5px 0 0}
 #j-local img.esc,#j-visit img.esc{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin:-6px 10px -4px 0}
 #clas img.esc{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin:-3px 9px -1px 0}
+/* Panel del club · Admin (06/12/2026) */
+.nav-adm{background:#0b1a12;color:#fff!important;border-radius:999px;padding:6px 12px!important;border:0!important}
+.nav-adm[hidden]{display:none}
+.adm-ov{position:fixed;inset:0;z-index:96;background:rgba(5,12,8,.72);overflow-y:auto;padding:12px;font-family:Barlow,system-ui,sans-serif}
+.adm-ov[hidden]{display:none}
+.adm-box{max-width:680px;margin:0 auto 40px;background:#f4f1e8;color:#0b1a12;border-radius:18px;padding:18px 16px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.adm-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.adm-cab h2{margin:0;font:900 32px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.adm-x{width:40px;height:40px;border:0;border-radius:50%;background:#e2ddd0;font-size:26px;line-height:1;cursor:pointer;color:#0b1a12}
+.adm-intro{margin:6px 0 14px;color:#3c4a42}
+.adm-c{background:#fff;border-radius:14px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 1px 0 #ddd6c6}
+.adm-c h3{margin:0 0 8px;font:900 22px/1.1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.adm-c h4{margin:14px 0 6px;font:700 15px Barlow,sans-serif;color:#0b1a12}
+.adm-c p{margin:0 0 8px;line-height:1.4}
+.adm-c label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+.adm-c input,.adm-c textarea{font:16px Barlow,sans-serif;padding:9px 10px;border:1px solid #c9c2b2;border-radius:10px;background:#fff;color:#0b1a12;box-sizing:border-box}
+.adm-c textarea,.adm-c>input,.adm-c input[type=date]{width:100%}
+.adm-fila{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.adm-fila input{flex:1;min-width:160px}
+.adm-c button{padding:10px 14px;border:0;border-radius:10px;background:#0d5c34;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.adm-c button:hover{background:#0a4a2a}
+.adm-c button.adm-arm{background:#d42a33}
+.adm-c button[aria-pressed=true]{outline:3px solid #d6a93f;outline-offset:1px}
+.adm-c button.adm-mini{padding:5px 10px;font-size:13px;background:#d42a33;margin-left:4px}
+.adm-modos button{background:#e2ddd0;color:#0b1a12}.adm-modos button:hover{background:#d4cdbb}
+.adm-msg{min-height:1.2em;font-weight:600;color:#0d5c34}
+.adm-nota{font-size:13px;color:#5b665f}
+.adm-cl.ok{}#adm-cl.ok .adm-fila{display:none}
+.adm-marc{display:flex;align-items:flex-end;gap:8px;margin:10px 0 0}
+.adm-marc label{flex:1;display:flex;flex-direction:column;gap:6px;margin:0;font-weight:400}
+.adm-marc input{width:100%}
+.adm-marc input[type=number]{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;text-align:center;padding:6px}
+.adm-marc b{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;padding-bottom:10px}
+.adm-prox{background:#eef6f0;border-radius:10px;padding:10px 12px}
+.adm-prox a{color:#0d5c34}
+.adm-big{font-size:18px}.adm-big b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.adm-t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.adm-t th,.adm-t td{text-align:left;padding:5px 6px;border-bottom:1px solid #e6e0d2;vertical-align:top}
+.adm-t th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b665f}
+.adm-t tr.adm-cambio td{background:#eef6f0}
+.adm-det{margin-top:12px;border-top:1px solid #e6e0d2;padding-top:10px}
+.adm-det summary{cursor:pointer;font-weight:700;color:#0d5c34}
+.adm-op{display:flex;align-items:center;gap:8px;margin:6px 0}.adm-op input:not([type=radio]){flex:1}
+.adm-op input[type=radio]{width:22px;height:22px;accent-color:#0d5c34}
+.adm-stats{display:flex;flex-direction:column;gap:8px}
 /* App instalable (06/12/2026) */
 .av-btn[hidden],.j-av[hidden]{display:none}
 .j-av{margin:0 0 22px}
@@ -1426,7 +1471,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  <div class="wrap">
   <a class="brand" href="#inicio"><img src="escudo.png" alt="" width="34" height="37">S.D. Arbuio</a>
   <div class="links">
-   <a href="#temporada">Temporada</a><a href="#equipo">Equipo</a><a href="#historia-completa">Historia</a><a href="#cromos">Cromos</a><a href="#pachuco-prats">Pachuco Prats</a><a href="#instalaciones">Instalaciones</a><a href="#patrocinadores">Patrocinadores</a><a class="nav-socio" href="#hazte-socio">Hazte socio</a>
+   <a href="#temporada">Temporada</a><a href="#equipo">Equipo</a><a href="#historia-completa">Historia</a><a href="#cromos">Cromos</a><a href="#pachuco-prats">Pachuco Prats</a><a href="#instalaciones">Instalaciones</a><a href="#patrocinadores">Patrocinadores</a><a class="nav-adm" href="#" data-adm="1" hidden>⚙️ Admin</a><a class="nav-socio" href="#hazte-socio">Hazte socio</a>
   </div>
  </div>
 </nav>
@@ -5989,7 +6034,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');let o=JSON.parse(localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const env=['_web',visSec()].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{})}catch(_){}};
   addEventListener('hashchange',visita);setTimeout(visita,800);
   const secNom=k=>({portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
-  const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS};
+  const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS;window.admStats&&admStats()};window.arbuioStats=()=>STATS;
   let ST1='',ST2='';
   if(VT){NUBE.rpc('contar_colecciones',{}).then(o=>{if(!o)return;ST1=`<span><b>${o.total}</b> coleccionistas han abierto su primer sobre · <b>${o.activos7}</b> han entrado esta semana · <b>${o.nuevos7}</b> nuevos en 7 días</span>`;STATS=ST2+ST1;pintaStats()}).catch(()=>{});
    NUBE.rpc('resumen_visitas',{}).then(o=>{if(!o)return;const sec=(o.secciones||[]).slice(0,12),mx=Math.max(1,...sec.map(x=>x.n)),dias=o.dias||[],md=Math.max(1,...dias.map(x=>x.n));
@@ -6048,7 +6093,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    return `<div class="j-caja"><h4>🏆 Ranking de seguidores</h4>${top}${yo}</div>
    <div class="j-caja"><h4>Tu apodo</h4>${c?`<p>Ponte un apodo aunque todavía no hayas contestado ninguna pregunta: saldrá en tu álbum («Álbum de cromos de…») y, cuando sumes puntos, en el ranking. Solo se ve el apodo y los puntos: nunca tu código ni tu nombre. Si no pones apodo, no sales en el ranking.</p><div class="j-form"><input id="j-apodo" maxlength="18" placeholder="Por ejemplo: Txuri del Arbuio" value="${E&&E.apodo?esc(E.apodo):''}" aria-label="Tu apodo para el ranking"><button type="button" id="j-apodo-ok">Guardar</button></div><p class="j-msg" id="j-apodo-msg" role="status"></p><p style="font-size:13px;margin:6px 0 0">De 3 a 18 letras o números. Déjalo vacío y guarda para salir del ranking.</p>`:`<p>Abre tu primer sobre de cromos para tener tu código de coleccionista y poder participar.</p>`}
    <p style="font-size:13px;margin:12px 0 0">Puntos: 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar aunque falles.</p></div>`};
-  const admHTML=()=>VT?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
+  const admHTML=()=>false?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
    <label for="ja-f">Día</label><input type="date" id="ja-f"><label for="ja-t">Pregunta</label><textarea id="ja-t" rows="2" placeholder="¿Quién marcó el primer gol del Arbuyo el domingo?"></textarea>
    <label>Respuestas (marca la buena)</label>${[0,1,2,3].map(i=>`<div class="op"><input type="radio" name="ja-c" value="${i}" aria-label="Correcta"${i?'':' checked'}><input id="ja-o${i}" placeholder="Opción ${'ABCD'[i]}"></div>`).join('')}
    <label for="ja-e">Explicación (sale al contestar)</label><input id="ja-e" placeholder="Marcó Jokin de cabeza en el minuto 23.">
@@ -6057,7 +6102,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const verJ=()=>{fondo(null);const todo=MODO==='todo',H=x=>todo||COL.has(x.id);
    $('alb-sub').textContent='S.D. Arbuyo · Joyas del Arbuyo';
    $('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`;
-   $('alb').innerHTML=`${PSHOST||VT?`<div class="j-caja" style="margin:0 0 18px;border-color:#3fbf6e"><h4 style="color:#7cf0a2">Versión de prueba</h4><p>Esto solo sale en la versión de prueba y en el modo club: sirve para ver cómo funciona. Lo que hagas aquí no cuenta.</p><div class="j-form"><button type="button" data-jp="c">Probar la pregunta (premio: cromo)</button><button type="button" data-jp="j">Probar la pregunta (premio: Joya)</button><button type="button" data-jp="t">${todo?'Ver solo las mías':'Ver todas las Joyas'}</button></div></div>`:''}<div class="j-cab0"><h3>◆ Joyas del <span>Arbuyo</span></h3><p>Solo se consiguen acertando la <b>pregunta sorpresa</b>. Una vez por semana, un día que nadie sabe, la web te recibe con una pregunta sobre la historia del Arbuyo o sobre el último partido. Si aciertas, te llevas un cromo y llenas un trozo de la barra. <b>Cada 3 aciertos, una Joya.</b></p></div>
+   $('alb').innerHTML=`${PSHOST?`<div class="j-caja" style="margin:0 0 18px;border-color:#3fbf6e"><h4 style="color:#7cf0a2">Versión de prueba</h4><p>Esto solo sale en la versión de prueba y en el modo club: sirve para ver cómo funciona. Lo que hagas aquí no cuenta.</p><div class="j-form"><button type="button" data-jp="c">Probar la pregunta (premio: cromo)</button><button type="button" data-jp="j">Probar la pregunta (premio: Joya)</button><button type="button" data-jp="t">${todo?'Ver solo las mías':'Ver todas las Joyas'}</button></div></div>`:''}<div class="j-cab0"><h3>◆ Joyas del <span>Arbuyo</span></h3><p>Solo se consiguen acertando la <b>pregunta sorpresa</b>. Una vez por semana, un día que nadie sabe, la web te recibe con una pregunta sobre la historia del Arbuyo o sobre el último partido. Si aciertas, te llevas un cromo y llenas un trozo de la barra. <b>Cada 3 aciertos, una Joya.</b></p></div>
    <div id="j-bar">${jBarra()}</div><div class="alb-vg j-grid">${JOY.map(x=>H(x)?cardJ(x):jHueco(x)).join('')}</div><div class="j-balda" aria-hidden="true"></div>
    <div class="j-caja j-av" data-avbox="1" hidden><h4>🔔 Avisos en tu móvil</h4><p>Te avisamos los lunes cuando tengas el sobre nuevo y el día que haya pregunta sorpresa, para que no se te escape ninguna.</p><div class="j-form"><button type="button" data-av="1">Activar avisos</button></div><p class="j-msg" data-avmsg="1" role="status"></p></div>
    <div class="j-rank" id="j-rank">${rankHTML()}</div>${admHTML()}`;window.avPinta&&avPinta();
@@ -6076,6 +6121,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
     if(!$('ja-f').value||$('ja-t').value.trim().length<10||ops.some(o=>!o)){m.textContent='Rellena el día, la pregunta y las cuatro respuestas.';return}
     m.textContent='Guardando…';try{await NUBE.rpc('ps_poner_partido',{p_clave:$('ja-k').value,p_fecha:$('ja-f').value,p_texto:$('ja-t').value.trim(),p_opciones:ops,p_correcta:c,p_explica:$('ja-e').value.trim()});m.textContent='¡Hecha! Saldrá el '+$('ja-f').value.split('-').reverse().join('/')+'.';$('ja-k').value=''}catch(err){m.textContent=/clave/.test(String(err&&err.message||err))?'La clave no es correcta.':'No se ha podido guardar. Revisa los datos (el día tiene que ser a partir de mañana).'}}
   });
+  window.psPrueba=j=>{PSP=true;PSPJ=!!j;PS.est=null;psMira()};
   /* la ventana */
   document.body.insertAdjacentHTML('beforeend','<div class="ps-ov" id="ps-ov" hidden role="dialog" aria-modal="true" aria-labelledby="ps-t"><div class="ps-box" id="ps-box"></div></div><button type="button" class="ps-fab" id="ps-fab" hidden><span aria-hidden="true">❓</span>Pregunta sorpresa</button>');
   const psCierra=()=>{$('ps-ov').hidden=true;document.body.style.overflow='';$('ps-fab').hidden=!(PS.q&&!PS.q.ya)};
@@ -6200,6 +6246,92 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  if(oficial){avPinta();estado().then(tarjeta)}
 })();
 </script>
+<script>
+/* Panel del club · Admin (06/12/2026): solo en modo club (?verlotodo) */
+(()=>{
+ let vt=false;try{vt=localStorage.getItem('arbuioVerTodo')==='1'}catch(_){}
+ if(!vt)return;
+ const FN='https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos',U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
+ const fn=b=>fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(r.status===403)throw new Error('clave');if(!r.ok)throw new Error(j.error||j.motivo||r.status);return j});
+ let clave='';try{clave=sessionStorage.getItem('arbuioClave')||''}catch(_){}
+ const hora=t=>new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+ const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+ const fechaP=(f,h)=>{const m=(f||'').match(/(\d{2})-(\d{2})-(\d{4})/);if(!m)return '';const d=new Date(+m[3],+m[2]-1,+m[1]);return `${DIAS[d.getDay()]} ${+m[1]}/${+m[2]}${h?' a las '+h:''}`};
+ const MODOS={probar:['🧪 Probando','Durante el partido se apunta lo que publica la Federación, pero <b>no se manda ningún aviso</b>. Así comprobamos si salen bien el descanso y el final.'],avisar:['✅ Activado','Se avisa solo, a todos los apuntados, del <b>descanso</b> y del <b>final</b> con el resultado de la Federación.'],apagado:['⛔ Apagado','No se mira la web de la Federación. Puedes seguir mandando el descanso y el final a mano.']};
+ document.querySelectorAll('[data-adm]').forEach(a=>a.hidden=false);
+ document.body.insertAdjacentHTML('beforeend',`<div class="adm-ov" id="adm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="adm-t"><div class="adm-box">
+  <div class="adm-cab"><h2 id="adm-t">⚙️ Panel del club</h2><button type="button" class="adm-x" data-ax="cerrar" aria-label="Cerrar">×</button></div>
+  <p class="adm-intro">Todo lo del club en un sitio. Solo lo ves tú, porque tienes el modo club.</p>
+  <section class="adm-c" id="adm-cl"><h3>🔑 Clave del club</h3><p>Hace falta para mandar avisos y guardar preguntas. Se recuerda solo mientras tengas abierta esta pestaña.</p><div class="adm-fila"><input type="password" id="adm-k" autocomplete="off" placeholder="Clave del club" aria-label="Clave del club"><button type="button" data-ax="entrar">Entrar</button></div><p class="adm-msg" id="adm-k-msg" role="status"></p></section>
+  <section class="adm-c"><h3>⚽ Partido en directo</h3><div id="adm-partido"><p>Pon la clave para ver el próximo partido.</p></div>
+   <div class="adm-marc"><label><input id="adm-nl" value="" aria-label="Equipo local" placeholder="Local"><input type="number" id="adm-gl" min="0" max="30" value="0" inputmode="numeric" aria-label="Goles del local"></label><b aria-hidden="true">–</b><label><input id="adm-nv" value="" aria-label="Equipo visitante" placeholder="Visitante"><input type="number" id="adm-gv" min="0" max="30" value="0" inputmode="numeric" aria-label="Goles del visitante"></label></div>
+   <div class="adm-fila"><button type="button" data-ax="descanso">⏸️ Mandar descanso</button><button type="button" data-ax="final">🏁 Mandar final</button></div>
+   <p class="adm-msg" id="adm-p-msg" role="status"></p>
+   <p class="adm-nota">Llega a todos los que tienen los avisos activados. Para que no se mande sin querer, hay que pulsar dos veces.</p>
+   <details class="adm-det"><summary>Avisos automáticos con la Federación</summary><div id="adm-modo"></div><div class="adm-fila adm-modos"><button type="button" data-modo="probar">🧪 Probar</button><button type="button" data-modo="avisar">✅ Activar</button><button type="button" data-modo="apagado">⛔ Apagar</button></div><p class="adm-msg" id="adm-m-msg" role="status"></p><h4>Lo que se ha visto en la web de la Federación</h4><div id="adm-logs"><p>—</p></div></details>
+  </section>
+  <section class="adm-c"><h3>🔔 Avisos al móvil</h3><div id="adm-av"><p>Pon la clave para ver cuántos móviles están apuntados.</p></div><div class="adm-fila"><button type="button" data-av="1">Activar avisos</button></div><p class="adm-msg" data-avmsg="1" role="status"></p></section>
+  <section class="adm-c"><h3>❓ Pregunta del partido</h3><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
+   <label for="adm-f">Día</label><input type="date" id="adm-f"><label for="adm-tx">Pregunta</label><textarea id="adm-tx" rows="2" placeholder="¿Quién marcó el primer gol del Arbuyo el domingo?"></textarea>
+   <label>Respuestas (marca la buena)</label>${[0,1,2,3].map(i=>`<div class="adm-op"><input type="radio" name="adm-c" value="${i}" aria-label="Correcta"${i?'':' checked'}><input id="adm-o${i}" placeholder="Opción ${'ABCD'[i]}"></div>`).join('')}
+   <label for="adm-e">Explicación (sale al contestar)</label><input id="adm-e" placeholder="Marcó Jokin de cabeza en el minuto 23.">
+   <div class="adm-fila"><button type="button" data-ax="pregunta">Guardar la pregunta</button></div><p class="adm-msg" id="adm-q-msg" role="status"></p>
+   <h4>Cuánta gente contesta</h4><div id="adm-res"><p>Cargando…</p></div></section>
+  <section class="adm-c"><h3>📊 Visitas y coleccionistas</h3><div id="adm-stats" class="adm-stats"><p>Cargando…</p></div></section>
+  <section class="adm-c"><h3>🧪 Pruebas</h3><p>Para ver cómo funciona la pregunta sorpresa. Lo que hagas aquí no cuenta. Para ver todos los cromos, en el álbum tienes el botón «Álbum completo».</p><div class="adm-fila"><button type="button" data-ax="pc">Probar la pregunta (premio: cromo)</button><button type="button" data-ax="pj">Probar la pregunta (premio: Joya)</button></div></section>
+ </div></div>`);
+ const ov=$('adm-ov');
+ const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();stats();resumen();if(clave)carga()};
+ const cerrar=()=>{ov.hidden=true;document.body.style.overflow=''};
+ const stats=()=>{const s=window.arbuioStats&&arbuioStats();$('adm-stats').innerHTML=s||'<p>Cargando… (si no sale, abre el álbum de cromos un momento)</p>'};
+ window.admStats=()=>{if(!ov.hidden)stats()};
+ const resumen=()=>rpc('ps_resumen',{}).then(L=>{$('adm-res').innerHTML=L&&L.length?`<table class="adm-t"><tr><th>Día</th><th>Tipo</th><th>Respuestas</th><th>Aciertos</th></tr>${L.map(x=>`<tr><td>${esc(x.fecha.split('-').reverse().join('/'))}</td><td>${esc(x.tipo)}</td><td>${esc(x.respuestas)}</td><td>${esc(x.aciertos)}</td></tr>`).join('')}</table>`:'<p>Todavía no ha salido ninguna pregunta.</p>'}).catch(()=>{$('adm-res').innerHTML='<p>No se ha podido cargar.</p>'});
+ const pinta=d=>{
+  $('adm-cl').classList.add('ok');$('adm-k-msg').textContent='✓ Clave correcta.';
+  const p=d.partido;
+  $('adm-partido').innerHTML=p?`<p class="adm-prox">Próximo partido: <b>${esc(p.nl)} – ${esc(p.nv)}</b><br>${esc(fechaP(p.fecha,p.hora))}${p.campo?' · '+esc(p.campo.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase())):''}${p.enlace?` · <a href="${esc(p.enlace)}" target="_blank" rel="noopener">ver en la Federación</a>`:''}</p>`:'<p>No he encontrado el próximo partido del Arbuio en la web de la Federación. Escribe los equipos a mano.</p>';
+  if(p){if(!$('adm-nl').value)$('adm-nl').value=p.nl;if(!$('adm-nv').value)$('adm-nv').value=p.nv}
+  const m=MODOS[d.modo]||MODOS.probar;$('adm-modo').innerHTML=`<p><b>${m[0]}.</b> ${m[1]}</p>`;
+  ov.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===d.modo));
+  $('adm-logs').innerHTML=d.logs&&d.logs.length?`<table class="adm-t"><tr><th>Hora</th><th>Marcador</th><th>Estado</th></tr>${d.logs.map(x=>`<tr${x.cambio?' class="adm-cambio"':''}><td>${esc(hora(x.t))}</td><td>${esc(x.marcador||'—')}</td><td>${esc(x.estado||'')}</td></tr>`).join('')}</table><p class="adm-nota">En verde, las veces que la Federación cambió algo.</p>`:'<p>Todavía nada. Se empieza a apuntar 15 minutos antes de cada partido del Arbuio.</p>';
+  const a=d.avisos||{};const N={sobre:'Sobre del lunes',pregunta:'Pregunta sorpresa'};
+  $('adm-av').innerHTML=`<p class="adm-big"><b>${esc(a.apuntados||0)}</b> móviles tienen los avisos activados</p>${a.envios&&a.envios.length?`<table class="adm-t"><tr><th>Aviso</th><th>Día</th><th>Enviados</th></tr>${a.envios.map(x=>`<tr><td>${esc(N[x.tipo]||(/^descanso/.test(x.tipo)?'Descanso':/^final/.test(x.tipo)?'Final':x.tipo))}</td><td>${esc((x.fecha||'').split('-').reverse().join('/'))}</td><td>${esc(x.enviados==null?'…':x.enviados)}${x.fallidos?' ('+esc(x.fallidos)+' fallidos)':''}</td></tr>`).join('')}</table>`:'<p>Todavía no se ha mandado ningún aviso a todos.</p>'}`;
+ };
+ const carga=async()=>{try{pinta(await fn({accion:'admin',clave}))}catch(e){if(String(e.message)==='clave'){clave='';try{sessionStorage.removeItem('arbuioClave')}catch(_){}$('adm-cl').classList.remove('ok');$('adm-k-msg').textContent='La clave no es correcta.'}else $('adm-k-msg').textContent='No se ha podido cargar el panel. Inténtalo en un rato.'}};
+ const pide=m=>{if(clave)return true;$(m).textContent='Primero pon la clave del club, arriba del todo.';$('adm-k').focus();return false};
+ let armado=null;
+ const manda=async(tipo,forzar)=>{const m=$('adm-p-msg');if(!pide('adm-p-msg'))return;
+  const gl=+$('adm-gl').value,gv=+$('adm-gv').value,nl=$('adm-nl').value.trim(),nv=$('adm-nv').value.trim();
+  if(!Number.isInteger(gl)||!Number.isInteger(gv)||gl<0||gv<0||!nl||!nv){m.textContent='Revisa los equipos y el marcador.';return}
+  m.textContent='Mandando…';
+  try{const r=await fn({accion:'manual',clave,tipo,local:gl,visit:gv,eqLocal:nl,eqVisit:nv,forzar:!!forzar});
+   if(r.ya){m.innerHTML=`Ese aviso ya se mandó hoy. <button type="button" class="adm-mini" data-ax="forzar-${tipo}">Mandarlo otra vez</button>`;return}
+   m.textContent=`✓ Mandado: «${tipo==='final'?'Final':'Descanso'}: ${nl} ${gl} – ${gv} ${nv}» a ${r.ok} móvil${r.ok===1?'':'es'}${r.ko?' ('+r.ko+' no se pudieron)':''}.`;carga()}
+  catch(e){m.textContent=String(e.message)==='clave'?'La clave no es correcta.':'No se ha podido mandar. Inténtalo otra vez.'}};
+ ov.addEventListener('click',async e=>{
+  if(e.target===ov){cerrar();return}
+  const b=e.target.closest('button');if(!b)return;const ax=b.dataset.ax;
+  if(ax==='cerrar'){cerrar();return}
+  if(ax==='entrar'){const v=$('adm-k').value;if(!v)return;clave=v;try{sessionStorage.setItem('arbuioClave',v)}catch(_){}$('adm-k').value='';$('adm-k-msg').textContent='Comprobando…';carga();return}
+  if(ax==='descanso'||ax==='final'){if(armado!==b){ov.querySelectorAll('.adm-arm').forEach(x=>{x.classList.remove('adm-arm');x.textContent=x.dataset.t});b.dataset.t=b.textContent;b.textContent='¿Seguro? Pulsa otra vez';b.classList.add('adm-arm');armado=b;setTimeout(()=>{if(armado===b){b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null}},5000);return}
+   b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null;manda(ax);return}
+  if(ax&&ax.startsWith('forzar-')){manda(ax.slice(7),true);return}
+  if(b.dataset.modo){if(!pide('adm-m-msg'))return;$('adm-m-msg').textContent='Guardando…';try{await fn({accion:'modo',clave,modo:b.dataset.modo});$('adm-m-msg').textContent='✓ Guardado.';carga()}catch(_){$('adm-m-msg').textContent='No se ha podido guardar.'}return}
+  if(ax==='pregunta'){const m=$('adm-q-msg');if(!pide('adm-q-msg'))return;const ops=[0,1,2,3].map(i=>$('adm-o'+i).value.trim()),c=+(ov.querySelector('input[name="adm-c"]:checked')||{}).value||0,f=$('adm-f').value,t=$('adm-tx').value.trim();
+   if(!f||t.length<10||ops.some(o=>!o)){m.textContent='Rellena el día, la pregunta y las cuatro respuestas.';return}
+   m.textContent='Guardando…';try{await rpc('ps_poner_partido',{p_clave:clave,p_fecha:f,p_texto:t,p_opciones:ops,p_correcta:c,p_explica:$('adm-e').value.trim()});m.textContent='¡Hecha! Saldrá el '+f.split('-').reverse().join('/')+'.';resumen()}catch(err){m.textContent=/clave/.test(String(err&&err.message))?'La clave no es correcta.':'No se ha podido guardar. Revisa los datos (el día tiene que ser a partir de mañana).'}return}
+  if(ax==='pc'||ax==='pj'){if(window.psPrueba){cerrar();psPrueba(ax==='pj')}return}
+ });
+ $('adm-k').addEventListener('keydown',e=>{if(e.key==='Enter')ov.querySelector('[data-ax="entrar"]').click()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)cerrar()});
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-adm]');if(!a)return;e.preventDefault();abrir()});
+ if(/[#&]admin\b/.test(location.hash))setTimeout(abrir,500);
+})();
+</script>
 </body>
+
 
 </html>
