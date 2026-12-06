@@ -9,6 +9,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arbuio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- Vista previa al compartir (WhatsApp, redes). og:url y og:image: dominio propio sdarbuio.com -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -1258,6 +1263,26 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 #cal img.esc{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin:-2px 5px 0 0}
 #j-local img.esc,#j-visit img.esc{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin:-6px 10px -4px 0}
 #clas img.esc{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin:-3px 9px -1px 0}
+/* App instalable (06/12/2026) */
+.app-btn{margin-top:12px;padding:10px 16px;border:0;border-radius:10px;background:#fff;color:#0d5c34;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer}
+.app-btn[hidden]{display:none}
+.app-aviso{position:fixed;left:10px;right:10px;top:calc(var(--navh,64px) + 8px);z-index:70;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:14px;background:#fff;color:#0b1a12;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:520px;margin:0 auto}
+.app-aviso[hidden]{display:none}
+.app-aviso img{border-radius:10px;flex:none}
+.app-aviso div{flex:1;display:flex;flex-direction:column;line-height:1.2}.app-aviso b{font:900 20px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}.app-aviso span{font-size:14px;color:#3c4a42}
+.app-si{padding:10px 16px;border:0;border-radius:10px;background:#0d5c34;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.app-no{width:34px;height:34px;border:0;background:none;color:#6b776f;font-size:24px;cursor:pointer}
+.app-ov{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,12,8,.7);padding:12px}
+.app-ov[hidden]{display:none}
+.app-box{position:relative;width:min(460px,100%);margin-bottom:8px;padding:24px 20px 20px;border-radius:18px;background:#fff;color:#0b1a12;text-align:center;font-family:Barlow,system-ui,sans-serif}
+.app-box img{border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.app-box h2{margin:12px 0 10px;font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.app-box ol{margin:0;padding:0 0 0 4px;list-style:none;text-align:left;counter-reset:p}
+.app-box li{counter-increment:p;display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e6ece8;font-size:17px;line-height:1.35}
+.app-box li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0d5c34;color:#fff;font-weight:700}
+.app-box .ic{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:6px;background:#eef3f0;font-weight:700;vertical-align:middle}
+.app-box p{margin:6px 0 0;color:#4a5750;font-size:15px}
+.app-x{position:absolute;right:8px;top:6px;width:38px;height:38px;border:0;background:none;font-size:28px;color:#6b776f;cursor:pointer}
 /* ===== Joyas del Arbuyo y pregunta sorpresa (04/12/2026) ===== */
 .cd-de{font-size:.55em;color:#6b5d44;font-weight:700;vertical-align:middle}.cd-ap{color:#a3242a}
 @media(max-width:600px){#cromos-t .cd-de,#cromos-t .cd-ap{display:inline}}
@@ -5272,8 +5297,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  <div class="wrap">
   <a class="brand" href="#inicio" style="text-decoration:none"><img src="escudo.png" alt="" width="34" height="37">S.D. Arbuio</a>
   <small>Barrio de Arbuio, Alonsotegi (Bizkaia) · Fundado en 1929 · Verde y rojo<br><a class="mail" href="mailto:sdarbuio@hotmail.com" target="_blank" rel="noopener">sdarbuio@hotmail.com</a> · <a class="legal-link" href="#aviso-legal">Aviso legal y privacidad</a></small>
+  <button type="button" class="app-btn" data-app="1" hidden><span aria-hidden="true">📲</span> Instala la app del Arbuio</button>
  </div>
 </footer>
+<div class="app-aviso" id="app-aviso" hidden role="region" aria-label="Instalar la app"><img src="icono-192.png" alt="" width="44" height="44"><div><b>La app del Arbuio</b><span>Ten el club en la pantalla de tu móvil</span></div><button type="button" class="app-si" data-app="1">Instalar</button><button type="button" class="app-no" id="app-no" aria-label="Ahora no">×</button></div>
+<div class="app-ov" id="app-ov" hidden role="dialog" aria-modal="true" aria-labelledby="app-t"><div class="app-box"><button type="button" class="app-x" id="app-x" aria-label="Cerrar">×</button><img src="icono-192.png" alt="" width="72" height="72"><h2 id="app-t">Instala la app del Arbuio</h2><div id="app-pasos"></div></div></div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
  <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
@@ -6088,6 +6116,31 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
  }
 }
+</script>
+<script>
+/* App instalable (06/12/2026) */
+(()=>{
+ const $=i=>document.getElementById(i),ua=navigator.userAgent;
+ const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const android=/android/i.test(ua),movil=ios||android||matchMedia('(pointer:coarse)').matches;
+ const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const oficial=/(^|\.)sdarbuio\.com$/i.test(location.hostname);
+ if(oficial&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ if(dentro||!oficial)return;
+ let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;mostrar()});
+ addEventListener('appinstalled',()=>{$('app-aviso').hidden=true;document.querySelectorAll('.app-btn').forEach(b=>b.hidden=true)});
+ const mostrar=()=>{document.querySelectorAll('.app-btn').forEach(b=>b.hidden=false);let no=0;try{no=+localStorage.getItem('arbuioAppNo')||0}catch(_){}
+  if(movil&&Date.now()-no>14*864e5)setTimeout(()=>{if(!document.querySelector('.ps-ov:not([hidden]),#sobre-ov:not([hidden])'))$('app-aviso').hidden=false},6000)};
+ if(ios||android)mostrar();
+ const pasos=()=>ios?'<ol><li><span>Pulsa el botón <b>Compartir</b> <span class="ic">⬆︎</span> (abajo en Safari; en Chrome, arriba a la derecha).</span></li><li><span>Baja y elige <b>«Añadir a pantalla de inicio»</b> <span class="ic">＋</span>.</span></li><li><span>Pulsa <b>«Añadir»</b>. ¡Listo! El escudo del Arbuio aparecerá con tus apps.</span></li></ol>'
+  :'<ol><li><span>Pulsa el menú del navegador <span class="ic">⋮</span> (arriba a la derecha).</span></li><li><span>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</span></li><li><span>Confirma. ¡Listo! El escudo del Arbuio aparecerá con tus apps.</span></li></ol>';
+ const abre=async()=>{$('app-aviso').hidden=true;if(ev){ev.prompt();try{await ev.userChoice}catch(_){}ev=null;return}
+  $('app-pasos').innerHTML=pasos()+'<p>Se abre a pantalla completa, como una app, y siempre con lo último de la web.</p>';$('app-ov').hidden=false};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b)abre()});
+ $('app-no').addEventListener('click',()=>{$('app-aviso').hidden=true;try{localStorage.setItem('arbuioAppNo',Date.now())}catch(_){}});
+ $('app-x').addEventListener('click',()=>$('app-ov').hidden=true);
+ $('app-ov').addEventListener('click',e=>{if(e.target.id==='app-ov')$('app-ov').hidden=true});
+})();
 </script>
 </body>
 </html>
