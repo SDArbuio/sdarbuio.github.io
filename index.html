@@ -1264,6 +1264,8 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 #j-local img.esc,#j-visit img.esc{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin:-6px 10px -4px 0}
 #clas img.esc{width:24px;height:24px;object-fit:contain;vertical-align:middle;margin:-3px 9px -1px 0}
 /* App instalable (06/12/2026) */
+.av-btn[hidden],.j-av[hidden]{display:none}
+.j-av{margin:0 0 22px}
 .app-btn{margin-top:12px;padding:10px 16px;border:0;border-radius:10px;background:#fff;color:#0d5c34;font:700 15px Barlow,system-ui,sans-serif;cursor:pointer}
 .app-btn[hidden]{display:none}
 .app-aviso{position:fixed;left:10px;right:10px;top:calc(var(--navh,64px) + 8px);z-index:70;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:14px;background:#fff;color:#0b1a12;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:520px;margin:0 auto}
@@ -5297,7 +5299,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  <div class="wrap">
   <a class="brand" href="#inicio" style="text-decoration:none"><img src="escudo.png" alt="" width="34" height="37">S.D. Arbuio</a>
   <small>Barrio de Arbuio, Alonsotegi (Bizkaia) · Fundado en 1929 · Verde y rojo<br><a class="mail" href="mailto:sdarbuio@hotmail.com" target="_blank" rel="noopener">sdarbuio@hotmail.com</a> · <a class="legal-link" href="#aviso-legal">Aviso legal y privacidad</a></small>
-  <button type="button" class="app-btn" data-app="1" hidden><span aria-hidden="true">📲</span> Instala la app del Arbuio</button>
+  <button type="button" class="app-btn" data-app="1" hidden><span aria-hidden="true">📲</span> Instala la app del Arbuio</button> <button type="button" class="app-btn av-btn" data-av="1" hidden><span aria-hidden="true">🔔</span> Activar avisos</button>
  </div>
 </footer>
 <div class="app-aviso" id="app-aviso" hidden role="region" aria-label="Instalar la app"><img src="icono-192.png" alt="" width="44" height="44"><div><b>La app del Arbuio</b><span>Ten el club en la pantalla de tu móvil</span></div><button type="button" class="app-si" data-app="1">Instalar</button><button type="button" class="app-no" id="app-no" aria-label="Ahora no">×</button></div>
@@ -6056,7 +6058,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`;
    $('alb').innerHTML=`${PSHOST||VT?`<div class="j-caja" style="margin:0 0 18px;border-color:#3fbf6e"><h4 style="color:#7cf0a2">Versión de prueba</h4><p>Esto solo sale en la versión de prueba y en el modo club: sirve para ver cómo funciona. Lo que hagas aquí no cuenta.</p><div class="j-form"><button type="button" data-jp="c">Probar la pregunta (premio: cromo)</button><button type="button" data-jp="j">Probar la pregunta (premio: Joya)</button><button type="button" data-jp="t">${todo?'Ver solo las mías':'Ver todas las Joyas'}</button></div></div>`:''}<div class="j-cab0"><h3>◆ Joyas del <span>Arbuyo</span></h3><p>Solo se consiguen acertando la <b>pregunta sorpresa</b>. Una vez por semana, un día que nadie sabe, la web te recibe con una pregunta sobre la historia del Arbuyo o sobre el último partido. Si aciertas, te llevas un cromo y llenas un trozo de la barra. <b>Cada 3 aciertos, una Joya.</b></p></div>
    <div id="j-bar">${jBarra()}</div><div class="alb-vg j-grid">${JOY.map(x=>H(x)?cardJ(x):jHueco(x)).join('')}</div><div class="j-balda" aria-hidden="true"></div>
-   <div class="j-rank" id="j-rank">${rankHTML()}</div>${admHTML()}`;
+   <div class="j-caja j-av" data-avbox="1" hidden><h4>🔔 Avisos en tu móvil</h4><p>Te avisamos los lunes cuando tengas el sobre nuevo y el día que haya pregunta sorpresa, para que no se te escape ninguna.</p><div class="j-form"><button type="button" data-av="1">Activar avisos</button></div><p class="j-msg" data-avmsg="1" role="status"></p></div>
+   <div class="j-rank" id="j-rank">${rankHTML()}</div>${admHTML()}`;window.avPinta&&avPinta();
    $('alb-nota').innerHTML='Toca una Joya para darle la vuelta.';
    const pinta=()=>{if(CUR!=='joyas')return;const b=$('j-bar');if(b)b.innerHTML=jBarra();const r=$('j-rank');if(r)r.innerHTML=rankHTML();$('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`};
    psEstado().then(()=>{pinta();if(PSP){PS.rank={top:[{puesto:1,apodo:'Txuri del Arbuio',puntos:45},{puesto:2,apodo:'La Guía 1929',puntos:30},{puesto:3,apodo:'Kadagua',puntos:12}],yo:null,total:3};pinta();return}
@@ -6129,18 +6132,57 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  if(dentro||!oficial)return;
  let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;mostrar()});
  addEventListener('appinstalled',()=>{$('app-aviso').hidden=true;document.querySelectorAll('.app-btn').forEach(b=>b.hidden=true)});
- const mostrar=()=>{document.querySelectorAll('.app-btn').forEach(b=>b.hidden=false);let no=0;try{no=+localStorage.getItem('arbuioAppNo')||0}catch(_){}
+ const mostrar=()=>{document.querySelectorAll('.app-btn[data-app]').forEach(b=>b.hidden=false);let no=0;try{no=+localStorage.getItem('arbuioAppNo')||0}catch(_){}
   if(movil&&Date.now()-no>14*864e5)setTimeout(()=>{if(!document.querySelector('.ps-ov:not([hidden]),#sobre-ov:not([hidden])'))$('app-aviso').hidden=false},6000)};
  if(ios||android)mostrar();
  const pasos=()=>ios?'<ol><li><span>Pulsa el botón <b>Compartir</b> <span class="ic">⬆︎</span> (abajo en Safari; en Chrome, arriba a la derecha).</span></li><li><span>Baja y elige <b>«Añadir a pantalla de inicio»</b> <span class="ic">＋</span>.</span></li><li><span>Pulsa <b>«Añadir»</b>. ¡Listo! El escudo del Arbuio aparecerá con tus apps.</span></li></ol>'
   :'<ol><li><span>Pulsa el menú del navegador <span class="ic">⋮</span> (arriba a la derecha).</span></li><li><span>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</span></li><li><span>Confirma. ¡Listo! El escudo del Arbuio aparecerá con tus apps.</span></li></ol>';
  const abre=async()=>{$('app-aviso').hidden=true;if(ev){ev.prompt();try{await ev.userChoice}catch(_){}ev=null;return}
-  $('app-pasos').innerHTML=pasos()+'<p>Se abre a pantalla completa, como una app, y siempre con lo último de la web.</p>';$('app-ov').hidden=false};
+  $('app-pasos').innerHTML=pasos()+'<p>Se abre a pantalla completa, como una app, y siempre con lo último de la web. Una vez instalada, ábrela y pulsa «🔔 Activar avisos» (al final de la página o en las Joyas).</p>';$('app-ov').hidden=false};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b)abre()});
  $('app-no').addEventListener('click',()=>{$('app-aviso').hidden=true;try{localStorage.setItem('arbuioAppNo',Date.now())}catch(_){}});
  $('app-x').addEventListener('click',()=>$('app-ov').hidden=true);
  $('app-ov').addEventListener('click',e=>{if(e.target.id==='app-ov')$('app-ov').hidden=true});
 })();
 </script>
+<script>
+/* Avisos al móvil (06/12/2026) */
+(()=>{
+ const FN='https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos',U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const oficial=/(^|\.)sdarbuio\.com$/i.test(location.hostname);
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const vale='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+ const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+ const cod=()=>{try{const c=JSON.parse(localStorage.getItem('arbuioColeccion')||'{}');return c.cod||null}catch(_){return null}};
+ let activos=false;
+ const msg=t=>document.querySelectorAll('[data-avmsg]').forEach(m=>m.innerHTML=t);
+ window.avPinta=()=>{if(!oficial)return;
+  document.querySelectorAll('[data-avbox],.av-btn').forEach(x=>x.hidden=false);
+  document.querySelectorAll('[data-av]').forEach(b=>{b.innerHTML=activos?'<span aria-hidden="true">✓</span> Avisos activados · enviarme uno de prueba':(b.classList.contains('av-btn')?'<span aria-hidden="true">🔔</span> ':'')+'Activar avisos'});
+  if(!vale&&!(ios&&!dentro))msg('Este navegador no permite avisos. Prueba con Chrome o instalando la app.');};
+ const reg=()=>navigator.serviceWorker.ready;
+ const estado=async()=>{if(!oficial||!vale)return;try{const r=await reg();const s=await r.pushManager.getSubscription();activos=!!s&&Notification.permission==='granted';if(s&&activos)rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:cod()}).catch(()=>{})}catch(_){}avPinta()};
+ const activar=async()=>{
+  if(ios&&!dentro){msg('En iPhone, primero instala la app (botón «📲 Instala la app del Arbuio»), ábrela desde su icono y pulsa aquí dentro.');const a=document.querySelector('[data-app]');if(a)a.click();return}
+  if(!vale){msg('Este navegador no permite avisos. Prueba con Chrome o instalando la app.');return}
+  try{
+   if(activos){const s=await (await reg()).pushManager.getSubscription();msg('Enviando un aviso de prueba…');const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'prueba',endpoint:s.endpoint})});msg(r.ok?'¡Enviado! Te llegará en unos segundos.':'No se ha podido enviar la prueba. Inténtalo más tarde.');return}
+   const p=await Notification.requestPermission();
+   if(p!=='granted'){msg(p==='denied'?'Has dicho que no a los avisos. Para activarlos, cambia el permiso de notificaciones de la web o de la app en los ajustes del móvil.':'No se han activado los avisos.');return}
+   msg('Activando…');
+   const {publicKey}=await fetch(FN).then(r=>r.json());
+   const r=await reg();let s=await r.pushManager.getSubscription();
+   if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(publicKey)});
+   await rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:cod()});
+   activos=true;avPinta();msg('¡Listo! Te avisaremos los lunes a las 10:00 con el sobre y a las 11:00 el día de la pregunta sorpresa.');
+  }catch(e){msg('No se han podido activar los avisos. Inténtalo otra vez en un rato.')}
+ };
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(b)activar()});
+ if(oficial){avPinta();estado()}
+})();
+</script>
 </body>
+
 </html>
