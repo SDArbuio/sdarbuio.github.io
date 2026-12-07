@@ -1434,6 +1434,26 @@ body.vc #cromos.vint.ppg.amb,#cromos.vint.ppg.amb{color:#f4e6c8;background:#2a1a
 .amb-poner label{display:flex;flex-direction:column;gap:4px;font-size:14px}
 .amb-solo{display:inline-flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:700;cursor:pointer}
 .amb-lista{margin:0;padding-left:20px;line-height:1.6}
+.amb-niv{display:inline-block;font:800 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:#d9d2c3;color:#3a2a1a;white-space:nowrap}
+.amb-niv.n2{background:#2f6fb5;color:#fff}.amb-niv.n3{background:#7a3fb0;color:#fff}.amb-niv.n4{background:#c42a2f;color:#fff}.amb-niv.n5{background:linear-gradient(135deg,#f7dd7a,#c9962a);color:#3a2408;box-shadow:0 0 8px #f3d98a88}
+.amb-vale{font-size:12px;line-height:1.25;text-align:center;color:#5a4028}
+.amb-precios{margin:4px 0 8px;font-style:normal}.amb-precios strong{display:block;font:700 15px Barlow,sans-serif;margin-bottom:4px}
+.amb-precios ul{list-style:none;margin:0;padding:0;font:14px/1.35 Barlow,sans-serif;display:grid;gap:4px}.amb-precios li{display:flex;gap:8px;align-items:baseline}.amb-precios .amb-niv{min-width:62px;text-align:center;flex:none}
+.amb-grupo{display:flex;justify-content:center}.amb-grupo .amb-cr{width:64px;margin-left:-22px;transform:rotate(-4deg)}.amb-grupo .amb-cr:first-child{margin-left:0}.amb-grupo .amb-cr:nth-child(2n){transform:rotate(4deg)}
+.amb-poner small{color:#e0cfa8}
+.amb-dlg{position:fixed;inset:0;z-index:90;background:#120a05cc;display:grid;place-items:center;padding:14px;overflow:auto}
+.amb-dlg-box{position:relative;width:min(640px,100%);max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;background:linear-gradient(#3e2616,#2a190d);border:2px solid #f3d98a;border-radius:16px;padding:18px 18px 16px;color:#f4e6c8;box-shadow:0 20px 50px #000c}
+.amb-dlg-box h3{margin:0 34px 12px 0;font:900 28px/1.05 "Big Shoulders Display",Impact,sans-serif;color:#f3d98a;text-transform:uppercase;letter-spacing:.03em}
+.amb-dlg-x{position:absolute;top:8px;right:10px;border:0;background:none;color:#f3d98a;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+.amb-dlg-pide{display:flex;gap:14px;align-items:center;background:#fbf7ef;color:#2a1a10;border-radius:12px;padding:10px 12px}.amb-dlg-pide .amb-cr{width:84px}.amb-dlg-pide p{margin:6px 0 0;font-size:14.5px}.amb-dlg-pide .amb-n{text-align:left;margin:0 0 4px}
+.amb-cesta{margin:14px 0 4px;padding:10px 12px;border:1px dashed #f3d98a;border-radius:12px}.amb-cesta>p{margin:0;font-size:15px}
+.amb-huecos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.amb-hueco{width:66px;aspect-ratio:5/7;border:2px dashed #f3d98a88;border-radius:8px;box-sizing:border-box}
+.amb-hueco.lleno{all:unset;cursor:pointer;width:66px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#f3d98a}.amb-hueco.lleno .amb-cr{width:66px}
+.amb-dlg-h{margin:16px 0 6px;font:900 20px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;color:#f3d98a;display:flex;gap:8px;align-items:baseline}.amb-dlg-h small{font:600 13px Barlow,sans-serif;text-transform:none;color:#e0cfa8}
+.amb-dlg .amb-pick{color:#f4e6c8}.amb-pick:disabled{opacity:.4;cursor:not-allowed}
+.amb-dlg-acc{position:sticky;bottom:-16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:16px -18px -16px;padding:12px 18px;background:#2a190d;border-top:1px solid #7a5a2a}
+@media(max-width:600px){.amb-dlg{padding:0;place-items:end stretch}.amb-dlg-box{border-radius:16px 16px 0 0;max-height:94dvh;width:100%}.amb-dlg-acc .amb-b{flex:1}.amb-grupo .amb-cr{width:56px}}
 @media(max-width:600px){.amb-lema{text-align:center;justify-self:center;font-size:15px}.amb-cab{grid-template-columns:1fr}.amb-pizarra{grid-column:1;grid-row:auto}.amb-letrero{justify-self:center}.amb-serv,.amb-of{width:calc(50% - 8px);box-sizing:border-box}.amb-barra{padding:16px 10px 20px;gap:14px 10px;justify-content:center}.amb-cr{width:96px}.amb-mia{padding:10px}}
 /* Versión nueva (07/12/2026) */
 .ver-nueva{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:14px;background:#0b1a12;color:#fff;font:600 15px/1.2 Barlow,system-ui,sans-serif;box-shadow:0 10px 30px #0007}
@@ -6344,27 +6364,54 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
      Datos en Supabase (amb_*): ofertas en la barra, propuestas y cambios. Hace falta apodo. Las Joyas no se cambian.
      Los cambios aceptados se apuntan y cada uno los aplica a su álbum al abrir la web (ambAplica). */
   const ITEM=new Map([...CROMOS,...TROZOS].map(x=>[x.id,x]));
-  const AMB={d:null,sel:null,busca:'',solo:true,abre:null,msg:''};
+  const AMB={d:null,sel:null,busca:'',solo:true,abre:null,cesta:[],msg:''};
+  /* Lo que vale cada cromo (07/12/2026): por uno de nivel L se dan L-k+1 cromos de un mismo nivel k (k<=L). Igual que amb_nivel en Supabase. */
+  const NIVEL=new Map();POOL.forEach(x=>NIVEL.set(x.id,1));[...ESCS,...TROZOS].forEach(x=>NIVEL.set(x.id,2));DESTS.forEach(x=>NIVEL.set(x.id,3));CAMP.forEach(x=>NIVEL.set(x.id,4));TROS.forEach(x=>NIVEL.set(x.id,5));
+  const ambNiv=id=>NIVEL.get(id)||1;
+  const NIVN=['','Normal','Raro','Muy raro','Campeón','Trofeo'],NIVS=['','normal','raro','muy raro','campeón','trofeo'],NIVP=['','normales','raros','muy raros','campeones','trofeos'];
+  const ambCant=(n,k)=>n+' '+(n===1?NIVS[k]:NIVP[k]);
+  const yLista=a=>a.length>1?a.slice(0,-1).join(', ')+' o '+a[a.length-1]:a[0]||'';
+  const ambPrecio=L=>{const o=[];for(let k=1;k<=L;k++)o.push(ambCant(L-k+1,k));return yLista(o)};
+  const ambTag=id=>{const k=ambNiv(id);return `<span class="amb-niv n${k}">${NIVN[k]}</span>`};
   const ambNom=it=>!it?'Cromo':it.trozo?`Trozo ${it.k} de la foto ${it.foto.lbl||it.foto.t}`:it.esc?`Escudo ${it.t}`:it.dest?`${it.d.n} (destacado) · ${it.t}`:it.p?`${it.p.nombre} · 2026-27`:it.x&&(it.pp||it.cp||it.tro)?`${it.x.n} · ${it.t}`:it.x?`${it.x.n} · ${it.t}`:'Cromo';
   /* los cromos son botones (se les da la vuelta); aquí van dentro de otros botones, así que se pasan a <span> */
   const sinBoton=h=>{const t=document.createElement('template');t.innerHTML=h;t.content.querySelectorAll('button').forEach(b=>{const sp=document.createElement('span');[...b.attributes].forEach(a=>{if(a.name!=='type'&&a.name!=='aria-pressed')sp.setAttribute(a.name,a.value)});sp.append(...b.childNodes);b.replaceWith(sp)});return t.innerHTML};
   const ambMini=(id,extra='')=>{const it=ITEM.get(id);return `<span class="amb-cr${extra}">${it?sinBoton(cartaHTML(it)):'<span class="amb-nd">?</span>'}</span>`};
-  const ambLibres=()=>{const d=AMB.d||{},comp={};(d.mias||[]).forEach(o=>comp[o.cromo]=(comp[o.cromo]||0)+1);(d.propuse||[]).forEach(p=>comp[p.cromo]=(comp[p.cromo]||0)+1);
-   return Object.entries(COL.s.c).filter(([id,c])=>ITEM.has(id)&&!id.startsWith('joya/')&&c-1-(comp[id]||0)>=1).map(([id])=>id).sort()};
-  const AMOT={apodo:'Para cambiar necesitas un apodo. Póntelo arriba.',joya:'Las Joyas no se pueden cambiar.',datos:'No se ha podido hacer. Vuelve a intentarlo.',max:'Has llegado al máximo: 6 cromos en la barra y 10 ofertas esperando respuesta.',repe:'Ese repetido ya lo tienes puesto en la barra u ofrecido: siempre te quedas con uno.',cerrada:'Ese cromo ya no está en la barra.',tuya:'Ese cromo es tuyo.',igual:'Ofrece un cromo distinto al que pides.',ya:'Ya le has ofrecido un cambio por ese cromo.',no_tienes:'Ya no tienes ese repetido para cambiar.',no_tiene:'La otra persona ya no tiene ese cromo: su oferta se ha anulado.'};
+  const ambComp=()=>{const d=AMB.d||{},comp={};(d.mias||[]).forEach(o=>comp[o.cromo]=(comp[o.cromo]||0)+1);(d.propuse||[]).forEach(p=>(p.cromos||[p.cromo]).forEach(x=>comp[x]=(comp[x]||0)+1));return comp};
+  const ambLibre=(id,comp=ambComp())=>(COL.s.c[id]||0)-1-(comp[id]||0);
+  const ambLibres=()=>{const comp=ambComp();return Object.keys(COL.s.c).filter(id=>ITEM.has(id)&&!id.startsWith('joya/')&&ambLibre(id,comp)>=1).sort()};
+  const ambNoms=L=>{const m=new Map();[].concat(L||[]).forEach(x=>m.set(x,(m.get(x)||0)+1));const a=[...m].map(([x,n])=>(n>1?n+' × ':'')+ambNom(ITEM.get(x)));return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]||''};
+  const ambMinis=L=>{L=[].concat(L||[]);return L.length>1?`<span class="amb-grupo">${L.map(x=>ambMini(x)).join('')}</span>`:ambMini(L[0])};
+  const AMOT={apodo:'Para cambiar necesitas un apodo. Póntelo arriba.',joya:'Las Joyas no se pueden cambiar.',datos:'No se ha podido hacer. Vuelve a intentarlo.',max:'Has llegado al máximo: 6 cromos en la barra y 10 ofertas esperando respuesta.',repe:'Ese repetido ya lo tienes puesto en la barra u ofrecido: siempre te quedas con uno.',cerrada:'Ese cromo ya no está en la barra.',tuya:'Ese cromo es tuyo.',igual:'Ofrece un cromo distinto al que pides.',ya:'Ya le has ofrecido un cambio por ese cromo.',no_tienes:'Ya no tienes ese repetido para cambiar.',no_tiene:'La otra persona ya no tiene ese cromo: su oferta se ha anulado.',mezcla:'Todos los cromos de una oferta tienen que ser del mismo tipo: todos normales, todos raros…',caro:'Ese cromo es más difícil que el que pides: no hace falta tanto.',cuantos:'No es el número justo de cromos para ese cambio.'};
   const ambRpc=(f,o)=>NUBE.rpc(f,o);
   const ambAvisa=(tipo,id)=>{if(PSHOST||!id)return;fetch('https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'amb',tipo,id})}).catch(()=>{})};
   /* aplica al álbum los cambios hechos que aún no estaban (los míos aceptados o los que me han aceptado) */
   const ambAplica=d=>{const P=(d&&d.pendientes)||[];if(!P.length)return;const sale=[],con=[];
-   P.forEach(k=>{if((COL.s.c[k.doy]||0)>0)COL.s.c[k.doy]--;const nuevo=!COL.has(k.recibo);COL.add(k.recibo);const it=ITEM.get(k.recibo);if(it)sale.push({...it,nuevo});if(!con.includes(k.con))con.push(k.con)});
+   P.forEach(k=>{[].concat(k.doy).forEach(x=>{if((COL.s.c[x]||0)>0)COL.s.c[x]--});[].concat(k.recibo).forEach(x=>{const nuevo=!COL.has(x);COL.add(x);const it=ITEM.get(x);if(it)sale.push({...it,nuevo})});if(!con.includes(k.con))con.push(k.con)});
    COL.save();ambRpc('amb_aplicado',{p_codigo:psCod(),p_ids:P.map(k=>k.id)}).catch(()=>{});d.pendientes=[];barra();
    if(sale.length){$('sobre-ov').hidden=false;document.body.style.overflow='hidden';$('sobre-t').textContent='🍺 ¡Cambio hecho en el Ambigú!';mostrar(sale,`Cambio con ${con.join(', ')}. ¡Ya lo tienes en tu álbum!`)}};
   const ambCarga=()=>{const c=psCod();if(!c||PSHOST&&!PSP)return Promise.resolve(null);return ambRpc('amb_barra',{p_codigo:c}).then(d=>{AMB.d=d||null;AMB.err=!d;if(d)ambAplica(d);barra();return d}).catch(()=>{AMB.err=true;return null})};
+  /* Cuadro para elegir qué se ofrece (uno o varios cromos del mismo tipo) */
+  document.body.insertAdjacentHTML('beforeend','<div class="amb-dlg" id="amb-dlg" hidden role="dialog" aria-modal="true" aria-labelledby="amb-dlg-t"></div>');
+  const ambDlg=lib=>{const D=$('amb-dlg'),d=AMB.d,o=AMB.abre&&d&&CUR==='ambigu'?(d.barra||[]).find(z=>z.id===AMB.abre):null;
+   if(!o){if(!D.hidden){D.hidden=true;D.innerHTML='';document.body.style.overflow=''}AMB.abre=null;return}
+   const L=ambNiv(o.cromo),comp=ambComp(),cs=AMB.cesta,k0=cs.length?ambNiv(cs[0]):0,need=k0?L-k0+1:0,Cap=t=>t[0].toUpperCase()+t.slice(1);
+   const por=[];for(let k=1;k<=L;k++){const ids=lib.filter(id=>id!==o.cromo&&ambNiv(id)===k);if(ids.length)por.push([k,ids])}
+   D.innerHTML=`<div class="amb-dlg-box"><button type="button" class="amb-dlg-x" data-amb="cierra" aria-label="Cerrar">×</button>
+    <h3 id="amb-dlg-t">¿Qué le ofreces a ${esc(o.apodo)}?</h3>
+    <div class="amb-dlg-pide">${ambMini(o.cromo)}<div><p class="amb-n">${esc(ambNom(ITEM.get(o.cromo)))}</p>${ambTag(o.cromo)}<p>Por este cromo tienes que dar <b>${ambPrecio(L)}</b>.</p>${o.busca?`<p class="amb-busca">Busca: ${esc(ambNom(ITEM.get(o.busca)))}</p>`:''}</div></div>
+    ${AMB.msg?`<p class="amb-msg" role="status">${AMB.msg}</p>`:''}
+    <div class="amb-cesta">${k0?`<p>Tu oferta: <b>${cs.length} de ${ambCant(need,k0)}</b>${cs.length<need?` · elige ${need-cs.length} más`:' · ¡lista!'}</p><div class="amb-huecos">${cs.map((x,i)=>`<button type="button" class="amb-hueco lleno" data-amb="saca" data-i="${i}" aria-label="Quitar ${esc(ambNom(ITEM.get(x)))}">${ambMini(x)}<span>Quitar</span></button>`).join('')}${'<span class="amb-hueco"></span>'.repeat(Math.max(0,need-cs.length))}</div>`:'<p>Toca abajo los cromos que le quieres dar. Tienen que ser todos del mismo tipo.</p>'}</div>
+    ${por.length?por.map(([k,ids])=>{const n=L-k+1,tot=ids.reduce((a,id)=>a+ambLibre(id,comp),0),ok=tot>=n;return `<h4 class="amb-dlg-h">${Cap(NIVP[k])} <small>${ok?`hacen falta ${n}`:`hacen falta ${n} y solo tienes ${tot} libre${tot===1?'':'s'}`}</small></h4><div class="amb-rep peq">${ids.sort((a,b)=>(b===o.busca)-(a===o.busca)).map(id=>{const usa=cs.filter(x=>x===id).length,lb=ambLibre(id,comp);return `<button type="button" class="amb-pick${usa?' on':''}${id===o.busca?' bus':''}" data-amb="pon" data-cr="${esc(id)}" aria-pressed="${!!usa}"${ok?'':' disabled'}>${ambMini(id)}<span>${usa?`✓ ${usa} de `:''}${lb} libre${lb>1?'s':''}</span></button>`}).join('')}</div>`}).join(''):'<p class="amb-nada">No tienes repetidos libres para ofrecer por este cromo.</p>'}
+    <div class="amb-dlg-acc"><button type="button" class="amb-b" data-amb="ofrece" data-id="${o.id}"${need&&cs.length===need?'':' disabled'}>Ofrecer el cambio</button><button type="button" class="amb-b sec" data-amb="cierra">Cancelar</button></div></div>`;
+   if(D.hidden){D.hidden=false;document.body.style.overflow='hidden'}};
+  $('amb-dlg').addEventListener('click',e=>{if(e.target.id==='amb-dlg'){ambAccion({dataset:{amb:'cierra'}});return}const b=e.target.closest('button');if(b&&b.dataset.amb)ambAccion(b)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('amb-dlg').hidden)ambAccion({dataset:{amb:'cierra'}})});
   const verA=()=>{fondo(null);$('alb-sub').textContent='S.D. Arbuyo · El Ambigú';
    const pinta=()=>{if(CUR!=='ambigu')return;const d=AMB.d,c=psCod(),lib=ambLibres(),E=PS.est;
     $('alb-cont').innerHTML=`<b>${nRepes()}</b><span>repetidos</span>`;
     const cab=`<div class="amb-cab"><div class="amb-letrero" aria-hidden="true"><span>AMBIGÚ</span></div><h3 class="amb-t">🍺 El Ambigú</h3><p class="amb-lema">El bar del campo. Aquí se juntan los coleccionistas a cambiar sus repetidos.</p>
-     <div class="amb-pizarra"><b>Hoy se cambia</b><ol><li>Pon en la barra un cromo repetido.</li><li>Otros te ofrecen uno de los suyos.</li><li>Tú eliges el cambio que te gusta.</li></ol><small>Se cambian todos los cromos menos las Joyas. Siempre te quedas con uno de cada.</small></div></div>`;
+     <div class="amb-pizarra"><b>Hoy se cambia</b><ol><li>Pon en la barra un cromo repetido.</li><li>Otros te ofrecen de los suyos: cuanto más difícil es tu cromo, más te dan.</li><li>Tú eliges el cambio que te gusta.</li></ol><div class="amb-precios"><strong>Lo que vale cada cromo</strong><ul>${[1,2,3,4,5].map(L=>`<li><span class="amb-niv n${L}">${NIVN[L]}</span> ${ambPrecio(L)}</li>`).join('')}</ul></div><small>Se cambian todos los cromos menos las Joyas. Siempre te quedas con uno de cada.</small></div></div>`;
     let h='';
     if(!c)h=`<div class="amb-caja"><p>Para cambiar cromos, abre antes tu primer sobre: te dará tu código de coleccionista.</p></div>`;
     else if(!d)h=`<div class="amb-caja"><p>${PSHOST&&!PSP?'El Ambigú solo funciona en sdarbuio.com.':AMB.err?'🍺 El Ambigú abre muy pronto. Ve guardando tus repetidos.':'Cargando la barra…'}</p></div>`;
@@ -6376,32 +6423,36 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
      if(AMB.msg)h+=`<p class="amb-msg" role="status">${AMB.msg}</p>`;
      /* mis cromos en la barra y lo que me ofrecen */
      h+=`<h4 class="amb-h">Tus cromos en la barra <small>${mias.length} de 6</small></h4>`;
-     h+=mias.length?`<div class="amb-mias">${mias.map(o=>`<div class="amb-mia"><div class="amb-serv">${ambMini(o.cromo)}<span class="amb-n">${esc(ambNom(ITEM.get(o.cromo)))}</span>${o.busca?`<span class="amb-busca">Buscas: ${esc(ambNom(ITEM.get(o.busca)))}</span>`:''}<button type="button" class="amb-b sec" data-amb="retirar" data-id="${o.id}">Quitar de la barra</button></div>
-       <div class="amb-ofs">${o.propuestas.length?`<b class="amb-ofs-t">Te ofrecen:</b>${o.propuestas.map(p=>`<div class="amb-of">${ambMini(p.cromo)}<span class="amb-n">${esc(ambNom(ITEM.get(p.cromo)))}</span><span class="amb-de">de <b>${esc(p.apodo)}</b>${COL.has(p.cromo)?' · <em>ya lo tienes</em>':' · <em class="nv">¡te falta!</em>'}</span><span class="amb-bs"><button type="button" class="amb-b" data-amb="acepta" data-id="${p.id}">Aceptar</button><button type="button" class="amb-b sec" data-amb="rechaza" data-id="${p.id}">No, gracias</button></span></div>`).join('')}`:'<p class="amb-nada">Todavía nadie te ha ofrecido nada. Las ofertas te llegarán aquí (y al móvil, si tienes los avisos).</p>'}</div></div>`).join('')}</div>`:'<p class="amb-nada">No tienes ningún cromo en la barra.</p>';
+     h+=mias.length?`<div class="amb-mias">${mias.map(o=>`<div class="amb-mia"><div class="amb-serv">${ambMini(o.cromo)}${ambTag(o.cromo)}<span class="amb-n">${esc(ambNom(ITEM.get(o.cromo)))}</span><span class="amb-vale">Vale ${ambPrecio(ambNiv(o.cromo))}</span>${o.busca?`<span class="amb-busca">Buscas: ${esc(ambNom(ITEM.get(o.busca)))}</span>`:''}<button type="button" class="amb-b sec" data-amb="retirar" data-id="${o.id}">Quitar de la barra</button></div>
+       <div class="amb-ofs">${o.propuestas.length?`<b class="amb-ofs-t">Te ofrecen:</b>${o.propuestas.map(p=>{const cs=p.cromos||[p.cromo],nv=[...new Set(cs)].filter(x=>!COL.has(x)).length,mu=new Set(cs).size>1;return `<div class="amb-of">${ambMinis(cs)}<span class="amb-n">${esc(ambNoms(cs))}</span><span class="amb-de">de <b>${esc(p.apodo)}</b>${!nv?` · <em>ya ${mu?'los':'lo'} tienes</em>`:mu?` · <em class="nv">¡te falta${nv>1?'n '+nv:' 1'}!</em>`:' · <em class="nv">¡te falta!</em>'}</span><span class="amb-bs"><button type="button" class="amb-b" data-amb="acepta" data-id="${p.id}">Aceptar</button><button type="button" class="amb-b sec" data-amb="rechaza" data-id="${p.id}">No, gracias</button></span></div>`}).join('')}`:'<p class="amb-nada">Todavía nadie te ha ofrecido nada. Las ofertas te llegarán aquí (y al móvil, si tienes los avisos).</p>'}</div></div>`).join('')}</div>`:'<p class="amb-nada">No tienes ningún cromo en la barra.</p>';
      /* poner un repetido */
      h+=`<h4 class="amb-h">Poner un repetido en la barra</h4>`;
      if(!lib.length)h+=`<p class="amb-nada">No te quedan repetidos libres para cambiar. ¡Abre sobres!</p>`;
      else{const falta=[...CROMOS,...TROZOS].filter(x=>!x.joya&&!COL.has(x.id));
-      h+=`<p class="amb-ayuda">Toca el cromo que quieres cambiar.</p><div class="amb-rep">${lib.map(id=>`<button type="button" class="amb-pick${AMB.sel===id?' on':''}" data-amb="sel" data-id="${esc(id)}" aria-pressed="${AMB.sel===id}">${ambMini(id)}<span>×${(COL.s.c[id]||0)-1} de sobra</span></button>`).join('')}</div>`;
-      if(AMB.sel)h+=`<div class="amb-poner"><span>Vas a poner: <b>${esc(ambNom(ITEM.get(AMB.sel)))}</b></span><label>¿Buscas alguno en concreto? <select id="amb-busca"><option value="">Me vale cualquiera que me falte</option>${[...new Set(falta.map(x=>x.t))].map(t=>`<optgroup label="${esc(t)}">${falta.filter(x=>x.t===t).map(x=>`<option value="${esc(x.id)}"${AMB.busca===x.id?' selected':''}>${esc(ambNom(x))}</option>`).join('')}</optgroup>`).join('')}</select></label><button type="button" class="amb-b" data-amb="poner">Poner en la barra</button></div>`}
+      h+=`<p class="amb-ayuda">Toca el cromo que quieres cambiar.</p><div class="amb-rep">${lib.map(id=>`<button type="button" class="amb-pick${AMB.sel===id?' on':''}" data-amb="sel" data-id="${esc(id)}" aria-pressed="${AMB.sel===id}">${ambMini(id)}<span>×${ambLibre(id)} de sobra</span></button>`).join('')}</div>`;
+      if(AMB.sel)h+=`<div class="amb-poner"><span>Vas a poner: <b>${esc(ambNom(ITEM.get(AMB.sel)))}</b> ${ambTag(AMB.sel)}<br><small>Por él te tendrán que dar ${ambPrecio(ambNiv(AMB.sel))}.</small></span><label>¿Buscas alguno en concreto? <select id="amb-busca"><option value="">Me vale cualquiera que me falte</option>${[...new Set(falta.map(x=>x.t))].map(t=>`<optgroup label="${esc(t)}">${falta.filter(x=>x.t===t).map(x=>`<option value="${esc(x.id)}"${AMB.busca===x.id?' selected':''}>${esc(ambNom(x))}</option>`).join('')}</optgroup>`).join('')}</select></label><button type="button" class="amb-b" data-amb="poner">Poner en la barra</button></div>`}
      /* la barra */
      h+=`<h4 class="amb-h">En la barra <small>${(d.barra||[]).length} cromos</small></h4><label class="amb-solo"><input type="checkbox" id="amb-solo"${AMB.solo?' checked':''}> Solo los que me faltan</label>`;
-     h+=barraO.length?`<div class="amb-barra">${barraO.map(o=>{const busco=o.busca&&lib.includes(o.busca);return `<div class="amb-serv${o.mia?' prop':''}">${ambMini(o.cromo)}<span class="amb-n">${esc(ambNom(ITEM.get(o.cromo)))}</span><span class="amb-de">lo pone <b>${esc(o.apodo)}</b>${o.n?` · ${o.n} oferta${o.n>1?'s':''}`:''}</span>${o.busca?`<span class="amb-busca${busco?' ok':''}">Busca: ${esc(ambNom(ITEM.get(o.busca)))}${busco?' · ¡lo tienes repetido!':''}</span>`:''}
-       ${o.mia?`<span class="amb-esp">Le has ofrecido: ${esc(ambNom(ITEM.get(o.mia.cromo)))}</span><button type="button" class="amb-b sec" data-amb="anular" data-id="${o.mia.id}">Anular mi oferta</button>`:AMB.abre===o.id?`<div class="amb-elige"><b>¿Qué le ofreces?</b>${lib.filter(id=>id!==o.cromo).length?`<div class="amb-rep peq">${lib.filter(id=>id!==o.cromo).sort((a,b)=>(b===o.busca)-(a===o.busca)).map(id=>`<button type="button" class="amb-pick${id===o.busca?' bus':''}" data-amb="ofrece" data-id="${o.id}" data-cr="${esc(id)}">${ambMini(id)}</button>`).join('')}</div>`:'<p class="amb-nada">No tienes repetidos libres para ofrecer.</p>'}<button type="button" class="amb-b sec" data-amb="cierra">Cancelar</button></div>`:`<button type="button" class="amb-b" data-amb="abre" data-id="${o.id}">Ofrecer un cambio</button>`}
+     h+=barraO.length?`<div class="amb-barra">${barraO.map(o=>{const busco=o.busca&&lib.includes(o.busca);return `<div class="amb-serv${o.mia?' prop':''}">${ambMini(o.cromo)}${ambTag(o.cromo)}<span class="amb-n">${esc(ambNom(ITEM.get(o.cromo)))}</span><span class="amb-vale">Vale ${ambPrecio(ambNiv(o.cromo))}</span><span class="amb-de">lo pone <b>${esc(o.apodo)}</b>${o.n?` · ${o.n} oferta${o.n>1?'s':''}`:''}</span>${o.busca?`<span class="amb-busca${busco?' ok':''}">Busca: ${esc(ambNom(ITEM.get(o.busca)))}${busco?' · ¡lo tienes repetido!':''}</span>`:''}
+       ${o.mia?`<span class="amb-esp">Le has ofrecido: ${esc(ambNoms(o.mia.cromos||[o.mia.cromo]))}</span><button type="button" class="amb-b sec" data-amb="anular" data-id="${o.mia.id}">Anular mi oferta</button>`:`<button type="button" class="amb-b" data-amb="abre" data-id="${o.id}">Ofrecer un cambio</button>`}
        ${VT?`<button type="button" class="amb-b club" data-amb="quitar" data-id="${o.id}">Quitar (club)</button>`:''}</div>`}).join('')}</div>`:`<p class="amb-nada">${AMB.solo&&(d.barra||[]).length?'Ahora mismo no hay en la barra ningún cromo que te falte. Quita el filtro para ver todos.':'La barra está vacía. ¡Sé el primero en poner un repetido!'}</p>`;
-     if(prop.length)h+=`<h4 class="amb-h">Esperando respuesta</h4><ul class="amb-lista">${prop.map(p=>`<li>Ofreces <b>${esc(ambNom(ITEM.get(p.cromo)))}</b> a <b>${esc(p.apodo)}</b> por <b>${esc(ambNom(ITEM.get(p.suyo)))}</b> <button type="button" class="amb-b sec mini" data-amb="anular" data-id="${p.id}">Anular</button></li>`).join('')}</ul>`;
-     if(hist.length)h+=`<h4 class="amb-h">Tus últimos cambios</h4><ul class="amb-lista">${hist.map(k=>`<li>${new Date(k.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: diste <b>${esc(ambNom(ITEM.get(k.doy)))}</b> y recibiste <b>${esc(ambNom(ITEM.get(k.recibo)))}</b> de ${esc(k.con)}</li>`).join('')}</ul>`;
+     if(prop.length)h+=`<h4 class="amb-h">Esperando respuesta</h4><ul class="amb-lista">${prop.map(p=>`<li>Ofreces <b>${esc(ambNoms(p.cromos||[p.cromo]))}</b> a <b>${esc(p.apodo)}</b> por <b>${esc(ambNom(ITEM.get(p.suyo)))}</b> <button type="button" class="amb-b sec mini" data-amb="anular" data-id="${p.id}">Anular</button></li>`).join('')}</ul>`;
+     if(hist.length)h+=`<h4 class="amb-h">Tus últimos cambios</h4><ul class="amb-lista">${hist.map(k=>`<li>${new Date(k.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}: diste <b>${esc(ambNoms(k.doy))}</b> y recibiste <b>${esc(ambNoms(k.recibo))}</b> de ${esc(k.con)}</li>`).join('')}</ul>`;
      h+=`<p class="amb-pie">Sin mensajes ni datos personales: solo apodos y cromos. Lo que pones en la barra se retira solo a los 7 días.</p>`}
-    $('alb').innerHTML=`<div class="amb">${cab}${h}</div>`;$('alb-nota').innerHTML='Toca un cromo para darle la vuelta.'};
+    $('alb').innerHTML=`<div class="amb">${cab}${h}</div>`;$('alb-nota').innerHTML='Toca un cromo para darle la vuelta.';ambDlg(lib)};
    AMB.pinta=pinta;pinta();psEstado().then(()=>ambCarga()).then(pinta)};
   const ambAccion=async b=>{const a=b.dataset.amb,id=+b.dataset.id,c=psCod();AMB.msg='';
    if(a==='sel'){AMB.sel=AMB.sel===b.dataset.id?null:b.dataset.id;AMB.busca='';AMB.pinta();return}
-   if(a==='abre'){AMB.abre=id;AMB.pinta();return}if(a==='cierra'){AMB.abre=null;AMB.pinta();return}
+   if(a==='abre'){AMB.abre=id;AMB.cesta=[];AMB.pinta();const f=document.querySelector('#amb-dlg .amb-pick:not(:disabled)')||document.querySelector('#amb-dlg .amb-dlg-x');if(f)f.focus();return}
+   if(a==='cierra'){const v=AMB.abre;AMB.abre=null;AMB.cesta=[];AMB.pinta();const f=document.querySelector(`#alb [data-amb="abre"][data-id="${v}"]`);if(f)f.focus();return}
+   if(a==='pon'){const o=((AMB.d||{}).barra||[]).find(z=>z.id===AMB.abre);if(!o)return;const x=b.dataset.cr,k=ambNiv(x),need=ambNiv(o.cromo)-k+1;let cs=AMB.cesta;if(cs.length&&ambNiv(cs[0])!==k)cs=[];
+    if(cs.filter(z=>z===x).length>=ambLibre(x))cs=cs.filter(z=>z!==x);else{cs=[...cs,x];if(cs.length>need)cs.shift()}AMB.cesta=cs;AMB.pinta();const f=document.querySelector(`#amb-dlg [data-amb="pon"][data-cr="${CSS.escape(x)}"]`);if(f)f.focus();return}
+   if(a==='saca'){AMB.cesta.splice(+b.dataset.i,1);AMB.pinta();return}
    if(!c)return;b.disabled=true;let r=null;
    try{
     if(a==='poner'){const bu=$('amb-busca');r=await ambRpc('amb_poner',{p_codigo:c,p_cromo:AMB.sel,p_busca:bu&&bu.value||null});if(r&&r.ok){AMB.msg='✓ Puesto en la barra. Te avisaremos cuando alguien te ofrezca un cambio.';AMB.sel=null}}
     else if(a==='retirar')r=await ambRpc('amb_retirar',{p_codigo:c,p_oferta:id});
-    else if(a==='ofrece'){r=await ambRpc('amb_proponer',{p_codigo:c,p_oferta:id,p_cromo:b.dataset.cr});if(r&&r.ok){AMB.abre=null;AMB.msg='✓ Oferta hecha. Si la acepta, te llegará el cromo solo.';ambAvisa('propuesta',r.id)}}
+    else if(a==='ofrece'){r=await ambRpc('amb_proponer',{p_codigo:c,p_oferta:id,p_cromos:AMB.cesta});if(r&&r.ok){AMB.abre=null;AMB.cesta=[];AMB.msg='✓ Oferta hecha. Si la acepta, te llegará el cromo solo.';ambAvisa('propuesta',r.id)}}
     else if(a==='anular')r=await ambRpc('amb_anular',{p_codigo:c,p_propuesta:id});
     else if(a==='rechaza')r=await ambRpc('amb_responder',{p_codigo:c,p_propuesta:id,p_acepta:false});
     else if(a==='acepta'){r=await ambRpc('amb_responder',{p_codigo:c,p_propuesta:id,p_acepta:true});if(r&&r.ok)ambAvisa('cambio',r.cambio)}
@@ -6658,7 +6709,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-174228';
+ const V='20261207-194145';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
