@@ -6180,7 +6180,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const pintaSon=()=>{const b=document.querySelector('.alb-son');if(b){const on=SON();b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',String(on));b.title=on?'Quitar el sonido al pasar página':'Poner el sonido al pasar página'}};
    /* la hoja: copia de la página que se va, recortada por el doblez, y la solapa (el reverso del papel) */
    const copia=()=>{const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c};
-   const nuevaHoja=dir=>{const r=zona.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight);if(bot-top<40)return null;
+   const nuevaHoja=dir=>{const r=zona.getBoundingClientRect(),nb=document.querySelector('nav'),navB=nb?Math.max(0,nb.getBoundingClientRect().bottom):0,top=Math.max(r.top,navB),bot=Math.min(r.bottom,innerHeight);if(bot-top<40)return null;/* nunca tapa el menú verde */
     const cs=getComputedStyle(sec),W=r.width,H=bot-top,bgc=cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor;
     const h=document.createElement('div');h.className='hoja hoja-2d';h.setAttribute('aria-hidden','true');h.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px`;
     const fr=document.createElement('div');fr.className='hj-fr';fr.style.cssText=`background-color:${bgc};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${-r.left}px ${-(top-sec.getBoundingClientRect().top)}px`;
@@ -6532,7 +6532,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-170526';
+ const V='20261207-171902';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
