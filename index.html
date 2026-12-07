@@ -1317,6 +1317,28 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-c button.adm-borra{background:#e2ddd0;color:#0b1a12}
 .adm-aviso{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px}
 .adm-stats{display:flex;flex-direction:column;gap:8px}
+/* Temporada elegida, debajo de las pestañas (07/12/2026) */
+.alb-tabs{margin-bottom:12px}
+.alb-temp{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:10px 16px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.alb-temp #alb-sub{margin:0;flex:1;min-width:0;font:700 17px/1.3 Barlow,system-ui,sans-serif;color:#1f5a34}
+.alb-temp .alb-cont b{font-size:30px}
+#cromos.vint .alb-temp{background:#f5ecd5;border:1px solid #b89c6a;box-shadow:0 4px 10px rgba(80,55,20,.15)}
+#cromos.vint .alb-temp #alb-sub{color:#6b5230;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:18px}
+#cromos.ppg .alb-temp,#cromos.joy .alb-temp{background:rgba(0,0,0,.28);border:1px solid rgba(243,207,74,.45);box-shadow:none}
+#cromos.ppg .alb-temp #alb-sub,#cromos.joy .alb-temp #alb-sub{color:#f3cf4a;font-family:Barlow,system-ui,sans-serif;font-style:normal;font-weight:700}
+#cromos.ppg .alb-temp .alb-cont b,#cromos.joy .alb-temp .alb-cont b{color:#f3cf4a}
+#cromos.ppg .alb-temp .alb-cont span,#cromos.joy .alb-temp .alb-cont span{color:#f1e3b8}
+@media(max-width:600px){.alb-temp{padding:8px 12px}.alb-temp #alb-sub{font-size:15px}#cromos.vint .alb-temp #alb-sub{font-size:16px}.alb-temp .alb-cont b{font-size:26px}}
+/* Ranking de seguidores en pestaña propia (07/12/2026) */
+.col-rank{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:12px;background:linear-gradient(135deg,#0f6b3c,#083d23);color:#fff;box-shadow:0 0 0 1px #d6a93f,0 3px 8px rgba(0,0,0,.25)}
+.col-rank:hover{box-shadow:0 0 0 2px #f3d98a,0 3px 10px rgba(0,0,0,.3)}.col-rank:focus-visible{outline:3px solid #f3d98a;outline-offset:2px}
+.col-rank i{font-style:normal;font-size:22px;line-height:1}
+.col-rank span{display:flex;flex-direction:column;line-height:1}
+.col-rank small{font:700 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3d98a}
+.col-rank b{font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin-top:3px;color:#fff}
+.col-rank em{font:600 12px/1 Barlow,system-ui,sans-serif;font-style:normal;opacity:.85;margin-top:3px}
+.rk-mis{margin:0 0 16px;color:#efe4c4;font-size:16px}.rk-mis b{color:#f3d98a}
+.j-ir-rank{margin:22px 0 10px}
 /* Versión nueva (07/12/2026) */
 .ver-nueva{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:14px;background:#0b1a12;color:#fff;font:600 15px/1.2 Barlow,system-ui,sans-serif;box-shadow:0 10px 30px #0007}
 .ver-nueva span{flex:1;min-width:0}
@@ -5289,12 +5311,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <a class="volver" href="#equipo">← Volver al equipo</a>
   <div class="alb-cab">
    <img src="escudo.png" alt="" width="70" height="75">
-   <div><h2 id="cromos-t">Álbum de cromos<span id="cromos-de"></span></h2><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p></div>
-   <div class="alb-cont" id="alb-cont"></div>
+   <div><h2 id="cromos-t">Álbum de cromos<span id="cromos-de"></span></h2></div>
   </div>
   <div class="col-bar" id="col-bar"></div>
   <div class="cod-aviso" id="cod-aviso" role="note" hidden></div>
   <div class="alb-tabs" id="alb-tabs" role="group" aria-label="Elige la temporada del álbum"></div>
+  <div class="alb-temp"><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div></div>
   <div id="alb"></div>
   <p class="alb-nota" id="alb-nota"></p>
   <details class="col-copia" id="col-copia">
@@ -5911,12 +5933,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    <p class="vermas"><a class="btn" href="#capitulos">Leer la historia del club</a></p>`;
    $('alb-nota').innerHTML='La foto se consigue por trozos, como las de los equipos. Toca un cromo para darle la vuelta.'};
   const verT=t=>{
-   const sec=$('cromos'),T=HIST.find(x=>x.t===t),CPg=Object.hasOwn(CPD,t||''),JG=t==='joyas',PPg=t==='pachuco'||CPg||JG;
+   const sec=$('cromos'),T=HIST.find(x=>x.t===t),CPg=Object.hasOwn(CPD,t||''),RK=t==='ranking',JG=t==='joyas'||RK,PPg=t==='pachuco'||CPg||JG;
    document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T||PPg?t:'actual'))));
    {const on=document.querySelector('#alb-tabs [aria-pressed="true"]');if(on){const c=$('alb-tabs');c.scrollLeft=on.offsetLeft-c.offsetLeft-c.clientWidth/2+on.offsetWidth/2}}
    sec.classList.toggle('vint',!!T||PPg);sec.classList.toggle('ppg',PPg);sec.classList.toggle('joy',JG);
    CUR=T||PPg?t:'actual';barra();
-   if(JG){verJ();return}if(CPg){verCP(t);return}if(PPg){verPP();return}
+   if(RK){verR();return}if(JG){verJ();return}if(CPg){verCP(t);return}if(PPg){verPP();return}
    if(!T){fondo(null);const A=renderActual();$('alb-sub').textContent='S.D. Arbuio · Temporada 2026-27';$('alb').innerHTML=intro()+A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
    const cr=prepH(T),tr=troH(T),todos=[...cr,...tr,escH(T),...destH(T)];const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
    const card=x=>cardH(T,x);
@@ -5979,7 +6001,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   let STATS='';
   const barra=()=>{
    const r=nRepes(),falta=[...POOL,...RAROS].filter(x=>!COL.has(x.id)).length;
-   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-stats" id="col-stats">${STATS}</span>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${CROMOS.length} cromos · ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos (${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos)${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}<button type="button" class="col-joy" data-a="joyas" aria-label="Ver las Joyas del Arbuyo"><i class="cj-ic" aria-hidden="true"></i><span><small>Joyas del Arbuyo</small><b>${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}</b><em>Se ganan con la pregunta sorpresa</em></span></button>${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-stats" id="col-stats">${STATS}</span>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${CROMOS.length} cromos · ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos (${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos)${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}<button type="button" class="col-joy" data-a="joyas" aria-label="Ver las Joyas del Arbuyo"><i class="cj-ic" aria-hidden="true"></i><span><small>Joyas del Arbuyo</small><b>${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}</b><em>Se ganan con la pregunta sorpresa</em></span></button><button type="button" class="col-rank" data-a="ranking" aria-label="Ver el ranking de seguidores"><i aria-hidden="true">🏆</i><span><small>Ranking</small><b>${PS.rank&&PS.rank.yo?'Vas '+PS.rank.yo.puesto+'.º':'¿Quién va 1.º?'}</b><em>${PS.rank&&PS.rank.yo?'de '+PS.rank.total+' seguidores':'Mira la lista'}</em></span></button>${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    if($('sobre-fab'))$('sobre-fab').hidden=!(PRUEBA||disp());
   };
   const cartaHTML=it=>{if(it.joya)return cardJ(it.x);if(it.cp)return cardCP(it.x);if(it.pp)return cardPP(it.x);if(it.trozo)return `<div class="cf ctz"><em>${it.foto.lbl||'Foto del equipo'} · trozo ${it.k} de 4</em><span class="tz1" style="background-image:url('${it.foto.src}');background-position:${FPOS[it.k-1]}"></span><span>S.D. Arbuyo ${it.foto.t}</span></div>`;if(it.esc)return cardE(it.T);if(it.dest)return cardD(it.T,it.d);
@@ -6035,7 +6057,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   };
   $('col-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
    if(b.dataset.m&&VT){MODO=b.dataset.m;COL.s.modo=MODO;COL.save();albumVer(CUR)}
-   else if(b.dataset.a==='sobre')verSobre();else if(b.dataset.a==='cambio')cambiar();else if(b.dataset.a==='joyas'){location.hash='#cromos-joyas';albumVer('joyas')}});
+   else if(b.dataset.a==='sobre')verSobre();else if(b.dataset.a==='cambio')cambiar();else if(b.dataset.a==='joyas'){location.hash='#cromos-joyas';albumVer('joyas')}else if(b.dataset.a==='ranking'){location.hash='#cromos-ranking';albumVer('ranking')}});
   $('col-bar').addEventListener('click',e=>{const a=e.target.closest('a[data-a=cod]');if(a){e.preventDefault();const d=$('col-copia');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
   $('sobre-fab').addEventListener('click',()=>PRUEBA?verSobre(true,Math.random()<.25):verSobre());
   $('sobre-x').addEventListener('click',cerrar);
@@ -6049,10 +6071,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const NUBE={u:'https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',k:'sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC',
    async rpc(f,b){const r=await fetch(this.u+f,{method:'POST',headers:{apikey:this.k,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}};
   /* Visitas anónimas: una por navegador y día (y una por apartado); no cuenta el modo club */
-  const visSec=()=>{let h=location.hash.slice(1).split(/[?&]/)[0].toLowerCase();if(!h)return 'portada';if(h.startsWith('cromos'))return ['cromos-pachuco','cromos-inaug-1929','cromos-inaug-1960'].includes(h)?h:'cromos';h=h.replace(/[^a-z0-9_-]/g,'').slice(0,40);return h&&document.getElementById(h)?h:'otra'};
+  const visSec=()=>{let h=location.hash.slice(1).split(/[?&]/)[0].toLowerCase();if(!h)return 'portada';if(h.startsWith('cromos'))return ['cromos-pachuco','cromos-inaug-1929','cromos-inaug-1960','cromos-joyas','cromos-ranking'].includes(h)?h:'cromos';h=h.replace(/[^a-z0-9_-]/g,'').slice(0,40);return h&&document.getElementById(h)?h:'otra'};
   const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');let o=JSON.parse(localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const env=['_web',visSec()].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{})}catch(_){}};
   addEventListener('hashchange',visita);setTimeout(visita,800);
-  const secNom=k=>({portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
+  const secNom=k=>({portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
   const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS;window.admStats&&admStats()};window.arbuioStats=()=>STATS;
   let ST1='',ST2='';
   if(VT){NUBE.rpc('contar_colecciones',{}).then(o=>{if(!o)return;ST1=`<span><b>${o.total}</b> coleccionistas han abierto su primer sobre · <b>${o.activos7}</b> han entrado esta semana · <b>${o.nuevos7}</b> nuevos en 7 días</span>`;STATS=ST2+ST1;pintaStats()}).catch(()=>{});
@@ -6089,7 +6111,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="1">Especial: foto</button><button type="button" data-p="2">Especial: destacado</button>';document.body.appendChild(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='n'?0:+b.dataset.p)})}
   $('sobre-fab').hidden=!(PRUEBA||disp());
-  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button><button type="button" class="tab-pp tab-joy" data-t="joyas" aria-pressed="false">◆ Joyas</button>';
+  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button><button type="button" class="tab-pp tab-joy" data-t="joyas" aria-pressed="false">◆ Joyas</button><button type="button" class="tab-pp tab-rank" data-t="ranking" aria-pressed="false">🏆 Ranking</button>';
   {const b29=document.querySelector('#alb-tabs [data-t="1929-30"]');if(b29)b29.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1929" aria-pressed="false">'+CPD['inaug-1929'].tab+'</button>')}
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
@@ -6109,7 +6131,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const rankHTML=()=>{const R=PS.rank,E=PS.est,c=psCod()||PSP;
    const top=R&&R.top&&R.top.length?`<ol class="j-top">${R.top.map(r=>`<li class="${E&&E.apodo&&r.apodo===E.apodo?'yo':''}"><span class="p">${r.puesto}</span><span class="a">${esc(r.apodo)}</span><span class="pt">${r.puntos} pts</span></li>`).join('')}</ol>`:`<p>${R?'Todavía no hay nadie en el ranking. ¡Acierta la próxima pregunta y ponte un apodo para ser el primero!':'Cargando el ranking…'}</p>`;
    const yo=R&&R.yo?`<p class="j-yo">Tu puesto: <b>${R.yo.puesto}.º</b> de ${R.total}, con ${R.yo.puntos} puntos.</p>`:'';
-   return `<div class="j-caja"><h4>🏆 Ranking de seguidores</h4>${top}${yo}</div>
+   return `<div class="j-caja"><h4>Los diez primeros</h4>${top}${yo}</div>
    <div class="j-caja"><h4>Tu apodo</h4>${c?`<p>Ponte un apodo aunque todavía no hayas contestado ninguna pregunta: saldrá en tu álbum («Álbum de cromos de…») y, cuando sumes puntos, en el ranking. Solo se ve el apodo y los puntos: nunca tu código ni tu nombre. Si no pones apodo, no sales en el ranking.</p><div class="j-form"><input id="j-apodo" maxlength="18" placeholder="Por ejemplo: Txuri del Arbuio" value="${E&&E.apodo?esc(E.apodo):''}" aria-label="Tu apodo para el ranking"><button type="button" id="j-apodo-ok">Guardar</button></div><p class="j-msg" id="j-apodo-msg" role="status"></p><p style="font-size:13px;margin:6px 0 0">De 3 a 18 letras o números. Déjalo vacío y guarda para salir del ranking.</p>`:`<p>Abre tu primer sobre de cromos para tener tu código de coleccionista y poder participar.</p>`}
    <p style="font-size:13px;margin:12px 0 0">Puntos: 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar aunque falles.</p></div>`};
   const admHTML=()=>false?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
@@ -6124,17 +6146,29 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('alb').innerHTML=`${PSHOST?`<div class="j-caja" style="margin:0 0 18px;border-color:#3fbf6e"><h4 style="color:#7cf0a2">Versión de prueba</h4><p>Esto solo sale en la versión de prueba y en el modo club: sirve para ver cómo funciona. Lo que hagas aquí no cuenta.</p><div class="j-form"><button type="button" data-jp="c">Probar la pregunta (premio: cromo)</button><button type="button" data-jp="j">Probar la pregunta (premio: Joya)</button><button type="button" data-jp="t">${todo?'Ver solo las mías':'Ver todas las Joyas'}</button></div></div>`:''}<div class="j-cab0"><h3>◆ Joyas del <span>Arbuyo</span></h3><p>Solo se consiguen acertando la <b>pregunta sorpresa</b>. Una vez por semana, un día que nadie sabe, la web te recibe con una pregunta sobre la historia del Arbuyo o sobre el último partido. Si aciertas, te llevas un cromo y llenas un trozo de la barra. <b>Cada 3 aciertos, una Joya.</b></p></div>
    <div id="j-bar">${jBarra()}</div><div class="alb-vg j-grid">${JOY.map(x=>H(x)?cardJ(x):jHueco(x)).join('')}</div><div class="j-balda" aria-hidden="true"></div>
    <div class="j-caja j-av" data-avbox="1" hidden><h4>🔔 Avisos en tu móvil</h4><p>Te avisamos los lunes cuando tengas el sobre nuevo y el día que haya pregunta sorpresa, para que no se te escape ninguna.</p><div class="j-form"><button type="button" data-av="1">Activar avisos</button></div><p class="j-msg" data-avmsg="1" role="status"></p></div>
-   <div class="j-rank" id="j-rank">${rankHTML()}</div>${admHTML()}`;window.avPinta&&avPinta();
+   <div class="j-caja j-ir-rank"><h4>🏆 Ranking de seguidores</h4><p>Cada acierto suma puntos. Mira quién va primero, ponte un apodo y sal en la lista.</p><div class="j-form"><button type="button" data-ir="ranking">Ver el ranking</button></div></div>${admHTML()}`;window.avPinta&&avPinta();
    $('alb-nota').innerHTML='Toca una Joya para darle la vuelta.';
-   const pinta=()=>{if(CUR!=='joyas')return;const b=$('j-bar');if(b)b.innerHTML=jBarra();const r=$('j-rank');if(r)r.innerHTML=rankHTML();$('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`};
-   psEstado().then(()=>{pinta();if(PSP){PS.rank={top:[{puesto:1,apodo:'Txuri del Arbuio',puntos:45},{puesto:2,apodo:'La Guía 1929',puntos:30},{puesto:3,apodo:'Kadagua',puntos:12}],yo:null,total:3};pinta();return}
-    NUBE.rpc('ps_ranking',{p_codigo:psCod()||''}).then(r=>{PS.rank=r||{top:[],total:0};pinta()}).catch(()=>{PS.rank={top:[],total:0};pinta()})});
+   const pinta=()=>{if(CUR!=='joyas')return;const b=$('j-bar');if(b)b.innerHTML=jBarra();$('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`};
+   psEstado().then(pinta);
    if(VT&&!PSP)NUBE.rpc('ps_resumen',{}).then(L=>{const d=$('ja-res');if(d)d.innerHTML=L&&L.length?`<table><tr><th>Día</th><th>Tipo</th><th>Respuestas</th><th>Aciertos</th></tr>${L.map(x=>`<tr><td>${x.fecha.split('-').reverse().join('/')}</td><td>${x.tipo}</td><td>${x.respuestas}</td><td>${x.aciertos}</td></tr>`).join('')}</table>`:'<p>Todavía no ha salido ninguna pregunta.</p>'}).catch(()=>{const d=$('ja-res');if(d)d.innerHTML='<p>No se ha podido cargar.</p>'});
   };
+  const cargaRank=()=>{if(PSP){PS.rank={top:[{puesto:1,apodo:'Txuri del Arbuio',puntos:45},{puesto:2,apodo:'La Guía 1929',puntos:30},{puesto:3,apodo:'Kadagua',puntos:12}],yo:null,total:3};return Promise.resolve(PS.rank)}
+   return NUBE.rpc('ps_ranking',{p_codigo:psCod()||''}).then(r=>(PS.rank=r||{top:[],total:0})).catch(()=>(PS.rank=PS.rank||{top:[],total:0}))};
+  const rkCont=()=>{const R=PS.rank;$('alb-cont').innerHTML=R&&R.yo?`<b>${R.yo.puesto}.º</b><span>de ${R.total}</span>`:`<b>${R&&R.total||0}</b><span>en la lista</span>`};
+  const verR=()=>{fondo(null);
+   $('alb-sub').textContent='S.D. Arbuyo · Ranking de seguidores';rkCont();
+   const E=PS.est;
+   $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo. Cada vez que sale la <b>pregunta sorpresa</b>, acertar suma puntos y participar también, aunque falles. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
+   ${E?`<p class="j-yo rk-mis">Tienes <b>${E.puntos|0} puntos</b> · nivel <b>${NIV(E.puntos|0)}</b>${E.aciertos?` · ${E.aciertos} acierto${E.aciertos>1?'s':''}`:''}</p>`:''}
+   <div class="j-rank" id="j-rank">${rankHTML()}</div>`;
+   $('alb-nota').innerHTML='';
+   const pinta=()=>{if(CUR!=='ranking')return;const r=$('j-rank');if(r)r.innerHTML=rankHTML();rkCont()};
+   psEstado().then(()=>cargaRank()).then(pinta)};
   $('alb').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.ir==='ranking'){location.hash='#cromos-ranking';albumVer('ranking');window.scrollTo({top:$('cromos').offsetTop,behavior:'smooth'});return}
    if(b.dataset.jp){if(b.dataset.jp==='t'){MODO=MODO==='todo'?'mia':'todo';verJ();return}PSP=true;PSPJ=b.dataset.jp==='j';PS.est=null;psMira();return}
    if(b.id==='j-apodo-ok'){const m=$('j-apodo-msg'),v=$('j-apodo').value.trim();if(PSP){psApodo(v);m.textContent=v?'Prueba: así se vería tu álbum (no se guarda en el ranking).':'Prueba: apodo quitado.';return}const c=psCod();if(!c)return;m.textContent='Guardando…';
-    try{const r=await NUBE.rpc('ps_poner_apodo',{p_codigo:c,p_apodo:v});if(r&&r.ok){PS.est=Object.assign(PS.est||{},{apodo:r.apodo});psApodo(r.apodo||'');m.textContent=r.apodo?'¡Guardado! Ya es tu álbum, «'+r.apodo+'». Saldrás en el ranking en cuanto sumes puntos.':'Hecho: ya no sales en el ranking.';NUBE.rpc('ps_ranking',{p_codigo:c}).then(x=>{PS.rank=x;const d=$('j-rank');if(d&&CUR==='joyas'){d.innerHTML=rankHTML();$('j-apodo-msg').textContent=m.textContent}}).catch(()=>{})}
+    try{const r=await NUBE.rpc('ps_poner_apodo',{p_codigo:c,p_apodo:v});if(r&&r.ok){PS.est=Object.assign(PS.est||{},{apodo:r.apodo});psApodo(r.apodo||'');m.textContent=r.apodo?'¡Guardado! Ya es tu álbum, «'+r.apodo+'». Saldrás en el ranking en cuanto sumes puntos.':'Hecho: ya no sales en el ranking.';NUBE.rpc('ps_ranking',{p_codigo:c}).then(x=>{PS.rank=x;const d=$('j-rank');if(d&&CUR==='ranking'){d.innerHTML=rankHTML();rkCont();$('j-apodo-msg').textContent=m.textContent}barra()}).catch(()=>{})}
      else m.textContent=r&&r.motivo==='ocupado'?'Ese apodo ya lo tiene otra persona. Prueba con otro.':'Usa de 3 a 18 letras o números, sin otros signos.'}catch(_){m.textContent='No se ha podido guardar. Inténtalo más tarde.'}}
    if(b.id==='ja-ok'){const m=$('ja-msg'),ops=[0,1,2,3].map(i=>$('ja-o'+i).value.trim()),c=+(document.querySelector('input[name="ja-c"]:checked')||{}).value||0;
     if(!$('ja-f').value||$('ja-t').value.trim().length<10||ops.some(o=>!o)){m.textContent='Rellena el día, la pregunta y las cuatro respuestas.';return}
@@ -6165,7 +6199,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('ps-res').innerHTML=r.acierto?`<h3 class="si">¡Correcto!</h3>${r.explica?`<p>${esc(r.explica)}</p>`:''}<p>${esJ?'<b style="color:#ffe08a">¡Has llenado la barra! Aquí tienes una Joya del Arbuyo:</b>':'Te llevas este cromo para tu álbum:'}</p><div class="ps-premio">${gana?`<div class="${esJ?'ps-joya-anim':'scd'}">${cartaHTML(gana)}</div>`:''}</div><div class="ps-mini">${jSeg(r.barra|0)}<span>${esJ?'La barra vuelve a empezar':(r.barra|0)+' de 3 para tu próxima Joya'} · ${r.puntos} puntos</span></div>`
     :`<h3 class="no">¡Casi!</h3><p>La respuesta buena era <b>${esc(q.opciones[r.correcta])}</b>.${r.explica?' '+esc(r.explica):''}</p><p>${ir}</p><div class="ps-mini">${jSeg(r.barra|0)}<span>+2 puntos por participar · ${r.puntos} puntos</span></div><p>La semana que viene, otra. ¡Estate atento!</p>`;
    $('ps-acc').innerHTML=(r.acierto?`<a class="wa" href="${wa}" target="_blank" rel="noopener">Compartir en WhatsApp</a><button type="button" class="ir" data-p="ir" data-t="${esJ?'joyas':gana?(gana.T?gana.T.t:gana.t==='2026-27'?'actual':gana.t):'joyas'}">${esJ?'Ver mis Joyas':'Ver mi álbum'}</button>`:`<button type="button" class="ir" data-p="ir" data-t="joyas">Ver las Joyas</button>`)+`<button type="button" class="sec" data-p="x">Cerrar</button>`;
-   if(CUR==='joyas')verJ()};
+   if(CUR==='joyas')verJ();if(CUR==='ranking')verR();cargaRank().then(()=>{barra()})};
   $('ps-ov').addEventListener('click',e=>{if(e.target.id==='ps-ov'){if(PS.q&&PS.q.ya)psCierra();return}const b=e.target.closest('button,a');if(!b)return;
    if(b.dataset.o!==undefined)psResp(+b.dataset.o);else if(b.dataset.p==='x')psCierra();
    else if(b.dataset.p==='ir'){psCierra();MODO='mia';location.hash='#cromos-'+b.dataset.t;albumVer(b.dataset.t)}
@@ -6179,9 +6213,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    if(PSP){await psEstado();psSale({prueba:1,fecha:'prueba',ya:false,tipo:'historia',texto:'¿En qué año se fundó el Arbuyo?',opciones:['1959','1929','1936','1919'],c:1,explica:'El club nació en 1929 como Arbuyo Futbol Balompié Club.',enlace:'#fundacion'});return}
    const c=psCod();if(!c)return;
    try{const q=await NUBE.rpc('ps_pregunta_hoy',{p_codigo:c});if(q&&!q.ya){psSale(q);psEstado()}}catch(_){}};
-  psApodo();setTimeout(()=>{psMira();if(!PSP&&psCod())psEstado()},1200);
+  psApodo();setTimeout(()=>{psMira();if(!PSP&&psCod())psEstado().then(()=>cargaRank()).then(()=>barra())},1200);
   const DEF=PLANTILLA.length?'actual':[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).pop().t;
-  window.albumVer=t=>verT(t&&t!=='actual'&&t!=='pachuco'&&t!=='joyas'&&!Object.hasOwn(CPD,t)&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
+  window.albumVer=t=>verT(t&&t!=='actual'&&t!=='pachuco'&&t!=='joyas'&&t!=='ranking'&&!Object.hasOwn(CPD,t)&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
   {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
  }
 }
@@ -6368,7 +6402,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-161520';
+ const V='20261207-162951';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
