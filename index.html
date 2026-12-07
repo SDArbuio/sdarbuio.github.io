@@ -1345,6 +1345,25 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .col-rank em{font:600 12px/1 Barlow,system-ui,sans-serif;font-style:normal;opacity:.85;margin-top:3px}
 .rk-mis{margin:0 0 16px;color:#efe4c4;font-size:16px}.rk-mis b{color:#f3d98a}
 .j-ir-rank{margin:22px 0 10px}
+/* Pasar página como un folio (07/12/2026) */
+.alb-pg{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;background:transparent;color:#1f5a34;font:700 26px/1 Barlow,system-ui,sans-serif;display:grid;place-items:center;padding:0 0 3px;cursor:pointer}
+.alb-pg:disabled{opacity:.25;cursor:default}
+.alb-pg:not(:disabled):hover{background:#1f5a34;color:#fff}
+#cromos.vint .alb-pg{color:#6b5230}#cromos.vint .alb-pg:not(:disabled):hover{background:#6b5230;color:#f5ecd5}
+#cromos.ppg .alb-pg,#cromos.joy .alb-pg{color:#f3cf4a}#cromos.ppg .alb-pg:not(:disabled):hover,#cromos.joy .alb-pg:not(:disabled):hover{background:#f3cf4a;color:#1a2e12}
+@media(max-width:600px){.alb-pg{width:32px;height:32px;font-size:22px}}
+.hoja{position:fixed;z-index:60;overflow:hidden;pointer-events:none;backface-visibility:hidden;will-change:transform}
+.hoja-in{position:absolute;inset:0}
+.hoja::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+.hoja-sig{transform-origin:0 50%;animation:hojaSig .5s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:-2px 0 18px rgba(0,0,0,.25)}
+.hoja-sig::after{background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));animation:hojaSom .5s ease-in forwards}
+.hoja-ant{transform-origin:100% 50%;animation:hojaAnt .5s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:2px 0 18px rgba(0,0,0,.25)}
+.hoja-ant::after{background:linear-gradient(270deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));animation:hojaSom .5s ease-in forwards}
+.hoja-q{animation:hojaQ .25s ease forwards}
+@keyframes hojaSig{0%{transform:perspective(2000px) rotateY(0)}100%{transform:perspective(2000px) rotateY(-92deg)}}
+@keyframes hojaAnt{0%{transform:perspective(2000px) rotateY(0)}100%{transform:perspective(2000px) rotateY(92deg)}}
+@keyframes hojaSom{0%{opacity:0}100%{opacity:1}}
+@keyframes hojaQ{to{opacity:0}}
 /* Versión nueva (07/12/2026) */
 .ver-nueva{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:14px;background:#0b1a12;color:#fff;font:600 15px/1.2 Barlow,system-ui,sans-serif;box-shadow:0 10px 30px #0007}
 .ver-nueva span{flex:1;min-width:0}
@@ -5322,7 +5341,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <div class="col-bar" id="col-bar"></div>
   <div class="cod-aviso" id="cod-aviso" role="note" hidden></div>
   <div class="alb-tabs" id="alb-tabs" role="group" aria-label="Elige la temporada del álbum"></div>
-  <div class="alb-temp"><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div></div>
+  <div class="alb-temp"><button type="button" class="alb-pg" data-pg="-1" aria-label="Página anterior del álbum">‹</button><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div><button type="button" class="alb-pg" data-pg="1" aria-label="Página siguiente del álbum">›</button></div>
   <div id="alb"></div>
   <p class="alb-nota" id="alb-nota"></p>
   <details class="col-copia" id="col-copia">
@@ -6124,6 +6143,34 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
+  /* Pasar las páginas del álbum como un folio (07/12/2026): deslizar el dedo, flechas ‹ ›, teclado o panel táctil */
+  {const zona=$('alb'),sec=$('cromos');let pasando=false;
+   const lista=()=>[...document.querySelectorAll('#alb-tabs button[data-t]')];
+   const actual=()=>lista().findIndex(b=>b.getAttribute('aria-pressed')==='true');
+   const pinta=()=>{const L=lista(),i=actual();document.querySelectorAll('.alb-pg').forEach(b=>{const d=+b.dataset.pg;b.disabled=!L[i+d];b.title=L[i+d]?L[i+d].textContent.trim():''})};
+   const pasa=dir=>{const L=lista(),i=actual(),n=L[i+dir];if(!n||pasando||document.querySelector('.sobre-ov:not([hidden]),.ps-ov:not([hidden])'))return;
+    pasando=true;const temp=document.querySelector('.alb-temp');
+    const r=zona.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight);
+    const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hoja=null;
+    if(bot-top>40){const cs=getComputedStyle(sec);hoja=document.createElement('div');hoja.className='hoja '+(quieto?'hoja-q':dir>0?'hoja-sig':'hoja-ant');hoja.setAttribute('aria-hidden','true');
+     hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${r.width}px;height:${bot-top}px;background-color:${cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${-r.left}px ${-(top+scrollY-(sec.getBoundingClientRect().top+scrollY))}px`;
+     const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.cssText=`margin:0;transform:translateY(${r.top-top}px)`;
+     const w=document.createElement('div');w.className='hoja-in';w.appendChild(c);hoja.appendChild(w);document.body.appendChild(hoja)}
+    verT(n.dataset.t);pinta();
+    if(temp){const nb=document.querySelector('nav');const off=(nb?Math.max(0,nb.getBoundingClientRect().bottom):0)+10;const t=temp.getBoundingClientRect().top;if(t<off||t>innerHeight*.6)scrollTo({top:scrollY+t-off,behavior:quieto?'auto':'smooth'})}
+    setTimeout(()=>{if(hoja)hoja.remove();pasando=false},quieto?260:520)};
+   document.querySelector('.alb-temp').addEventListener('click',e=>{const b=e.target.closest('.alb-pg');if(b)pasa(+b.dataset.pg)});
+   const desliza=el=>{for(let x=el;x&&x!==zona;x=x.parentElement){const o=getComputedStyle(x).overflowX;if((o==='auto'||o==='scroll')&&x.scrollWidth>x.clientWidth+4)return true}return false};
+   let t0=null;
+   zona.addEventListener('touchstart',e=>{if(e.touches.length!==1||desliza(e.target)){t0=null;return}const p=e.touches[0];t0={x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
+   zona.addEventListener('touchend',e=>{if(!t0)return;const p=e.changedTouches[0],dx=p.clientX-t0.x,dy=p.clientY-t0.y,dt=Date.now()-t0.t;t0=null;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&dt<900)pasa(dx<0?1:-1)},{passive:true});
+   let acu=0,ultW=0;
+   zona.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||desliza(e.target))return;const ahora=Date.now();if(ahora-ultW>350)acu=0;ultW=ahora;acu+=e.deltaX;
+    if(Math.abs(acu)>140){pasa(acu>0?1:-1);acu=0;ultW=ahora+600}},{passive:true});
+   addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;if(!document.body.classList.contains('vc')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||document.querySelector('[aria-modal="true"]:not([hidden])'))return;pasa(e.key==='ArrowRight'?1:-1)});
+   new MutationObserver(pinta).observe($('alb-tabs'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});pinta()}
   $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv,.cmv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
   /* ===== PREGUNTA SORPRESA (04/12/2026): una por semana, un día que nadie sabe ===== */
   const PS={est:null,q:null,rank:null,pend:null};
@@ -6420,7 +6467,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-164202';
+ const V='20261207-165238';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
