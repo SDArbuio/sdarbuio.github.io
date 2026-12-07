@@ -1307,6 +1307,15 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-det summary{cursor:pointer;font-weight:700;color:#0d5c34}
 .adm-op{display:flex;align-items:center;gap:8px;margin:6px 0}.adm-op input:not([type=radio]){flex:1}
 .adm-op input[type=radio]{width:22px;height:22px;accent-color:#0d5c34}
+.adm-sol{border:1px solid #e6e0d2;border-radius:12px;margin:0 0 8px;background:#fff}
+.adm-sol.nueva{border-color:#0d5c34;box-shadow:inset 4px 0 0 #0d5c34}
+.adm-sol summary{cursor:pointer;padding:10px 12px;line-height:1.35}
+.adm-sol summary small{display:block;color:#5b665f;font-size:13px}
+.adm-sol-b{padding:0 12px 10px;font-size:15px;line-height:1.4}
+.adm-tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#e2ddd0;color:#0b1a12}
+.adm-tag.t-socio{background:#0d5c34;color:#fff}.adm-tag.t-balon{background:#d6a93f}.adm-tag.t-patrocinio{background:#d42a33;color:#fff}
+.adm-c button.adm-borra{background:#e2ddd0;color:#0b1a12}
+.adm-aviso{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px}
 .adm-stats{display:flex;flex-direction:column;gap:8px}
 /* App instalable (06/12/2026) */
 .av-btn[hidden],.j-av[hidden]{display:none}
@@ -5326,11 +5335,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <dl>
    <dt>Responsable</dt><dd>Sociedad Deportiva Arbuio · CIF G48556625 · sdarbuio@hotmail.com</dd>
    <dt>Qué datos</dt><dd>Los que escribes en los formularios «Hazte socio» (nombre, apellidos, teléfono, correo si lo pones y tipo de carnet), «Dona el balón del partido» (nombre que saldrá en el cartel, persona de contacto, teléfono, correo si lo pones, partido y mensaje) y «Patrocinar» (datos de la empresa y de la persona de contacto).</dd>
-   <dt>Cómo llegan</dt><dd>La web no guarda ningún dato. Al enviar un formulario se abre tu programa de correo con la solicitud ya escrita, y los datos llegan al club solo si tú envías ese correo.</dd>
+   <dt>Cómo llegan</dt><dd>Al enviar un formulario, la solicitud se guarda en el servidor de Supabase del club, situado en la Unión Europea (Irlanda), y el club recibe un aviso en sus móviles y un correo en sdarbuio@hotmail.com, que se envía a través de Resend, un servicio de envío de correo. Solo el club puede ver las solicitudes. Si el envío falla, se abre tu programa de correo con la solicitud ya escrita, y entonces los datos llegan al club solo si tú envías ese correo.</dd>
    <dt>Para qué</dt><dd>Solo para tramitar tu carnet de socio, tu donación o el patrocinio y para ponernos en contacto contigo sobre ello. En la donación del balón, el nombre que elijas para el cartel se publica en las redes del club y en el cartel del partido, porque así lo pides.</dd>
    <dt>Base legal</dt><dd>Tu consentimiento, que das al marcar la casilla del formulario, y la relación con el club si llegas a ser socio o patrocinador.</dd>
    <dt>Cuánto tiempo</dt><dd>Mientras seas socio o patrocinador; en una donación, hasta que se juegue el partido y se cierre el pago. Después, solo el tiempo que obligue la ley. Si la solicitud no sigue adelante, los datos se borran.</dd>
-   <dt>A quién se dan</dt><dd>A nadie, salvo que una ley obligue a ello.</dd>
+   <dt>A quién se dan</dt><dd>A nadie, salvo que una ley obligue a ello. Supabase (donde se guardan) y Resend (que envía el correo al club) solo los tratan por encargo del club para eso.</dd>
   </dl>
   <p><b>Tus derechos.</b> Puedes pedir en cualquier momento ver tus datos, corregirlos, borrarlos, oponerte a su uso, limitarlo, llevártelos o retirar tu consentimiento. Basta con escribir a <a href="mailto:sdarbuio@hotmail.com" target="_blank" rel="noopener">sdarbuio@hotmail.com</a>. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
 
@@ -5362,12 +5371,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 {
  /* TEMPORADA 2026-27 · Tercera División (3A) Grupo 1 · Federación Vizcaína
     Para actualizar: añade el resultado (gl, gv) en el calendario y cambia la clasificación. */
- const actualizado="tras la jornada 7 (29 nov. 2026)";
+ const actualizado="tras la jornada 8 (6 dic. 2026)";
  const clasif=[
-  [1,"Gallarta B",15,22,14,"GEGGG",7,4,3,0],[2,"Begoñako Arteagabe",15,13,8,"PGGGG",6,5,0,1],[3,"Arbuio",13,18,9,"EGGPG",6,4,1,1],
-  [4,"Peña Ath. Santurtzi",11,20,13,"GGPEG",7,3,2,2],[5,"San Pedro B",10,20,17,"PPGPE",7,3,1,3],[6,"Inter Trapa Minero",10,14,13,"GPGPG",6,3,1,2],
-  [7,"Larramendi B",10,13,12,"GEGEE",7,2,4,1],[8,"La Arboleda",9,14,27,"PPGGP",7,3,0,4],[9,"Somorrostro B",8,16,13,"EGGPP",6,2,2,2],
-  [10,"Menes",8,9,12,"EPGPG",6,2,2,2],[11,"Ortuella B",4,12,13,"PEPGP",6,1,1,4],[12,"Sodupe B",3,8,18,"PPPPP",6,1,0,5],
+  [1,"Gallarta B",18,26,15,"EGGGG",8,5,3,0],[2,"Begoñako Arteagabe",18,21,10,"GGGGG",7,6,0,1],[3,"Peña Ath. Santurtzi",14,23,14,"GPEGG",8,4,2,2],
+  [4,"Arbuio",13,18,9,"EGGPG",6,4,1,1],[5,"Larramendi B",13,15,13,"EGEEG",8,3,4,1],[6,"Somorrostro B",11,17,13,"GGPPG",7,3,2,2],
+  [7,"San Pedro B",10,21,20,"PGPEP",8,3,1,4],[8,"Inter Trapa Minero",10,14,13,"GPGPG",6,3,1,2],[9,"La Arboleda",9,15,29,"PGGPP",8,3,0,5],
+  [10,"Menes",8,10,16,"PGPGP",7,2,2,3],[11,"Ortuella B",4,12,14,"EPGPP",7,1,1,5],[12,"Sodupe B",3,10,26,"PPPPP",7,1,0,6],
   [13,"Kastretxetxua",1,13,23,"PPPPP",7,0,1,6]
  ];
  // clasif: [pos, nombre, pts, gf, gc, racha, (opcional) pj, g, e, p]
@@ -5381,7 +5390,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   [6,"2026-11-22","12:55","Begoñako Arteagabe","Arbuio","Galindo 1",1,0],
   [7,"2026-11-29","18:45","Arbuio","Somorrostro B","Basteita",2,1],
   [8,"2026-12-08","17:00","Inter Trapa Minero","Arbuio","Errotarte"],
-  [9,"2026-12-13","","Arbuio","Kastretxetxua","Basteita"],
+  [9,"2026-12-12","17:00","Arbuio","Kastretxetxua","Basteita"],
   [10,"2026-12-20","","Gallarta B","Arbuio","San Miguel-Gallarta"],
   [11,"2027-01-03","","Arbuio","Larramendi B","Basteita"],
   [12,"2027-01-10","","Peña Ath. Santurtzi","Arbuio","Benjamín Martínez"],
@@ -5549,14 +5558,24 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  /* CORREO DEL CLUB. Los formularios preparan un correo para esta dirección.
     Si algún día se conecta un servicio de envío (Formspree o similar), poner ENVIO.activo=true y su url. */
  const CORREO="sdarbuio@hotmail.com";
- const ENVIO={activo:false,url:""};
+ const ENVIO={activo:location.hostname==='sdarbuio.com'||location.hostname==='www.sdarbuio.com',url:"https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos"};
+ /* Envía la solicitud al club (07/12/2026): se guarda, llega un email a sdarbuio@hotmail.com y un aviso a los móviles del club.
+    Si falla, se ofrece el correo de siempre (mailto). */
+ const solicitud=async(tipo,asunto,lineas,datos,boton)=>{
+  if(!ENVIO.activo||!ENVIO.url)return false;
+  const t=boton&&boton.textContent;if(boton){boton.disabled=true;boton.textContent='Enviando…'}
+  try{const r=await fetch(ENVIO.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'solicitud',tipo,asunto,lineas:lineas.filter(l=>l!==null),datos})});const j=await r.json().catch(()=>({}));return r.ok&&j.ok===true}
+  catch(_){return false}
+  finally{if(boton){boton.disabled=false;boton.textContent=t}}
+ };
+ const fallo=(id,quien)=>{const e=document.getElementById(id);e.hidden=false;e.innerHTML=`<p><b>No se ha podido enviar desde la web.</b> Pulsa «Enviar por correo»: se abrirá ${quien} correo con la solicitud ya escrita y solo ${quien==='vuestro'?'tenéis':'tienes'} que darle a enviar.</p><p class="alt">Si no se abre, ${quien==='vuestro'?'escribidnos':'escríbenos'} a <a href="mailto:sdarbuio@hotmail.com" target="_blank" rel="noopener">sdarbuio@hotmail.com</a>.</p>`};
  const mailto=(asunto,lineas)=>'mailto:'+CORREO+'?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(lineas.filter(l=>l!==null).join('\n'));
  {
   const f=document.getElementById('f-socio'),$=id=>document.getElementById(id);
   const tp=document.querySelectorAll('.tp');
   tp.forEach(e=>{const p=PRECIOS[e.dataset.t];e.textContent=p==null?'Precio por confirmar':p+' € al año'});
   document.querySelectorAll('.te').forEach(e=>{e.textContent=EDADES[e.dataset.e]||'';e.hidden=!EDADES[e.dataset.e]});
-  if(!ENVIO.activo)$('s-prueba').textContent='Al enviar, te dejamos preparado un correo con la solicitud para el club ('+CORREO+').';
+  $('s-prueba').textContent=ENVIO.activo?'Al enviar, tu solicitud le llega directamente al club.':'Al enviar, te dejamos preparado un correo con la solicitud para el club ('+CORREO+').';
   const val=()=>({nombre:$('s-nombre').value.trim(),apellidos:$('s-apellidos').value.trim(),tel:$('s-tel').value.replace(/[\s.-]/g,''),email:$('s-email').value.trim(),tipo:(f.querySelector('input[name=tipo]:checked')||{}).value||'',ok:$('s-ok').checked});
   const errores=v=>{const e={};
    if(!v.nombre)e.nombre='Escribe tu nombre.';
@@ -5577,15 +5596,13 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    ['nombre','apellidos','tel','email','tipo','ok'].forEach(k=>{$('e-'+k).textContent=e[k]||''});
    const first=Object.keys(e)[0];
    if(first){const id={nombre:'s-nombre',apellidos:'s-apellidos',tel:'s-tel',email:'s-email',tipo:'e-tipo',ok:'s-ok'}[first];const el=$(id);el.focus&&el.focus();return}
-   if(ENVIO.activo&&ENVIO.url){
-    try{const r=await fetch(ENVIO.url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:v.nombre,apellidos:v.apellidos,telefono:v.tel,email:v.email,carnet:v.tipo,precio:PRECIOS[v.tipo]})});if(!r.ok)throw 0}
-    catch(_){$('s-prueba').textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos.';return}
-   }
    const p=PRECIOS[v.tipo];
    $('g-nombre').textContent=v.nombre;
    $('g-resumen').textContent=`Carnet anual de ${v.tipo}: ${p==null?'precio por confirmar':p+' € al año'}. Te llamaremos al ${v.tel}.`;
-   $('s-mail').href=mailto(`Hazte socio: ${v.nombre} ${v.apellidos}`,['Hola, quiero hacerme socio de la S.D. Arbuio.','',`Nombre: ${v.nombre}`,`Apellidos: ${v.apellidos}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Carnet: ${v.tipo} (${p==null?'precio por confirmar':p+' € al año'})`,'','Acepto que la S.D. Arbuio use estos datos solo para contactar conmigo sobre el carnet de socio.']);
-   $('s-paso').hidden=$('s-mail').hidden=ENVIO.activo;
+   const AS=`Hazte socio: ${v.nombre} ${v.apellidos}`,LI=['Hola, quiero hacerme socio de la S.D. Arbuio.','',`Nombre: ${v.nombre}`,`Apellidos: ${v.apellidos}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Carnet: ${v.tipo} (${p==null?'precio por confirmar':p+' € al año'})`,'','Acepto que la S.D. Arbuio use estos datos solo para contactar conmigo sobre el carnet de socio.'];
+   $('s-mail').href=mailto(AS,LI);
+   const env=await solicitud('socio',AS,LI,{nombre:v.nombre,apellidos:v.apellidos,telefono:v.tel,email:v.email,carnet:v.tipo,precio:p},f.querySelector('[type=submit]'));
+   $('s-paso').hidden=$('s-mail').hidden=env;if(ENVIO.activo&&!env)fallo('s-paso','tu');
    f.hidden=true;$('gracias').hidden=false;$('gracias').focus();
   });
  }
@@ -5597,7 +5614,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const casa=cal.filter(p=>esA(p[3])&&!jugado(p)&&(!p[1]||new Date(p[1]+"T23:59:00")>=hoy));
   const etiqueta=p=>`Jornada ${p[0]} · ${p[1]?fmt(p[1],{weekday:'short',day:'numeric',month:'short'}):'fecha por confirmar'} · Arbuio - ${p[4]}`;
   sel.innerHTML='<option value="">El que mejor le venga al club</option>'+casa.map(p=>`<option>${etiqueta(p)}</option>`).join('');
-  if(!ENVIO.activo)$('b-prueba').textContent='Al enviar, te dejamos preparado un correo con la donación para el club ('+CORREO+').';
+  $('b-prueba').textContent=ENVIO.activo?'Al enviar, tu donación le llega directamente al club.':'Al enviar, te dejamos preparado un correo con la donación para el club ('+CORREO+').';
   const val=()=>({quien:$('b-quien').value.trim(),nombre:$('b-nombre').value.trim(),tel:$('b-tel').value.replace(/[\s.-]/g,''),email:$('b-email').value.trim(),partido:sel.value,mensaje:$('b-msg').value.trim(),ok:$('b-ok').checked});
   const errores=v=>{const e={};
    if(!v.quien)e.quien='Escribe el nombre que saldrá en el cartel.';
@@ -5612,14 +5629,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const first=Object.keys(e)[0];
    if(first){$({quien:'b-quien',nombre:'b-nombre',tel:'b-tel',email:'b-email',ok:'b-ok'}[first]).focus();return}
    const partido=v.partido||'El que mejor le venga al club';
-   if(ENVIO.activo&&ENVIO.url){
-    try{const r=await fetch(ENVIO.url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({tipo:'Dona un balón',cartel:v.quien,contacto:v.nombre,telefono:v.tel,email:v.email,partido,mensaje:v.mensaje,importe:PRECIO_BALON})});if(!r.ok)throw 0}
-    catch(_){$('b-prueba').textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos.';return}
-   }
    $('bg-nombre').textContent=v.nombre;
    $('bg-resumen').textContent=`Balón del partido (${partido}) a nombre de «${v.quien}»: ${PRECIO_BALON} €. Te llamaremos al ${v.tel} si hace falta.`;
-   $('b-mail').href=mailto(`Dona un balón: ${v.quien}`,['Hola, quiero donar el balón de un partido a la S.D. Arbuio (30 €, por transferencia).','',`Nombre para el cartel y las redes: ${v.quien}`,`Persona de contacto: ${v.nombre}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Partido: ${partido}`,v.mensaje?`Mensaje: ${v.mensaje}`:null,'','Por favor, enviadme el número de cuenta para hacer la transferencia.','','Acepto que la S.D. Arbuio use estos datos solo para contactar conmigo sobre la donación y para nombrarme en las redes y en el cartel del partido.']);
-   $('b-paso').hidden=$('b-mail').hidden=ENVIO.activo;
+   const AS=`Dona un balón: ${v.quien}`,LI=['Hola, quiero donar el balón de un partido a la S.D. Arbuio (30 €, por transferencia).','',`Nombre para el cartel y las redes: ${v.quien}`,`Persona de contacto: ${v.nombre}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Partido: ${partido}`,v.mensaje?`Mensaje: ${v.mensaje}`:null,'','Por favor, enviadme el número de cuenta para hacer la transferencia.','','Acepto que la S.D. Arbuio use estos datos solo para contactar conmigo sobre la donación y para nombrarme en las redes y en el cartel del partido.'];
+   $('b-mail').href=mailto(AS,LI);
+   const env=await solicitud('balon',AS,LI,{cartel:v.quien,contacto:v.nombre,telefono:v.tel,email:v.email,partido,mensaje:v.mensaje,importe:PRECIO_BALON},f.querySelector('[type=submit]'));
+   $('b-paso').hidden=$('b-mail').hidden=env;if(ENVIO.activo&&!env)fallo('b-paso','tu');
    f.hidden=true;$('b-gracias').hidden=false;$('b-gracias').focus();
   });
  }
@@ -5656,7 +5671,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  /* PATROCINAR: formulario para empresas (usa el mismo ENVIO que el de socios) */
  {
   const f=document.getElementById('f-patro'),$=id=>document.getElementById(id);
-  if(!ENVIO.activo)$('p-prueba').textContent='Al enviar, os dejamos preparado un correo con la solicitud para el club ('+CORREO+').';
+  $('p-prueba').textContent=ENVIO.activo?'Al enviar, vuestra solicitud le llega directamente al club.':'Al enviar, os dejamos preparado un correo con la solicitud para el club ('+CORREO+').';
   const val=()=>({empresa:$('p-empresa').value.trim(),actividad:$('p-actividad').value.trim(),contacto:$('p-contacto').value.trim(),cargo:$('p-cargo').value.trim(),tel:$('p-tel').value.replace(/[\s.-]/g,''),email:$('p-email').value.trim(),localidad:$('p-localidad').value.trim(),web:$('p-web').value.trim(),interes:[...f.querySelectorAll('input[name=interes]:checked')].map(i=>i.value),hora:(f.querySelector('input[name=hora]:checked')||{}).value||'',mensaje:$('p-msg').value.trim(),ok:$('p-ok').checked});
   const errores=v=>{const e={};
    if(!v.empresa)e.empresa='Escribe el nombre de la empresa.';
@@ -5673,15 +5688,13 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    Object.keys(ids).forEach(k=>{$('pe-'+k).textContent=e[k]||''});
    const first=Object.keys(e)[0];
    if(first){const el=$(ids[first]);el.focus&&el.focus();return}
-   if(ENVIO.activo&&ENVIO.url){
-    try{const r=await fetch(ENVIO.url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({tipo:'Patrocinio',...v,ok:undefined})});if(!r.ok)throw 0}
-    catch(_){$('p-prueba').textContent='No se ha podido enviar. Inténtalo de nuevo en unos minutos.';return}
-   }
    $('pg-empresa').textContent=v.empresa;
    $('pg-resumen').textContent=`Llamaremos a ${v.contacto} al ${v.tel} (${v.hora.toLowerCase()}) para hablar de: ${v.interes.join(', ').toLowerCase()}.`;
    const tot=$('p-total');
-   $('p-mail').href=mailto(`Patrocinio: ${v.empresa}`,['Hola, nos interesa patrocinar a la S.D. Arbuio.','',`Empresa: ${v.empresa}`,v.actividad?`Actividad: ${v.actividad}`:null,`Persona de contacto: ${v.contacto}${v.cargo?' ('+v.cargo+')':''}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Localidad: ${v.localidad}`,v.web?`Web: ${v.web}`:null,'','Colaboración:',...v.interes.map(i=>'- '+i),tot?`Total: ${tot.querySelector('b').textContent} ${tot.querySelector('small').textContent}`:null,`Mejor hora para llamar: ${v.hora}`,v.mensaje?'':null,v.mensaje?`Mensaje: ${v.mensaje}`:null,'','Aceptamos que la S.D. Arbuio use estos datos solo para contactar con nosotros sobre el patrocinio.']);
-   $('p-paso').hidden=$('p-mail').hidden=ENVIO.activo;
+   const AS=`Patrocinio: ${v.empresa}`,LI=['Hola, nos interesa patrocinar a la S.D. Arbuio.','',`Empresa: ${v.empresa}`,v.actividad?`Actividad: ${v.actividad}`:null,`Persona de contacto: ${v.contacto}${v.cargo?' ('+v.cargo+')':''}`,`Teléfono: ${v.tel}`,v.email?`Correo: ${v.email}`:null,`Localidad: ${v.localidad}`,v.web?`Web: ${v.web}`:null,'','Colaboración:',...v.interes.map(i=>'- '+i),tot?`Total: ${tot.querySelector('b').textContent} ${tot.querySelector('small').textContent}`:null,`Mejor hora para llamar: ${v.hora}`,v.mensaje?'':null,v.mensaje?`Mensaje: ${v.mensaje}`:null,'','Aceptamos que la S.D. Arbuio use estos datos solo para contactar con nosotros sobre el patrocinio.'];
+   $('p-mail').href=mailto(AS,LI);
+   const env=await solicitud('patrocinio',AS,LI,{...v,ok:undefined},f.querySelector('[type=submit]'));
+   $('p-paso').hidden=$('p-mail').hidden=env;if(ENVIO.activo&&!env)fallo('p-paso','vuestro');
    f.hidden=true;$('p-gracias').hidden=false;$('p-gracias').focus();
   });
  }
@@ -6266,6 +6279,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <div class="adm-cab"><h2 id="adm-t">⚙️ Panel del club</h2><button type="button" class="adm-x" data-ax="cerrar" aria-label="Cerrar">×</button></div>
   <p class="adm-intro">Todo lo del club en un sitio. Solo lo ves tú, porque tienes el modo club.</p>
   <section class="adm-c" id="adm-cl"><h3>🔑 Clave del club</h3><p>Hace falta para mandar avisos y guardar preguntas. Se recuerda solo mientras tengas abierta esta pestaña.</p><div class="adm-fila"><input type="password" id="adm-k" autocomplete="off" placeholder="Clave del club" aria-label="Clave del club"><button type="button" data-ax="entrar">Entrar</button></div><p class="adm-msg" id="adm-k-msg" role="status"></p></section>
+  <section class="adm-c" id="adm-sol-c"><h3>📥 Solicitudes</h3><p>Lo que llega desde «Hazte socio», «Dona un balón» y «Patrocinar».</p><div id="adm-sol"><p>Pon la clave para verlas.</p></div>
+   <div class="adm-fila"><button type="button" data-ax="clubmovil">📲 Avisarme en este móvil de cada solicitud</button></div><p class="adm-msg" id="adm-cm-msg" role="status"></p></section>
   <section class="adm-c"><h3>⚽ Partido en directo</h3><div id="adm-partido"><p>Escribe los equipos y el marcador y pulsa el botón. Llega al momento a todos los que tienen los avisos activados.</p></div>
    <div class="adm-marc"><label><input id="adm-nl" value="" aria-label="Equipo local" placeholder="Local"><input type="number" id="adm-gl" min="0" max="30" value="0" inputmode="numeric" aria-label="Goles del local"></label><b aria-hidden="true">–</b><label><input id="adm-nv" value="" aria-label="Equipo visitante" placeholder="Visitante"><input type="number" id="adm-gv" min="0" max="30" value="0" inputmode="numeric" aria-label="Goles del visitante"></label></div>
    <div class="adm-fila"><button type="button" data-ax="descanso">⏸️ Mandar descanso</button><button type="button" data-ax="final">🏁 Mandar final</button></div>
@@ -6294,11 +6309,16 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   $('adm-partido').innerHTML=jl&&jv?`<p class="adm-prox">Partido de la jornada: <b>${esc(jl)} – ${esc(jv)}</b><br>${esc((($('j-fecha')||{}).textContent||'')+' '+(($('j-hora')||{}).textContent||'')).trim()}</p>`:p?`<p class="adm-prox">Próximo partido: <b>${esc(p.nl)} – ${esc(p.nv)}</b><br>${esc(fechaP(p.fecha,p.hora))}${p.campo?' · '+esc(p.campo.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase())):''}${p.enlace?` · <a href="${esc(p.enlace)}" target="_blank" rel="noopener">ver en la Federación</a>`:''}</p>`:'<p>Escribe los equipos y el marcador.</p>';
   if(!$('adm-nl').value)$('adm-nl').value=jl;if(!$('adm-nv').value)$('adm-nv').value=jv;
   const _logs=d.logs&&d.logs.length?`<table class="adm-t"><tr><th>Hora</th><th>Marcador</th><th>Estado</th></tr>${d.logs.map(x=>`<tr${x.cambio?' class="adm-cambio"':''}><td>${esc(hora(x.t))}</td><td>${esc(x.marcador||'—')}</td><td>${esc(x.estado||'')}</td></tr>`).join('')}</table><p class="adm-nota">En verde, las veces que la Federación cambió algo.</p>`:'<p>Todavía nada. Se empieza a apuntar 15 minutos antes de cada partido del Arbuio.</p>';
+  const S=d.solicitudes||[],TS={socio:'Socio',balon:'Balón',patrocinio:'Patrocinio'};
+  $('adm-sol').innerHTML=(d.email===false?'<p class="adm-aviso">⚠️ El email al club todavía no está configurado (falta la clave de Resend en Supabase). Las solicitudes se guardan aquí igualmente.</p>':'')+
+   `<p class="adm-nota">${esc(a0(d))}</p>`+
+   (S.length?S.map(x=>`<details class="adm-sol${x.estado==='nueva'?' nueva':''}"><summary><span class="adm-tag t-${esc(x.tipo)}">${esc(TS[x.tipo]||x.tipo)}</span> <b>${esc(x.asunto.replace(/^[^:]*:\s*/,''))}</b> <small>${esc(hora(x.t))}${x.estado==='nueva'?' · nueva':''}</small></summary><div class="adm-sol-b">${(x.lineas||[]).map(l=>l?`<div>${esc(l)}</div>`:'<br>').join('')}<p class="adm-nota">${x.email_ok===true?'✓ Email enviado al club':x.email_ok===false?'✗ El email no se pudo enviar':'Sin email'} · ${esc(x.avisados||0)} móvil(es) del club avisados</p><div class="adm-fila"><button type="button" data-sol="${esc(x.id)}" data-sa="${x.estado==='nueva'?'atendida':'nueva'}">${x.estado==='nueva'?'✓ Marcar como atendida':'↩ Volver a nueva'}</button><button type="button" class="adm-borra" data-sol="${esc(x.id)}" data-sa="borrar">🗑 Borrar</button></div></div></details>`).join(''):'<p>Todavía no ha llegado ninguna solicitud desde la web.</p>');
   const a=d.avisos||{};const N={sobre:'Sobre del lunes',pregunta:'Pregunta sorpresa'};
-  $('adm-av').innerHTML=`<p class="adm-big"><b>${esc(a.apuntados||0)}</b> móviles tienen los avisos activados</p>${a.envios&&a.envios.length?`<table class="adm-t"><tr><th>Aviso</th><th>Día</th><th>Enviados</th></tr>${a.envios.map(x=>`<tr><td>${esc(N[x.tipo]||(/^descanso/.test(x.tipo)?'Descanso':/^final/.test(x.tipo)?'Final':x.tipo))}</td><td>${esc((x.fecha||'').split('-').reverse().join('/'))}</td><td>${esc(x.enviados==null?'…':x.enviados)}${x.fallidos?' ('+esc(x.fallidos)+' fallidos)':''}</td></tr>`).join('')}</table>`:'<p>Todavía no se ha mandado ningún aviso a todos.</p>'}`;
+  $('adm-av').innerHTML=`<p class="adm-big"><b>${esc(a.apuntados||0)}</b> móviles tienen los avisos activados${a.club?` <small>(${esc(a.club)} del club)</small>`:''}</p>${a.envios&&a.envios.length?`<table class="adm-t"><tr><th>Aviso</th><th>Día</th><th>Enviados</th></tr>${a.envios.map(x=>`<tr><td>${esc(N[x.tipo]||(/^descanso/.test(x.tipo)?'Descanso':/^final/.test(x.tipo)?'Final':x.tipo))}</td><td>${esc((x.fecha||'').split('-').reverse().join('/'))}</td><td>${esc(x.enviados==null?'…':x.enviados)}${x.fallidos?' ('+esc(x.fallidos)+' fallidos)':''}</td></tr>`).join('')}</table>`:'<p>Todavía no se ha mandado ningún aviso a todos.</p>'}`;
  };
  const carga=async()=>{try{pinta(await fn({accion:'admin',clave}))}catch(e){if(String(e.message)==='clave'){clave='';try{sessionStorage.removeItem('arbuioClave')}catch(_){}$('adm-cl').classList.remove('ok');$('adm-k-msg').textContent='La clave no es correcta.'}else $('adm-k-msg').textContent='No se ha podido cargar el panel. Inténtalo en un rato.'}};
  const pide=m=>{if(clave)return true;$(m).textContent='Primero pon la clave del club, arriba del todo.';$('adm-k').focus();return false};
+ const a0=d=>{const n=(d.solicitudes||[]).filter(x=>x.estado==='nueva').length;const c=(d.avisos||{}).club||0;return `${n?n+' sin atender. ':''}${c?c+' móvil(es) del club reciben un aviso de cada solicitud.':'Ningún móvil del club recibe todavía avisos de las solicitudes: pulsa el botón de abajo en tu móvil.'}`};
  let armado=null;
  const manda=async(tipo,forzar)=>{const m=$('adm-p-msg');if(!pide('adm-p-msg'))return;
   const gl=+$('adm-gl').value,gv=+$('adm-gv').value,nl=$('adm-nl').value.trim(),nv=$('adm-nv').value.trim();
@@ -6316,6 +6336,15 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(ax==='descanso'||ax==='final'){if(armado!==b){ov.querySelectorAll('.adm-arm').forEach(x=>{x.classList.remove('adm-arm');x.textContent=x.dataset.t});b.dataset.t=b.textContent;b.textContent='¿Seguro? Pulsa otra vez';b.classList.add('adm-arm');armado=b;setTimeout(()=>{if(armado===b){b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null}},5000);return}
    b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null;manda(ax);return}
   if(ax&&ax.startsWith('forzar-')){manda(ax.slice(7),true);return}
+  if(b.dataset.sol){if(!pide('adm-k-msg'))return;const id=+b.dataset.sol,sa=b.dataset.sa;
+   if(sa==='borrar'&&armado!==b){armado=b;b.dataset.t=b.textContent;b.textContent='¿Borrar? Pulsa otra vez';b.classList.add('adm-arm');setTimeout(()=>{if(armado===b){armado=null;b.textContent=b.dataset.t;b.classList.remove('adm-arm')}},5000);return}
+   armado=null;b.disabled=true;try{await fn(sa==='borrar'?{accion:'sol_borrar',clave,id}:{accion:'sol_estado',clave,id,estado:sa});carga()}catch(_){b.disabled=false;b.textContent='No se ha podido. Reintentar'}return}
+  if(ax==='clubmovil'){const m=$('adm-cm-msg');if(!pide('adm-cm-msg'))return;
+   try{const r=await navigator.serviceWorker.ready;const sub=await r.pushManager.getSubscription();
+    if(!sub||Notification.permission!=='granted'){m.textContent='Primero activa los avisos en este móvil (botón «Activar avisos», más abajo) y luego vuelve a pulsar aquí.';return}
+    m.textContent='Guardando…';const j=await fn({accion:'club_movil',clave,endpoint:sub.endpoint,si:true});
+    m.textContent=j.ok?'✓ Listo: este móvil recibirá un aviso con cada solicitud nueva.':'No se ha podido. Pulsa antes «Activar avisos» y vuelve a probar.';carga()}
+   catch(_){m.textContent='Este navegador no permite avisos. Hazlo desde el móvil con la app instalada.'}return}
   if(b.dataset.modo){if(!pide('adm-m-msg'))return;$('adm-m-msg').textContent='Guardando…';try{await fn({accion:'modo',clave,modo:b.dataset.modo});$('adm-m-msg').textContent='✓ Guardado.';carga()}catch(_){$('adm-m-msg').textContent='No se ha podido guardar.'}return}
   if(ax==='pregunta'){const m=$('adm-q-msg');if(!pide('adm-q-msg'))return;const ops=[0,1,2,3].map(i=>$('adm-o'+i).value.trim()),c=+(ov.querySelector('input[name="adm-c"]:checked')||{}).value||0,f=$('adm-f').value,t=$('adm-tx').value.trim();
    if(!f||t.length<10||ops.some(o=>!o)){m.textContent='Rellena el día, la pregunta y las cuatro respuestas.';return}
@@ -6326,6 +6355,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)cerrar()});
  document.addEventListener('click',e=>{const a=e.target.closest('[data-adm]');if(!a)return;e.preventDefault();abrir()});
  if(/[#&]admin\b/.test(location.hash))setTimeout(abrir,500);
+ addEventListener('hashchange',()=>{if(/^#admin\b/.test(location.hash)&&ov.hidden)abrir()});
 })();
 </script>
 </body>
