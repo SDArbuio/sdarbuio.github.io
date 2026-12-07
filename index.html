@@ -2188,13 +2188,15 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 <path d="M230.8 -5.9L234.2 -16.9" stroke="#e0a823" stroke-width=".8" fill="none"/>
 <path d="M230.8 -18.9L234.2 -29.9" stroke="#e0a823" stroke-width=".8" fill="none"/>
 <path d="M230.8 -31.9L234.2 -42.9" stroke="#e0a823" stroke-width=".8" fill="none"/>
-<path d="M207.7 -64.7L300.0 -11.4" stroke="#e0a823" stroke-width="1.6" fill="none"/>
-<path d="M232.5 -64.7L300.0 -11.4" stroke="#e0a823" stroke-width=".8" fill="none"/>
-<path d="M232.5 -64.7L207.7 -64.7" stroke="#e0a823" stroke-width=".8" fill="none"/>
+<g id="grua"><path data-g="pluma" d="M207.7 -64.7L300.0 -11.4" stroke="#e0a823" stroke-width="1.6" fill="none"/>
+<path data-g="t1" d="M232.5 -64.7L300.0 -11.4" stroke="#e0a823" stroke-width=".8" fill="none"/>
+<path data-g="t2" d="M232.5 -64.7L207.7 -64.7" stroke="#e0a823" stroke-width=".8" fill="none"/>
 <path d="M232.5 -50.4L232.5 -64.7" stroke="#e0a823" stroke-width="1.6" fill="none"/>
-<rect x="203.7" y="-65.7" width="8" height="6" fill="#5a5f5d"/>
-<path d="M283.1 -21.1L283.1 12.7" stroke="#2b2b2b" stroke-width=".7" fill="none"/>
-<rect x="281.1" y="12.7" width="4" height="3" fill="#2b2b2b"/>
+<rect data-g="contra" x="203.7" y="-65.7" width="8" height="6" fill="#5a5f5d"/>
+<rect data-g="carro" x="281.6" y="-22.6" width="3" height="2" fill="#2b2b2b"/>
+<path data-g="cable" d="M283.1 -21.1L283.1 12.7" stroke="#2b2b2b" stroke-width=".7" fill="none"/>
+<rect data-g="carga" x="281.1" y="12.7" width="4" height="3" fill="#2b2b2b"/>
+<circle data-g="luz" cx="300" cy="-11.4" r="1.6" fill="#ff3b30" opacity="0"/></g>
 
   </svg>
  </div>
@@ -6532,7 +6534,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-171902';
+ const V='20261207-172242';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -6558,6 +6560,30 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  addEventListener('focus',mira);
  setInterval(mira,2*60000);
 })();
+</script>
+<script>
+/* La grúa del centenario trabajando (07/12/2026): gira la pluma, el carro va y viene y sube y baja la carga.
+   Misma perspectiva que el dibujo (scripts/laguia.py). Solo se mueve cuando se ve; con «reducir movimiento», quieta. */
+(()=>{const g=document.getElementById('grua');if(!g)return;const q=k=>g.querySelector('[data-g="'+k+'"]');
+ const C=Math.cos(Math.PI/6),U=13,iso=(x,y,z)=>[(x-y)*C*U,(x+y)*.5*U-z*U],f=n=>n.toFixed(1);
+ const cx=13.95,cy=-6.7,top=7.5,P=q('pluma'),T1=q('t1'),T2=q('t2'),CO=q('contra'),CA=q('carro'),CB=q('cable'),LO=q('carga'),LZ=q('luz');
+ const L=(a,b)=>`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`;
+ const pinta=s=>{const w=2*Math.PI,th=.62*Math.sin(w*s/16)+.18*Math.sin(w*s/7.3),co=Math.cos(th),si=Math.sin(th);
+  const tip=iso(cx+6*co,cy+6*si,top),back=iso(cx-2.2*co,cy-2.2*si,top),apex=iso(cx,cy,top+1.1);
+  P.setAttribute('d',L(back,tip));T1.setAttribute('d',L(apex,tip));T2.setAttribute('d',L(apex,back));
+  CO.setAttribute('x',f(back[0]-4));CO.setAttribute('y',f(back[1]-1));
+  const r=3.2+1.9*Math.sin(w*s/11+1),tr=iso(cx+r*co,cy+r*si,top),h=1.5+1.15*(.5+.5*Math.sin(w*s/6.5)),bal=.9*Math.sin(w*s/2.3)*(.4+.6*Math.abs(Math.cos(w*s/16)));
+  const hk=iso(cx+r*co,cy+r*si,top-h);hk[0]+=bal;
+  CA.setAttribute('x',f(tr[0]-1.5));CA.setAttribute('y',f(tr[1]-1.5));CB.setAttribute('d',L(tr,hk));
+  LO.setAttribute('x',f(hk[0]-3));LO.setAttribute('y',f(hk[1]));LO.setAttribute('width','6');LO.setAttribute('height','2.6');LO.setAttribute('fill','#8b5a2b');
+  LZ.setAttribute('cx',f(tip[0]));LZ.setAttribute('cy',f(tip[1]));LZ.setAttribute('opacity',(s%1.6)<.25?'1':'0')};
+ pinta(0);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let ve=false,raf=0,t0=performance.now()-4000;
+ const bucle=t=>{pinta((t-t0)/1000);raf=ve&&!document.hidden?requestAnimationFrame(bucle):0};
+ const arranca=()=>{if(!raf&&ve&&!document.hidden)raf=requestAnimationFrame(bucle)};
+ new IntersectionObserver(e=>{ve=e[0].isIntersecting;arranca()}).observe(g.ownerSVGElement||g);
+ document.addEventListener('visibilitychange',arranca)})();
 </script>
 </body>
 
