@@ -1434,6 +1434,41 @@ body.vc #cromos.vint.ppg.amb,#cromos.vint.ppg.amb{color:#f4e6c8;background:#2a1a
 .amb-poner label{display:flex;flex-direction:column;gap:4px;font-size:14px}
 .amb-solo{display:inline-flex;gap:8px;align-items:center;margin:0 0 12px;font-weight:700;cursor:pointer}
 .amb-lista{margin:0;padding-left:20px;line-height:1.6}
+/* Recuadro de la colección más compacto (07/12/2026): cifras en fila y accesos en rejilla */
+.col-bar{gap:12px}
+.col-info{display:flex;gap:8px;flex:1 1 360px;min-width:0;font-size:13px}
+.col-info .ci{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:6px 12px 7px;border-radius:10px;background:#0d5c340d;border:1px solid #0d5c3424}
+#cromos.vint .col-info .ci{background:#fff8e6;border-color:#d8c49a}
+.col-info .ci b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:#d7262e}.col-info .ci b small{font-size:18px;color:#6a7a70;margin-left:1px}
+.col-info .ci span{font:700 11px/1.2 Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#3f5247;margin-top:3px}
+.col-info .ci em{font:600 11px/1.2 Barlow,system-ui,sans-serif;font-style:normal;color:#6a7a70;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-cod{flex:1 1 100%}
+.col-acc{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col-acc>.col-btn{grid-column:1/-1;justify-self:stretch;font-size:14px;padding:10px 14px;border-radius:12px}
+.col-sobre{all:unset;box-sizing:border-box;cursor:pointer;color:#fff;background:linear-gradient(135deg,#e0353d,#a51c23);box-shadow:0 0 0 2px #ffd23f,0 4px 12px rgba(215,38,46,.45);animation:colLate 2.4s ease-in-out infinite}
+.col-sobre:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.col-sobre .cp-ic{width:22px;height:30px;flex:none;border-radius:3px;transform:rotate(-8deg);background:radial-gradient(120% 90% at 30% 25%,#4be38c 0,#13a052 30%,#073d20 80%);box-shadow:0 0 0 2px #ffd23f;position:relative}
+.col-sobre .cp-ic::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:1.5px dashed rgba(255,255,255,.85)}
+.col-sobre span{display:flex;flex-direction:column;line-height:1}.col-sobre small{font:700 11px/1 Barlow,system-ui,sans-serif;text-transform:uppercase;color:#ffe08a}
+.col-sobre b{font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin-top:3px}.col-sobre em{font:600 12px/1 Barlow,system-ui,sans-serif;font-style:normal;opacity:.9;margin-top:3px}
+@keyframes colLate{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.col-sobre{animation:none}}
+.col-acc>.col-sobre,.col-acc>.col-prox,.col-acc>.col-joy,.col-acc>.col-amb,.col-acc>.col-rank{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:10px 12px;border-radius:12px}
+.col-acc>* span{min-width:0}.col-acc small .lg{display:inline}
+.col-acc>.col-sobre b,.col-acc>.col-prox b,.col-acc>.col-joy b,.col-acc>.col-amb b,.col-acc>.col-rank b{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-acc>.col-sobre em,.col-acc>.col-prox em,.col-acc>.col-joy em,.col-acc>.col-amb em,.col-acc>.col-rank em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-acc>.col-sobre small,.col-acc>.col-prox small,.col-acc>.col-joy small,.col-acc>.col-amb small,.col-acc>.col-rank small{letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){
+ .col-bar{padding:12px}
+ .col-info .ci{padding:6px 9px 7px}.col-info .ci b{font-size:26px}.col-info .ci b small{font-size:15px}.col-info .ci span{font-size:10px;letter-spacing:.08em}.col-info .ci em{display:none}
+ .col-acc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .col-acc>.col-sobre,.col-acc>.col-prox,.col-acc>.col-joy,.col-acc>.col-amb,.col-acc>.col-rank{min-height:58px;padding:8px 10px;gap:8px}
+ .col-acc>.col-sobre b,.col-acc>.col-prox b,.col-acc>.col-joy b,.col-acc>.col-amb b,.col-acc>.col-rank b{font-size:19px}
+ .col-acc>.col-sobre small,.col-acc>.col-prox small,.col-acc>.col-joy small,.col-acc>.col-amb small,.col-acc>.col-rank small{font-size:9.5px;letter-spacing:.07em}
+ .col-acc>.col-sobre em,.col-acc>.col-prox em,.col-acc>.col-joy em,.col-acc>.col-amb em,.col-acc>.col-rank em{display:none}
+ .col-acc small .lg{display:none}
+ .col-acc .col-amb i,.col-acc .col-rank i{font-size:19px}.col-acc .cj-ic{width:16px;height:16px}.col-acc .cp-ic{width:18px;height:25px;margin-left:2px}
+}
 .amb-niv{display:inline-block;font:800 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:#d9d2c3;color:#3a2a1a;white-space:nowrap}
 .amb-niv.n2{background:#2f6fb5;color:#fff}.amb-niv.n3{background:#7a3fb0;color:#fff}.amb-niv.n4{background:#c42a2f;color:#fff}.amb-niv.n5{background:linear-gradient(135deg,#f7dd7a,#c9962a);color:#3a2408;box-shadow:0 0 8px #f3d98a88}
 .amb-vale{font-size:12px;line-height:1.25;text-align:center;color:#5a4028}
@@ -6119,7 +6154,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   let STATS='';
   const barra=()=>{
    const r=nRepes(),falta=[...POOL,...RAROS].filter(x=>!COL.has(x.id)).length;
-   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-stats" id="col-stats">${STATS}</span>`:''}<span class="col-info">Tienes <b>${nTengo()}</b> de ${CROMOS.length} cromos · ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos (${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos)${r?` · ${r} repetido${r>1?'s':''}`:''}</span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-btn" data-a="sobre">Abrir el sobre de esta semana</button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}<button type="button" class="col-joy" data-a="joyas" aria-label="Ver las Joyas del Arbuyo"><i class="cj-ic" aria-hidden="true"></i><span><small>Joyas del Arbuyo</small><b>${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}</b><em>Se ganan con la pregunta sorpresa</em></span></button><button type="button" class="col-amb" data-a="ambigu" aria-label="Cambiar repetidos en el Ambigú"><i aria-hidden="true">🍺</i><span><small>Ambigú</small><b>${(()=>{const n=AMB.d?(AMB.d.mias||[]).reduce((a,o)=>a+o.propuestas.length,0):0;return n?'¡Te ofrecen '+n+'!':nRepes()+' repetido'+(nRepes()===1?'':'s')})()}</b><em>Cámbialos con otros</em></span></button><button type="button" class="col-rank" data-a="ranking" aria-label="Ver el ranking de seguidores"><i aria-hidden="true">🏆</i><span><small>Ranking</small><b>${PS.rank&&PS.rank.yo?'Vas '+PS.rank.yo.puesto+'.º':'¿Quién va 1.º?'}</b><em>${PS.rank&&PS.rank.yo?'de '+PS.rank.total+' seguidores':'Mira la lista'}</em></span></button>${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
+   $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-stats" id="col-stats">${STATS}</span>`:''}<span class="col-info" aria-label="Tienes ${nTengo()} de ${CROMOS.length} cromos, ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos y ${r} repetido${r===1?'':'s'}"><span class="ci"><b>${nTengo()}<small>/${CROMOS.length}</small></b><span>Cromos</span></span><span class="ci"><b>${FOTOS.filter(fotoOk).length}<small>/${FOTOS.length}</small></b><span>Fotos</span><em>${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos</em></span><span class="ci"><b>${r}</b><span>Repetido${r===1?'':'s'}</span></span></span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc">${disp()?'<button type="button" class="col-sobre" data-a="sobre" aria-label="Abrir el sobre de esta semana"><i class="cp-ic" aria-hidden="true"></i><span><small>Sobre<span class="lg"> de la semana</span></small><b>¡Ábrelo!</b><em>Te esperan cromos nuevos</em></span></button>':`<span class="col-prox"><i class="cp-ic" aria-hidden="true"></i><span><small>Próximo sobre</small><b>El lunes</b><em>${(()=>{const d=(8-new Date().getDay())%7||7;return d===1?'mañana':'dentro de '+d+' días'})()}</em></span></span>`}<button type="button" class="col-joy" data-a="joyas" aria-label="Ver las Joyas del Arbuyo"><i class="cj-ic" aria-hidden="true"></i><span><small>Joyas<span class="lg"> del Arbuyo</span></small><b>${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}</b><em>Se ganan con la pregunta sorpresa</em></span></button><button type="button" class="col-amb" data-a="ambigu" aria-label="Cambiar repetidos en el Ambigú"><i aria-hidden="true">🍺</i><span><small>Ambigú</small><b>${(()=>{const n=AMB.d?(AMB.d.mias||[]).reduce((a,o)=>a+o.propuestas.length,0):0;return n?'¡Te ofrecen '+n+'!':nRepes()+' repetido'+(nRepes()===1?'':'s')})()}</b><em>Cámbialos con otros</em></span></button><button type="button" class="col-rank" data-a="ranking" aria-label="Ver el ranking de seguidores"><i aria-hidden="true">🏆</i><span><small>Ranking</small><b>${PS.rank&&PS.rank.yo?'Vas '+PS.rank.yo.puesto+'.º':'¿Quién va 1.º?'}</b><em>${PS.rank&&PS.rank.yo?'de '+PS.rank.total+' seguidores':'Mira la lista'}</em></span></button>${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    if($('sobre-fab'))$('sobre-fab').hidden=!(PRUEBA||disp());
   };
   const cartaHTML=it=>{if(it.joya)return cardJ(it.x);if(it.cp)return cardCP(it.x);if(it.pp)return cardPP(it.x);if(it.trozo)return `<div class="cf ctz"><em>${it.foto.lbl||'Foto del equipo'} · trozo ${it.k} de 4</em><span class="tz1" style="background-image:url('${it.foto.src}');background-position:${FPOS[it.k-1]}"></span><span>S.D. Arbuyo ${it.foto.t}</span></div>`;if(it.esc)return cardE(it.T);if(it.dest)return cardD(it.T,it.d);
@@ -6409,7 +6444,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('amb-dlg').hidden)ambAccion({dataset:{amb:'cierra'}})});
   const verA=()=>{fondo(null);$('alb-sub').textContent='S.D. Arbuyo · El Ambigú';
    const pinta=()=>{if(CUR!=='ambigu')return;const d=AMB.d,c=psCod(),lib=ambLibres(),E=PS.est;
-    $('alb-cont').innerHTML=`<b>${nRepes()}</b><span>repetidos</span>`;
+    $('alb-cont').innerHTML=`<b>${nRepes()}</b><span>repetido${nRepes()===1?'':'s'}</span>`;
     const cab=`<div class="amb-cab"><div class="amb-letrero" aria-hidden="true"><span>AMBIGÚ</span></div><h3 class="amb-t">🍺 El Ambigú</h3><p class="amb-lema">El bar del campo. Aquí se juntan los coleccionistas a cambiar sus repetidos.</p>
      <div class="amb-pizarra"><b>Hoy se cambia</b><ol><li>Pon en la barra un cromo repetido.</li><li>Otros te ofrecen de los suyos: cuanto más difícil es tu cromo, más te dan.</li><li>Tú eliges el cambio que te gusta.</li></ol><div class="amb-precios"><strong>Lo que vale cada cromo</strong><ul>${[1,2,3,4,5].map(L=>`<li><span class="amb-niv n${L}">${NIVN[L]}</span> ${ambPrecio(L)}</li>`).join('')}</ul></div><small>Se cambian todos los cromos menos las Joyas. Siempre te quedas con uno de cada.</small></div></div>`;
     let h='';
@@ -6709,7 +6744,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-194500';
+ const V='20261207-203511';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
