@@ -1352,6 +1352,19 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 #cromos.vint .alb-pg{color:#6b5230}#cromos.vint .alb-pg:not(:disabled):hover{background:#6b5230;color:#f5ecd5}
 #cromos.ppg .alb-pg,#cromos.joy .alb-pg{color:#f3cf4a}#cromos.ppg .alb-pg:not(:disabled):hover,#cromos.joy .alb-pg:not(:disabled):hover{background:#f3cf4a;color:#1a2e12}
 @media(max-width:600px){.alb-pg{width:32px;height:32px;font-size:22px}}
+.hoja-3d{overflow:visible;perspective:1700px}
+.tira{position:absolute;top:0;transform-style:preserve-3d;will-change:transform}
+.tira-c{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tira-s{position:absolute;inset:0;pointer-events:none;opacity:0}
+@media(max-width:600px){.sub-pre{display:none}
+ .alb-temp{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"a s b" "a c b";column-gap:10px;row-gap:2px;align-items:center}
+ .alb-temp .alb-pg[data-pg="-1"]{grid-area:a}.alb-temp .alb-pg[data-pg="1"]{grid-area:b}
+ .alb-temp #alb-sub{grid-area:s;text-align:center}
+ .alb-temp .alb-cont{grid-area:c;justify-self:center;margin:0;display:flex;align-items:baseline;gap:5px}
+ .alb-temp .alb-cont b{font-size:22px}.alb-temp .alb-cont span{font-size:12px}
+ .alb-temp .alb-son{grid-area:c;justify-self:end;width:26px;height:26px;font-size:15px}}
+.alb-son{flex:none;width:30px;height:30px;border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;padding:0;opacity:.75}
+.alb-son:hover{opacity:1}
 .hoja{position:fixed;z-index:60;overflow:hidden;pointer-events:none;backface-visibility:hidden;will-change:transform}
 .hoja-in{position:absolute;inset:0}
 .hoja::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -5341,7 +5354,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <div class="col-bar" id="col-bar"></div>
   <div class="cod-aviso" id="cod-aviso" role="note" hidden></div>
   <div class="alb-tabs" id="alb-tabs" role="group" aria-label="Elige la temporada del álbum"></div>
-  <div class="alb-temp"><button type="button" class="alb-pg" data-pg="-1" aria-label="Página anterior del álbum">‹</button><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div><button type="button" class="alb-pg" data-pg="1" aria-label="Página siguiente del álbum">›</button></div>
+  <div class="alb-temp"><button type="button" class="alb-pg" data-pg="-1" aria-label="Página anterior del álbum">‹</button><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div><button type="button" class="alb-son" aria-label="Sonido al pasar página">🔊</button><button type="button" class="alb-pg" data-pg="1" aria-label="Página siguiente del álbum">›</button></div>
   <div id="alb"></div>
   <p class="alb-nota" id="alb-nota"></p>
   <details class="col-copia" id="col-copia">
@@ -6148,19 +6161,47 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const lista=()=>[...document.querySelectorAll('#alb-tabs button[data-t]')];
    const actual=()=>lista().findIndex(b=>b.getAttribute('aria-pressed')==='true');
    const pinta=()=>{const L=lista(),i=actual();document.querySelectorAll('.alb-pg').forEach(b=>{const d=+b.dataset.pg;b.disabled=!L[i+d];b.title=L[i+d]?L[i+d].textContent.trim():''})};
+   const DUR=560;
+   /* Sonido de pasar página, hecho con el propio navegador (sin archivos): roce de papel + golpecito al caer */
+   const SON=()=>{try{return localStorage.getItem('arbuioSonido')!=='0'}catch(_){return true}};
+   let AC=null;const suena=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime,sr=AC.sampleRate,ruido=(d,f)=>{const b=AC.createBuffer(1,Math.floor(sr*d),sr),x=b.getChannelData(0);let l=0;for(let i=0;i<x.length;i++){const p=i/x.length,v=Math.random()*2-1;l=l*.6+v*.4;x[i]=(Math.random()<.04?v*1.8:l)*f(p)}return b};
+    const capa=(buf,ini,tipo,f1,f2,q,vol)=>{const s=AC.createBufferSource();s.buffer=buf;const fl=AC.createBiquadFilter();fl.type=tipo;fl.Q.value=q;fl.frequency.setValueAtTime(f1,t+ini);fl.frequency.exponentialRampToValueAtTime(f2,t+ini+buf.duration);const g=AC.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(AC.destination);s.start(t+ini)};
+    capa(ruido(.34,p=>Math.min(1,p*9)*Math.pow(1-p,1.3)),0,'bandpass',1400,4200,.7,.55);
+    capa(ruido(.09,p=>Math.min(1,p*30)*Math.pow(1-p,3)),.3,'lowpass',2600,900,.5,.45)}catch(_){}};
+   const pintaSon=()=>{const b=document.querySelector('.alb-son');if(b){const on=SON();b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',String(on));b.title=on?'Quitar el sonido al pasar página':'Poner el sonido al pasar página'}};
    const pasa=dir=>{const L=lista(),i=actual(),n=L[i+dir];if(!n||pasando||document.querySelector('.sobre-ov:not([hidden]),.ps-ov:not([hidden])'))return;
     pasando=true;const temp=document.querySelector('.alb-temp');
     const r=zona.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight);
     const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let hoja=null;
-    if(bot-top>40){const cs=getComputedStyle(sec);hoja=document.createElement('div');hoja.className='hoja '+(quieto?'hoja-q':dir>0?'hoja-sig':'hoja-ant');hoja.setAttribute('aria-hidden','true');
-     hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${r.width}px;height:${bot-top}px;background-color:${cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${-r.left}px ${-(top+scrollY-(sec.getBoundingClientRect().top+scrollY))}px`;
-     const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.cssText=`margin:0;transform:translateY(${r.top-top}px)`;
-     const w=document.createElement('div');w.className='hoja-in';w.appendChild(c);hoja.appendChild(w);document.body.appendChild(hoja)}
+    let hoja=null;if(SON())suena();
+    if(bot-top>40){const cs=getComputedStyle(sec),W=r.width,H=bot-top,dy=r.top-top,by=-(top-sec.getBoundingClientRect().top);
+     const bg=`background-color:${cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};`;
+     const copia=()=>{const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c};
+     hoja=document.createElement('div');hoja.setAttribute('aria-hidden','true');
+     if(quieto){hoja.className='hoja hoja-q';hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px;${bg}background-position:${-r.left}px ${by}px`;
+      const c=copia();c.style.cssText=`margin:0;transform:translateY(${dy}px)`;const w=document.createElement('div');w.className='hoja-in';w.appendChild(c);hoja.appendChild(w)}
+     else{/* la hoja se dobla: tiras encadenadas, cada una gira un poco más que la anterior (la esquina se levanta antes que el lomo) */
+      hoja.className='hoja hoja-3d';hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px`;
+      const N=W>700?8:6,w=W/N,sg=dir>0?-1:1,ease='cubic-bezier(.42,.08,.32,1)';let padre=hoja;
+      for(let k=0;k<N;k++){const x0=dir>0?k*w:W-(k+1)*w;
+       const t=document.createElement('div');t.className='tira';
+       t.style.cssText=`width:${w+1}px;height:${H}px;${dir>0?`left:${k?w:0}px;transform-origin:0 50%`:`right:${k?w:0}px;transform-origin:100% 50%`}`;
+       const cc=document.createElement('div');cc.className='tira-c';cc.style.cssText=bg+`background-position:${-r.left-x0}px ${by}px`;
+       const c=copia();c.style.cssText=`margin:0;position:absolute;left:${-x0}px;top:${dy}px;width:${W}px`;cc.appendChild(c);
+       const sh=document.createElement('div');sh.className='tira-s';sh.style.background=`linear-gradient(${dir>0?90:270}deg,rgba(0,0,0,${.03*k}),rgba(0,0,0,${.06+.05*k}))`;cc.appendChild(sh);
+       t.appendChild(cc);padre.appendChild(t);padre=t;
+       const fr=k===0?[{transform:'rotateY(0deg)'},{transform:`rotateY(${sg*28}deg)`,offset:.4},{transform:`rotateY(${sg*96}deg)`}]
+        :[{transform:'rotateY(0deg)'},{transform:`rotateY(${sg*(4+2.2*k)}deg)`,offset:.4},{transform:`rotateY(${sg*(2+1.2*k)}deg)`}];
+       t.animate(fr,{duration:DUR,easing:ease,fill:'forwards'});
+       sh.animate([{opacity:0},{opacity:.55+.06*k,offset:.45},{opacity:.9}],{duration:DUR,easing:'ease-in',fill:'forwards'})}}
+     document.body.appendChild(hoja)}
     verT(n.dataset.t);pinta();
     if(temp){const nb=document.querySelector('nav');const off=(nb?Math.max(0,nb.getBoundingClientRect().bottom):0)+10;const t=temp.getBoundingClientRect().top;if(t<off||t>innerHeight*.6)scrollTo({top:scrollY+t-off,behavior:quieto?'auto':'smooth'})}
-    setTimeout(()=>{if(hoja)hoja.remove();pasando=false},quieto?260:520)};
-   document.querySelector('.alb-temp').addEventListener('click',e=>{const b=e.target.closest('.alb-pg');if(b)pasa(+b.dataset.pg)});
+    setTimeout(()=>{if(hoja)hoja.remove();pasando=false},quieto?260:DUR+40)};
+   document.querySelector('.alb-temp').addEventListener('click',e=>{if(e.target.closest('.alb-son')){try{localStorage.setItem('arbuioSonido',SON()?'0':'1')}catch(_){}pintaSon();if(SON())suena();return}const b=e.target.closest('.alb-pg');if(b)pasa(+b.dataset.pg)});pintaSon();
+   /* En el móvil sobra «S.D. Arbuyo ·» delante de cada temporada: se envuelve para poder ocultarlo */
+   {const sub=$('alb-sub');const env=()=>{const n=sub.firstChild;if(!n||n.nodeType!==3)return;const m=n.data.match(/^(S\.D\. Arbu[iy]o · )([\s\S]*)$/);if(!m)return;const sp=document.createElement('span');sp.className='sub-pre';sp.textContent=m[1];sub.replaceChildren(sp,document.createTextNode(m[2]))};new MutationObserver(env).observe(sub,{childList:true});env()}
    const desliza=el=>{for(let x=el;x&&x!==zona;x=x.parentElement){const o=getComputedStyle(x).overflowX;if((o==='auto'||o==='scroll')&&x.scrollWidth>x.clientWidth+4)return true}return false};
    let t0=null;
    zona.addEventListener('touchstart',e=>{if(e.touches.length!==1||desliza(e.target)){t0=null;return}const p=e.touches[0];t0={x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
@@ -6467,7 +6508,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-165238';
+ const V='20261207-165733';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
