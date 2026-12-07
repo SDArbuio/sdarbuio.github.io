@@ -1365,6 +1365,11 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
  .alb-temp .alb-son{grid-area:c;justify-self:end;width:26px;height:26px;font-size:15px}}
 .alb-son{flex:none;width:30px;height:30px;border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;padding:0;opacity:.75}
 .alb-son:hover{opacity:1}
+.hoja-2d{overflow:hidden}
+.hj-fr{position:absolute;inset:0;overflow:hidden}
+.hj-flapw{position:absolute;inset:0;filter:drop-shadow(0 0 10px rgba(0,0,0,.28))}
+.hj-flap{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28))}
+.hj-band{position:absolute;pointer-events:none}
 .hoja{position:fixed;z-index:60;overflow:hidden;pointer-events:none;backface-visibility:hidden;will-change:transform}
 .hoja-in{position:absolute;inset:0}
 .hoja::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -6156,61 +6161,80 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
   $('alb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)verT(b.dataset.t)});
-  /* Pasar las páginas del álbum como un folio (07/12/2026): deslizar el dedo, flechas ‹ ›, teclado o panel táctil */
+  /* Pasar las páginas del álbum como un folio (07/12/2026; v2): la hoja sigue al dedo, se dobla en diagonal
+     enseñando el reverso del papel, y suena un roce suave. También flechas ‹ ›, teclado y panel táctil. */
   {const zona=$('alb'),sec=$('cromos');let pasando=false;
    const lista=()=>[...document.querySelectorAll('#alb-tabs button[data-t]')];
    const actual=()=>lista().findIndex(b=>b.getAttribute('aria-pressed')==='true');
    const pinta=()=>{const L=lista(),i=actual();document.querySelectorAll('.alb-pg').forEach(b=>{const d=+b.dataset.pg;b.disabled=!L[i+d];b.title=L[i+d]?L[i+d].textContent.trim():''})};
-   const DUR=560;
-   /* Sonido de pasar página, hecho con el propio navegador (sin archivos): roce de papel + golpecito al caer */
+   const quieto=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const bloqueado=()=>!!document.querySelector('.sobre-ov:not([hidden]),.ps-ov:not([hidden])');
+   /* sonido: roce de papel suave, hecho con el navegador (sin archivos) */
    const SON=()=>{try{return localStorage.getItem('arbuioSonido')!=='0'}catch(_){return true}};
    let AC=null;const suena=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-    const t=AC.currentTime,sr=AC.sampleRate,ruido=(d,f)=>{const b=AC.createBuffer(1,Math.floor(sr*d),sr),x=b.getChannelData(0);let l=0;for(let i=0;i<x.length;i++){const p=i/x.length,v=Math.random()*2-1;l=l*.6+v*.4;x[i]=(Math.random()<.04?v*1.8:l)*f(p)}return b};
-    const capa=(buf,ini,tipo,f1,f2,q,vol)=>{const s=AC.createBufferSource();s.buffer=buf;const fl=AC.createBiquadFilter();fl.type=tipo;fl.Q.value=q;fl.frequency.setValueAtTime(f1,t+ini);fl.frequency.exponentialRampToValueAtTime(f2,t+ini+buf.duration);const g=AC.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(AC.destination);s.start(t+ini)};
-    capa(ruido(.34,p=>Math.min(1,p*9)*Math.pow(1-p,1.3)),0,'bandpass',1400,4200,.7,.55);
-    capa(ruido(.09,p=>Math.min(1,p*30)*Math.pow(1-p,3)),.3,'lowpass',2600,900,.5,.45)}catch(_){}};
+    const t=AC.currentTime,sr=AC.sampleRate,d=.42,buf=AC.createBuffer(1,Math.floor(sr*d),sr),x=buf.getChannelData(0);let l=0;
+    for(let i=0;i<x.length;i++){const q=i/x.length;l=l*.82+(Math.random()*2-1)*.18;x[i]=l*Math.pow(Math.sin(Math.PI*Math.min(1,q*1.15)),2)}
+    const src=AC.createBufferSource();src.buffer=buf;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=.6;bp.frequency.setValueAtTime(650,t);bp.frequency.exponentialRampToValueAtTime(1500,t+d*.6);bp.frequency.exponentialRampToValueAtTime(900,t+d);
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;const g=AC.createGain();g.gain.value=.5;
+    src.connect(bp).connect(lp).connect(g).connect(AC.destination);src.start(t)}catch(_){}};
    const pintaSon=()=>{const b=document.querySelector('.alb-son');if(b){const on=SON();b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',String(on));b.title=on?'Quitar el sonido al pasar página':'Poner el sonido al pasar página'}};
-   const pasa=dir=>{const L=lista(),i=actual(),n=L[i+dir];if(!n||pasando||document.querySelector('.sobre-ov:not([hidden]),.ps-ov:not([hidden])'))return;
-    pasando=true;const temp=document.querySelector('.alb-temp');
-    const r=zona.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight);
-    const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let hoja=null;if(SON())suena();
-    if(bot-top>40){const cs=getComputedStyle(sec),W=r.width,H=bot-top,dy=r.top-top,by=-(top-sec.getBoundingClientRect().top);
-     const bg=`background-color:${cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};`;
-     const copia=()=>{const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c};
-     hoja=document.createElement('div');hoja.setAttribute('aria-hidden','true');
-     if(quieto){hoja.className='hoja hoja-q';hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px;${bg}background-position:${-r.left}px ${by}px`;
-      const c=copia();c.style.cssText=`margin:0;transform:translateY(${dy}px)`;const w=document.createElement('div');w.className='hoja-in';w.appendChild(c);hoja.appendChild(w)}
-     else{/* la hoja se dobla: tiras encadenadas, cada una gira un poco más que la anterior (la esquina se levanta antes que el lomo) */
-      hoja.className='hoja hoja-3d';hoja.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px`;
-      const N=W>700?8:6,w=W/N,sg=dir>0?-1:1,ease='cubic-bezier(.42,.08,.32,1)';let padre=hoja;
-      for(let k=0;k<N;k++){const x0=dir>0?k*w:W-(k+1)*w;
-       const t=document.createElement('div');t.className='tira';
-       t.style.cssText=`width:${w+1}px;height:${H}px;${dir>0?`left:${k?w:0}px;transform-origin:0 50%`:`right:${k?w:0}px;transform-origin:100% 50%`}`;
-       const cc=document.createElement('div');cc.className='tira-c';cc.style.cssText=bg+`background-position:${-r.left-x0}px ${by}px`;
-       const c=copia();c.style.cssText=`margin:0;position:absolute;left:${-x0}px;top:${dy}px;width:${W}px`;cc.appendChild(c);
-       const sh=document.createElement('div');sh.className='tira-s';sh.style.background=`linear-gradient(${dir>0?90:270}deg,rgba(0,0,0,${.03*k}),rgba(0,0,0,${.06+.05*k}))`;cc.appendChild(sh);
-       t.appendChild(cc);padre.appendChild(t);padre=t;
-       const fr=k===0?[{transform:'rotateY(0deg)'},{transform:`rotateY(${sg*28}deg)`,offset:.4},{transform:`rotateY(${sg*96}deg)`}]
-        :[{transform:'rotateY(0deg)'},{transform:`rotateY(${sg*(4+2.2*k)}deg)`,offset:.4},{transform:`rotateY(${sg*(2+1.2*k)}deg)`}];
-       t.animate(fr,{duration:DUR,easing:ease,fill:'forwards'});
-       sh.animate([{opacity:0},{opacity:.55+.06*k,offset:.45},{opacity:.9}],{duration:DUR,easing:'ease-in',fill:'forwards'})}}
-     document.body.appendChild(hoja)}
-    verT(n.dataset.t);pinta();
-    if(temp){const nb=document.querySelector('nav');const off=(nb?Math.max(0,nb.getBoundingClientRect().bottom):0)+10;const t=temp.getBoundingClientRect().top;if(t<off||t>innerHeight*.6)scrollTo({top:scrollY+t-off,behavior:quieto?'auto':'smooth'})}
-    setTimeout(()=>{if(hoja)hoja.remove();pasando=false},quieto?260:DUR+40)};
+   /* la hoja: copia de la página que se va, recortada por el doblez, y la solapa (el reverso del papel) */
+   const copia=()=>{const c=zona.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c};
+   const nuevaHoja=dir=>{const r=zona.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight);if(bot-top<40)return null;
+    const cs=getComputedStyle(sec),W=r.width,H=bot-top,bgc=cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#f3ead3':cs.backgroundColor;
+    const h=document.createElement('div');h.className='hoja hoja-2d';h.setAttribute('aria-hidden','true');h.style.cssText=`left:${r.left}px;top:${top}px;width:${W}px;height:${H}px`;
+    const fr=document.createElement('div');fr.className='hj-fr';fr.style.cssText=`background-color:${bgc};background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${-r.left}px ${-(top-sec.getBoundingClientRect().top)}px`;
+    const c=copia();c.style.cssText=`margin:0;position:absolute;left:0;top:${r.top-top}px;width:${W}px`;fr.appendChild(c);
+    const sh=document.createElement('div');sh.className='hj-band';
+    const fw=document.createElement('div');fw.className='hj-flapw';const fl=document.createElement('div');fl.className='hj-flap';fl.style.backgroundColor=bgc;fw.appendChild(fl);
+    const fs=document.createElement('div');fs.className='hj-band';
+    h.append(fr,sh,fw,fs);document.body.appendChild(h);return{h,fr,sh,fl,fs,W,H,dir}};
+   const dibuja=(o,p)=>{const{W,H,dir}=o;p=Math.max(0,Math.min(1,p));o.p=p;
+    const xf=W*(1-p),d=Math.min(H*.12,W*.35)*Math.sin(Math.PI*Math.min(1,p*1.25));
+    const X=x=>dir>0?x:W-x,tx=X(xf+d),bx=X(xf-d),pts=a=>`polygon(${a.map(([x,y])=>`${x}px ${y}px`).join(',')})`;
+    o.fr.style.clipPath=pts([[X(-2),0],[tx,0],[bx,H],[X(-2),H]]);
+    const fa=Math.atan2(H,bx-tx);
+    o.fl.style.clipPath=pts([[tx,0],[X(W),0],[X(W),H],[bx,H]]);
+    o.fl.style.transform=`translate(${tx}px,0) rotate(${fa}rad) scale(1,-1) rotate(${-fa}rad) translate(${-tx}px,0)`;
+    const xc=(tx+bx)/2,al=Math.atan((tx-bx)/H),s=Math.sin(Math.PI*p),flap=W-xf;
+    const band=(el,w,haciaAbierto,col)=>{const der=(dir>0)===haciaAbierto;el.style.cssText=`left:${der?xc:xc-w}px;width:${w}px;top:${-H/2}px;height:${2*H}px;transform-origin:${der?'0':'100%'} 50%;transform:rotate(${al}rad);background:linear-gradient(to ${der?'right':'left'},${col},rgba(0,0,0,0))`};
+    band(o.sh,Math.max(4,Math.min(70,flap*.5)),true,`rgba(0,0,0,${(.42*s).toFixed(3)})`);
+    band(o.fs,Math.max(2,Math.min(60,flap*.45)),false,`rgba(0,0,0,${(.22*s+.04).toFixed(3)})`)};
+   const anima=(o,a,b,ms,fin)=>{const t0=performance.now(),ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;const paso=t=>{const u=Math.min(1,(t-t0)/ms);dibuja(o,a+(b-a)*ease(u));if(u<1)requestAnimationFrame(paso);else fin&&fin()};requestAnimationFrame(paso)};
+   const alTemp=()=>{const temp=document.querySelector('.alb-temp');if(!temp)return;const nb=document.querySelector('nav');const off=(nb?Math.max(0,nb.getBoundingClientRect().bottom):0)+10;const t=temp.getBoundingClientRect().top;if(t<off||t>innerHeight*.6)scrollTo({top:scrollY+t-off,behavior:quieto()?'auto':'smooth'})};
+   const sig=dir=>{const L=lista(),n=L[actual()+dir];return n?n.dataset.t:null};
+   /* pasar página entera (flechas, teclado, panel táctil) */
+   const pasa=dir=>{const t=sig(dir);if(!t||pasando||bloqueado())return;pasando=true;if(SON())suena();
+    if(quieto()){verT(t);pinta();alTemp();pasando=false;return}
+    const o=nuevaHoja(dir);verT(t);pinta();if(!o){alTemp();pasando=false;return}dibuja(o,0);
+    anima(o,0,1,620,()=>{o.h.remove();pasando=false;alTemp()})};
    document.querySelector('.alb-temp').addEventListener('click',e=>{if(e.target.closest('.alb-son')){try{localStorage.setItem('arbuioSonido',SON()?'0':'1')}catch(_){}pintaSon();if(SON())suena();return}const b=e.target.closest('.alb-pg');if(b)pasa(+b.dataset.pg)});pintaSon();
-   /* En el móvil sobra «S.D. Arbuyo ·» delante de cada temporada: se envuelve para poder ocultarlo */
-   {const sub=$('alb-sub');const env=()=>{const n=sub.firstChild;if(!n||n.nodeType!==3)return;const m=n.data.match(/^(S\.D\. Arbu[iy]o · )([\s\S]*)$/);if(!m)return;const sp=document.createElement('span');sp.className='sub-pre';sp.textContent=m[1];sub.replaceChildren(sp,document.createTextNode(m[2]))};new MutationObserver(env).observe(sub,{childList:true});env()}
-   const desliza=el=>{for(let x=el;x&&x!==zona;x=x.parentElement){const o=getComputedStyle(x).overflowX;if((o==='auto'||o==='scroll')&&x.scrollWidth>x.clientWidth+4)return true}return false};
-   let t0=null;
-   zona.addEventListener('touchstart',e=>{if(e.touches.length!==1||desliza(e.target)){t0=null;return}const p=e.touches[0];t0={x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
-   zona.addEventListener('touchend',e=>{if(!t0)return;const p=e.changedTouches[0],dx=p.clientX-t0.x,dy=p.clientY-t0.y,dt=Date.now()-t0.t;t0=null;
-    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&dt<900)pasa(dx<0?1:-1)},{passive:true});
+   /* en el móvil: la hoja va a la velocidad del dedo */
+   const desliza=el=>{for(let x=el;x&&x!==zona;x=x.parentElement){const ov=getComputedStyle(x).overflowX;if((ov==='auto'||ov==='scroll')&&x.scrollWidth>x.clientWidth+4)return true}return false};
+   let G=null;
+   /* OJO: al cambiar la página por debajo, el elemento tocado sale del documento y sus eventos ya no suben:
+      por eso se escucha el dedo en el propio elemento tocado */
+   const mueve=e=>{if(!G||G.st==='no'||G.st==='va')return;const q=e.touches[0],dx=q.clientX-G.x,dy=q.clientY-G.y;
+    if(G.st==='?'){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){G.st='no';return}if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;
+     const dir=dx<0?1:-1,t=sig(dir);if(!t){G.st='no';return}G.dir=dir;G.de=CUR;pasando=true;
+     if(quieto()){G.st='no';verT(t);pinta();alTemp();pasando=false;return}
+     G.o=nuevaHoja(dir);verT(t);pinta();if(!G.o){G.st='no';pasando=false;alTemp();return}G.st='arr';G.W=G.o.W;dibuja(G.o,0)}
+    if(G.st==='arr'){e.preventDefault();G.h.push([q.clientX,performance.now()]);if(G.h.length>6)G.h.shift();dibuja(G.o,(G.dir>0?-dx:dx)/(G.W*1.15))}};
+   const suelta=()=>{if(!G||G.st!=='arr'){if(G&&G.st!=='va')G=null;return}const g=G;g.st='va';
+    const [a,b]=[g.h[0],g.h[g.h.length-1]],v=(b[0]-a[0])/Math.max(1,b[1]-a[1])*(g.dir>0?-1:1);
+    const va=g.o.p>.33||v>.45;
+    if(va){if(SON())suena();anima(g.o,g.o.p,1,Math.max(160,420*(1-g.o.p)),()=>{g.o.h.remove();pasando=false;G=null;alTemp()})}
+    else anima(g.o,g.o.p,0,Math.max(140,380*g.o.p),()=>{verT(g.de);pinta();g.o.h.remove();pasando=false;G=null})};
+   zona.addEventListener('touchstart',e=>{if(G&&G.st==='va')return;G=null;if(e.touches.length!==1||pasando||bloqueado()||desliza(e.target))return;const q=e.touches[0],tg=e.target;
+    G={x:q.clientX,y:q.clientY,st:'?',h:[[q.clientX,performance.now()]]};
+    const fin=()=>{tg.removeEventListener('touchmove',mueve);tg.removeEventListener('touchend',fin);tg.removeEventListener('touchcancel',fin);suelta()};
+    tg.addEventListener('touchmove',mueve,{passive:false});tg.addEventListener('touchend',fin);tg.addEventListener('touchcancel',fin)},{passive:true});
    let acu=0,ultW=0;
    zona.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||desliza(e.target))return;const ahora=Date.now();if(ahora-ultW>350)acu=0;ultW=ahora;acu+=e.deltaX;
-    if(Math.abs(acu)>140){pasa(acu>0?1:-1);acu=0;ultW=ahora+600}},{passive:true});
+    if(Math.abs(acu)>140){pasa(acu>0?1:-1);acu=0;ultW=ahora+700}},{passive:true});
    addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;if(!document.body.classList.contains('vc')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||document.querySelector('[aria-modal="true"]:not([hidden])'))return;pasa(e.key==='ArrowRight'?1:-1)});
+   /* En el móvil sobra «S.D. Arbuyo ·» delante de cada temporada: se envuelve para poder ocultarlo */
+   {const sub=$('alb-sub');const env=()=>{const n=sub.firstChild;if(!n||n.nodeType!==3)return;const m=n.data.match(/^(S\.D\. Arbu[iy]o · )([\s\S]*)$/);if(!m)return;const sp=document.createElement('span');sp.className='sub-pre';sp.textContent=m[1];sub.replaceChildren(sp,document.createTextNode(m[2]))};new MutationObserver(env).observe(sub,{childList:true});env()}
    new MutationObserver(pinta).observe($('alb-tabs'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});pinta()}
   $('alb').addEventListener('click',e=>{const c=e.target.closest('.cv,.cmv');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',String(c.classList.contains('on')))}});
   /* ===== PREGUNTA SORPRESA (04/12/2026): una por semana, un día que nadie sabe ===== */
@@ -6508,7 +6532,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-165733';
+ const V='20261207-170417';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
