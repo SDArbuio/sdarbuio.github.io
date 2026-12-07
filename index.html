@@ -6078,9 +6078,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    async rpc(f,b){const r=await fetch(this.u+f,{method:'POST',headers:{apikey:this.k,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}};
   /* Visitas anónimas: una por navegador y día (y una por apartado); no cuenta el modo club */
   const visSec=()=>{let h=location.hash.slice(1).split(/[?&]/)[0].toLowerCase();if(!h)return 'portada';if(h.startsWith('cromos'))return ['cromos-pachuco','cromos-inaug-1929','cromos-inaug-1960','cromos-joyas','cromos-ranking'].includes(h)?h:'cromos';h=h.replace(/[^a-z0-9_-]/g,'').slice(0,40);return h&&document.getElementById(h)?h:'otra'};
-  const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');let o=JSON.parse(localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const env=['_web',visSec()].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{})}catch(_){}};
+  const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');let o=JSON.parse(localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const env=['_web',visSec(),...((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?['_app']:[])].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{})}catch(_){}};
   addEventListener('hashchange',visita);setTimeout(visita,800);
-  const secNom=k=>({portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
+  const secNom=k=>({_app:'Abierta desde la app',portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
   const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS;window.admStats&&admStats()};window.arbuioStats=()=>STATS;
   let ST1='',ST2='';
   if(VT){NUBE.rpc('contar_colecciones',{}).then(o=>{if(!o)return;ST1=`<span><b>${o.total}</b> coleccionistas han abierto su primer sobre · <b>${o.activos7}</b> han entrado esta semana · <b>${o.nuevos7}</b> nuevos en 7 días</span>`;STATS=ST2+ST1;pintaStats()}).catch(()=>{});
@@ -6090,10 +6090,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const nuevoCod=()=>{const a=new Uint32Array(2);crypto.getRandomValues(a);return 'ARBUIO-'+PAL[a[0]%PAL.length]+'-'+String(a[1]%10000).padStart(4,'0')};
   const codLibre=async()=>{for(let i=0;i<6;i++){const c=nuevoCod();try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o)return c}catch(_){return c}}return nuevoCod()};
   const CODRX=/^[A-Z]+-[A-Z]+-[0-9]{4}$/;
-  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n});
-  const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem};
+  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n,app:COL.s.app?1:undefined});
+  const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem;if(o.app)COL.s.app=1};
   let subT=0;const subir=()=>{if(!COL.s.cod||!COL.s.codOk)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
   const _save=COL.save.bind(COL);COL.save=()=>{_save();subir()};
+  /* ¿Tiene la app instalada? (07/12/2026): si abre la web desde la app, su colección queda marcada (solo un 1, nada personal) */
+  {const enApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(enApp&&!COL.s.app&&!PRUEBA){COL.s.app=1;COL.save()}}
   const copia=t=>{try{return navigator.clipboard.writeText(t).then(()=>true,()=>false)}catch(_){return Promise.resolve(false)}};
   const CODG='arbuioCodGuardado',codGuardado=()=>{try{return localStorage.getItem(CODG)===COL.s.cod}catch(_){return false}};
   const marcaGuardado=()=>{try{localStorage.setItem(CODG,COL.s.cod)}catch(_){}};
@@ -6351,7 +6353,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  const est=()=>rpc('club_estadisticas',{}).then(d=>{if(!d)throw 0;const A=d.album||{},P=d.pregunta||{},V=d.avisos||{};
   $('adm-est').innerHTML=`<h4>📒 Álbum de cromos</h4><div class="adm-kpis">${kpi(A.coleccionistas,'coleccionistas','han abierto al menos un sobre')}${kpi(A.nuevos7,'nuevos','en los últimos 7 días')}${kpi(A.activos7,'activos','han entrado en 7 días')}${kpi(A.sobres_semana,'sobres esta semana','de '+N0(A.coleccionistas)+' posibles')}${kpi(A.sobres,'sobres abiertos','en total · '+String(A.media_sobres).replace('.',',')+' por persona')}${kpi(A.media_cromos,'cromos de media','por coleccionista · el que más: '+N0(A.max_cromos))}</div>
   <h4>❓ Pregunta sorpresa y ranking</h4><div class="adm-kpis">${kpi(P.participantes,'han participado','al menos en una pregunta')}${kpi(P.respuestas,'respuestas','aciertos: '+N0(P.aciertos)+' ('+pct(P.aciertos,P.respuestas)+')')}${kpi(P.con_apodo,'con apodo',N0(P.en_ranking)+' ya salen en el ranking')}${kpi(P.joyas,'Joyas ganadas',N0(P.con_joya)+' personas con alguna')}${kpi(P.salidas,'preguntas salidas','quedan '+N0(P.quedan)+' preparadas')}</div>
-  <h4>🔔 Avisos al móvil</h4><div class="adm-kpis">${kpi(V.apuntados,'móviles apuntados',pct(V.apuntados,A.coleccionistas)+' de los coleccionistas')}${kpi(V.club,'móviles del club','reciben las solicitudes')}</div>`;
+  <h4>📲 App y avisos</h4><div class="adm-kpis">${A.con_app!=null?kpi(A.con_app,'con la app instalada','coleccionistas que la han abierto desde la app · '+pct(A.con_app,A.coleccionistas)):''}${kpi(V.apuntados,'móviles apuntados',pct(V.apuntados,A.coleccionistas)+' de los coleccionistas')}${kpi(V.club,'móviles del club','reciben las solicitudes')}</div>`;
   $('adm-est-t').textContent='Actualizado: '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'. Se actualiza cada vez que abres el panel.'})
   .catch(()=>{$('adm-est').innerHTML='<p>No se han podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL de las estadísticas.</p>'});
  const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();est();stats();resumen();if(clave)carga()};
@@ -6418,7 +6420,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-163349';
+ const V='20261207-164202';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
