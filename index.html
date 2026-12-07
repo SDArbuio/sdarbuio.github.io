@@ -1315,6 +1315,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#e2ddd0;color:#0b1a12}
 .adm-tag.t-socio{background:#0d5c34;color:#fff}.adm-tag.t-balon{background:#d6a93f}.adm-tag.t-patrocinio{background:#d42a33;color:#fff}
 .adm-c button.adm-borra{background:#e2ddd0;color:#0b1a12}
+.adm-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 8px}
+.adm-kpi{background:#f4f1e8;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.adm-kpi b{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.adm-kpi span{font-weight:700;font-size:14px;line-height:1.2}
+.adm-kpi small{font-size:12.5px;color:#5b665f;line-height:1.25}
+@media(max-width:420px){.adm-kpis{grid-template-columns:1fr 1fr}}
 .adm-aviso{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px}
 .adm-stats{display:flex;flex-direction:column;gap:8px}
 /* Temporada elegida, debajo de las pestañas (07/12/2026) */
@@ -6319,6 +6325,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <div class="adm-cab"><h2 id="adm-t">⚙️ Panel del club</h2><button type="button" class="adm-x" data-ax="cerrar" aria-label="Cerrar">×</button></div>
   <p class="adm-intro">Todo lo del club en un sitio. Solo lo ves tú, porque tienes el modo club.</p>
   <section class="adm-c" id="adm-cl"><h3>🔑 Clave del club</h3><p>Hace falta para mandar avisos y guardar preguntas. Se recuerda solo mientras tengas abierta esta pestaña.</p><div class="adm-fila"><input type="password" id="adm-k" autocomplete="off" placeholder="Clave del club" aria-label="Clave del club"><button type="button" data-ax="entrar">Entrar</button></div><p class="adm-msg" id="adm-k-msg" role="status"></p></section>
+  <section class="adm-c"><h3>📈 Cómo va</h3><p>Totales de toda la gente que usa la web (sin contar las pruebas del club). No se ve el código ni el nombre de nadie.</p><div id="adm-est"><p>Cargando…</p></div><p class="adm-nota" id="adm-est-t"></p></section>
   <section class="adm-c" id="adm-sol-c"><h3>📥 Solicitudes</h3><p>Lo que llega desde «Hazte socio», «Dona un balón» y «Patrocinar».</p><div id="adm-sol"><p>Pon la clave para verlas.</p></div>
    <div class="adm-fila"><button type="button" data-ax="clubmovil">📲 Avisarme en este móvil de cada solicitud</button></div><p class="adm-msg" id="adm-cm-msg" role="status"></p></section>
   <section class="adm-c"><h3>⚽ Partido en directo</h3><div id="adm-partido"><p>Escribe los equipos y el marcador y pulsa el botón. Llega al momento a todos los que tienen los avisos activados.</p></div>
@@ -6338,7 +6345,16 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <section class="adm-c"><h3>🧪 Pruebas</h3><p>Para ver cómo funciona la pregunta sorpresa. Lo que hagas aquí no cuenta. Para ver todos los cromos, en el álbum tienes el botón «Álbum completo».</p><div class="adm-fila"><button type="button" data-ax="pc">Probar la pregunta (premio: cromo)</button><button type="button" data-ax="pj">Probar la pregunta (premio: Joya)</button></div></section>
  </div></div>`);
  const ov=$('adm-ov');
- const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();stats();resumen();if(clave)carga()};
+ const N0=n=>Number(n||0).toLocaleString('es-ES');
+ const kpi=(n,t,s)=>`<div class="adm-kpi"><b>${N0(n)}</b><span>${t}</span>${s?`<small>${s}</small>`:''}</div>`;
+ const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—';
+ const est=()=>rpc('club_estadisticas',{}).then(d=>{if(!d)throw 0;const A=d.album||{},P=d.pregunta||{},V=d.avisos||{};
+  $('adm-est').innerHTML=`<h4>📒 Álbum de cromos</h4><div class="adm-kpis">${kpi(A.coleccionistas,'coleccionistas','han abierto al menos un sobre')}${kpi(A.nuevos7,'nuevos','en los últimos 7 días')}${kpi(A.activos7,'activos','han entrado en 7 días')}${kpi(A.sobres_semana,'sobres esta semana','de '+N0(A.coleccionistas)+' posibles')}${kpi(A.sobres,'sobres abiertos','en total · '+String(A.media_sobres).replace('.',',')+' por persona')}${kpi(A.media_cromos,'cromos de media','por coleccionista · el que más: '+N0(A.max_cromos))}</div>
+  <h4>❓ Pregunta sorpresa y ranking</h4><div class="adm-kpis">${kpi(P.participantes,'han participado','al menos en una pregunta')}${kpi(P.respuestas,'respuestas','aciertos: '+N0(P.aciertos)+' ('+pct(P.aciertos,P.respuestas)+')')}${kpi(P.con_apodo,'con apodo',N0(P.en_ranking)+' ya salen en el ranking')}${kpi(P.joyas,'Joyas ganadas',N0(P.con_joya)+' personas con alguna')}${kpi(P.salidas,'preguntas salidas','quedan '+N0(P.quedan)+' preparadas')}</div>
+  <h4>🔔 Avisos al móvil</h4><div class="adm-kpis">${kpi(V.apuntados,'móviles apuntados',pct(V.apuntados,A.coleccionistas)+' de los coleccionistas')}${kpi(V.club,'móviles del club','reciben las solicitudes')}</div>`;
+  $('adm-est-t').textContent='Actualizado: '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'. Se actualiza cada vez que abres el panel.'})
+  .catch(()=>{$('adm-est').innerHTML='<p>No se han podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL de las estadísticas.</p>'});
+ const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();est();stats();resumen();if(clave)carga()};
  const cerrar=()=>{ov.hidden=true;document.body.style.overflow=''};
  const stats=()=>{const s=window.arbuioStats&&arbuioStats();$('adm-stats').innerHTML=s||'<p>Cargando… (si no sale, abre el álbum de cromos un momento)</p>'};
  window.admStats=()=>{if(!ov.hidden)stats()};
@@ -6402,7 +6418,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261207-162951';
+ const V='20261207-163349';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
