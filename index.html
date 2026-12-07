@@ -1317,6 +1317,12 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-c button.adm-borra{background:#e2ddd0;color:#0b1a12}
 .adm-aviso{background:#fff4d6;border-radius:10px;padding:8px 10px;font-size:14px}
 .adm-stats{display:flex;flex-direction:column;gap:8px}
+/* Versión nueva (07/12/2026) */
+.ver-nueva{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 16px;border-radius:14px;background:#0b1a12;color:#fff;font:600 15px/1.2 Barlow,system-ui,sans-serif;box-shadow:0 10px 30px #0007}
+.ver-nueva span{flex:1;min-width:0}
+.ver-nueva button{flex:none;white-space:nowrap}
+.ver-nueva button{border:0;border-radius:10px;padding:8px 12px;background:#d42a33;color:#fff;font:700 14px Barlow,system-ui,sans-serif;cursor:pointer}
+.ver-nueva .vx{background:transparent;font-size:20px;padding:4px 8px}
 /* App instalable (06/12/2026) */
 .av-btn[hidden],.j-av[hidden]{display:none}
 .j-av{margin:0 0 22px}
@@ -6356,6 +6362,37 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  document.addEventListener('click',e=>{const a=e.target.closest('[data-adm]');if(!a)return;e.preventDefault();abrir()});
  if(/[#&]admin\b/.test(location.hash))setTimeout(abrir,500);
  addEventListener('hashchange',()=>{if(/^#admin\b/.test(location.hash)&&ov.hidden)abrir()});
+})();
+</script>
+<script>
+/* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
+   (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
+(()=>{
+ const V='20261207-110445';
+ if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
+ let ult=0,avisado=false;
+ const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
+  ||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')
+  ||[...document.querySelectorAll('form input:not([type=radio]):not([type=checkbox]):not([type=hidden]),form textarea')].some(i=>i.value&&i.getClientRects().length);
+ const aviso=()=>{if(avisado)return;avisado=true;
+  const d=document.createElement('div');d.className='ver-nueva';d.setAttribute('role','status');
+  d.innerHTML='<span>🔄 Hay una versión nueva</span><button type="button">Actualizar</button><button type="button" class="vx" aria-label="Ahora no">×</button>';
+  d.querySelector('button').onclick=()=>location.reload();d.querySelector('.vx').onclick=()=>d.remove();
+  document.body.appendChild(d)};
+ const mira=async()=>{
+  if(document.hidden||Date.now()-ult<60000)return;ult=Date.now();
+  try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+   const n=(await r.json()).v;if(!n||n===V)return;
+   let ya='';try{ya=sessionStorage.getItem('arbuioRecarga')}catch(_){}
+   if(ya===n||ocupado()){aviso();return}
+   try{sessionStorage.setItem('arbuioRecarga',n)}catch(_){}
+   location.reload();
+  }catch(_){}
+ };
+ setTimeout(mira,1500);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()});
+ addEventListener('focus',mira);
+ setInterval(mira,15*60000);
 })();
 </script>
 </body>
