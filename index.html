@@ -1488,7 +1488,7 @@ body.vc #cromos.vint.ppg.amb,#cromos.vint.ppg.amb{color:#f4e6c8;background:#2a1a
 .col-acc>[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f3d98a}
 .col-acc>:not([aria-current="page"]){filter:saturate(.85)}
 /* la pegatina del sobre, en la esquina del cartel del álbum */
-.alb-cab{position:relative}
+.alb-cab{position:relative;margin-top:34px}
 .alb-peg{position:absolute;top:-16px;right:-10px;z-index:3}
 .peg{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1;padding:10px 16px 11px;border-radius:14px;transform:rotate(7deg);box-shadow:0 6px 14px rgba(0,0,0,.28);position:relative}
 .peg::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:0 0 14px 0;background:linear-gradient(135deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 50%,#f6f0dd 50%)}
@@ -2475,7 +2475,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band libro" id="capitulos">
  <div class="wrap">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2>La historia completa</h2>
   <p class="lead hl">Casi un siglo de la S.D. Arbuio contado temporada a temporada, desde la fábrica RICA hasta hoy. Elige una época y luego la temporada. Una historia que sigue escribiéndose: iremos sumando capítulos a medida que los descubramos.</p>
   <div class="hnav" role="navigation" aria-label="La historia por épocas">
@@ -5403,7 +5402,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 
  </div>
- <div class="wrap fin-hist"><a class="volver" href="#inicio">← Volver a la portada</a></div>
 </section>
 
 
@@ -5431,7 +5429,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="hazte-socio" aria-labelledby="socio-t">
  <div class="wrap socio">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2 id="socio-t">Hazte socio del Arbuio</h2>
   <p class="lead">Rellena tus datos y elige tu carnet anual. Verás el precio al momento y el club se pondrá en contacto contigo para completar el alta.</p>
   <form id="f-socio" class="formu" novalidate>
@@ -5471,7 +5468,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="instalaciones" aria-labelledby="inst-t">
  <div class="wrap pag-inst">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2 id="inst-t">Instalaciones</h2>
   <p class="lead">El campo de Basteita, en Alonsotegi, es hoy la casa del Arbuio.</p>
   <div class="inst-fotos">
@@ -5484,7 +5480,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="dona-balon" aria-labelledby="balon-t">
  <div class="wrap socio">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <div class="db-cab">
    <svg class="bola" viewBox="-26 -26 52 52" aria-hidden="true"><clipPath id="bc2"><circle r="23"/></clipPath><circle r="23" fill="#fff"/><g clip-path="url(#bc2)" fill="#0b1a12" stroke="#0b1a12" stroke-width="1.5" stroke-linejoin="round"><polygon points="0.0,-8.0 7.6,-2.5 4.7,6.5 -4.7,6.5 -7.6,-2.5"/><polygon points="0.0,-17.5 -8.1,-23.4 -5.0,-32.9 5.0,-32.9 8.1,-23.4"/><polygon points="16.6,-5.4 19.7,-14.9 29.7,-14.9 32.8,-5.4 24.7,0.5"/><polygon points="10.3,14.2 20.3,14.2 23.4,23.7 15.3,29.5 7.2,23.7"/><polygon points="-10.3,14.2 -7.2,23.7 -15.3,29.5 -23.4,23.7 -20.3,14.2"/><polygon points="-16.6,-5.4 -24.7,0.5 -32.8,-5.4 -29.7,-14.9 -19.7,-14.9"/><path fill="none" d="M0.0 -8.0L0.0 -17.5M7.6 -2.5L16.6 -5.4M4.7 6.5L10.3 14.2M-4.7 6.5L-10.3 14.2M-7.6 -2.5L-16.6 -5.4"/></g><circle r="23" fill="none" stroke="#0b1a12" stroke-width="2"/></svg>
    <div>
@@ -5525,7 +5520,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="patrocinar" aria-labelledby="patro-t">
  <div class="wrap socio">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2 id="patro-t">Patrocina al Arbuio</h2>
   <p class="lead">Como hizo la fábrica RICA en 1929, las empresas de la zona son las que mantienen vivo al equipo del barrio. Déjanos tus datos y el club te llamará para contarte cómo colaborar.</p>
   <div class="paquete">
@@ -5580,7 +5574,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="cromos" aria-labelledby="cromos-t">
  <div class="wrap">
-  <a class="volver" href="#equipo">← Volver al equipo</a>
   <div class="alb-cab">
    <img src="escudo.png" alt="" width="70" height="75">
    <div><h2 id="cromos-t">Álbum de cromos<span id="cromos-de"></span></h2></div>
@@ -5614,7 +5607,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 
 <section class="band" id="aviso-legal" aria-labelledby="legal-t">
  <div class="wrap legal">
-  <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2 id="legal-t">Aviso legal y privacidad</h2>
   <p class="act">Última actualización: noviembre de 2026.</p>
 
@@ -6926,7 +6918,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261208-135329';
+ const V='20261208-135715';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
