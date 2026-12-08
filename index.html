@@ -1059,6 +1059,23 @@ body.vc #cromos.vint{--papel:#e8dcbc;background:#e8dcbc url("data:image/svg+xml,
 .cvd .cv-b.dk{background:linear-gradient(160deg,#2a2210,#4a3a12 60%,#2a2210);color:#f6e9c4;border-color:#8a6a10}
 .cvd .cv-b.dk b,.cvd .cv-b.dk .k,.cvd .cv-b.dk .cv-bn{color:#f3cf4a}.cvd .cv-b.dk .pie{color:#d9c48a}
 .cveh img{width:40%;height:auto;opacity:.35;filter:grayscale(1) sepia(.6)}
+/* Destacados: cromo estrella (08/12/2026) */
+.cvd .cv-f.dsa{padding:0;border-radius:3.4cqw;background:linear-gradient(135deg,#6b4c0c,#f7e08a 22%,#b8892a 45%,#fff3c4 62%,#a77a1c 80%,#f0d27a);box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 16px rgba(243,207,74,.35);overflow:hidden}
+.dsa .ds-in{position:absolute;inset:2.4cqw;border-radius:2.4cqw;overflow:hidden;background:radial-gradient(120% 90% at 50% 32%,var(--c1) 0%,var(--c2) 55%,#050505 100%)}
+.dsa .ds-rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(243,207,74,.17) 0 5deg,transparent 5deg 12deg);-webkit-mask:radial-gradient(circle at 50% 38%,#000 0,transparent 62%);mask:radial-gradient(circle at 50% 38%,#000 0,transparent 62%)}
+.dsa .ds-top{position:absolute;z-index:5;top:4%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1.6cqw 5cqw;font:900 5cqw/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#1c1405;background:linear-gradient(90deg,#a77a1c,#ffe9a3 30%,#f3cf4a 60%,#a77a1c);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.dsa .ds-arco{position:absolute;z-index:2;left:16%;right:16%;top:14%;height:52%;border-radius:50cqw 50cqw 4cqw 4cqw;overflow:hidden;box-shadow:0 0 0 1.2cqw #f3cf4a,0 0 0 2cqw #6b4c0c,0 0 18px rgba(243,207,74,.45),0 8px 14px rgba(0,0,0,.6)}
+.dsa .ds-arco img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:contrast(1.08) saturate(1.1)}
+.dsa .ds-arco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5));box-shadow:inset 0 0 6cqw rgba(0,0,0,.5)}
+.dsa .ds-esc{position:absolute;z-index:6;left:50%;top:60%;width:13cqw;height:auto;transform:translateX(-50%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))}
+.dsa .ds-temp{position:absolute;z-index:5;left:4.5%;top:40%;transform:translate(-50%,-50%) rotate(-90deg);margin-left:3.4cqw;font:700 3.1cqw/1 Barlow,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f3cf4a;white-space:nowrap}
+.dsa .ds-nom{position:absolute;z-index:4;left:4%;right:4%;bottom:10%;text-align:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.85))}
+.dsa .ds-nom b{display:block;padding:.14em 0 .04em;font:900 17cqw/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#fff7d6 0,#ffd86b 42%,#a77a1c 55%,#ffe9a3 75%,#d4a53c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dsa .ds-nom b.lg{font-size:13cqw}
+.dsa .ds-pie{position:absolute;z-index:5;left:0;right:0;bottom:3.6%;text-align:center;font:700 3.3cqw/1.2 Barlow,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9d6a0}
+.dsa .ds-pie i{font-style:normal;color:#ffd86b}
+.dsa .ds-brillo{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,246,200,.28) 47%,rgba(255,255,255,.05) 53%,transparent 65%);background-size:250% 100%;animation:lyb 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dsa .ds-brillo{animation:none;background-position:40% 0}}
 .cveh em,.cvdh em{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .cvdh{border-color:#c9a03a!important;background:linear-gradient(135deg,rgba(243,231,196,.7),rgba(233,192,70,.25))!important}
 .cvdh b{color:#c9a03a}
@@ -6060,7 +6077,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const escH=T=>({id:T.t+'/escudo',t:T.t});
   const destH=T=>(T.dest||[]).map((d,i)=>({id:T.t+'/dest-'+(i+1),n:d[0],f:d[1],txt:d[2],k:i+1,nl:(prepH(T).find(x=>x.f===d[1])||{}).nl||d[0]}));
   const cardE=T=>{const st=ESCST(EST[T.t],T.t),c=RAYC[T.t]||['#1e7a3e','#f6efdd'];return `<button type="button" class="cv cve esc-${st}" aria-pressed="false" aria-label="Cromo del escudo, temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx" style="--c1:${c[0]};--c2:${c[1]}">${st==='lau'?LAU:''}<img class="ee" src="escudo.png" alt="" width="70" height="75"><span class="et">ESCUDO</span><span class="el">S.D. ARBUYO<small>${T.t}</small></span></span><span class="cv-b"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="k">Cromo raro · ${T.t}</span><b>El escudo</b><span>El escudo de la Sociedad Deportiva Arbuyo, fundada en 1929, con el acabado de los cromos de la temporada ${T.t}.</span><span class="pie">Es de los que cuestan de conseguir.</span></span></span></button>`};
-  const cardD=(T,d)=>`<button type="button" class="cv cvd" aria-pressed="false" aria-label="Cromo brillante de ${esc(d.nl)}, destacado de la temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx"><img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" width="360" height="480" loading="lazy"><span class="holo"></span><span class="st"></span><span class="nb"><small>DESTACADO · ${T.t}</small><b>${esc(d.n)}</b></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Cromo brillante · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`;
+  /* Destacados con estilo de cromo estrella (08/12/2026): marco de oro, rayos y foto en arco; cada temporada su color */
+  const DSC={'1966-67':['#2c5a3c','#0b2416'],'1967-68':['#22406e','#08142a'],'1968-69':['#6a1f24','#2a0a0d'],'1969-70':['#4a2f6e','#150a26'],_:['#2c5a3c','#0b2416']};
+  const cardD=(T,d)=>`<button type="button" class="cv cvd" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f dsa" style="--c1:${(DSC[T.t]||DSC._)[0]};--c2:${(DSC[T.t]||DSC._)[1]}"><span class="ds-in"><span class="ds-rays"></span><span class="ds-top">★ Destacado ★</span><span class="ds-arco"><img src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" width="360" height="480" loading="lazy"></span><img class="ds-esc" src="escudo.png" alt=""><span class="ds-temp">Temporada ${T.t}</span><span class="ds-nom"><b${d.n.length>7?' class="lg"':''}>${esc(d.n)}</b></span><span class="ds-pie"><i>★</i> Muy raro <i>★</i></span><span class="ds-brillo"></span></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`;
   const FPOS=['0% 0%','100% 0%','0% 100%','100% 100%'];
   const fotoH=(fid,src,t,txt,mod,nom)=>{nom=nom||'Foto del equipo '+t;const todo=MODO==='todo',has=[1,2,3,4].map(k=>todo||COL.has(fid+'/'+k)),n=has.filter(Boolean).length;
    if(n===4)return `<figure class="alb-foto${mod?' mod':''}"><img src="${src}" alt="${esc(nom)}" loading="lazy">${todo?'':'<span class="f4-ok">★ Foto completa ★</span>'}<p>${txt}</p></figure>`;
@@ -6798,7 +6817,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261208-114358';
+ const V='20261208-124204';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
