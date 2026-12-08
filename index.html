@@ -1697,6 +1697,36 @@ body.vc #cromos.vint.ppg.joy,#cromos.vint.ppg.joy{color:#e9dfc4;background:#0c0c
 .ps-fab span{font-size:22px}
 @keyframes psLate{50%{box-shadow:0 0 0 2px #d6a93f,0 0 0 8px #d6a93f33,0 8px 22px #0009}}
 @media(prefers-reduced-motion:reduce){.ps-fab{animation:none}}
+
+/* Historia por décadas y temporadas (08/12/2026) */
+#capitulos .tsec[hidden],#capitulos .cap[hidden]{display:none!important}
+.hnav{margin:20px 0 28px;display:grid;gap:12px;justify-items:center}
+.hdec{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hdec a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--green);border-radius:999px;text-decoration:none;font:700 17px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.hdec a:hover{background:var(--green2)}
+.hdec a[aria-current]{background:var(--green);color:#fff}
+.hpags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:860px}
+.hpags a{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid #cfd8d2;text-decoration:none;font-weight:600;font-size:15px;color:#1f3a2a}
+.hpags a:hover{border-color:var(--green)}
+.hpags a.esp{background:#fbf1d2;border-color:#e2c36a;color:#5a4208}
+.hpags a.ascenso::after,.hpags a.campeon::after,.hpags a.descenso::after{content:"";width:7px;height:7px;border-radius:50%;margin-left:3px;background:#1f9d55}
+.hpags a.campeon::after{background:#d4a017}.hpags a.descenso::after{background:#d42a33}
+.hpags a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+.hpags a.esp[aria-current]{background:#c9962a;border-color:#c9962a;color:#fff}
+.hpags a:focus-visible,.hdec a:focus-visible,.hpager a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hficha{text-align:left;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 22px;padding:0}
+.hficha div{margin:0;padding:9px 12px;border-radius:10px;background:#f1f5f2;border:1px solid #dbe5de}
+.hficha dt{font:700 11px/1.2 Barlow,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4f6357}
+.hficha dd{text-align:left;hyphens:none;margin:3px 0 0;font-weight:600;font-size:16px;line-height:1.25;color:#17301f}
+.hficha.ascenso div:nth-child(2){background:#e3f4ea;border-color:#9fd3b2}.hficha.descenso div:nth-child(2){background:#fbe7e8;border-color:#f0b4b8}.hficha.campeon div:nth-child(2){background:#fbf1d2;border-color:#e2c36a}
+.hpager{display:flex;justify-content:space-between;gap:12px;margin:36px 0 8px}
+.hpager a{display:flex;flex-direction:column;gap:2px;max-width:48%;padding:12px 16px;border:2px solid var(--green);border-radius:12px;text-decoration:none;color:var(--green)}
+.hpager a:hover{background:var(--green2)}
+.hpager a.sig{text-align:right;margin-left:auto}
+.hpager small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f6357}
+.hpager .nw{white-space:nowrap}.hpager b{font:700 19px/1.15 "Big Shoulders Display",Impact,sans-serif}
+.hficha+.cs{display:none}
+@media(max-width:600px){.hdec a{min-height:40px;padding:0 13px;font-size:15px}.hpags a{min-height:36px;padding:0 10px;font-size:14px}.hficha{grid-template-columns:1fr 1fr}.hficha dd{font-size:15px}.hpager b{font-size:17px}}
 </style>
 <script>/* Versión de Claude: las fotos que no caben como archivos sueltos van en paquetes JSON */
 {const B=['fotos/paquete-6869.json','fotos/paquete-8384.json','fotos/paquete-joyas.json'];let P=null;const get=()=>P||(P=Promise.all(B.map(u=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({})))).then(a=>Object.assign({},...a)));
@@ -2447,22 +2477,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  <div class="wrap">
   <a class="volver" href="#inicio">← Volver a la portada</a>
   <h2>La historia completa</h2>
-  <p class="lead hl">Casi un siglo de la S.D. Arbuio contado capítulo a capítulo, desde la fábrica RICA hasta la cantera en San Mamés. Una historia que sigue escribiéndose: iremos sumando capítulos a medida que los descubramos.</p>
-  <div class="tabs" role="tablist" aria-label="Capítulos de la historia">
-   <a href="#rica" data-c="rica">RICA S.A.</a>
-   <a href="#fundacion" data-c="fundacion">Fundación</a>
-   <a href="#anos-30" data-c="anos-30">Años 30</a>
-   <a href="#reaparicion" data-c="reaparicion">La Reaparición</a>
-   <a href="#anos-60" data-c="anos-60">Años 60</a>
-   <a href="#ascenso" data-c="ascenso">Los del ascenso</a>
-   <a href="#primera-67-70" data-c="primera-67-70">En Primera (1967-70)</a>
-   <a href="#pachuco-prats" data-c="pachuco-prats">Torneo Pachuco Prats</a>
-   <a href="#descenso-70-71" data-c="descenso-70-71">Descenso 1970-71</a>
-   <a href="#anos-70" data-c="anos-70">La cantera en San Mamés</a>
-   <a href="#decada-70" data-c="decada-70">1971-1973</a>
-   <a href="#segunda-73-80" data-c="segunda-73-80">1973-1980</a>
-   <a href="#bodas-de-oro" data-c="bodas-de-oro">Bodas de oro 1980</a>
-   <a href="#riada-1983" data-c="riada-1983">La riada de 1983</a>
+  <p class="lead hl">Casi un siglo de la S.D. Arbuio contado temporada a temporada, desde la fábrica RICA hasta hoy. Elige una época y luego la temporada. Una historia que sigue escribiéndose: iremos sumando capítulos a medida que los descubramos.</p>
+  <div class="hnav" role="navigation" aria-label="La historia por épocas">
+   <div class="hdec" id="hdec"></div>
+   <div class="hpags" id="hpags"></div>
   </div>
 
   <article class="cap" id="rica">
@@ -5381,6 +5399,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    <p class="src">Fotos: José Ramón Gutiérrez Rodríguez (Joserra). Sobre las inundaciones de agosto de 1983 en Bizkaia: Deia, 26 de agosto de 2023.</p>
    </div>
   </article>
+  <div class="hpager" id="hpager" role="navigation" aria-label="Pasar de página en la historia"></div>
 
 
  </div>
@@ -5731,31 +5750,83 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   ["1929","Nace el club","Vecinos y trabajadores de RICA fundan el Arbuyo Futbol Balompié Club en terrenos cedidos por Ramón de la Rica. Camiseta verde con bolsillo rojo, cosida por las empleadas de la fábrica. Campeón de Vizcaya de la serie C en su primer año.",1,"fundacion"],
   ["1930","Del estreno a la guerra","Primero de su grupo, gana la final al Neguri en un desempate y sube a Segunda Regional con una goleada 5-0 al Derio en la fase final. En 1932, un 11-0 al Balmaseda. En 1936 la guerra lo para todo: el club y su campo desaparecen, y pasarán 24 años sin competir.",0,"anos-30"],
   ["1959","El barrio levanta un campo","Víctor Ochoa impulsa la vuelta. IBESA cede nuevos terrenos y los vecinos de Arbuio y La Guía los nivelan a pala cada domingo. En 1960 se terminan las obras de un campo con hierba y duchas de agua caliente; el partido inaugural se juega el 8 de septiembre de 1961. Silvino López es el primer presidente de la nueva etapa.",1,"reaparicion"],
-  ["1965","Semifinal de Copa","Tras eliminar al Ortuella y al Deusto, el Arbuyo cae ante el Bilbao Athletic en Fadura.",0,"anos-60"],
-  ["1967","Ascenso a Primera Regional","Promoción ante el Amurrio y el Zorroza. Un 3-0 en casa sentencia el ascenso.",0,"ascenso"],
-  ["1968","El primer año en Primera","Equipo joven y un arranque duro, de colista, pero una gran racha de invierno a domicilio salva la categoría. El Arbuyo acaba duodécimo.",0,"primera-67-70"],
+  ["1965","Semifinal de Copa","Tras eliminar al Ortuella y al Deusto, el Arbuyo cae ante el Bilbao Athletic en Fadura.",0,"historia-1964-65"],
+  ["1967","Ascenso a Primera Regional","Promoción ante el Amurrio y el Zorroza. Un 3-0 en casa sentencia el ascenso.",0,"historia-1966-67"],
+  ["1968","El primer año en Primera","Equipo joven y un arranque duro, de colista, pero una gran racha de invierno a domicilio salva la categoría. El Arbuyo acaba duodécimo.",0,"historia-1967-68"],
   ["1969","Campeones del torneo","Campeones ante el Barakaldo en Lasesarre, por penaltis.",1,"pachuco-prats"],
-  ["1970","Firmes en Primera","Con José Quintana en el banquillo y los goles de Luis, el Arbuyo acaba undécimo de dieciséis y mantiene la categoría. El club tenía unos 300 socios.",0,"primera-67-70"],
-  ["1971","Descenso a Segunda","Cuatro años después del ascenso, el Arbuyo baja a Segunda Regional. Se despide de la categoría con dos victorias, ante el Gallarta y en Lujua.",0,"descenso-70-71"],
+  ["1970","Firmes en Primera","Con José Quintana en el banquillo y los goles de Luis, el Arbuyo acaba undécimo de dieciséis y mantiene la categoría. El club tenía unos 300 socios.",0,"historia-1969-70"],
+  ["1971","Descenso a Segunda","Cuatro años después del ascenso, el Arbuyo baja a Segunda Regional. Se despide de la categoría con dos victorias, ante el Gallarta y en Lujua.",0,"historia-1970-71"],
   ["1971","Final en San Mamés","Los infantiles del Arbuyo, con un joven Andoni Goikoetxea, juegan la final del I Trofeo Radio Juventud en San Mamés. Gana el Arenas, 4-0.",0,"anos-70"],
-  ["1972","De vuelta en Primera","Un año después del descenso, el Arbuyo vuelve a Primera Regional, aunque solo aguanta una temporada. Los hermanos Goicoechea, de Alonsotegi, dan el salto del Arbuyo al Athletic.",0,"decada-70"],
-  ["1975","A un paso de volver","En el invierno de 1974-75 el Arbuyo pelea por el ascenso en Segunda Regional, con el Retuerto y el Acero. Termina sexto.",0,"segunda-73-80"],
+  ["1972","De vuelta en Primera","Un año después del descenso, el Arbuyo vuelve a Primera Regional, aunque solo aguanta una temporada. Los hermanos Goicoechea, de Alonsotegi, dan el salto del Arbuyo al Athletic.",0,"historia-1971-72"],
+  ["1975","A un paso de volver","En el invierno de 1974-75 el Arbuyo pelea por el ascenso en Segunda Regional, con el Retuerto y el Acero. Termina sexto.",0,"historia-1974-75"],
   ["1980","Cincuenta años de club","El club celebra sus cincuenta años con un cross popular, dantzaris y un partido entre el Bilbao Athletic de Javier Clemente y el Barakaldo en el campo de Arbuyo.",1,"bodas-de-oro"],
   ["1983","El campo, bajo el agua","El 26 de agosto de 1983 el Kadagua se desborda y el campo de Arbuyo queda bajo el agua.",0,"riada-1983"]
  ];
  const capDe={"1971": "anos-70", "1916": "rica", "1929": "fundacion", "1930": "anos-30", "1932": "anos-30", "1936": "fundacion", "1959": "reaparicion", "1960": "reaparicion", "1965": "anos-60", "1967": "ascenso", "1969": "pachuco-prats"};
- const capT=id=>{const e=document.querySelector('#'+id+' .ct');return e?e.textContent:''};
+ const capT=id=>{const m=id.match(/^historia-(\d{4}-\d{2})$/);if(m){const e=[...document.querySelectorAll('#capitulos .htemp,#capitulos .ct')].find(x=>x.textContent.startsWith(m[1]));return e?e.textContent:''}const e=document.querySelector('#'+id+' .ct');return e?e.textContent:''};
  document.getElementById('tl').innerHTML=hitos.map(([y,t,d,b,c])=>{const id=c||capDe[y];return `<li class="${b?'big':''}"><div class="y">${y}</div><div class="dot"></div><div><h3>${capT(id)||t}</h3><p class="sub">${t}</p><p>${d}</p><a class="more" href="#${id}">Leer el capítulo</a></div></li>`}).join('')+'<li class="mas"><div class="y"></div><div class="dot"></div><div><h3>Continuará…</h3><p>Sigue atento a la web: seguimos investigando y subiendo más historia del Arbuio.</p></div></li>';
 
  document.querySelectorAll('.jor').forEach(el=>{
   el.innerHTML=el.dataset.j.split(';').map(j=>{const [n,f,...rs]=j.split('|');return `<div><div class="h"><span>${n}</span><span class="nowrap">${f}</span></div>${rs.map(r=>`<div class="r ${/Arbuyo/.test(r)&&!/Descansa/.test(r)?'ar':''}">${r}</div>`).join('')}</div>`}).join('');
  });
- const caps=[...document.querySelectorAll('.cap')],tabs=[...document.querySelectorAll('.tabs a')];
- caps.forEach((c,i)=>{const n=caps[i+1];if(n){const a=document.createElement('a');a.className='next';a.href='#'+n.id;a.textContent='Siguiente capítulo: '+n.querySelector('.ct').textContent;c.appendChild(a)}});
- const show=id=>{caps.forEach(c=>c.hidden=c.id!==id);tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.c===id)))};
- const isCap=h=>caps.some(c=>c.id===h);
+ /* HISTORIA POR DÉCADAS Y TEMPORADAS (08/12/2026): una temporada (o un capítulo especial) por página */
+ const caps=[...document.querySelectorAll('#capitulos .cap')];
+ const HDEC=[['Los inicios',['rica','fundacion','1929-30','1930-31','1931-32','1932-33','1933-34']],
+  ['Años 60',['reaparicion','1961-62','1962-63','1963-64','1964-65','1965-66','1966-67','1967-68','1968-69','pachuco-prats','1969-70']],
+  ['Años 70',['1970-71','anos-70','1971-72','1972-73','1973-74','1974-75','1975-76','1976-77','1977-78','1978-79','1979-80']],
+  ['Años 80',['bodas-de-oro','riada-1983']]];
+ const HCORTO={rica:'RICA',fundacion:'Fundación 1929',reaparicion:'La reaparición','pachuco-prats':'Pachuco Prats','anos-70':'San Mamés 1971','bodas-de-oro':'Bodas de oro','riada-1983':'La riada'};
+ /* Ficha rápida de cada temporada: solo lo que cuenta la propia historia */
+ const HFICHA={
+  '1929-30':{c:'Tercera Categoría · serie C',p:'Campeón de Vizcaya',h:'campeon'},
+  '1930-31':{c:'Segunda Regional · Encartaciones',p:'4.º'},
+  '1931-32':{c:'Segunda Regional · Encartaciones',p:'6.º'},
+  '1932-33':{c:'Segunda Regional · Encartaciones',p:'5.º en la fase final'},
+  '1933-34':{c:'Segunda Regional · grupo Barakaldo',p:'2.º'},
+  '1961-62':{c:'Segunda Categoría Regional',p:'11.º',pr:'Silvino López',e:'Abeijón'},
+  '1962-63':{c:'Segunda Categoría Regional',p:'11.º',pr:'Eduardo Ruiz',e:'Goyo Pérez «Gorín»'},
+  '1963-64':{c:'Segunda Categoría Regional',p:'15.º (último)',pr:'José Blanco «Pepe»',e:'Goyo Pérez «Gorín»'},
+  '1964-65':{c:'Segunda Categoría Regional',p:'6.º',pr:'José Blanco «Pepe»',e:'Joselu San Miguel'},
+  '1965-66':{c:'Segunda Categoría Regional',p:'11.º',pr:'José Blanco «Pepe»',e:'Joselu San Miguel'},
+  '1966-67':{c:'Segunda Regional',p:'3.º · ascenso',pr:'José Blanco «Pepe»',e:'Agustín Galíndez «Negus»',h:'ascenso'},
+  '1967-68':{c:'Primera Regional',p:'12.º',pr:'José Blanco «Pepe»',e:'Raúl Ruiz'},
+  '1968-69':{c:'Primera Regional',p:'5.º',pr:'José Blanco «Pepe»',e:'Raúl Ruiz'},
+  '1969-70':{c:'Primera Regional',p:'11.º',pr:'José Blanco «Pepe»',e:'Raúl Ruiz y José Quintana'},
+  '1970-71':{c:'Primera Regional',p:'17.º · descenso',pr:'José Blanco «Pepe»',e:'Pablo Artabe y Agustín Galíndez «Negus»',h:'descenso'},
+  '1971-72':{c:'Segunda Regional',p:'6.º · ascenso',h:'ascenso'},
+  '1972-73':{c:'Primera Regional',p:'18.º · descenso',h:'descenso'},
+  '1973-74':{c:'Segunda Regional · grupo II',p:'7.º tras 28 jornadas'},
+  '1974-75':{c:'Segunda Regional · grupo I',p:'6.º'},
+  '1975-76':{c:'Segunda Regional · grupo I',p:'7.º en marzo'},
+  '1976-77':{c:'Segunda Regional · grupo I',p:'7.º tras 31 jornadas'},
+  '1977-78':{c:'Segunda Regional · grupo I',p:'10.º en diciembre'},
+  '1978-79':{c:'Segunda Regional · grupo III',p:'6.º en marzo'},
+  '1979-80':{c:'Segunda Regional · grupo I',p:'7.º en enero'}};
+ const PAG={};
+ caps.forEach(a=>{const ts=[...a.querySelectorAll(':scope>.tsec')],temps=ts.filter(t=>t.querySelector(':scope>h4.htemp'));
+  if(temps.length){const intro=ts.filter(t=>!temps.includes(t));temps.forEach((t,i)=>{const h=t.querySelector(':scope>h4.htemp'),k=(h.textContent.match(/\d{4}-\d{2}/)||[])[0];if(k)PAG[k]={k,art:a,secs:i?[t]:[...intro,t],tit:h.textContent,h}});}
+  else{const ct=a.querySelector('.ct'),k=a.id==='descenso-70-71'?'1970-71':a.id;PAG[k]={k,art:a,secs:ts,tit:ct?ct.textContent:k,h:ct,esp:k===a.id}}});
+ const HORD=[];HDEC.forEach(([d,L],di)=>L.forEach(k=>{if(PAG[k]){PAG[k].dec=di;HORD.push(k)}}));
+ const hHref=k=>'historia-'+k;
+ const hNom=k=>/^\d{4}-\d{2}$/.test(k)?k:(HCORTO[k]||PAG[k].tit);
+ window.histHref=(t,cap)=>PAG[t]?'historia-'+t:cap;
+ const HALIAS={'historia-completa':'rica','anos-30':'1929-30','anos-60':'1961-62','ascenso':'1966-67','primera-67-70':'1967-68','temporada-69-70':'1969-70','descenso-70-71':'1970-71','decada-70':'1971-72','segunda-73-80':'1973-74'};
+ const hKey=h=>{const m=h.match(/^historia-(.+)$/);if(m&&PAG[m[1]])return m[1];if(HALIAS[h])return HALIAS[h];if(PAG[h]&&PAG[h].esp)return h;return null};
+ /* los enlaces antiguos a capítulos (#pachuco-prats, #anos-60…) pasan a la página nueva, sin saltos */
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1),k=h&&!h.startsWith('historia-')&&hKey(h);if(k)a.setAttribute('href','#'+hHref(k))});
+ /* la ficha, debajo del título de cada temporada */
+ HORD.forEach(k=>{const p=PAG[k],f=HFICHA[k];if(!f||!p.h)return;
+  const it=[['Categoría',f.c],['Puesto',f.p],f.pr&&['Presidente',f.pr],f.e&&['Entrenador',f.e]].filter(Boolean);
+  p.h.insertAdjacentHTML('afterend',`<dl class="hficha${f.h?' '+f.h:''}">${it.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`)});
+ const hNav=k=>{const p=PAG[k];
+  document.getElementById('hdec').innerHTML=HDEC.map(([d,L],i)=>`<a href="#${hHref(L[0])}"${i===p.dec?' aria-current="true"':''}>${d}</a>`).join('');
+  document.getElementById('hpags').innerHTML=HDEC[p.dec][1].filter(x=>PAG[x]).map(x=>{const f=HFICHA[x]||{};return `<a href="#${hHref(x)}" class="${PAG[x].esp?'esp':''}${f.h?' '+f.h:''}"${x===k?' aria-current="page"':''}>${PAG[x].esp?'<span aria-hidden="true">★</span> ':''}${hNom(x)}</a>`}).join('');
+  const i=HORD.indexOf(k),a=HORD[i-1],b=HORD[i+1],lab=x=>hNom(x);
+  document.getElementById('hpager').innerHTML=(a?`<a class="ant" href="#${hHref(a)}"><small>Anterior</small><b><span class="fl">←</span> <span class="nw">${lab(a)}</span></b></a>`:'<span></span>')+(b?`<a class="sig" href="#${hHref(b)}"><small>Siguiente</small><b><span class="nw">${lab(b)}</span> <span class="fl">→</span></b></a>`:'<span></span>')};
+ const show=k=>{const p=PAG[k];caps.forEach(c=>c.hidden=c!==p.art);p.art.querySelectorAll(':scope>.tsec').forEach(t=>t.hidden=!p.secs.includes(t));hNav(k)};
+ const isCap=h=>!!hKey(h);
  const ruta=()=>{
-  let h=location.hash.slice(1);if(h==='temporada-69-70')h='primera-67-70';
+  let h=location.hash.slice(1);
   const hist=h==='historia-completa'||isCap(h);
   const soc=h==='hazte-socio',pat=h==='patrocinar',cro=h==='cromos'||h.startsWith('cromos-'),leg=h==='aviso-legal',bal=h==='dona-balon',ins=h==='instalaciones';
   document.body.classList.toggle('vh',hist);
@@ -5765,7 +5836,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   document.body.classList.toggle('vl',leg);
   document.body.classList.toggle('vb',bal);
   document.body.classList.toggle('vn',ins);
-  if(hist){show(isCap(h)?h:caps[0].id);window.scrollTo(0,0);}
+  if(hist){const ya=document.body.dataset.hist==='1';show(hKey(h)||HORD[0]);document.body.dataset.hist='1';if(ya){const n=document.querySelector('.hnav');window.scrollTo(0,n.getBoundingClientRect().top+scrollY-(document.querySelector('nav').offsetHeight)-12)}else window.scrollTo(0,0);}
+  else document.body.dataset.hist='0';
+  if(hist);
   else if(soc||pat||cro||leg||bal||ins){window.scrollTo(0,0);if(cro&&window.albumVer)window.albumVer(h.slice(7));}
   else{const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else window.scrollTo(0,0);}
  };
@@ -6202,7 +6275,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('alb-sub').textContent=`S.D. Arbuyo · Temporada ${T.t}${T.cat?' · '+T.cat:''}`;
    $('alb-cont').innerHTML=todo?`<b>${todos.length}</b><span>cromos</span>`:`<b>${todos.filter(x=>COL.has(x.id)).length}/${todos.length}</b><span>pegados</span>`;
    const E=escH(T),DS=destH(T);fondo(T);
-   $('alb').innerHTML=intro()+fotoH('foto/'+T.t,T.foto,T.t,T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres; gracias a una copia firmada de la foto, de algunos sabemos también quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.')+`<h3 class="alb-sub">El escudo</h3><div class="alb-vg">${(todo||COL.has(E.id))?cardE(T):`<div class="cvh cveh" aria-label="Te falta el escudo de ${T.t}"><img src="escudo.png" alt="" width="70" height="75"><span>Escudo</span><em>Cromo raro</em></div>`}</div><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}${DS.length?`<h3 class="alb-sub">Los destacados</h3><div class="alb-vg">${DS.map(d=>(todo||COL.has(d.id))?cardD(T,d):`<div class="cvh cvdh" aria-label="Te falta el cromo brillante de ${esc(d.nl)}"><b>★</b><span>${esc(d.n)}</span><em>Destacado</em></div>`).join('')}</div>`:''}${tr.length?`<h3 class="alb-sub">Trofeos</h3><div class="alb-vg alb-tro">${tr.map(x=>(todo||COL.has(x.id))?cardT(T,x):`<div class="cvh cvth" aria-label="Te falta el cromo especial ${x.num}: ${esc(x.n)}"><b>${x.num}</b><span>${esc(x.n)}</span><em>Muy difícil</em></div>`).join('')}</div>`:''}${T.cap?`<p class="alb-leer"><a href="#${T.cap}">${T.capTxt||'Leer la historia de la temporada '+T.t}</a></p>`:''}`;
+   $('alb').innerHTML=intro()+fotoH('foto/'+T.t,T.foto,T.t,T.sinCara?'El equipo de '+T.t+'. Sabemos los nombres; gracias a una copia firmada de la foto, de algunos sabemos también quién es cada uno.':'El equipo de '+T.t+'. De esta foto salen los cromos.')+`<h3 class="alb-sub">El escudo</h3><div class="alb-vg">${(todo||COL.has(E.id))?cardE(T):`<div class="cvh cveh" aria-label="Te falta el escudo de ${T.t}"><img src="escudo.png" alt="" width="70" height="75"><span>Escudo</span><em>Cromo raro</em></div>`}</div><h3 class="alb-sub">Los jugadores</h3><div class="alb-vg">${jug.map(cardA).join('')}</div>${esp.length?`<h3 class="alb-sub">${[...new Set(esp.map(x=>x.rol))].map((r,i)=>i?r.toLowerCase():r).join(' y ')}</h3><div class="alb-vg">${esp.map(cardA).join('')}</div>`:''}${otr.length?`<h3 class="alb-sub">También en la foto</h3><div class="alb-vg">${otr.map(cardA).join('')}</div>`:''}${DS.length?`<h3 class="alb-sub">Los destacados</h3><div class="alb-vg">${DS.map(d=>(todo||COL.has(d.id))?cardD(T,d):`<div class="cvh cvdh" aria-label="Te falta el cromo brillante de ${esc(d.nl)}"><b>★</b><span>${esc(d.n)}</span><em>Destacado</em></div>`).join('')}</div>`:''}${tr.length?`<h3 class="alb-sub">Trofeos</h3><div class="alb-vg alb-tro">${tr.map(x=>(todo||COL.has(x.id))?cardT(T,x):`<div class="cvh cvth" aria-label="Te falta el cromo especial ${x.num}: ${esc(x.n)}"><b>${x.num}</b><span>${esc(x.n)}</span><em>Muy difícil</em></div>`).join('')}</div>`:''}${T.cap?`<p class="alb-leer"><a href="#${window.histHref?histHref(T.t,T.cap):T.cap}">${T.capTxt||'Leer la historia de la temporada '+T.t}</a></p>`:''}`;
    $('alb-nota').innerHTML='Toca un cromo para darle la vuelta. ¿Sales en el álbum tú o alguien de tu familia, o ves un nombre que no es? <a href="mailto:sdarbuio@gmail.com?subject=%C3%81lbum%20de%20cromos" target="_blank" rel="noopener">Escríbenos</a>.';
   };
 
@@ -6853,7 +6926,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261208-132516';
+ const V='20261208-135329';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
