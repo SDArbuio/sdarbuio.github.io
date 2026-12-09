@@ -5839,7 +5839,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 <div class="sobre-ov" id="sobre-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sobre-t">
  <div class="sobre-caja">
   <button type="button" class="sobre-x" id="sobre-x" aria-label="Cerrar">×</button>
-  <h2 id="sobre-t">Tu sobre de la semana</h2>
+  <h2 id="sobre-t">Tu sobre</h2>
   <p class="sobre-sub" id="sobre-sub"></p>
   <div class="sobre-escena" id="sobre-escena"></div>
   <div class="sobre-acc" id="sobre-acc"></div>
@@ -6558,23 +6558,26 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const OROS=PLANTILLA.filter(p=>!p.leyenda).map(p=>({id:'oro/'+ACTID(p),t:'2026-27',p,oro:1,base:ACTID(p)}));const ORO_DE=new Map(OROS.map(o=>[o.base,o]));
   const P_ORO=/[?&]sobreoro/.test(location.search)?1:1/40;
   const fotoOk=f=>[1,2,3,4].every(k=>COL.has(f.id+'/'+k));
+  /* Dos sobres a la semana (09/12/2026): turno «a» de lunes a miércoles y «b» de jueves a domingo. Las marcas viejas («2026-50») cuentan como «a». */
+  const TURNO=d=>SEM(d)+([0,4,5,6].includes(d.getDay())?'b':'a');
+  const TURN=s=>/^\d{4}-\d{2}$/.test(s||'')?s+'a':(s||'');
   const migra=()=>{if(COL.has('1968-69/trofeo-1')&&!COL.has('pachuco/trofeo'))COL.s.c['pachuco/trofeo']=COL.s.c['1968-69/trofeo-1'];FOTOS.forEach(f=>{if(COL.has(f.id))[1,2,3,4].forEach(k=>{if(!COL.has(f.id+'/'+k))COL.s.c[f.id+'/'+k]=1})})};migra();
   const POOLID=new Set([...CROMOS,...TROZOS,...OROS].map(x=>x.id));
   const nTengo=()=>CROMOS.filter(x=>COL.has(x.id)).length;
   const nRepes=()=>Object.entries(COL.s.c).reduce((a,[id,c])=>a+(POOLID.has(id)?Math.max(0,c-1):0),0);
   const PRUEBA=/[?&]sobreprueba/.test(location.search);let EN_PRUEBA=false,PRUEBA_ESP=false;
-  const disp=()=>COL.s.sem!==SEM(new Date());
+  const disp=()=>TURN(COL.s.sem)!==TURNO(new Date());
   const rnd=n=>Math.floor(Math.random()*n);
-  const intro=()=>MODO==='mia'&&!nTengo()&&!TROZOS.some(x=>COL.has(x.id))?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada semana, la primera vez que entras en la web, te regalamos un sobre con 5 cromos de cualquier temporada. Cada 4 sobres llega uno especial: unas veces trae trozos de la foto de un equipo o de una inauguración, y otras, un escudo y un cromo brillante de un jugador destacado. ¡Esos cuestan de conseguir!</p>`:'';
+  const intro=()=>MODO==='mia'&&!nTengo()&&!TROZOS.some(x=>COL.has(x.id))?`<p class="alb-intro"><b>¡Empieza tu colección!</b> Cada lunes y cada jueves, la primera vez que entras en la web, te regalamos un sobre con 5 cromos de cualquier temporada. Cada 4 sobres llega uno especial: unas veces trae trozos de la foto de un equipo o de una inauguración, y otras, un escudo y un cromo brillante de un jugador destacado. ¡Esos cuestan de conseguir!</p>`:'';
   let STATS='';
   const GEMA='<svg viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gm-h" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#7ff0c9" stop-opacity=".55"/><stop offset="1" stop-color="#7ff0c9" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="44" r="48" fill="url(#gm-h)"/><g stroke="#f3d98a" stroke-width=".7" stroke-linejoin="round" stroke-opacity=".75"><polygon points="8,30 28,10 29,30" fill="#2fb48c"/><polygon points="28,10 29,30 50,30" fill="#7fe8c6"/><polygon points="28,10 50,10 50,30" fill="#c9fbe9"/><polygon points="50,10 72,10 50,30" fill="#a6f3d8"/><polygon points="72,10 50,30 71,30" fill="#4fcfa6"/><polygon points="72,10 71,30 92,30" fill="#1d9873"/><polygon points="8,30 29,30 50,86" fill="#16805f"/><polygon points="29,30 50,30 50,86" fill="#2fb48c"/><polygon points="50,30 71,30 50,86" fill="#0d6a4f"/><polygon points="71,30 92,30 50,86" fill="#07513b"/></g><path d="M80 4l1.6 4.4L86 10l-4.4 1.6L80 16l-1.6-4.4L74 10l4.4-1.6z" fill="#fff6d6"/><path d="M17 50l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff6d6" opacity=".8"/></svg>';
   const barra=()=>{
    const r=nRepes(),falta=[...POOL,...RAROS].filter(x=>!COL.has(x.id)).length;
    $('col-bar').innerHTML=`${VT?`<div class="col-modo" role="group" aria-label="Qué ver"><button type="button" data-m="mia" aria-pressed="${MODO==='mia'}">Mi colección</button><button type="button" data-m="todo" aria-pressed="${MODO==='todo'}">Álbum completo</button></div><span class="col-stats" id="col-stats">${STATS}</span>`:''}<span class="col-info" aria-label="Tienes ${nTengo()} de ${CROMOS.length} cromos, ${FOTOS.filter(fotoOk).length} de ${FOTOS.length} fotos y ${r} repetido${r===1?'':'s'}"><span class="ci"><b>${nTengo()}<small>/${CROMOS.length}</small></b><span>Cromos</span></span><span class="ci"><b>${FOTOS.filter(fotoOk).length}<small>/${FOTOS.length}</small></b><span>Fotos</span><em>${TROZOS.filter(x=>COL.has(x.id)).length} de ${TROZOS.length} trozos</em></span><span class="ci"><b>${r}</b><span>Repetido${r===1?'':'s'}</span></span></span>${COL.s.cod?`<span class="col-cod">Tu código: <a href="#cromos" data-a="cod">${COL.s.cod}</a></span>`:''}<span class="col-acc" role="group" aria-label="Secciones del álbum"><button type="button" class="ct col-alb" data-a="album"${SECS.includes(CUR)?'':' aria-current="page"'}><span class="ct-tx"><b>Álbum</b><em>Desde 1929</em></span><span class="ct-im" aria-hidden="true"></span></button><button type="button" class="ct col-joy" data-a="joyas" aria-label="Joyas del Arbuyo: tienes ${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}"${CUR==='joyas'?' aria-current="page"':''}><span class="ct-tx"><b>Joyas</b><em>${JOYI.filter(x=>COL.has(x.id)).length} de ${JOYI.length}</em></span><span class="ct-im" aria-hidden="true">${GEMA}</span></button><button type="button" class="ct col-amb" data-a="ambigu"${CUR==='ambigu'?' aria-current="page"':''}><span class="ct-tx"><b>Ambigú</b><em>${(()=>{const n=AMB.d?(AMB.d.mias||[]).reduce((a,o)=>a+o.propuestas.length,0):0;return n?'¡Te ofrecen '+n+'!':nRepes()+' repetido'+(nRepes()===1?'':'s')})()}</em></span><span class="ct-im" aria-hidden="true"></span></button><button type="button" class="ct col-rank" data-a="ranking"${CUR==='ranking'?' aria-current="page"':''}><span class="ct-tx"><b>Ranking</b><em>${PS.rank&&PS.rank.yo?'Vas '+PS.rank.yo.puesto+'.º de '+PS.rank.total:'¿Quién va 1.º?'}</em></span><span class="ct-im" aria-hidden="true"></span></button>${r>=3&&falta?'<button type="button" class="col-btn sec" data-a="cambio">Cambiar 3 repetidos por uno nuevo</button>':''}</span>`;
    if($('sobre-fab'))$('sobre-fab').hidden=!(PRUEBA||disp());
-   const dd=(8-new Date().getDay())%7||7;
-   $('alb-peg').innerHTML=disp()?'<button type="button" class="peg peg-sobre" data-a="sobre" aria-label="Abrir el sobre de esta semana"><small>¡Tienes un sobre!</small><b>Ábrelo</b></button>'
-    :`<div class="peg peg-prox" role="note"><small>Próximo sobre</small><b>El lunes</b><em>${dd===1?'mañana':'dentro de '+dd+' días'}</em></div>`;
+   const hoy=new Date().getDay(),aL=(8-hoy)%7||7,aJ=(11-hoy)%7||7,dd=Math.min(aL,aJ),dn=aJ<aL?'El jueves':'El lunes';
+   $('alb-peg').innerHTML=disp()?'<button type="button" class="peg peg-sobre" data-a="sobre" aria-label="Abrir tu sobre"><small>¡Tienes un sobre!</small><b>Ábrelo</b></button>'
+    :`<div class="peg peg-prox" role="note"><small>Próximo sobre</small><b>${dn}</b><em>${dd===1?'mañana':'dentro de '+dd+' días'}</em></div>`;
   };
   const cartaHTML=it=>{if(it.oro)return lleno(it.p,0,true);if(it.joya)return cardJ(it.x);if(it.cp)return cardCP(it.x);if(it.pp)return cardPP(it.x);if(it.trozo)return `<div class="cf ctz"><em>${it.foto.lbl||'Foto del equipo'} · trozo ${it.k} de 4</em><span class="tz1" style="background-image:url('${it.foto.src}');background-position:${FPOS[it.k-1]}"></span><span>S.D. Arbuyo ${it.foto.t}</span></div>`;if(it.esc)return cardE(it.T);if(it.dest)return cardD(it.T,it.d);
    if(it.p)return lleno(it.p,0);if(it.tro)return cardT(it.T,it.x);return cardH(it.T,it.x)};
@@ -6583,7 +6586,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
    const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
-   $('sobre-t').textContent=esp?'¡Sobre especial!':'Tu sobre de la semana';
+   $('sobre-t').textContent=esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
    $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
    $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
@@ -6599,7 +6602,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
    if(esp===2){sale.push(pref(ESCS));{const q=Math.random();sale.push(q<.08?pref(TROS):q<.25?pref(CAMP):pref(DESTS))}}
    sale.forEach(it=>{const id=it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA){COL.add(id);if(it.oro)COL.add(it.base)}});
-   let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}COL.s.sem=SEM(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
+   let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}COL.s.sem=TURNO(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
    if(red){mostrar(sale)}else{
@@ -7029,7 +7032,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const r=await reg();let s=await r.pushManager.getSubscription();
    if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(publicKey)});
    await rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:cod()});
-   activos=true;avPinta();msg('¡Listo! Te avisaremos los lunes a las 10:00 con el sobre y a las 11:00 el día de la pregunta sorpresa.');
+   activos=true;avPinta();msg('¡Listo! Te avisaremos los lunes y los jueves a las 10:00 con el sobre, y a las 11:00 el día de la pregunta sorpresa.');
   }catch(e){msg('No se han podido activar los avisos. Inténtalo otra vez en un rato.')}
  };
  document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const c=document.getElementById('av-aviso');if(c&&c.contains(b)){c.dataset.usado=1;c.querySelectorAll('button').forEach(x=>x.remove());c.querySelector('b').textContent='Avisos del Arbuio';c.querySelector('span').textContent='Un momento…'}activar()});
@@ -7096,7 +7099,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  const kpi=(n,t,s)=>`<div class="adm-kpi"><b>${N0(n)}</b><span>${t}</span>${s?`<small>${s}</small>`:''}</div>`;
  const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—';
  const est=()=>rpc('club_estadisticas',{}).then(d=>{if(!d)throw 0;const A=d.album||{},P=d.pregunta||{},V=d.avisos||{};
-  $('adm-est').innerHTML=`<h4>📒 Álbum de cromos</h4><div class="adm-kpis">${kpi(A.coleccionistas,'coleccionistas','han abierto al menos un sobre')}${kpi(A.nuevos7,'nuevos','en los últimos 7 días')}${kpi(A.activos7,'activos','han entrado en 7 días')}${kpi(A.sobres_semana,'sobres esta semana','de '+N0(A.coleccionistas)+' posibles')}${kpi(A.sobres,'sobres abiertos','en total · '+String(A.media_sobres).replace('.',',')+' por persona')}${kpi(A.media_cromos,'cromos de media','por coleccionista · el que más: '+N0(A.max_cromos))}</div>
+  $('adm-est').innerHTML=`<h4>📒 Álbum de cromos</h4><div class="adm-kpis">${kpi(A.coleccionistas,'coleccionistas','han abierto al menos un sobre')}${kpi(A.nuevos7,'nuevos','en los últimos 7 días')}${kpi(A.activos7,'activos','han entrado en 7 días')}${kpi(A.sobres_semana,'con sobre esta semana','han abierto alguno, de '+N0(A.coleccionistas))}${kpi(A.sobres,'sobres abiertos','en total · '+String(A.media_sobres).replace('.',',')+' por persona')}${kpi(A.media_cromos,'cromos de media','por coleccionista · el que más: '+N0(A.max_cromos))}</div>
   <h4>❓ Pregunta sorpresa y ranking</h4><div class="adm-kpis">${kpi(P.participantes,'han participado','al menos en una pregunta')}${kpi(P.respuestas,'respuestas','aciertos: '+N0(P.aciertos)+' ('+pct(P.aciertos,P.respuestas)+')')}${kpi(P.con_apodo,'con apodo',N0(P.en_ranking)+' ya salen en el ranking')}${kpi(P.joyas,'Joyas ganadas',N0(P.con_joya)+' personas con alguna')}${kpi(P.salidas,'preguntas salidas','quedan '+N0(P.quedan)+' preparadas')}</div>
   <h4>📲 App y avisos</h4><div class="adm-kpis">${A.con_app!=null?kpi(A.con_app,'con la app instalada','coleccionistas que la han abierto desde la app · '+pct(A.con_app,A.coleccionistas)):''}${kpi(V.apuntados,'móviles apuntados',pct(V.apuntados,A.coleccionistas)+' de los coleccionistas')}${kpi(V.club,'móviles del club','reciben las solicitudes')}</div>`;
   $('adm-est-t').textContent='Actualizado: '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'. Se actualiza cada vez que abres el panel.'})
@@ -7116,7 +7119,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   $('adm-sol').innerHTML=(d.email===false?'<p class="adm-aviso">⚠️ El email al club todavía no está configurado (falta la clave de Resend en Supabase). Las solicitudes se guardan aquí igualmente.</p>':'')+
    `<p class="adm-nota">${esc(a0(d))}</p>`+
    (S.length?S.map(x=>`<details class="adm-sol${x.estado==='nueva'?' nueva':''}"><summary><span class="adm-tag t-${esc(x.tipo)}">${esc(TS[x.tipo]||x.tipo)}</span> <b>${esc(x.asunto.replace(/^[^:]*:\s*/,''))}</b> <small>${esc(hora(x.t))}${x.estado==='nueva'?' · nueva':''}</small></summary><div class="adm-sol-b">${(x.lineas||[]).map(l=>l?`<div>${esc(l)}</div>`:'<br>').join('')}<p class="adm-nota">${x.email_ok===true?'✓ Email enviado al club':x.email_ok===false?'✗ El email no se pudo enviar':'Sin email'} · ${esc(x.avisados||0)} móvil(es) del club avisados</p><div class="adm-fila"><button type="button" data-sol="${esc(x.id)}" data-sa="${x.estado==='nueva'?'atendida':'nueva'}">${x.estado==='nueva'?'✓ Marcar como atendida':'↩ Volver a nueva'}</button><button type="button" class="adm-borra" data-sol="${esc(x.id)}" data-sa="borrar">🗑 Borrar</button></div></div></details>`).join(''):'<p>Todavía no ha llegado ninguna solicitud desde la web.</p>');
-  const a=d.avisos||{};const N={sobre:'Sobre del lunes',pregunta:'Pregunta sorpresa'};
+  const a=d.avisos||{};const N={sobre:'Sobre (lunes y jueves)',pregunta:'Pregunta sorpresa'};
   $('adm-av').innerHTML=`<p class="adm-big"><b>${esc(a.apuntados||0)}</b> móviles tienen los avisos activados${a.club?` <small>(${esc(a.club)} del club)</small>`:''}</p>${a.envios&&a.envios.length?`<table class="adm-t"><tr><th>Aviso</th><th>Día</th><th>Enviados</th></tr>${a.envios.map(x=>`<tr><td>${esc(N[x.tipo]||(/^descanso/.test(x.tipo)?'Descanso':/^final/.test(x.tipo)?'Final':x.tipo))}</td><td>${esc((x.fecha||'').split('-').reverse().join('/'))}</td><td>${esc(x.enviados==null?'…':x.enviados)}${x.fallidos?' ('+esc(x.fallidos)+' fallidos)':''}</td></tr>`).join('')}</table>`:'<p>Todavía no se ha mandado ningún aviso a todos.</p>'}`;
  };
  const carga=async()=>{try{pinta(await fn({accion:'admin',clave}))}catch(e){if(String(e.message)==='clave'){clave='';try{sessionStorage.removeItem('arbuioClave')}catch(_){}$('adm-cl').classList.remove('ok');$('adm-k-msg').textContent='La clave no es correcta.'}else $('adm-k-msg').textContent='No se ha podido cargar el panel. Inténtalo en un rato.'}};
@@ -7151,7 +7154,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(b.dataset.modo){if(!pide('adm-m-msg'))return;$('adm-m-msg').textContent='Guardando…';try{await fn({accion:'modo',clave,modo:b.dataset.modo});$('adm-m-msg').textContent='✓ Guardado.';carga()}catch(_){$('adm-m-msg').textContent='No se ha podido guardar.'}return}
   if(ax==='pregunta'){const m=$('adm-q-msg');if(!pide('adm-q-msg'))return;const ops=[0,1,2,3].map(i=>$('adm-o'+i).value.trim()),c=+(ov.querySelector('input[name="adm-c"]:checked')||{}).value||0,f=$('adm-f').value,t=$('adm-tx').value.trim();
    if(!f||t.length<10||ops.some(o=>!o)){m.textContent='Rellena el día, la pregunta y las cuatro respuestas.';return}
-   m.textContent='Guardando…';try{await rpc('ps_poner_partido',{p_clave:clave,p_fecha:f,p_texto:t,p_opciones:ops,p_correcta:c,p_explica:$('adm-e').value.trim()});m.textContent='¡Hecha! Saldrá el '+f.split('-').reverse().join('/')+'.';resumen()}catch(err){m.textContent=/clave/.test(String(err&&err.message))?'La clave no es correcta.':'No se ha podido guardar. Revisa los datos (el día tiene que ser a partir de mañana).'}return}
+   if([1,4].includes(new Date(f+'T12:00:00').getDay())){m.textContent='Los lunes y los jueves hay sobre: elige martes, miércoles, viernes, sábado o domingo.';return}
+   m.textContent='Guardando…';try{await rpc('ps_poner_partido',{p_clave:clave,p_fecha:f,p_texto:t,p_opciones:ops,p_correcta:c,p_explica:$('adm-e').value.trim()});m.textContent='¡Hecha! Saldrá el '+f.split('-').reverse().join('/')+'.';resumen()}catch(err){m.textContent=/clave/.test(String(err&&err.message))?'La clave no es correcta.':/dia de sobre/.test(String(err&&err.message))?'Los lunes y los jueves hay sobre: elige martes, miércoles, viernes, sábado o domingo.':'No se ha podido guardar. Revisa los datos (el día tiene que ser a partir de mañana).'}return}
   if(ax==='pc'||ax==='pj'){if(window.psPrueba){cerrar();psPrueba(ax==='pj')}return}
  });
  $('adm-k').addEventListener('keydown',e=>{if(e.key==='Enter')ov.querySelector('[data-ax="entrar"]').click()});
@@ -7165,7 +7169,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261209-145641';
+ const V='20261209-150617';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
