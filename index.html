@@ -166,6 +166,14 @@ footer small{font-size:14px}
 @media(max-width:600px){nav .wrap{position:relative}.links .nav-socio{position:absolute;right:0;top:12px}}
 /* Móvil (09/12/2026): el menú en una sola fila que se desliza de lado, para que la barra verde ocupe menos y no tape los títulos */
 @media(max-width:700px){nav .wrap{gap:2px 20px;min-height:0;padding-top:8px}.links{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 0 4px;gap:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;flex:none}}
+
+.links-mas{display:none}
+@media(max-width:700px){nav .wrap{position:relative}
+ .links-mas:not([hidden]){display:flex;align-items:center;justify-content:flex-end;position:absolute;right:calc(-1 * max(5vw,16px));bottom:2px;height:38px;width:64px;padding:0 max(5vw,16px) 0 0;border:0;cursor:pointer;color:#fff;background:linear-gradient(90deg,rgba(15,90,50,0),var(--green) 55%)}
+ .links-mas span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);font:700 22px/1 Barlow,sans-serif;padding-bottom:2px;animation:masNudge 1.6s ease-in-out 3}
+ .links-mas.izq{right:auto;left:calc(-1 * max(5vw,16px));justify-content:flex-start;padding:0 0 0 max(5vw,16px);background:linear-gradient(270deg,rgba(15,90,50,0),var(--green) 55%)}}
+@keyframes masNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.links-mas span{animation:none}}
 html{scroll-padding-top:calc(var(--navh,60px) + 8px)}
 @media(max-width:600px){
  .links{margin-left:0;width:100%;gap:2px 14px;padding-bottom:8px;font-size:15px}
@@ -1917,6 +1925,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <div class="links">
    <a href="#temporada">Temporada</a><a href="#equipo">Equipo</a><a href="#historia-completa">Historia</a><a href="#cromos">Cromos</a><a href="#pachuco-prats">Pachuco Prats</a><a href="#instalaciones">Instalaciones</a><a href="#patrocinadores">Patrocinadores</a><a class="nav-adm" href="#" data-adm="1" hidden>⚙️ Admin</a><a class="nav-socio" href="#hazte-socio">Hazte socio</a>
   </div>
+  <button type="button" class="links-mas" aria-label="Ver más opciones del menú" hidden><span aria-hidden="true">›</span></button>
  </div>
 </nav>
 
@@ -6196,6 +6205,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  ruta();
  addEventListener('hashchange',ruta);
  const navh=()=>document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');
+ /* Móvil: flecha «›» para indicar que el menú sigue a la derecha */
+ {const L=document.querySelector('nav .links'),B=document.querySelector('nav .links-mas');if(L&&B){const upd=()=>{const fin=L.scrollLeft+L.clientWidth>=L.scrollWidth-6,hay=L.scrollWidth>L.clientWidth+6;B.hidden=!hay;B.classList.toggle('izq',hay&&fin);B.querySelector('span').textContent=hay&&fin?'‹':'›';B.setAttribute('aria-label',hay&&fin?'Volver al principio del menú':'Ver más opciones del menú')};
+  L.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);if(window.ResizeObserver)new ResizeObserver(upd).observe(L);
+  B.addEventListener('click',()=>{const fin=B.classList.contains('izq');L.scrollBy({left:fin?-L.scrollWidth:Math.max(140,L.clientWidth*.6),behavior:'smooth'})});upd()}}
  navh();addEventListener('resize',navh);if(window.ResizeObserver)new ResizeObserver(navh).observe(document.querySelector('nav'));
  /* Móvil: la portada a escala del ancho (ver CSS «MÓVIL (hasta 480 px)») */
  const zoomPortada=()=>{const t=document.querySelector('.hero .txt'),w=document.documentElement.clientWidth;t.style.zoom=w<=480?String(w/481):''};
@@ -7292,7 +7305,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261209-171119';
+ const V='20261209-171554';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
