@@ -164,6 +164,9 @@ footer small{font-size:14px}
 .sample{font-size:14px;color:var(--soft);margin-top:10px}
 @media(max-width:900px){.strip,.pp,.team,.inst{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .wrap{position:relative}.links .nav-socio{position:absolute;right:0;top:12px}}
+/* Móvil (09/12/2026): el menú en una sola fila que se desliza de lado, para que la barra verde ocupe menos y no tape los títulos */
+@media(max-width:700px){nav .wrap{gap:2px 20px;min-height:0;padding-top:8px}.links{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 0 4px;gap:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.links::-webkit-scrollbar{display:none}.links a{white-space:nowrap;flex:none}}
+html{scroll-padding-top:calc(var(--navh,60px) + 8px)}
 @media(max-width:600px){
  .links{margin-left:0;width:100%;gap:2px 14px;padding-bottom:8px;font-size:15px}
  .ticket{grid-template-columns:minmax(0,1fr)}
@@ -6193,7 +6196,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  ruta();
  addEventListener('hashchange',ruta);
  const navh=()=>document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');
- navh();addEventListener('resize',navh);
+ navh();addEventListener('resize',navh);if(window.ResizeObserver)new ResizeObserver(navh).observe(document.querySelector('nav'));
  /* Móvil: la portada a escala del ancho (ver CSS «MÓVIL (hasta 480 px)») */
  const zoomPortada=()=>{const t=document.querySelector('.hero .txt'),w=document.documentElement.clientWidth;t.style.zoom=w<=480?String(w/481):''};
  zoomPortada();addEventListener('resize',zoomPortada);
@@ -7289,7 +7292,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261209-165417';
+ const V='20261209-171119';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
