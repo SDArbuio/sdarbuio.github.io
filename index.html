@@ -7172,7 +7172,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    if(!EN_PRUEBA&&!disp())return;
    const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?5:COL.s.n===0?6:esp?4:5,bolsa=[...POOL],sale=[];
    const pref=L=>{const f=L.filter(x=>!COL.has(x.id)&&!sale.includes(x));return (f.length?f:L)[rnd((f.length?f:L).length)]};
-   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else{const c=bolsa.splice(rnd(bolsa.length),1)[0];sale.push(ORO_DE.has(c.id)&&Math.random()<P_ORO?ORO_DE.get(c.id):c)}}
+   /* 2003-04 y 2026-27 salen el doble mientras a la persona le falten cromos de esa temporada (decisión del 10/12/2026, para enganchar a los jóvenes) */
+   const BOOST=new Set(['2003-04','2026-27'].filter(t=>POOL.some(x=>x.t===t&&!COL.has(x.id)))),pw=x=>BOOST.has(x.t)?2:1;
+   const pick=()=>{let tot=0;for(const x of bolsa)tot+=pw(x);let r=Math.random()*tot;for(let i=0;i<bolsa.length;i++){r-=pw(bolsa[i]);if(r<0)return bolsa.splice(i,1)[0]}return bolsa.pop()};
+   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else{const c=pick();sale.push(ORO_DE.has(c.id)&&Math.random()<P_ORO?ORO_DE.get(c.id):c)}}
    if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
    if(esp===2){sale.push(pref(ESCS));{const q=Math.random();sale.push(q<.08?pref(TROS):q<.25?pref(CAMP):pref(DESTS))}}
    sale.forEach(it=>{const id=it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA){COL.add(id);if(it.oro)COL.add(it.base)}});
@@ -7781,7 +7784,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261210-183836';
+ const V='20261210-184233';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
