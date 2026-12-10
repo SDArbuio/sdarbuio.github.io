@@ -6905,7 +6905,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {dorsal:22,nombre:"Raúl Suárez",foto:"fotos/cromos/2026-27/raul-suarez.webp"},
   {dorsal:23,nombre:"Eneko Arroyo",foto:"fotos/cromos/2026-27/eneko-arroyo.webp"},
   {dorsal:24,nombre:"Ander Ulibarri",foto:"fotos/cromos/2026-27/ander-ulibarri.webp"},
-  {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp"},
+  {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",sig:"EP",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp?v=2"},
  ];
  const HUECOS=25;
  {
@@ -6917,7 +6917,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const lleno=(p,i,oro)=>flip(p,llenoF(p,i,oro),oro);
   /* Cromo de 2026-27 con el dorsal gigante detrás (09/12/2026) y su versión dorada */
   const llenoF=(p,i,oro)=>{if(p.leyenda)return ley(p);const w=String(p.nombre).trim().split(/\s+/),nom=p.ape?String(p.nombre).replace(p.ape,'').trim():w.length>1?w[0]:'',ape=p.ape||(w.length>1?w.slice(1).join(' '):w[0]),d=p.dorsal!=null?String(p.dorsal):'',L=(nom+ape).length,fs=L>15?6.6:L>12?7.4:8.4;
-   return `<span class="cm n26${oro?' oro':''}" aria-label="${oro?'Cromo dorado: ':''}${esc(p.nombre)}${d?', dorsal '+esc(d):''}"><span class="cm-in">${d?`<span class="n26-num${d.length<2?' uno':''}" aria-hidden="true"><i>${esc(d[0])}</i><i>${esc(d.length<2?d:d[1])}</i></span>`:''}${p.foto?`<img class="n26-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${oro?'<span class="n26-oro">ORO</span>':''}<span class="n26-top">26·27<small>S.D. Arbuio</small></span><span class="n26-lado"><img src="escudo.png" alt="" width="70" height="75"><b>ARB</b></span><span class="n26-band"><span class="n26-n">${nom?esc(nom)+' ':''}<b style="font-size:${fs}cqw">${esc(ape)}</b></span><small>${p.rol?esc(p.rol)+' · 26-27':(d?'Dorsal '+esc(d)+' · ':'')+'Tercera División · Grupo 1'}</small></span>${oro?'<i class="n26-brillo"></i>':''}</span></span>`};
+   return `<span class="cm n26${oro?' oro':''}" aria-label="${oro?'Cromo dorado: ':''}${esc(p.nombre)}${d?', dorsal '+esc(d):''}"><span class="cm-in">${(d||p.sig)?(()=>{const g=d||p.sig;return `<span class="n26-num${g.length<2?' uno':''}${d?'':' sig'}" aria-hidden="true"><i>${esc(g[0])}</i><i>${esc(g.length<2?g:g[1])}</i></span>`})():''}${p.foto?`<img class="n26-jug" src="${esc(p.foto)}" alt="" loading="lazy" width="480" height="640">`:''}${oro?'<span class="n26-oro">ORO</span>':''}<span class="n26-top">26·27<small>S.D. Arbuio</small></span><span class="n26-lado"><img src="escudo.png" alt="" width="70" height="75"><b>ARB</b></span><span class="n26-band"><span class="n26-n">${nom?esc(nom)+' ':''}<b style="font-size:${fs}cqw">${esc(ape)}</b></span><small>${p.rol?esc(p.rol)+' · 26-27':(d?'Dorsal '+esc(d)+' · ':'')+'Tercera División · Grupo 1'}</small></span>${oro?'<i class="n26-brillo"></i>':''}</span></span>`};
   const hueco=i=>`<div class="cm vacio" aria-label="Hueco para un cromo que aún no ha salido"><b>${i+1}</b><span>Próximamente</span></div>`;
   const orden=['Porteros','Defensas','Centrocampistas','Delanteros','Cuerpo técnico'];
   const ACTID=p=>'2026-27/'+(p.dorsal!=null?p.dorsal:p.nombre);
@@ -7822,7 +7822,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261210-214736';
+ const V='20261210-215618';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
