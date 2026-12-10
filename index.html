@@ -1409,6 +1409,37 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-prox{background:#eef6f0;border-radius:10px;padding:10px 12px}
 .adm-prox a{color:#0d5c34}
 .adm-big{font-size:18px}.adm-big b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
+.dd-nav{display:flex;gap:6px;align-items:center;margin:4px 0 10px}
+.dd-nav input[type=date]{flex:1;width:auto!important;min-width:0}
+.adm-c .dd-nav button{padding:9px 13px;font-size:18px;line-height:1}
+.adm-c .dd-nav .dd-hoy{font-size:15px;background:#e2ddd0;color:#0b1a12}
+.dd-g{display:flex;align-items:flex-end;gap:2px;height:86px;padding:4px 2px 0;border-bottom:2px solid #d8d1c0}
+.dd-g button{all:unset;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:pointer;border-radius:3px 3px 0 0;position:relative}
+.dd-g button:hover{background:#eef6f0}
+.dd-g .bv{display:block;background:#9cc7ab;border-radius:2px 2px 0 0;min-height:2px}
+.dd-g .bs{position:absolute;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#d6a93f;box-shadow:0 0 0 1px #fff}
+.dd-g button.sel .bv{background:#0d5c34}
+.dd-g button.sel{background:#fbf3df}
+.dd-g button.fin{border-right:1px dashed #c9c2b2}
+.dd-ley{font-size:12.5px;color:#5b665f;margin:4px 0 10px!important}
+.dd-ley i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#9cc7ab;vertical-align:-1px;margin:0 3px 0 8px}
+.dd-ley i:first-child{margin-left:0}.dd-ley i.s{border-radius:50%;background:#d6a93f}
+.dd-tit{font:900 24px/1.1 "Big Shoulders Display",Impact,sans-serif;color:#0b1a12;margin:4px 0 10px}
+.dd-tit small{display:block;font:600 14px Barlow,sans-serif;color:#d42a33;margin-top:2px}
+.dd-lst{list-style:none;margin:0;padding:0}
+.dd-lst li{display:grid;grid-template-columns:minmax(0,1fr) 38% 34px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #eee8da;font-size:14px}
+.dd-lst li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-lst li i{display:block;height:9px;border-radius:5px;background:#0d5c34}
+.dd-lst li b{text-align:right}
+.dd-h{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:70px;border-bottom:2px solid #d8d1c0}
+.dd-h i{display:block;background:#0d5c34;border-radius:2px 2px 0 0;min-height:1px}
+.dd-h i.z{background:#e6e0d2}
+.dd-hl{display:grid;grid-template-columns:repeat(4,1fr);font-size:11.5px;color:#5b665f;margin:2px 0 8px}
+.dd-txt{background:#f4f1e8;border-radius:10px;padding:9px 11px;font-size:14px;margin:0 0 6px!important}
+.dd-lst li i{position:relative;overflow:hidden;background:#9cc7ab!important}.dd-lst li i u,.dd-h i u{position:absolute;left:0;bottom:0;background:#d42a33}.dd-lst li i u{top:0;height:100%}.dd-h i{position:relative}.dd-h i u{width:100%}
+.dd-app{font-size:11.5px;color:#d42a33;font-weight:700}
+.dd-ley i.w{background:#9cc7ab}.dd-ley i.a{background:#d42a33}
+.dd-h i{background:#9cc7ab}
 .adm-t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .adm-t th,.adm-t td{text-align:left;padding:5px 6px;border-bottom:1px solid #e6e0d2;vertical-align:top}
 .adm-t th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b665f}
@@ -6785,9 +6816,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    async rpc(f,b){const r=await fetch(this.u+f,{method:'POST',headers:{apikey:this.k,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}};
   /* Visitas anónimas: una por navegador y día (y una por apartado); no cuenta el modo club */
   const visSec=()=>{let h=location.hash.slice(1).split(/[?&]/)[0].toLowerCase();if(!h)return 'portada';if(h.startsWith('cromos'))return ['cromos-pachuco','cromos-inaug-1929','cromos-inaug-1960','cromos-joyas','cromos-ranking','cromos-ambigu'].includes(h)?h:'cromos';h=h.replace(/[^a-z0-9_-]/g,'').slice(0,40);return h&&document.getElementById(h)?h:'otra'};
-  const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');let o=JSON.parse(localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const env=['_web',visSec(),...((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?['_app']:[])].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{})}catch(_){}};
+  const ENAPP=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
+  const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');const ant=localStorage.getItem('arbuioVis')||localStorage.getItem('arbuioVisPrim');let o=JSON.parse(ant&&localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const app=ENAPP();const env=['_web',...(o.s.includes('_web')?[]:[ant?'_vuelve':'_nuevo']),visSec(),...(app?['_app']:[])].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));localStorage.setItem('arbuioVisPrim',o.d);NUBE.rpc('registrar_visita',{p_secciones:env,p_app:app}).catch(()=>NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{}))}catch(_){}};
   addEventListener('hashchange',visita);setTimeout(visita,800);
   const secNom=k=>({_app:'Abierta desde la app',portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking','cromos-ambigu':'Álbum · Ambigú',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
+  window.secNom=secNom;
   const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS;window.admStats&&admStats()};window.arbuioStats=()=>STATS;
   let ST1='',ST2='';
   if(VT){NUBE.rpc('contar_colecciones',{}).then(o=>{if(!o)return;ST1=`<span><b>${o.total}</b> coleccionistas han abierto su primer sobre · <b>${o.activos7}</b> han entrado esta semana · <b>${o.nuevos7}</b> nuevos en 7 días</span>`;STATS=ST2+ST1;pintaStats()}).catch(()=>{});
@@ -6797,7 +6830,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const nuevoCod=()=>{const a=new Uint32Array(2);crypto.getRandomValues(a);return 'ARBUIO-'+PAL[a[0]%PAL.length]+'-'+String(a[1]%10000).padStart(4,'0')};
   const codLibre=async()=>{for(let i=0;i<6;i++){const c=nuevoCod();try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o)return c}catch(_){return c}}return nuevoCod()};
   const CODRX=/^[A-Z]+-[A-Z]+-[0-9]{4}$/;
-  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n,app:COL.s.app?1:undefined});
+  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n,app:COL.s.app?1:undefined,v:ENAPP()?'app':'web'});
   const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem;if(o.app)COL.s.app=1};
   let subT=0;const subir=()=>{if(!COL.s.cod||!COL.s.codOk)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
   const _save=COL.save.bind(COL);COL.save=()=>{_save();subir()};
@@ -7213,6 +7246,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <p class="adm-intro">Todo lo del club en un sitio. Solo lo ves tú, porque tienes el modo club.</p>
   <section class="adm-c" id="adm-cl"><h3>🔑 Clave del club</h3><p>Hace falta para mandar avisos y guardar preguntas. Se recuerda solo mientras tengas abierta esta pestaña.</p><div class="adm-fila"><input type="password" id="adm-k" autocomplete="off" placeholder="Clave del club" aria-label="Clave del club"><button type="button" data-ax="entrar">Entrar</button></div><p class="adm-msg" id="adm-k-msg" role="status"></p></section>
   <section class="adm-c"><h3>📈 Cómo va</h3><p>Totales de toda la gente que usa la web (sin contar las pruebas del club). No se ve el código ni el nombre de nadie.</p><div id="adm-est"><p>Cargando…</p></div><p class="adm-nota" id="adm-est-t"></p></section>
+  <section class="adm-c" id="adm-dd"><h3>📅 Día a día</h3><p>Elige un día y mira qué pasó en la web. Toca una barra de la gráfica para ir a ese día.</p>
+   <div class="dd-nav"><button type="button" data-dd="-1" aria-label="Día anterior">‹</button><input type="date" id="dd-f" aria-label="Día"><button type="button" data-dd="1" aria-label="Día siguiente">›</button><button type="button" data-dd="hoy" class="dd-hoy">Hoy</button></div>
+   <div id="dd-g" class="dd-g" role="group" aria-label="Últimos 60 días"></div><p class="dd-ley"><i class="v"></i> visitas <i class="s"></i> sobres abiertos</p>
+   <div id="dd-c"><p>Cargando…</p></div></section>
   <section class="adm-c" id="adm-sol-c"><h3>📥 Solicitudes</h3><p>Lo que llega desde «Hazte socio», «Dona un balón» y «Patrocinar».</p><div id="adm-sol"><p>Pon la clave para verlas.</p></div>
    <div class="adm-fila"><button type="button" data-ax="clubmovil">📲 Avisarme en este móvil de cada solicitud</button></div><p class="adm-msg" id="adm-cm-msg" role="status"></p></section>
   <section class="adm-c"><h3>⚽ Partido en directo</h3><div id="adm-partido"><p>Escribe los equipos y el marcador y pulsa el botón. Llega al momento a todos los que tienen los avisos activados.</p></div>
@@ -7241,7 +7278,39 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <h4>📲 App y avisos</h4><div class="adm-kpis">${A.con_app!=null?kpi(A.con_app,'con la app instalada','coleccionistas que la han abierto desde la app · '+pct(A.con_app,A.coleccionistas)):''}${kpi(V.apuntados,'móviles apuntados',pct(V.apuntados,A.coleccionistas)+' de los coleccionistas')}${kpi(V.club,'móviles del club','reciben las solicitudes')}</div>`;
   $('adm-est-t').textContent='Actualizado: '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'. Se actualiza cada vez que abres el panel.'})
   .catch(()=>{$('adm-est').innerHTML='<p>No se han podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL de las estadísticas.</p>'});
- const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();est();stats();resumen();if(clave)carga()};
+
+ /* 📅 Día a día */
+ const DDS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DDM=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ const hoyM=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Madrid'});
+ const ddMas=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+ const ddNom=d=>{const x=new Date(d+'T12:00:00Z');return DDS[x.getUTCDay()].replace(/^./,c=>c.toUpperCase())+', '+x.getUTCDate()+' de '+DDM[x.getUTCMonth()]+(d.slice(0,4)!==hoyM().slice(0,4)?' de '+d.slice(0,4):'')};
+ let DDL=null,DDsel=null;
+ const ddGraf=()=>{const g=$('dd-g');if(!g||!DDL)return;const mv=Math.max(1,...DDL.map(x=>x.v)),ms=Math.max(1,...DDL.map(x=>x.s));
+  g.innerHTML=DDL.map(x=>{const d=String(x.d).slice(0,10);return `<button type="button" data-ddd="${d}" class="${d===DDsel?'sel':''}${new Date(d+'T12:00:00Z').getUTCDay()===0?' fin':''}" title="${esc(ddNom(d))}: ${x.v} visitas, ${x.s} sobres" aria-label="${esc(ddNom(d))}: ${x.v} visitas, ${x.s} sobres"><span class="bv" style="height:${x.v/mv*100}%"></span>${x.s?`<span class="bs" style="bottom:calc(${Math.min(92,x.s/ms*88)}% + 2px)"></span>`:''}</button>`}).join('')};
+ const ddVer=d=>{const hoy=hoyM();if(!d||d>hoy)d=hoy;DDsel=d;const f=$('dd-f');f.value=d;f.max=hoy;ddGraf();
+  const c=$('dd-c');c.innerHTML='<p>Cargando…</p>';
+  rpc('club_dia',{p_dia:d}).then(o=>{if(!o||DDsel!==d)return;const V=o.visitas||{},A=o.album||{},P=o.pregunta,B=o.ambigu||{},AV=o.avisos||{},SO=o.solicitudes||[];
+   const sec=(V.secciones||[]),mx=Math.max(1,...sec.map(x=>x.n));
+   const hs=Array.from({length:24},(_,h)=>((V.horas||[]).find(x=>x.h===h)||{n:0}).n),mh=Math.max(1,...hs),hayH=hs.some(n=>n);
+   const TS={socio:'de socio',balon:'de balón',patrocinio:'de patrocinio'},NA={sobre:'el aviso del sobre',pregunta:'el aviso de la pregunta'};
+   const desde=A.desde?String(A.desde).slice(0,10):null,sinS=!desde||d<desde;
+   const web=Math.max(0,(V.web||0)-(V.app||0)),sw=Math.max(0,(A.sobres||0)-(A.sobres_app||0));
+   c.innerHTML=`<p class="dd-tit">${esc(ddNom(d))}${d===hoy?'<small>hoy, hasta ahora</small>':''}</p>
+   <h4>👀 Quién ha entrado</h4><div class="adm-kpis">${kpi(V.web,'personas han entrado',N0(V.app)+' desde la app · '+N0(web)+' desde el navegador')}${kpi(V.nuevos,'entran por primera vez',(V.vuelven?N0(V.vuelven)+' ya habían venido otros días':'')||'nuevos en la web')}</div>
+   <h4>📒 Álbum</h4><div class="adm-kpis">${kpi(A.sobres,'sobres abiertos',sinS?'se cuentan desde el 10/12':N0(A.sobres_app)+' desde la app · '+N0(sw)+' desde el navegador')}${kpi(A.personas,A.personas==1?'persona ha abierto sobre':'personas han abierto sobre',sinS?'se cuentan desde el 10/12':V.web?pct(A.personas,V.web)+' de los que han entrado':'')}${kpi(A.nuevos,'coleccionistas nuevos','abrieron su primer sobre')}</div>
+   <h4>🎯 Pregunta, Ambigú y avisos</h4><div class="adm-kpis">${P?kpi(P.respuestas,'respuestas a la pregunta',P.respuestas?'aciertos: '+N0(P.aciertos)+' ('+pct(P.aciertos,P.respuestas)+')':(P.tipo==='partido'?'pregunta del partido':'pregunta de historia')):''}${kpi(B.cambios,'cambios en el Ambigú',N0(B.ofertas)+' cromos puestos · '+N0(B.propuestas)+' propuestas')}${kpi(AV.nuevos,'móviles nuevos','han activado los avisos')}</div>
+   ${P?`<p class="dd-txt">❓ <b>Pregunta del día:</b> ${esc(P.texto)}</p>`:''}
+   ${(AV.envios||[]).length?`<p class="dd-txt">🔔 ${(AV.envios).map(x=>'Se mandó '+esc(NA[x.tipo]||(/^descanso/.test(x.tipo)?'el aviso del descanso':/^final/.test(x.tipo)?'el aviso del final':'un aviso'))+' a '+N0(x.enviados)+' móviles').join('. ')}.</p>`:''}
+   ${SO.length?`<p class="dd-txt">✉️ ${SO.reduce((t,x)=>t+(x.n|0),0)==1?'Llegó':'Llegaron'} ${SO.map(x=>N0(x.n)+' solicitud'+(x.n==1?'':'es')+' '+esc(TS[x.tipo]||x.tipo)).join(', ')}. Las tienes en «Solicitudes».</p>`:''}
+   <h4>🧭 Dónde han entrado</h4><p class="dd-ley"><i class="w"></i> navegador <i class="a"></i> app</p>${sec.length?`<ul class="dd-lst">${sec.map(x=>`<li><span>${esc(window.secNom?secNom(x.s):x.s)}${x.a?` <small class="dd-app">${N0(x.a)} app</small>`:''}</span><i style="width:${x.n/mx*100}%"><u style="width:${x.n?x.a/x.n*100:0}%"></u></i><b>${N0(x.n)}</b></li>`).join('')}</ul>`:'<p class="adm-nota">Nadie ha entrado este día.</p>'}
+   <h4>🕒 A qué hora entran</h4>${hayH?`<div class="dd-h">${hs.map((n,h)=>{const ap=((V.horas||[]).find(x=>x.h===h)||{}).a||0;return `<i class="${n?'':'z'}" style="height:${n?Math.max(6,n/mh*100):3}%" title="${h}:00 – ${h}:59 · ${n} visitas (${ap} app)"><u style="height:${n?ap/n*100:0}%"></u></i>`}).join('')}</div><div class="dd-hl"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span></div>`:'<p class="adm-nota">Las horas se apuntan desde el 10/12/2026.</p>'}
+   <p class="adm-nota">Cada persona es un móvil u ordenador en ese día: si alguien entra varias veces, cuenta una. «Por primera vez», «app» y «navegador» se apuntan desde el 10/12/2026. ${sinS?'Los sobres de cada día se apuntan desde el 10/12/2026; antes solo hay el total.':''} No se guarda ni el nombre ni el código de nadie.</p>`})
+  .catch(()=>{c.innerHTML='<p>No se ha podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL «día a día».</p>'})};
+ const ddCarga=()=>rpc('club_dias',{}).then(L=>{DDL=Array.isArray(L)?L:[];ddGraf()}).catch(()=>{DDL=null;const g=$('dd-g');if(g)g.innerHTML=''});
+ const dd=()=>{ddCarga();ddVer(DDsel||hoyM())};
+ $('dd-f').addEventListener('change',e=>ddVer(e.target.value));
+ $('adm-dd').addEventListener('click',e=>{const b=e.target.closest('[data-dd],[data-ddd]');if(!b)return;if(b.dataset.ddd)return ddVer(b.dataset.ddd);const v=b.dataset.dd;ddVer(v==='hoy'?hoyM():ddMas(DDsel||hoyM(),+v))});
+ const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();est();stats();dd();resumen();if(clave)carga()};
  const cerrar=()=>{ov.hidden=true;document.body.style.overflow=''};
  const stats=()=>{const s=window.arbuioStats&&arbuioStats();$('adm-stats').innerHTML=s||'<p>Cargando… (si no sale, abre el álbum de cromos un momento)</p>'};
  window.admStats=()=>{if(!ov.hidden)stats()};
@@ -7306,7 +7375,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261209-181721';
+ const V='20261210-092042';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
