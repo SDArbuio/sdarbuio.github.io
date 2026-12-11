@@ -683,6 +683,8 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-cod{border:3px dashed #f3d36a}
 .sobre-cod .sc-pin{display:inline-block;margin-bottom:6px;background:#c9272e;color:#fff;font:700 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .sobre-cod button{margin:8px 0 6px;font:700 14px/1 "Barlow",system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
+.cod-sobre{margin:-6px 0 18px;border-radius:12px;background:#fff;border:2px solid #1e7a3e;color:#1d2a20;box-shadow:0 6px 16px rgba(0,0,0,.10)}.cod-sobre summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;color:#0d5c34;list-style:none}.cod-sobre summary::-webkit-details-marker{display:none}.cod-sobre summary::after{content:" ›";font-weight:900}.cod-sobre[open] summary::after{content:" ⌄"}.cs-in{padding:0 14px 12px}.cs-in p{margin:0 0 10px;font-size:14px}#cs-form{display:flex;gap:8px;flex-wrap:wrap}#cs-cod{flex:1 1 160px;min-height:44px;padding:0 12px;border:2px solid #9bb5a2;border-radius:10px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}#cs-form button,#cs-pend button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#0d5c34;color:#fff;font-weight:700;font-size:15px;cursor:pointer}#cs-pend button{background:#c8202f;margin-top:4px}.cs-msg{margin-top:8px!important;font-weight:600}.cs-msg.ok{color:#0d5c34}.cs-msg.mal{color:#b3261e}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sobre.pt{--foil:#c8202f;--foil2:#3d0610;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(255,90,90,.45))}.sobre.pt .s-badge{background:linear-gradient(180deg,#ffe08a,#c9971f);color:#3a2600}
 .cod-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-6px 0 18px;padding:10px 14px;border-radius:12px;background:#fff6d6;border:2px dashed #c9a23a;color:#3b2d1a;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .cod-aviso[hidden]{display:none}
 .cod-aviso b{font:900 22px/1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:#0d5c34}
@@ -6404,6 +6406,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   </div>
   <div class="col-bar" id="col-bar"></div>
   <div class="cod-aviso" id="cod-aviso" role="note" hidden></div>
+   <details class="cod-sobre" id="cod-sobre"><summary>🎟️ ¿Tienes un código de sobre?</summary><div class="cs-in"><p>Si te ha tocado un sobre de papel en el campo, escribe aquí el código que viene dentro. Se abre un sobre de regalo y no gasta tu sobre de la semana. Cada código vale una sola vez.</p><form id="cs-form" autocomplete="off"><label for="cs-cod" class="vh">Código del sobre</label><input id="cs-cod" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-1234"><button type="submit">Canjear</button></form><p class="cs-msg" id="cs-msg" role="status"></p><div id="cs-pend"></div></div></details>
   <div class="alb-tabs" id="alb-tabs" role="group" aria-label="Elige la temporada del álbum"></div>
   <div class="alb-temp"><button type="button" class="alb-pg" data-pg="-1" aria-label="Página anterior del álbum">‹</button><p id="alb-sub">S.D. Arbuio · Temporada 2026-27</p><div class="alb-cont" id="alb-cont"></div><button type="button" class="alb-son" aria-label="Sonido al pasar página">🔊</button><button type="button" class="alb-pg" data-pg="1" aria-label="Página siguiente del álbum">›</button></div>
   <div id="alb"></div>
@@ -7195,30 +7198,50 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const cartaHTML=it=>{if(it.oro)return lleno(it.p,0,true);if(it.joya)return cardJ(it.x);if(it.cp)return cardCP(it.x);if(it.pp)return cardPP(it.x);if(it.trozo)return `<div class="cf ctz"><em>${it.foto.lbl||'Foto del equipo'} · trozo ${it.k} de 4</em><span class="tz1" style="background-image:url('${it.foto.src}');background-position:${FPOS[it.k-1]}"></span><span>S.D. Arbuyo ${it.foto.t}</span></div>`;if(it.esc)return cardE(it.T);if(it.dest)return cardD(it.T,it.d);
    if(it.p)return lleno(it.p,0);if(it.tro)return cardT(it.T,it.x);return cardH(it.T,it.x)};
   let ULT=null;
-  const verSobre=(prueba,pesp)=>{
-   EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;
+  let EXTRA=null;
+  /* Sobres de papel con código (11/12/2026): el código se canjea en Supabase (canjear_sobre) y deja un sobre pendiente en la colección */
+  const csPend=()=>{const n=(COL.s.pend||[]).length,d=$('cs-pend');if(!d)return;d.innerHTML=n?`<button type="button" data-a="cs-abrir">🎁 Abrir tu sobre del código${n>1?' ('+n+')':''}</button>`:''};
+  const csNorm=v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===8?c.slice(0,4)+'-'+c.slice(4):''};
+  $('cs-cod').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')});
+  $('cs-form').addEventListener('submit',async e=>{e.preventDefault();const m=$('cs-msg'),c=csNorm($('cs-cod').value),bt=e.target.querySelector('button');
+   m.className='cs-msg';if(!c){m.classList.add('mal');m.textContent='El código tiene 8 letras y números, así: ABCD-1234.';return}
+   bt.disabled=true;m.textContent='Comprobando el código…';
+   try{const r=await NUBE.rpc('canjear_sobre',{p_codigo:c,p_coleccionista:COL.s.cod||null});
+    if(r&&r.ok){COL.s.pend=[...(COL.s.pend||[]),r.tipo==='partido'?'partido':'normal'];COL.save();$('cs-cod').value='';m.classList.add('ok');m.textContent=r.tipo==='partido'?'¡Código correcto! Te ha tocado un sobre de día de partido.':'¡Código correcto! Te ha tocado un sobre de regalo.';csPend();verSobre(false,0,COL.s.pend[COL.s.pend.length-1])}
+    else{m.classList.add('mal');m.textContent=r&&r.motivo==='usado'?'Este código ya se ha usado. Cada código vale una sola vez.':'No encontramos ese código. Revisa que esté bien escrito.'}}
+   catch(_){m.classList.add('mal');m.textContent='No hemos podido comprobar el código. Mira que tengas internet y prueba otra vez.'}
+   bt.disabled=false});
+  $('cs-pend').addEventListener('click',e=>{if(e.target.closest('[data-a="cs-abrir"]')&&(COL.s.pend||[]).length)verSobre(false,0,COL.s.pend[0])});
+  {const q=new URLSearchParams(location.search).get('codigo');if(q){const d=$('cod-sobre');d.open=true;$('cs-cod').value=csNorm(q)||q.toUpperCase().slice(0,12);setTimeout(()=>{d.scrollIntoView({behavior:'smooth',block:'center'})},900)}}
+  csPend();
+  const verSobre=(prueba,pesp,extra)=>{
+   EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;EXTRA=EN_PRUEBA?null:(extra==='partido'||extra==='normal'?extra:null);
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
-   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
-   $('sobre-t').textContent=esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
-   $('sobre-sub').textContent=EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
-   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
+   const esp=EXTRA?0:EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
+   $('sobre-t').textContent=EXTRA==='partido'?'¡Sobre de día de partido!':EXTRA?'Sobre de regalo':esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
+   $('sobre-sub').textContent=EXTRA==='partido'?'Trae 6 cromos, uno seguro de la plantilla 2026-27, y es más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos y no gasta tu sobre de la semana. Tócalo para abrirlo.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
+   $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}${EXTRA==='partido'?' pt':''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${EXTRA?'🎟️':String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">CROMOS · DESDE 1929</span><span class="s-badge">${EXTRA==='partido'?'★ DÍA DE PARTIDO · 6 CROMOS ★':EXTRA?'REGALO · 5 CROMOS':esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
    $('sobre-acc').innerHTML='';
    $('sobre-btn').focus();
   };
   const abrir=()=>{
-   if(!EN_PRUEBA&&!disp())return;
-   const esp=EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EN_PRUEBA?5:COL.s.n===0?6:esp?4:5,bolsa=[...POOL],sale=[];
+   if(EXTRA&&!(COL.s.pend||[]).includes(EXTRA))EXTRA=null;
+   if(!EN_PRUEBA&&!EXTRA&&!disp())return;
+   const PO=EXTRA==='partido'?P_ORO*4:P_ORO;
+   const esp=EXTRA?0:EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0,k=EXTRA==='partido'?6:EXTRA?5:EN_PRUEBA?5:COL.s.n===0?6:esp?4:5,bolsa=[...POOL],sale=[];
    const pref=L=>{const f=L.filter(x=>!COL.has(x.id)&&!sale.includes(x));return (f.length?f:L)[rnd((f.length?f:L).length)]};
    /* 2003-04 y 2026-27 salen el doble mientras a la persona le falten cromos de esa temporada (decisión del 10/12/2026, para enganchar a los jóvenes) */
    const BOOST=new Set(['2003-04','2026-27'].filter(t=>POOL.some(x=>x.t===t&&!COL.has(x.id)))),pw=x=>BOOST.has(x.t)?2:1;
    const pick=()=>{let tot=0;for(const x of bolsa)tot+=pw(x);let r=Math.random()*tot;for(let i=0;i<bolsa.length;i++){r-=pw(bolsa[i]);if(r<0)return bolsa.splice(i,1)[0]}return bolsa.pop()};
-   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else{const c=pick();sale.push(ORO_DE.has(c.id)&&Math.random()<P_ORO?ORO_DE.get(c.id):c)}}
+   for(let i=0;i<k&&bolsa.length;i++){const r=Math.random();if(COL.s.n>0&&r<.004)sale.push(TROS[rnd(TROS.length)]);else if(COL.s.n>0&&r<.010)sale.push(CAMP[rnd(CAMP.length)]);else if(COL.s.n>0&&r<.035)sale.push(DESTS[rnd(DESTS.length)]);else if(COL.s.n>0&&r<.11)sale.push(Math.random()<.35?ESCS[rnd(ESCS.length)]:TROZOS[rnd(TROZOS.length)]);else{const c=pick();sale.push(ORO_DE.has(c.id)&&Math.random()<PO?ORO_DE.get(c.id):c)}}
+   /* Sobre de día de partido: uno seguro de la plantilla 2026-27 */
+   if(EXTRA==='partido'&&!sale.some(x=>x.t==='2026-27'||x.oro)){const L=POOL.filter(x=>x.t==='2026-27'&&!sale.includes(x));if(L.length){const c=pref(L);sale[sale.length-1]=ORO_DE.has(c.id)&&Math.random()<PO?ORO_DE.get(c.id):c}}
    if(esp===1){const fs=FOTOS.filter(f=>!fotoOk(f)),fl=fs.length?fs:FOTOS,f=fl[rnd(fl.length)],tz=TROZOS.filter(x=>x.foto===f);const a=pref(tz);sale.push(a);sale.push(pref(tz.filter(x=>x!==a)))}
    if(esp===2){sale.push(pref(ESCS));{const q=Math.random();sale.push(q<.08?pref(TROS):q<.25?pref(CAMP):pref(DESTS))}}
    sale.forEach(it=>{const id=it.id;it.nuevo=!COL.has(id);if(!EN_PRUEBA){COL.add(id);if(it.oro)COL.add(it.base)}});
-   let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}COL.s.sem=TURNO(new Date());COL.s.n++;COL.save();pintaCod()}ULT=sale;ULT.codNuevo=codNuevo;
+   let codNuevo=false;if(!EN_PRUEBA){if(!COL.s.cod){COL.s.cod=nuevoCod();COL.s.codOk=false;codNuevo=true;const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra();const e=document.getElementById('sobre-codtxt');if(e)e.textContent=c})}if(EXTRA){const i=(COL.s.pend||[]).indexOf(EXTRA);if(i>=0)COL.s.pend.splice(i,1);COL.s.ext=(COL.s.ext||0)+1}else{COL.s.sem=TURNO(new Date());COL.s.n++}COL.save();pintaCod();csPend()}EXTRA=null;ULT=sale;ULT.codNuevo=codNuevo;
    const b=$('sobre-btn');b.disabled=true;b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg');
    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
    if(red){mostrar(sale)}else{
@@ -7823,7 +7846,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261211-100942';
+ const V='20261211-101424';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
