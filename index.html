@@ -7060,25 +7060,35 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  /* CROMOS 2026-27: añade un objeto por persona. foto opcional (fotos/cromos/...). grupo: Porteros, Defensas, Centrocampistas, Delanteros o Cuerpo técnico */
  const PLANTILLA=[
   // {dorsal:1,nombre:"Nombre Apellido",pos:"Portero",grupo:"Porteros",foto:"fotos/cromos/nombre.jpg"},
+  {dorsal:1,nombre:"Diego López",foto:"fotos/cromos/2026-27/diego-lopez.webp"},
   {dorsal:2,nombre:"Aitor Pérez",foto:"fotos/cromos/2026-27/aitor-perez.webp"},
   {dorsal:3,nombre:"Koldo Momoitio",foto:"fotos/cromos/2026-27/koldo-momoitio.webp"},
   {dorsal:4,nombre:"Mikel Gamboa",foto:"fotos/cromos/2026-27/mikel-gamboa.webp"},
   {dorsal:5,nombre:"Iurgi Jiménez",foto:"fotos/cromos/2026-27/iurgi-jimenez.webp"},
   {dorsal:6,nombre:"Jaime Aznar",foto:"fotos/cromos/2026-27/jaime-aznar.webp"},
+  {dorsal:7,nombre:"Ander Ortigosa",foto:"fotos/cromos/2026-27/ander-ortigosa.webp"},
   {dorsal:8,nombre:"Michael Robinson",foto:"fotos/cromos/2026-27/michael-robinson.webp"},
   {dorsal:9,nombre:"Jokin Palacios",foto:"fotos/cromos/2026-27/jokin-palacios.webp"},
+  {dorsal:10,nombre:"Mikel Santos",foto:"fotos/cromos/2026-27/mikel-santos.webp"},
+  {dorsal:11,nombre:"Kevenn Lucas",foto:"fotos/cromos/2026-27/kevenn-lucas.webp"},
+  {dorsal:12,nombre:"Aritz Zubiaur",foto:"fotos/cromos/2026-27/aritz-zubiaur.webp"},
+  {dorsal:13,nombre:"Ibai López",foto:"fotos/cromos/2026-27/ibai-lopez.webp"},
   {dorsal:14,nombre:"Aaron Alijo",foto:"fotos/cromos/2026-27/aaron-alijo.webp"},
   {dorsal:15,nombre:"Jon Ander Gordillo",ape:"Gordillo",foto:"fotos/cromos/2026-27/jon-ander-gordillo.webp"},
   {dorsal:16,nombre:"Víctor Linares",foto:"fotos/cromos/2026-27/victor-linares.webp",leyenda:"1997-98",temps:28},
   {dorsal:17,nombre:"Endika Redondo",foto:"fotos/cromos/2026-27/endika-redondo.webp"},
+  {dorsal:18,nombre:"Cristian Rios",foto:"fotos/cromos/2026-27/cristian-rios.webp"},
+  {dorsal:19,nombre:"Jonathan Jiménez",foto:"fotos/cromos/2026-27/jonathan-jimenez.webp"},
+  {dorsal:20,nombre:"Ingartzi González",foto:"fotos/cromos/2026-27/ingartzi-gonzalez.webp"},
   {dorsal:21,nombre:"Unai Allende",foto:"fotos/cromos/2026-27/unai-allende.webp"},
   {dorsal:22,nombre:"Raúl Suárez",foto:"fotos/cromos/2026-27/raul-suarez.webp"},
   {dorsal:23,nombre:"Eneko Arroyo",foto:"fotos/cromos/2026-27/eneko-arroyo.webp"},
   {dorsal:24,nombre:"Ander Ulibarri",foto:"fotos/cromos/2026-27/ander-ulibarri.webp"},
+  {nombre:"Alain Etxeandia",grupo:"Cuerpo técnico",rol:"Entrenador",sig:"E",foto:"fotos/cromos/2026-27/alain-etxeandia.webp"},
   {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",sig:"EP",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp?v=5"},
  ];
  window.ARB_PLANT=PLANTILLA;
- const HUECOS=25;
+ const HUECOS=26;
  {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -8032,7 +8042,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-142429';
+ const V='20261214-185759';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8128,7 +8138,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 <script>
 /* «Hoy en el Arbuio» (14/12/2026): reto del día, porra, jugador del partido y Txoko, todo en una tarjeta */
 /* Votar al jugador del partido: apagado hasta tener los nombres y fotos de toda la plantilla. Para encenderlo, true. */
-window.HD_VOTO=false;
+window.HD_VOTO=true;
 (()=>{const box=document.getElementById('hoy');if(!box)return;
  const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
  const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
