@@ -7623,7 +7623,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`;
    $('alb').innerHTML=`${PSHOST?`<div class="j-caja" style="margin:0 0 18px;border-color:#3fbf6e"><h4 style="color:#7cf0a2">Versión de prueba</h4><p>Esto solo sale en la versión de prueba y en el modo club: sirve para ver cómo funciona. Lo que hagas aquí no cuenta.</p><div class="j-form"><button type="button" data-jp="c">Probar la pregunta (premio: cromo)</button><button type="button" data-jp="j">Probar la pregunta (premio: Joya)</button><button type="button" data-jp="t">${todo?'Ver solo las mías':'Ver todas las Joyas'}</button></div></div>`:''}<div class="j-cab0"><h3>◆ Joyas del <span>Arbuyo</span></h3><p>Solo se consiguen acertando la <b>pregunta sorpresa</b>. Una vez por semana, un día que nadie sabe, la web te recibe con una pregunta sobre la historia del Arbuyo o sobre el último partido. Si aciertas, te llevas un cromo y llenas un trozo de la barra. <b>Cada 3 aciertos, una Joya.</b></p></div>
    <div id="j-bar">${jBarra()}</div><div class="alb-vg j-grid">${JOY.map(x=>H(x)?cardJ(x):jHueco(x)).join('')}</div><div class="j-balda" aria-hidden="true"></div>
-   <div class="j-caja j-av" data-avbox="1" hidden><h4>🔔 Avisos en tu móvil</h4><p>Te avisamos los lunes y los jueves cuando tengas el sobre nuevo y el día que haya pregunta sorpresa, para que no se te escape ninguna.</p><div class="j-form"><button type="button" data-av="1">Activar avisos</button></div><p class="j-msg" data-avmsg="1" role="status"></p></div>
+   <div class="j-caja j-av" data-avbox="1" hidden><h4>🔔 Avisos en tu móvil</h4><p>Te avisamos los lunes y los jueves cuando tengas el sobre nuevo, el día que haya pregunta sorpresa y la víspera de cada partido, para que no se te pase la porra.</p><div class="j-form"><button type="button" data-av="1">Activar avisos</button></div><p class="j-msg" data-avmsg="1" role="status"></p></div>
    <div class="j-caja j-ir-rank"><h4>🏆 Ranking de seguidores</h4><p>Cada acierto suma puntos. Mira quién va primero, ponte un apodo y sal en la lista.</p><div class="j-form"><button type="button" data-ir="ranking">Ver el ranking</button></div></div>${admHTML()}`;window.avPinta&&avPinta();
    $('alb-nota').innerHTML='Toca una Joya para darle la vuelta.';
    const pinta=()=>{if(CUR!=='joyas')return;const b=$('j-bar');if(b)b.innerHTML=jBarra();$('alb-cont').innerHTML=todo?`<b>${JOY.length}</b><span>joyas</span>`:`<b>${JOY.filter(H).length}/${JOY.length}</b><span>joyas</span>`};
@@ -7871,7 +7871,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   let no=0;try{no=+localStorage.getItem('arbuioAvNo')||0}catch(_){}
   if(Date.now()-no<7*864e5)return;
   const c=document.createElement('div');c.className='app-aviso';c.id='av-aviso';c.hidden=true;c.setAttribute('role','region');c.setAttribute('aria-label','Avisos en tu móvil');
-  c.innerHTML='<img src="icono-192.png" alt="" width="44" height="44"><div><b>🔔 ¿Te avisamos?</b><span>Sobre nuevo y pregunta sorpresa, en tu móvil</span></div><button type="button" class="app-si" data-av="1">Sí, avisadme</button><button type="button" class="app-no" aria-label="Ahora no">×</button>';
+  c.innerHTML='<img src="icono-192.png" alt="" width="44" height="44"><div><b>🔔 ¿Te avisamos?</b><span>Sobre nuevo, pregunta sorpresa y porra, en tu móvil</span></div><button type="button" class="app-si" data-av="1">Sí, avisadme</button><button type="button" class="app-no" aria-label="Ahora no">×</button>';
   c.querySelector('.app-no').addEventListener('click',()=>{c.hidden=true;try{localStorage.setItem('arbuioAvNo',Date.now())}catch(_){}});
   document.body.appendChild(c);
   let n=0;const prueba=()=>{if(activos||Notification.permission!=='default')return;
@@ -8032,7 +8032,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-141539';
+ const V='20261214-142429';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
