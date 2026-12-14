@@ -680,6 +680,9 @@ body.vp #patrocinar{flex:1 0 auto;width:100%;background:linear-gradient(var(--gr
 .hd-res{border:1px solid #d6e3db;border-radius:8px;padding:10px 12px;margin:0 0 12px}
 .hd-g input{width:100%;box-sizing:border-box;min-width:0}
 .hd-tab{overflow-x:auto}.hd-tab table{font-size:13px;border-collapse:collapse;width:100%}.hd-tab th,.hd-tab td{padding:4px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #d6e3db}
+.hoy-bts{display:flex;flex-wrap:wrap;gap:8px}
+.hoy-wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.hoy-d a.hoy-wa{color:#fff}
 .taldia{max-width:820px;margin:30px auto 8px;padding:22px 24px 20px;border-radius:10px;background:#fbf6e6 repeating-linear-gradient(0deg,transparent 0 27px,rgba(13,92,52,.05) 27px 28px);border:1px solid #e3d6ad;box-shadow:0 6px 18px rgba(0,0,0,.08);text-align:center;position:relative}
 .taldia::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:10px 0 0 10px;background:linear-gradient(#c8202f 0 50%,#0d5c34 50%)}
 .td-k{margin:0;font:700 13px/1 Barlow,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c8202f}
@@ -8015,7 +8018,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-112325';
+ const V='20261214-113420';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8165,7 +8168,7 @@ window.HD_VOTO=false;
  const detP=()=>{const p=D.porra;if(!PORRA||PORRA.id!==p.id)PORRA={id:p.id,gl:p.mia?p.mia.gl:0,gv:p.mia?p.mia.gv:0};
   const st=l=>`<div class="hoy-st"><button type="button" data-hd="pm" data-l="${l}" data-s="-1" aria-label="Un gol menos para ${l==='gl'?esc(p.local):esc(p.visitante)}">−</button><output aria-live="polite">${PORRA[l]}</output><button type="button" data-hd="pm" data-l="${l}" data-s="1" aria-label="Un gol más para ${l==='gl'?esc(p.local):esc(p.visitante)}">+</button></div>`;
   return `<div class="hoy-pr"><div class="hoy-eq">${escudo(p.local)}<span>${esc(nom(p.local))}</span>${st('gl')}</div><span class="hoy-x" aria-hidden="true">–</span><div class="hoy-eq">${escudo(p.visitante)}<span>${esc(nom(p.visitante))}</span>${st('gv')}</div></div>
-   <p><button type="button" class="hoy-btn" data-hd="porra">${p.mia?'Cambiar mi porra':'Guardar mi porra'}</button></p>
+   <p class="hoy-bts"><button type="button" class="hoy-btn" data-hd="porra">${p.mia?'Cambiar mi porra':'Guardar mi porra'}</button>${p.mia?`<a class="hoy-btn hoy-wa" href="https://wa.me/?text=${encodeURIComponent(`🎯 He hecho la porra del ${nom(p.local)} – ${nom(p.visitante)}: digo ${p.mia.gl}-${p.mia.gv}. ¿Y tú qué dices? Hazla aquí: https://sdarbuio.com/?hoy=porra`)}" target="_blank" rel="noopener">Compártela por WhatsApp</a>`:''}</p>
    ${MSG.porra?`<p class="hoy-res si">${esc(MSG.porra)}</p>`:''}
    <p class="hoy-nota">Resultado exacto 15 puntos · acertar quién gana (o el empate) 5 · participar 1. Puedes cambiarla hasta que empiece el partido. ${p.n?`Ya la ${p.n>1?'han':'ha'} hecho ${p.n} persona${p.n>1?'s':''}.`:'¡Sé el primero!'}</p>`};
  const foto=n=>{const m=String(n).match(/^(\d+) · /),P=window.ARB_PLANT||[],j=m&&P.find(x=>String(x.dorsal)===m[1]);return j&&j.foto?`<img src="${esc(j.foto)}" alt="" loading="lazy">`:`<span class="dn">${m?m[1]:'·'}</span>`};
@@ -8240,6 +8243,8 @@ window.HD_VOTO=false;
   const p=[[ps,'pregunta sorpresa'],[c.reto,'reto del día'],[c.porra,'porra'],[c.voto,'jugador del partido'],[c.animo,'ánimos']].filter(x=>x[0]>0);
   return p.length?`<p class="rk-des">De dónde salen tus puntos: ${p.map(x=>`<b>${x[0]}</b> ${x[1]}`).join(' · ')}.</p>`:''};
 
+ /* enlace compartido: sdarbuio.com/?hoy=porra abre la porra */
+ {const m=location.search.match(/[?&]hoy=(porra|reto)/);if(m){AB=m[1];setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),1200)}}
  setTimeout(carga,300);
 })();
 
