@@ -595,6 +595,91 @@ body.vp #patrocinar{flex:1 0 auto;width:100%;background:linear-gradient(var(--gr
 .team.solo{grid-template-columns:minmax(0,1fr);max-width:1100px;text-align:center}
 .team.solo .lead{margin-inline:auto}
 .team.solo .photo{max-width:720px;margin:20px auto 0}
+/* «Hoy en el Arbuio» (14/12/2026): lo de hoy, debajo del partido de la jornada */
+.hoy{background:var(--card);border:2px solid var(--green);border-radius:6px;padding:14px 16px 12px;margin-top:-10px;position:relative}
+.hoy[hidden]{display:none}
+.hoy-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.hoy-cab h3{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:21px;letter-spacing:.02em;text-transform:uppercase;color:var(--gt)}
+.hoy-cab h3 small{font-family:Barlow,sans-serif;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+.hoy-rk{font-weight:700;font-size:14px;color:var(--red);text-decoration:none;white-space:nowrap}
+.hoy-rk:hover{text-decoration:underline}
+.hoy-l{list-style:none;margin:0;padding:0}
+.hoy-l>li{border-top:1px solid var(--line)}
+.hoy-l>li:first-child{border-top:0}
+.hoy-f{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;cursor:pointer;min-height:52px}
+.hoy-f:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.hoy-f .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--green2);border:2px solid var(--green)}
+.hoy-f.ok .ic{background:var(--green);color:#fff}
+.hoy-f .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.hoy-f .tx b{font-weight:700;font-size:16px;color:var(--ink)}
+.hoy-f .tx span{font-size:13.5px;color:var(--soft)}
+.hoy-f .pt{flex:none;font-size:12.5px;font-weight:700;color:var(--gt);background:var(--green2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hoy-f.ok .pt{background:none;color:var(--soft);font-weight:600;padding:0}
+.hoy-f .fl{flex:none;color:var(--soft);font-size:18px;transition:transform .2s}
+.hoy-f[aria-expanded="true"] .fl{transform:rotate(90deg)}
+.hoy-d{padding:4px 2px 14px 42px}
+.hoy-d p{margin:0 0 10px}
+.hoy-q{font-size:16.5px;font-weight:600;line-height:1.4}
+.hoy-ops{display:grid;gap:8px;margin:0 0 10px}
+.hoy-ops button,.hoy-btn,.hoy-ch button,.hoy-fr button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.hoy-ops button:hover,.hoy-ch button:hover,.hoy-fr button:hover{background:var(--green2)}
+.hoy-ops button.si{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.hoy-ops button.no{background:#fbe3e4;border-color:var(--red);color:#8a1218}
+@media (prefers-color-scheme:dark){.hoy-ops button.no{background:#3a1416;color:#ffc9cc}}
+.hoy-ops button[disabled]{cursor:default}
+.hoy-btn{background:var(--red);border-color:var(--red);color:#fff;text-align:center}
+.hoy-btn:hover{filter:brightness(1.07)}
+.hoy-btn.sec{background:var(--card);color:var(--ink);border-color:var(--green)}
+.hoy-res{font-weight:700;font-size:16px}
+.hoy-res.si{color:#1f8f4e}.hoy-res.no{color:var(--red)}
+.hoy-nota{font-size:13.5px;color:var(--soft)}
+.hoy-nota a,.hoy-d a{color:var(--gt);font-weight:700}
+.hoy-pr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:2px 0 12px}
+.hoy-eq{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:700;font-size:14px;line-height:1.2;min-width:0}
+.hoy-eq img{width:40px;height:40px;object-fit:contain}
+.hoy-st{display:flex;align-items:center;gap:6px}
+.hoy-st button{font:inherit;font-weight:700;font-size:20px;width:40px;height:40px;border-radius:50%;border:2px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.hoy-st output{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:34px;min-width:28px;text-align:center;color:var(--ink)}
+.hoy-x{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;color:var(--soft)}
+.hoy-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}
+.hoy-ch button{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}
+.hoy-ch img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--green2);flex:none}
+.hoy-ch .dn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green2);font-weight:800;flex:none}
+.hoy-fr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.hoy-fr button{border-radius:999px;text-align:center}
+.hoy-cu{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.hoy-cu li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.hoy-cu li span{position:relative;padding:5px 8px;border-radius:4px;overflow:hidden;z-index:0}
+.hoy-cu li span i{position:absolute;inset:0 auto 0 0;background:var(--green2);z-index:-1;border-radius:4px}
+.hoy-cu li.yo span{font-weight:700}
+.hoy-cu li.yo span i{background:color-mix(in srgb,var(--green) 28%,transparent)}
+.hoy-cu li b{text-align:right}
+.hoy-info{font-size:14px;color:var(--soft);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.hoy-info b{color:var(--ink)}
+.hoy-guia{background:var(--green2);border-radius:6px;padding:12px 14px;margin:2px 0 10px;font-size:14.5px}
+.hoy-guia ol{margin:6px 0 10px;padding-left:20px}
+.hoy-guia li{margin:2px 0}
+.hoy-guia button{font:inherit;font-weight:700;border:0;background:var(--green);color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer}
+.hoy-toast{position:absolute;right:14px;top:-14px;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:hoyT 2.4s ease forwards;pointer-events:none}
+@keyframes hoyT{0%{opacity:0;transform:translateY(8px) scale(.9)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.hoy-toast{animation:none}.hoy-f .fl{transition:none}}
+.hoy-msg{font-size:14px;color:var(--red);font-weight:600;min-height:0}
+.hoy-hecho{display:flex;align-items:center;gap:10px;font-size:15px}
+.hoy-hecho .ic{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+/* «Yo estuve allí» en «Tal día como hoy» */
+.td-est{margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#5a4a1e}
+.td-est button{font:inherit;font-weight:700;border:2px solid #0d5c34;background:#fff;color:#0d5c34;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.td-est button[aria-pressed="true"]{background:#0d5c34;color:#fff}
+/* ranking: de dónde salen los puntos */
+.rk-des{font-size:14px;margin:6px 0 14px;opacity:.9}
+/* panel del club */
+.hd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 8px}
+.hd-g label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+.hd-conv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 10px;font-size:14px;margin:0 0 8px}
+.hd-conv label{display:flex;gap:6px;align-items:center}
+.hd-res{border:1px solid #d6e3db;border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.hd-g input{width:100%;box-sizing:border-box;min-width:0}
+.hd-tab{overflow-x:auto}.hd-tab table{font-size:13px;border-collapse:collapse;width:100%}.hd-tab th,.hd-tab td{padding:4px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #d6e3db}
 .taldia{max-width:820px;margin:30px auto 8px;padding:22px 24px 20px;border-radius:10px;background:#fbf6e6 repeating-linear-gradient(0deg,transparent 0 27px,rgba(13,92,52,.05) 27px 28px);border:1px solid #e3d6ad;box-shadow:0 6px 18px rgba(0,0,0,.08);text-align:center;position:relative}
 .taldia::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:10px 0 0 10px;background:linear-gradient(#c8202f 0 50%,#0d5c34 50%)}
 .td-k{margin:0;font:700 13px/1 Barlow,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c8202f}
@@ -2690,6 +2775,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    </div>
    <div class="stub"><span id="j-dia"></span><b id="j-num"></b><span id="j-mes"></span></div>
   </article>
+  <section class="hoy" id="hoy" aria-labelledby="hoy-t" hidden><div class="hoy-cab"><h3 id="hoy-t">Hoy en el Arbuio<small id="hoy-n"></small></h3><a class="hoy-rk" id="hoy-rk" href="#cromos-ranking">Ranking ›</a></div><div id="hoy-c"></div></section>
  </div>
 </section>
 
@@ -6558,7 +6644,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 {
  /* TEMPORADA 2026-27 · Tercera División (3A) Grupo 1 · Federación Vizcaína
     Para actualizar: añade el resultado (gl, gv) en el calendario y cambia la clasificación. */
- const actualizado="tras la jornada 8 (8 dic. 2026)";
+ const actualizado="tras la jornada 9 (12 dic. 2026)";
  const clasif=[
   [1,"Begoñako Arteagabe",21,25,12,"GGGGG",8,7,0,1],[2,"Gallarta B",18,26,15,"EGGGG",8,5,3,0],[3,"Peña Ath. Santurtzi",17,30,15,"PEGGG",9,5,2,2],
   [4,"Arbuio",16,22,13,"GPGPG",8,5,1,2],[5,"Inter Trapa Minero",16,21,16,"GPGGG",8,5,1,2],[6,"Larramendi B",13,16,15,"GEEGP",9,3,4,2],
@@ -6596,6 +6682,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   [25,"2027-04-18","","Arbuio","Peña Ath. Santurtzi","Basteita"],
   [26,"2027-04-25","","San Pedro B","Arbuio","Galindo 1"]
  ];
+ window.ARB_CAL=cal;
  const esA=n=>n==="Arbuio";
  const ESC={"Gallarta B":"gallarta-b","Begoñako Arteagabe":"begonako-arteagabe","Arbuio":"arbuio","Peña Ath. Santurtzi":"pena-ath-santurtzi","San Pedro B":"san-pedro-b","Inter Trapa Minero":"inter-trapa-minero","Larramendi B":"larramendi-b","La Arboleda":"la-arboleda","Somorrostro B":"somorrostro-b","Menes":"menes","Ortuella B":"ortuella-b","Sodupe B":"sodupe-b","Kastretxetxua":"kastretxetxua","Aranguren B":"aranguren-b"};
  const esc=n=>ESC[n]?`<img class="esc" src="fotos/escudos/${ESC[n]}.webp" alt="" width="24" height="24" loading="lazy">`:'';
@@ -6979,6 +7066,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {dorsal:24,nombre:"Ander Ulibarri",foto:"fotos/cromos/2026-27/ander-ulibarri.webp"},
   {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",sig:"EP",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp?v=5"},
  ];
+ window.ARB_PLANT=PLANTILLA;
  const HUECOS=25;
  {
   const $=id=>document.getElementById(id);
@@ -7492,6 +7580,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const PS={est:null,q:null,rank:null,pend:null};
   let PSP=/[?&]psprueba/.test(location.search),PSPJ=/[?&]psprueba=joya/.test(location.search);const PSHOST=!/(^|\.)sdarbuio\.com$/i.test(location.hostname);
   const psCod=()=>COL.s.cod&&COL.s.codOk?COL.s.cod:null;
+  /* «Hoy en el Arbuio»: si alguien juega sin código, se le crea uno (como al abrir el primer sobre) */
+  const crearCod=async()=>{if(psCod())return psCod();if(!COL.s.cod||!COL.s.codOk){COL.s.cod=await codLibre();COL.s.codOk=true;COL.save()}
+   await NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()});try{pintaCod();barra()}catch(_){}return COL.s.cod};
+  window.arbuioCodigo=crear=>crear?crearCod():psCod();
+  window.arbuioPuntos=()=>{psEstado();cargaRank().then(()=>{try{barra()}catch(_){}}).catch(()=>{})};
   const NIV=p=>p>=250?'Leyenda del Arbuyo':p>=100?'Incondicional':p>=30?'De la grada':'Aficionado';
   const jRepara=()=>{if(!PS.est)return;let tengo=JOY.filter(x=>COL.has(x.id)).length,ch=false;for(const x of JOY){if(tengo>=(PS.est.joyas|0))break;if(!COL.has(x.id)){COL.add(x.id);tengo++;ch=true}}if(ch){COL.save();subir();barra()}};
   const psEstado=async()=>{if(PSP){PS.est=PS.est||{puntos:PSPJ?20:10,aciertos:PSPJ?2:1,barra:PSPJ?2:1,joyas:0,racha:1,apodo:null};return PS.est}const c=psCod();if(!c)return null;try{const e=await NUBE.rpc('ps_estado',{p_codigo:c});PS.est=e||{puntos:0,aciertos:0,fallos:0,barra:0,joyas:0,racha:0,apodo:null};psApodo(PS.est.apodo||'');jRepara();return PS.est}catch(_){return null}};
@@ -7504,7 +7597,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const yo=R&&R.yo?`<p class="j-yo">Tu puesto: <b>${R.yo.puesto}.º</b> de ${R.total}, con ${R.yo.puntos} puntos.</p>`:'';
    return `<div class="j-caja"><h4>Los diez primeros</h4>${top}${yo}</div>
    <div class="j-caja"><h4>Tu apodo</h4>${c?`<p>Ponte un apodo aunque todavía no hayas contestado ninguna pregunta: saldrá en tu álbum («Álbum de cromos de…») y, cuando sumes puntos, en el ranking. Solo se ve el apodo y los puntos: nunca tu código ni tu nombre. Si no pones apodo, no sales en el ranking.</p><div class="j-form"><input id="j-apodo" maxlength="18" placeholder="Por ejemplo: Txuri del Arbuio" value="${E&&E.apodo?esc(E.apodo):''}" aria-label="Tu apodo para el ranking"><button type="button" id="j-apodo-ok">Guardar</button></div><p class="j-msg" id="j-apodo-msg" role="status"></p><p style="font-size:13px;margin:6px 0 0">De 3 a 18 letras o números. Déjalo vacío y guarda para salir del ranking.</p>`:`<p>Abre tu primer sobre de cromos para tener tu código de coleccionista y poder participar.</p>`}
-   <p style="font-size:13px;margin:12px 0 0">Puntos: 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar aunque falles.</p></div>`};
+   <p style="font-size:13px;margin:12px 0 0">Puntos: pregunta sorpresa, 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar · reto del día, 3 por acierto y 1 por participar (5 más cada 7 días seguidos) · porra, 15 el resultado exacto, 5 quién gana o el empate y 1 por participar · jugador del partido, 2 por votar · Txoko, 1 por animar.</p></div>`};
   const admHTML=()=>false?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
    <label for="ja-f">Día</label><input type="date" id="ja-f"><label for="ja-t">Pregunta</label><textarea id="ja-t" rows="2" placeholder="¿Quién marcó el primer gol del Arbuyo el domingo?"></textarea>
    <label>Respuestas (marca la buena)</label>${[0,1,2,3].map(i=>`<div class="op"><input type="radio" name="ja-c" value="${i}" aria-label="Correcta"${i?'':' checked'}><input id="ja-o${i}" placeholder="Opción ${'ABCD'[i]}"></div>`).join('')}
@@ -7529,8 +7622,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const verR=()=>{fondo(null);
    $('alb-sub').textContent='S.D. Arbuyo · Ranking de seguidores';rkCont();
    const E=PS.est;
-   $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo. Cada vez que sale la <b>pregunta sorpresa</b>, acertar suma puntos y participar también, aunque falles. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
-   ${E?`<p class="j-yo rk-mis">Tienes <b>${E.puntos|0} puntos</b> · nivel <b>${NIV(E.puntos|0)}</b>${E.aciertos?` · ${E.aciertos} acierto${E.aciertos>1?'s':''}`:''}</p>`:''}
+   $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo y los que más animan. Suman puntos la <b>pregunta sorpresa</b> y todo lo de <b>«Hoy en el Arbuio»</b> de la portada: el reto del día, la porra, el jugador del partido y los ánimos del Txoko. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
+   ${E?`<p class="j-yo rk-mis">Tienes <b>${E.puntos|0} puntos</b> · nivel <b>${NIV(E.puntos|0)}</b>${E.aciertos?` · ${E.aciertos} acierto${E.aciertos>1?'s':''}`:''}</p>`:''}${window.hdDesglose?hdDesglose():''}
    <div class="j-rank" id="j-rank">${rankHTML()}</div>`;
    $('alb-nota').innerHTML='';
    const pinta=()=>{if(CUR!=='ranking')return;const r=$('j-rank');if(r)r.innerHTML=rankHTML();rkCont()};
@@ -7922,7 +8015,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-102433';
+ const V='20261214-110440';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8011,9 +8104,219 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   document.getElementById('td-c').innerHTML=e.temp
    ?`<p class="td-y">${e.d} de ${MES[e.m-1]} de ${e.y} · hace ${hace} años · temporada ${esc(e.temp)}</p><p class="td-m"><span>${esc(e.L)}</span><b>${e.gl}-${e.gv}</b><span>${esc(e.V)}</span></p><p class="td-t">${esc(e.txt)}</p>`
    :`<p class="td-y">${e.d} de ${MES[e.m-1]} de ${e.y} · hace ${hace} años</p><p class="td-m"><span>${esc(e.tit)}</span></p><p class="td-t">${esc(e.txt)}</p>`;
-  const a=document.getElementById('td-a');a.href=e.href;a.textContent=e.temp?`Leer la temporada ${e.temp}`:'Leer la historia'};
+  box.dataset.ev=e.y+'-'+String(e.m).padStart(2,'0')+'-'+String(e.d).padStart(2,'0');box.dispatchEvent(new Event('td'));const a=document.getElementById('td-a');a.href=e.href;a.textContent=e.temp?`Leer la temporada ${e.temp}`:'Leer la historia'};
  const o=document.getElementById('td-o');if(lista.length>1){o.hidden=false;o.addEventListener('click',()=>{i=(i+1)%lista.length;pinta()})}
  pinta();box.hidden=false})();
+</script>
+<script>
+/* «Hoy en el Arbuio» (14/12/2026): reto del día, porra, jugador del partido y Txoko, todo en una tarjeta */
+(()=>{const box=document.getElementById('hoy');if(!box)return;
+ const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const FR=['¡Aupa Arbuio!','Hoy se gana','Todos con el equipo','A por los tres puntos','Verde y rojo hasta el final','Desde la grada, con vosotros'];
+ const MAD={timeZone:'Europe/Madrid'};
+ const dia=t=>new Date(t).toLocaleDateString('es-ES',{...MAD,weekday:'long',day:'numeric',month:'numeric'});
+ const hora=t=>new Date(t).toLocaleTimeString('es-ES',{...MAD,hour:'2-digit',minute:'2-digit'});
+ const falta=t=>{const m=Math.round((new Date(t)-Date.now())/6e4);if(m<60)return `cierra en ${Math.max(m,1)} min`;const h=Math.round(m/60);if(h<24)return `cierra en ${h} h`;const d=Math.round(h/24);return `cierra en ${d} día${d>1?'s':''}`};
+ const slug=n=>String(n).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\./g,'').trim().replace(/\s+/g,'-');
+ const escudo=n=>`<img src="fotos/escudos/${slug(n)}.webp" alt="" width="40" height="40" loading="lazy" onerror="this.style.visibility='hidden'">`;
+ const nom=n=>/^arbu[iy]o$/i.test(n)?'Arbuio':n;
+ let PR=/[?&]hdprueba/.test(location.search),D=null,AB=null,LOAD=0,MSG={},PORRA=null,OCUP=false;
+ const guiaVista=()=>{try{return localStorage.getItem('arbuioHdGuia')==='1'}catch(_){return true}};
+ const cod=()=>window.arbuioCodigo?window.arbuioCodigo(false):null;
+
+ /* --- modo prueba: todo en el navegador, no cuenta --- */
+ const fake=()=>{const P=(window.ARB_PLANT||[]).filter(p=>p.dorsal!=null).slice(0,12).map(p=>p.dorsal+' · '+p.nombre);
+  const C=window.ARB_CAL||[],px=C.find(p=>p[6]==null&&p[1])||[10,'2026-12-20','18:30','Gallarta B','Arbuio','San Miguel-Gallarta'],ul=[...C].reverse().find(p=>p[6]!=null)||[9,'','','Arbuio','Kastretxetxua','',2,1];
+  const ini=new Date(Date.now()+2*864e5).toISOString(),hoyI=new Date(Date.now()+5*36e5).toISOString();
+  return {prueba:true,hoy:'',reto:{texto:'Tal día como hoy, en 1974, el Arbuyo jugó en casa contra Dinamo San Juan. ¿Cómo acabó?',opciones:['Arbuyo 5-1 Dinamo San Juan','Arbuyo 5-0 Dinamo San Juan','Arbuyo 0-5 Dinamo San Juan'],ya:false,_c:1,_e:'Acabó Arbuyo 5-0 Dinamo San Juan, en la temporada 1974-75.',_l:'#historia-1974-75'},
+   porra:{id:1,jornada:px[0],local:px[3],visitante:px[4],campo:px[5],inicio:ini,n:23,mia:null},
+   txoko:{id:2,local:px[3],visitante:px[4],inicio:hoyI,cuentas:[41,18,25,9,12,7],mia:null},
+   voto:{id:3,local:ul[3],visitante:ul[4],gl:ul[6],gv:ul[7],convocados:P.length?P:['9 · Jugador'],hasta:new Date(Date.now()+864e5).toISOString(),n:17,mio:null,porra:{gl:2,gv:1,puntos:15}},
+   ultimo:null,pendiente:null,racha:4,cuenta:{reto:12,porra:20,voto:4,animo:2,mejor:6},rank:{puesto:3,total:41,puntos:58,apodo:'Prueba'}}};
+ const actF=(a,p)=>{const d=D;
+  if(a==='reto'){const ok=p.o===d.reto._c;Object.assign(d.reto,{ya:true,opcion:p.o,acierto:ok,correcta:d.reto._c,explica:d.reto._e,enlace:d.reto._l});d.racha++;return {pts:ok?3:1,extra:0,racha:d.racha}}
+  if(a==='porra'){const nueva=!d.porra.mia;d.porra.mia={gl:p.gl,gv:p.gv};if(nueva)d.porra.n++;return {ok:true,nueva}}
+  if(a==='voto'){d.voto.mio=p.j;d.voto.n++;return {ok:true,pts:2}}
+  if(a==='txoko'){d.txoko.mia=p.f;d.txoko.cuentas[p.f]++;return {ok:true,pts:1}}};
+
+ const carga=async()=>{if(PR){D=D&&D.prueba?D:fake();pinta();return}
+  try{const d=await rpc('hd_estado',{p_codigo:cod()||''});if(!d)return;D=d;LOAD=Date.now();pinta()}catch(_){/* aún no está el SQL: no se enseña nada */}};
+ window.hdPrueba=()=>{PR=true;D=null;AB=null;carga();box.scrollIntoView({behavior:'smooth',block:'center'})};
+ window.hdRecarga=()=>{if(!PR)carga()};
+
+ /* --- qué toca hoy --- */
+ const items=()=>{const d=D,L=[];if(!d)return L;
+  if(d.txoko)L.push({k:'txoko',ic:'📣',tit:'Txoko: anima al equipo',sub:`Hoy jugamos · ${esc(nom(d.txoko.local))} – ${esc(nom(d.txoko.visitante))} · ${hora(d.txoko.inicio)}`,pt:'1 pt',ok:d.txoko.mia!=null,okt:'Ánimo enviado'});
+  if(d.voto)L.push({k:'voto',ic:'⭐',tit:'Vota al jugador del partido',sub:`${esc(nom(d.voto.local))} ${d.voto.gl}-${d.voto.gv} ${esc(nom(d.voto.visitante))} · hasta el ${dia(d.voto.hasta).split(',')[0]} a las ${hora(d.voto.hasta)}`,pt:'2 pts',ok:!!d.voto.mio,okt:'Has votado a '+esc(String(d.voto.mio||'').replace(/^\d+ · /,''))});
+  if(d.porra)L.push({k:'porra',ic:'🎯',tit:`Porra: ${esc(nom(d.porra.local))} – ${esc(nom(d.porra.visitante))}`,sub:`${dia(d.porra.inicio)} · ${hora(d.porra.inicio)} · ${falta(d.porra.inicio)}`,pt:'hasta 15',ok:!!d.porra.mia,okt:d.porra.mia?`Tu porra: ${d.porra.mia.gl}-${d.porra.mia.gv} · puedes cambiarla`:''});
+  if(d.reto)L.push({k:'reto',ic:'🔥',tit:'Reto del día',sub:d.racha>1?`Llevas ${d.racha} días seguidos`:'Una pregunta de la historia del club',pt:'3 pts',ok:!!d.reto.ya,okt:d.reto.ya?(d.reto.acierto?'Reto acertado':'Reto hecho')+(d.racha>1?` · racha de ${d.racha} días`:''):''});
+  return L};
+
+ const detR=()=>{const r=D.reto;
+  if(!r.ya)return `<p class="hoy-q">${esc(r.texto)}</p><div class="hoy-ops">${r.opciones.map((o,i)=>`<button type="button" data-hd="reto" data-o="${i}">${esc(o)}</button>`).join('')}</div><p class="hoy-nota">Acierto 3 puntos, fallo 1. Cada 7 días seguidos, 5 más.</p>`;
+  const m=MSG.reto;
+  return `<p class="hoy-q">${esc(r.texto)}</p><div class="hoy-ops">${r.opciones.map((o,i)=>`<button type="button" disabled class="${i===r.correcta?'si':i===r.opcion?'no':''}">${i===r.correcta?'✓ ':i===r.opcion?'✗ ':''}${esc(o)}</button>`).join('')}</div>
+   <p class="hoy-res ${r.acierto?'si':'no'}">${r.acierto?'¡Correcto!':'¡Casi!'}${m?` +${m.pts+(m.extra||0)} punto${m.pts+(m.extra||0)===1?'':'s'}${m.extra?' (con premio de racha)':''}`:''}</p>${r.explica?`<p>${esc(r.explica)}</p>`:''}
+   <p class="hoy-nota">${r.enlace?`<a href="${esc(r.enlace)}">Leer esa temporada ›</a> · `:''}Mañana, otra.</p>`};
+ const detP=()=>{const p=D.porra;if(!PORRA||PORRA.id!==p.id)PORRA={id:p.id,gl:p.mia?p.mia.gl:0,gv:p.mia?p.mia.gv:0};
+  const st=l=>`<div class="hoy-st"><button type="button" data-hd="pm" data-l="${l}" data-s="-1" aria-label="Un gol menos para ${l==='gl'?esc(p.local):esc(p.visitante)}">−</button><output aria-live="polite">${PORRA[l]}</output><button type="button" data-hd="pm" data-l="${l}" data-s="1" aria-label="Un gol más para ${l==='gl'?esc(p.local):esc(p.visitante)}">+</button></div>`;
+  return `<div class="hoy-pr"><div class="hoy-eq">${escudo(p.local)}<span>${esc(nom(p.local))}</span>${st('gl')}</div><span class="hoy-x" aria-hidden="true">–</span><div class="hoy-eq">${escudo(p.visitante)}<span>${esc(nom(p.visitante))}</span>${st('gv')}</div></div>
+   <p><button type="button" class="hoy-btn" data-hd="porra">${p.mia?'Cambiar mi porra':'Guardar mi porra'}</button></p>
+   ${MSG.porra?`<p class="hoy-res si">${esc(MSG.porra)}</p>`:''}
+   <p class="hoy-nota">Resultado exacto 15 puntos · acertar quién gana (o el empate) 5 · participar 1. Puedes cambiarla hasta que empiece el partido. ${p.n?`Ya la ${p.n>1?'han':'ha'} hecho ${p.n} persona${p.n>1?'s':''}.`:'¡Sé el primero!'}</p>`};
+ const foto=n=>{const m=String(n).match(/^(\d+) · /),P=window.ARB_PLANT||[],j=m&&P.find(x=>String(x.dorsal)===m[1]);return j&&j.foto?`<img src="${esc(j.foto)}" alt="" loading="lazy">`:`<span class="dn">${m?m[1]:'·'}</span>`};
+ const detV=()=>{const v=D.voto;
+  if(!v.mio)return `<p>¿Quién fue el mejor del ${esc(nom(v.local))} ${v.gl}-${v.gv} ${esc(nom(v.visitante))}?</p><div class="hoy-ch">${(v.convocados||[]).map(n=>`<button type="button" data-hd="voto" data-j="${esc(n)}">${foto(n)}<span>${esc(String(n).replace(/^\d+ · /,''))}</span></button>`).join('')}</div><p class="hoy-nota">Votar da 2 puntos. Un voto por persona.</p>`;
+  return `<p class="hoy-res si">Has votado a ${esc(String(v.mio).replace(/^\d+ · /,''))}${MSG.voto?' · +2 puntos':''}</p><p class="hoy-nota">${v.n>1?`Han votado ${v.n} personas`:'De momento solo has votado tú'}. El ganador se sabrá el ${dia(v.hasta).split(',')[0]} a las ${hora(v.hasta)}.</p>`};
+ const detT=()=>{const t=D.txoko,c=t.cuentas||[0,0,0,0,0,0],tot=c.reduce((a,b)=>a+b,0),mx=Math.max(1,...c);
+  if(t.mia==null)return `<p>Elige tu frase y súmala al Txoko. Al equipo le llegan todas.</p><div class="hoy-fr">${FR.map((f,i)=>`<button type="button" data-hd="txoko" data-f="${i}">${esc(f)}</button>`).join('')}</div><p class="hoy-nota">${tot?`Ya van ${tot} ánimo${tot>1?'s':''}.`:'¡Sé el primero en animar!'} Un ánimo por persona y partido: 1 punto.</p>`;
+  return `<p class="hoy-res si">¡Gracias! ${MSG.txoko?'+1 punto · ':''}${tot} ánimo${tot>1?'s':''} para el equipo</p><ul class="hoy-cu">${FR.map((f,i)=>`<li class="${i===t.mia?'yo':''}"><span><i style="width:${Math.round(c[i]/mx*100)}%"></i>${esc(f)}</span><b>${c[i]}</b></li>`).join('')}</ul>`};
+ const DET={reto:detR,porra:detP,voto:detV,txoko:detT};
+
+ const info=()=>{const d=D,o=[];
+  if(d.pendiente){const p=d.pendiente,r=p.reparto||{},n=(r.l|0)+(r.x|0)+(r.v|0),aL=/^arbu[iy]o$/i.test(p.local);
+   const pc=x=>n?Math.round(100*x/n)+'%':'';
+   o.push(`🎯 <b>${esc(nom(p.local))} – ${esc(nom(p.visitante))}</b>: porra cerrada${p.mia?` · la tuya, <b>${p.mia.gl}-${p.mia.gv}</b>`:''}${n>2?` · la afición: ${pc(aL?r.l:r.v)} gana el Arbuio, ${pc(r.x)} empate`:''}. Los puntos, en cuanto esté el resultado.`)}
+  if(d.voto&&d.voto.porra&&d.voto.porra.puntos!=null){const p=d.voto.porra;o.push(`🎯 Tu porra fue <b>${p.gl}-${p.gv}</b>: ${p.puntos===15?'¡resultado exacto! <b>+15</b>':p.puntos===5?'acertaste quién ganaba: <b>+5</b>':'<b>+1</b> por participar'}.`)}
+  if(d.ultimo){const u=d.ultimo,m=u.mvp||[];if(m.length)o.push(`⭐ Jugador del partido ante ${esc(nom(/^arbu[iy]o$/i.test(u.local)?u.visitante:u.local))}: <b>${m.map(x=>esc(String(x.jugador).replace(/^\d+ · /,''))).join(' y ')}</b>, con ${m[0].n} voto${m[0].n>1?'s':''}.`);
+   if(u.porra&&u.porra.puntos!=null&&!(d.voto&&d.voto.porra))o.push(`🎯 Tu porra fue <b>${u.porra.gl}-${u.porra.gv}</b>: <b>+${u.porra.puntos}</b>.`)}
+  const k=d.rank;if(k&&!k.apodo&&k.puntos>0)o.push(`🏆 Tienes <b>${k.puntos} punto${k.puntos===1?'':'s'}</b>. <a href="#cromos-ranking" data-hd="rk">Ponte un apodo</a> para salir en el ranking.`);
+  return o.map(x=>`<p class="hoy-info">${x}</p>`).join('')};
+
+ const pinta=()=>{if(OCUP)return;const L=items();
+  const inf=D?info():'';
+  if(!D||(!L.length&&!inf)){box.hidden=true;return}
+  const pend=L.filter(x=>!x.ok),hech=L.filter(x=>x.ok);
+  const k=D.rank;$('hoy-rk').textContent=k&&k.puesto?`Vas ${k.puesto}.º de ${k.total} ›`:k&&k.puntos?`${k.puntos} punto${k.puntos===1?'':'s'} ›`:'Ranking ›';
+  $('hoy-n').textContent=PR?'· prueba':pend.length?`· ${pend.length===1?'1 cosa':pend.length+' cosas'}`:'';
+  const fila=x=>`<li><button type="button" class="hoy-f${x.ok?' ok':''}" data-hd="ab" data-k="${x.k}" aria-expanded="${AB===x.k}" aria-controls="hoy-d-${x.k}"><span class="ic" aria-hidden="true">${x.ok?'✓':x.ic}</span><span class="tx"><b>${x.ok?x.okt:x.tit}</b><span>${x.ok?x.tit.replace(/^Porra: .*/,'Porra'):x.sub}</span></span><span class="pt">${x.ok?'':x.pt}</span><span class="fl" aria-hidden="true">›</span></button>${AB===x.k?`<div class="hoy-d" id="hoy-d-${x.k}">${DET[x.k]()}<p class="hoy-msg" role="status">${esc(MSG.err&&MSG.err.k===x.k?MSG.err.t:'')}</p></div>`:''}</li>`;
+  const guia=!guiaVista()&&!PR?`<div class="hoy-guia"><b>Así funciona:</b><ol><li>Cada día hay un <b>reto</b> de la historia del club.</li><li>Antes del partido, haz la <b>porra</b>; el día del partido, manda tu <b>ánimo</b>.</li><li>Después, vota al <b>jugador del partido</b>.</li></ol>Todo suma puntos para el ranking de seguidores. <button type="button" data-hd="guia">Entendido</button></div>`:'';
+  const todo=!pend.length&&hech.length?`<li><button type="button" class="hoy-f ok" data-hd="ab" data-k="hecho" aria-expanded="${AB==='hecho'}"><span class="ic" aria-hidden="true">✓</span><span class="tx"><b>Hecho por hoy</b><span>${hech.map(x=>x.k==='reto'?'Reto':x.k==='porra'?'Porra':x.k==='voto'?'Voto':'Ánimo').join(' · ')} · vuelve mañana</span></span><span class="fl" aria-hidden="true">›</span></button></li>`:'';
+  const lista=todo&&AB!=='hecho'&&!hech.some(x=>x.k===AB)?todo:[...pend,...hech].map(fila).join('');
+  $('hoy-c').innerHTML=`${guia}<ul class="hoy-l">${lista}</ul>${inf}`;
+  box.hidden=false};
+ const $=id=>document.getElementById(id);
+ const irRank=()=>{location.hash='#cromos-ranking';window.albumVer&&albumVer('ranking');setTimeout(()=>{const c=document.querySelector('#alb .j-cab0')||$('cromos');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},150)};
+ const toast=t=>{const e=document.createElement('span');e.className='hoy-toast';e.textContent=t;e.setAttribute('aria-hidden','true');box.appendChild(e);setTimeout(()=>e.remove(),2600)};
+ const err=(k,t)=>{MSG.err={k,t};pinta()};
+
+ const accion=async(a,p,k)=>{let c=PR?'PRUEBA':cod();
+  if(!c&&window.arbuioCodigo){try{c=await window.arbuioCodigo(true)}catch(_){c=null}}
+  if(!c)return err(k,'No se ha podido preparar tu código. Abre tu primer sobre de cromos (es gratis) y vuelve a intentarlo.');
+  MSG.err=null;OCUP=true;let r;
+  try{if(PR)r=actF(a,p);
+   else if(a==='reto')r=await rpc('hd_reto_responder',{p_codigo:c,p_opcion:p.o});
+   else if(a==='porra')r=await rpc('hd_porra',{p_codigo:c,p_partido:D.porra.id,p_gl:p.gl,p_gv:p.gv});
+   else if(a==='voto')r=await rpc('hd_votar',{p_codigo:c,p_partido:D.voto.id,p_jugador:p.j});
+   else if(a==='txoko')r=await rpc('hd_animo',{p_codigo:c,p_partido:D.txoko.id,p_frase:p.f})}
+  catch(e){OCUP=false;return err(k,/codigo no valido/.test(e.message)?'Tu código todavía se está guardando. Prueba otra vez en unos segundos.':'No se ha podido guardar. Mira la conexión y vuelve a intentarlo.')}
+  OCUP=false;
+  if(r&&r.ok===false){err(k,r.motivo==='ya'?'Eso ya lo habías hecho.':'Ya está cerrado.');if(!PR)carga();return}
+  if(a==='reto'){MSG.reto=r;toast(`+${r.pts+(r.extra||0)} pt${r.pts+(r.extra||0)===1?'':'s'}`)}
+  if(a==='porra'){MSG.porra=r&&r.nueva?'¡Porra guardada! Los puntos, cuando acabe el partido.':'Porra cambiada.';toast(r&&r.nueva?'¡Porra hecha!':'Cambiada')}
+  if(a==='voto'){MSG.voto=1;toast('+2 pts')}
+  if(a==='txoko'){MSG.txoko=1;toast('+1 pt')}
+  if(PR)pinta();else await carga();
+  window.arbuioPuntos&&window.arbuioPuntos()};
+
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-hd]');if(!b||b.disabled)return;const h=b.dataset.hd,k=(b.closest('.hoy-d')||{}).id?.slice(6);
+  if(h==='ab'){AB=AB===b.dataset.k?null:b.dataset.k;MSG.err=null;pinta();const f=box.querySelector(`[data-k="${AB}"]`);f&&f.focus();return}
+  if(h==='guia'){try{localStorage.setItem('arbuioHdGuia','1')}catch(_){}pinta();return}
+  if(h==='rk'){e.preventDefault();irRank();return}
+  if(h==='pm'){PORRA[b.dataset.l]=Math.max(0,Math.min(20,PORRA[b.dataset.l]+(+b.dataset.s)));b.parentNode.querySelector('output').textContent=PORRA[b.dataset.l];return}
+  if(h==='reto')return accion('reto',{o:+b.dataset.o},'reto');
+  if(h==='porra')return accion('porra',{gl:PORRA.gl,gv:PORRA.gv},'porra');
+  if(h==='voto')return accion('voto',{j:b.dataset.j},'voto');
+  if(h==='txoko')return accion('txoko',{f:+b.dataset.f},'txoko')});
+ $('hoy-rk').addEventListener('click',e=>{e.preventDefault();irRank()});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-LOAD>120000)carga()});
+
+ /* de dónde salen los puntos (para el ranking) */
+ window.hdDesglose=()=>{if(!D||!D.cuenta||PR)return '';const c=D.cuenta,t=D.rank&&D.rank.puntos||0,ps=Math.max(0,t-c.reto-c.porra-c.voto-c.animo);
+  const p=[[ps,'pregunta sorpresa'],[c.reto,'reto del día'],[c.porra,'porra'],[c.voto,'jugador del partido'],[c.animo,'ánimos']].filter(x=>x[0]>0);
+  return p.length?`<p class="rk-des">De dónde salen tus puntos: ${p.map(x=>`<b>${x[0]}</b> ${x[1]}`).join(' · ')}.</p>`:''};
+
+ setTimeout(carga,300);
+})();
+
+/* «Yo estuve allí» en «Tal día como hoy» (sin puntos, solo el contador) */
+(()=>{const box=document.getElementById('taldia');if(!box)return;
+ const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
+ let C={},ok=null;
+ const w=document.createElement('p');w.className='td-est';w.hidden=true;box.querySelector('.td-b').before(w);
+ const pinta=()=>{const ev=box.dataset.ev;if(!ev||ok===false){w.hidden=true;return}const x=C[ev]||{n:0,yo:false};
+  w.innerHTML=`<button type="button" aria-pressed="${!!x.yo}"${x.yo?' disabled':''}>🙋 ${x.yo?'Estuviste allí':'Yo estuve allí'}</button><span>${x.n?`${x.n===1?'1 persona estuvo':x.n+' personas estuvieron'} allí`:'¿Estuviste en ese partido?'}</span>`;w.hidden=false};
+ const carga=async()=>{const ev=box.dataset.ev;if(!ev)return;try{const c=window.arbuioCodigo?window.arbuioCodigo(false):null;const r=await rpc('hd_estuve_n',{p_claves:[ev],p_codigo:c||''});C[ev]=r&&r[ev]||{n:0,yo:false};ok=true;pinta()}catch(_){ok=false;pinta()}};
+ box.addEventListener('td',carga);
+ w.addEventListener('click',async e=>{if(!e.target.closest('button'))return;const ev=box.dataset.ev;let c=window.arbuioCodigo?window.arbuioCodigo(false):null;
+  if(!c&&window.arbuioCodigo){try{c=await window.arbuioCodigo(true)}catch(_){}}if(!c)return;
+  try{const r=await rpc('hd_estuve',{p_codigo:c,p_clave:ev});C[ev]={n:r.n,yo:true};pinta()}catch(_){}});
+ if(box.dataset.ev)carga()})();
+</script>
+<script>
+/* Panel del club · «Hoy en el Arbuio» (14/12/2026): resultado, convocados y porra del próximo partido */
+(()=>{let vt=false;try{vt=localStorage.getItem('arbuioVerTodo')==='1'}catch(_){}
+ const caja=document.querySelector('#adm-ov .adm-box');if(!vt||!caja)return;
+ const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const $=id=>document.getElementById(id);
+ const clave=()=>{try{return sessionStorage.getItem('arbuioClave')||''}catch(_){return ''}};
+ const TEMP='2026-27',CAL=window.ARB_CAL||[],PL=(window.ARB_PLANT||[]).filter(p=>p.dorsal!=null&&p.grupo!=='Cuerpo técnico').map(p=>p.dorsal+' · '+p.nombre);
+ const MAD={timeZone:'Europe/Madrid'};
+ const cuando=t=>new Date(t).toLocaleString('es-ES',{...MAD,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+ const s=document.createElement('section');s.className='adm-c';s.id='adm-hd';
+ s.innerHTML=`<h3>🎯 Porra y jugador del partido</h3><p>Después de cada partido: pon el resultado y marca los convocados. Al guardar se reparten los puntos de la porra, se abre la votación del jugador del partido (hasta el lunes a las 22:00) y se abre la porra del siguiente partido.</p><div id="hd-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="hd-m" role="status"></p>
+  <div class="adm-fila"><button type="button" data-hx="prueba">🧪 Probar «Hoy en el Arbuio» (no cuenta)</button></div>`;
+ const ref=[...caja.querySelectorAll('.adm-c')].find(x=>/Partido en directo/.test(x.textContent));(ref||caja.lastElementChild).after(s);
+ let E=null,CONV=null;
+ const msg=t=>{$('hd-m').innerHTML=t};
+ const sigCal=j=>CAL.find(p=>p[0]>j&&p[6]==null&&p[1]);
+ const formP=(p,tit)=>`<h4>${tit}</h4><div class="hd-g"><label>Jornada<input id="hd-j" type="number" value="${p?p[0]:''}" min="1" max="60"></label><label>Fecha<input id="hd-f" type="date" value="${p?p[1]:''}"></label><label>Hora<input id="hd-h" type="time" value="${p?p[2]:''}"></label></div>
+  <div class="hd-g"><label>Local<input id="hd-l" value="${esc(p?p[3]:'')}"></label><label>Visitante<input id="hd-v" value="${esc(p?p[4]:'')}"></label><label>Campo<input id="hd-c" value="${esc(p?p[5]:'')}"></label></div>
+  <div class="adm-fila"><button type="button" data-hx="abrir">Abrir la porra</button></div>`;
+ const pinta=()=>{const P=E.partidos||[],ahora=Date.now();
+  const abierta=P.find(p=>p.gl==null&&new Date(p.inicio)>ahora),sinRes=P.filter(p=>p.gl==null&&new Date(p.inicio)<=ahora+18e5);
+  const ultConv=(P.find(p=>p.convocados)||{}).convocados;
+  let h='';
+  sinRes.forEach(p=>{const lista=[...new Set([...(PL),...(ultConv||[])])],marc=new Set(CONV&&CONV.id===p.id?CONV.sel:(ultConv||PL));CONV={id:p.id,sel:[...marc]};
+   h+=`<div class="hd-res"><h4>🏁 Resultado · J${p.jornada} · ${cuando(p.inicio)}</h4><div class="adm-marc"><label>${esc(p.local)} <input type="number" id="hd-gl" min="0" max="30" value="0" inputmode="numeric"></label><b aria-hidden="true">–</b><label><input type="number" id="hd-gv" min="0" max="30" value="0" inputmode="numeric"> ${esc(p.visitante)}</label></div>
+    <p style="margin:10px 0 4px"><b>Convocados</b> (salen en la votación). Vienen marcados los de la última vez.</p><div class="hd-conv">${lista.map(n=>`<label><input type="checkbox" value="${esc(n)}"${marc.has(n)?' checked':''}> ${esc(n)}</label>`).join('')}</div>
+    <div class="adm-fila"><input id="hd-otro" placeholder="Otro jugador (por ejemplo: 19 · Nombre)"><button type="button" data-hx="otro">Añadir</button></div>
+    <div class="adm-fila"><button type="button" data-hx="res" data-id="${p.id}">Guardar resultado y repartir puntos</button>${p.porras?'':`<button type="button" data-hx="quitar" data-id="${p.id}">Se ha aplazado: quitarlo</button>`}</div><p class="adm-nota">${p.porras} porras · ${p.animos} ánimos en el Txoko.</p></div>`});
+  if(abierta)h+=`<h4>🎯 Porra abierta</h4><p>J${abierta.jornada} · <b>${esc(abierta.local)} – ${esc(abierta.visitante)}</b> · ${cuando(abierta.inicio)} · <b>${abierta.porras}</b> porra${abierta.porras===1?'':'s'}.</p><details><summary>Cambiar la fecha o la hora (si se mueve el partido)</summary>${formP([abierta.jornada,new Date(abierta.inicio).toLocaleDateString('sv',MAD),new Date(abierta.inicio).toLocaleTimeString('es-ES',{...MAD,hour:'2-digit',minute:'2-digit'}),abierta.local,abierta.visitante,abierta.campo||''],'Datos del partido')}${abierta.porras?'':`<div class="adm-fila"><button type="button" data-hx="quitar" data-id="${abierta.id}">Quitar esta porra</button></div>`}</details>`;
+  else if(!sinRes.length){const ult=P.find(p=>p.gl!=null),c=sigCal(ult?ult.jornada:0);h+=formP(c,'🎯 Abrir la porra del próximo partido')+(c&&!c[2]?'<p class="adm-nota">Falta la hora: ponla en cuanto la sepas. La porra cierra a esa hora.</p>':'')}
+  const R=E.reto||{};
+  h+=`<h4>🔥 Reto del día</h4><p>Hoy lo han hecho <b>${R.hoy|0}</b>. En 7 días, <b>${R.semana|0}</b> respuesta${R.semana===1?'':'s'} (${R.semana?Math.round(100*(R.aciertos_semana|0)/R.semana):0}% aciertos). Han jugado alguna vez <b>${R.personas|0}</b> persona${R.personas===1?'':'s'}. Quedan <b>${E.quedan_retos|0}</b> retos preparados.</p>`;
+  const hist=P.filter(p=>p.gl!=null).slice(0,6);
+  if(hist.length)h+=`<h4>⭐ Últimos partidos</h4><div class="hd-tab"><table><tr><th>Partido</th><th>Porras</th><th>Exactos</th><th>Votos</th><th>Jugador del partido</th></tr>${hist.map(p=>`<tr><td>J${p.jornada} ${esc(p.local)} ${p.gl}-${p.gv} ${esc(p.visitante)}</td><td>${p.porras}</td><td>${p.exactos}</td><td>${p.votos}${new Date(p.voto_hasta)>ahora?' (abierta)':''}</td><td>${(p.top||[]).map(x=>esc(String(x.jugador).replace(/^\d+ · /,''))+' ('+x.n+')').join(', ')||'—'}</td></tr>`).join('')}</table></div>`;
+  if(E.estuve)h+=`<p class="adm-nota">«Yo estuve allí»: ${E.estuve} marca${E.estuve===1?'':'s'} en «Tal día como hoy».</p>`;
+  $('hd-p').innerHTML=h};
+ const carga=async()=>{const k=clave();if(!k){$('hd-p').innerHTML='<p>Pon la clave del club arriba para verlo.</p>';return}
+  try{E=await rpc('club_hd_estado',{p_clave:k});pinta()}catch(e){$('hd-p').innerHTML=/clave/.test(e.message)?'<p>La clave no es correcta.</p>':'<p>No se ha podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL de «Hoy en el Arbuio».</p>'}};
+ const abrir=async(j,f,h,l,v,c)=>rpc('club_hd_partido',{p_clave:clave(),p_temporada:TEMP,p_jornada:+j,p_local:l,p_visitante:v,p_campo:c||'',p_fecha:f,p_hora:h});
+ let conf=0;
+ s.addEventListener('click',async e=>{const b=e.target.closest('[data-hx]');if(!b)return;const x=b.dataset.hx;
+  if(x==='prueba'){const c=document.querySelector('#adm-ov [data-ax="cerrar"]');c&&c.click();window.hdPrueba&&hdPrueba();return}
+  if(x==='otro'){const v=$('hd-otro').value.trim();if(!v)return;CONV.sel=[...s.querySelectorAll('.hd-conv input:checked')].map(i=>i.value);const d=document.createElement('label');d.innerHTML=`<input type="checkbox" value="${esc(v)}" checked> ${esc(v)}`;s.querySelector('.hd-conv').appendChild(d);$('hd-otro').value='';return}
+  if(x==='abrir'){const j=$('hd-j').value,f=$('hd-f').value,h=$('hd-h').value,l=$('hd-l').value.trim(),v=$('hd-v').value.trim();
+   if(!j||!f||!h||!l||!v)return msg('Faltan datos: jornada, fecha, hora y los dos equipos.');
+   try{const r=await abrir(j,f,h,l,v,$('hd-c').value.trim());msg(r.ok?'✅ Porra abierta. Ya sale en la portada.':'No se ha podido: '+esc(r.motivo));carga();window.hdRecarga&&hdRecarga()}catch(er){msg('No se ha podido guardar.')}return}
+  if(x==='quitar'){if(conf!==2){conf=2;msg('Pulsa otra vez para quitarlo.');return}conf=0;try{await rpc('club_hd_quitar',{p_clave:clave(),p_id:+b.dataset.id});msg('Quitado.');carga();window.hdRecarga&&hdRecarga()}catch(er){msg('No se ha podido quitar.')}return}
+  if(x==='res'){const gl=+$('hd-gl').value,gv=+$('hd-gv').value,cv=[...s.querySelectorAll('.hd-conv input:checked')].map(i=>i.value);
+   if(!cv.length)return msg('Marca al menos un convocado.');
+   if(conf!==1){conf=1;msg(`¿Seguro? Resultado <b>${gl}-${gv}</b> y ${cv.length} convocados. Pulsa otra vez para guardar.`);return}conf=0;
+   try{const r=await rpc('club_hd_resultado',{p_clave:clave(),p_id:+b.dataset.id,p_gl:gl,p_gv:gv,p_convocados:cv});
+    let t=`✅ Guardado. ${r.porras} porra${r.porras===1?'':'s'}, ${r.exactos} con el resultado exacto. Votación abierta hasta el ${cuando(r.voto_hasta)}.`;
+    const P=(E.partidos||[]).find(p=>p.id===+b.dataset.id),c=sigCal(P?P.jornada:0);
+    if(c&&c[2]){try{await abrir(c[0],c[1],c[2],c[3],c[4],c[5]);t+=` Abierta la porra de la jornada ${c[0]} (${esc(c[3])} – ${esc(c[4])}).`}catch(_){}}
+    else if(c)t+=` La porra de la jornada ${c[0]} se abrirá cuando pongas la hora.`;
+    msg(t);CONV=null;carga();window.hdRecarga&&hdRecarga()}catch(er){msg(/todavia no/.test(er.message)?'Ese partido todavía no se ha jugado.':'No se ha podido guardar.')}return}});
+ new MutationObserver(()=>{if(!$('adm-ov').hidden)carga()}).observe($('adm-ov'),{attributes:true,attributeFilter:['hidden']});
+})();
 </script>
 </body>
 

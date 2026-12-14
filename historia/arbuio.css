@@ -568,6 +568,91 @@ body.vp #patrocinar{flex:1 0 auto;width:100%;background:linear-gradient(var(--gr
 .team.solo{grid-template-columns:minmax(0,1fr);max-width:1100px;text-align:center}
 .team.solo .lead{margin-inline:auto}
 .team.solo .photo{max-width:720px;margin:20px auto 0}
+/* «Hoy en el Arbuio» (14/12/2026): lo de hoy, debajo del partido de la jornada */
+.hoy{background:var(--card);border:2px solid var(--green);border-radius:6px;padding:14px 16px 12px;margin-top:-10px;position:relative}
+.hoy[hidden]{display:none}
+.hoy-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.hoy-cab h3{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:21px;letter-spacing:.02em;text-transform:uppercase;color:var(--gt)}
+.hoy-cab h3 small{font-family:Barlow,sans-serif;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--soft);margin-left:6px}
+.hoy-rk{font-weight:700;font-size:14px;color:var(--red);text-decoration:none;white-space:nowrap}
+.hoy-rk:hover{text-decoration:underline}
+.hoy-l{list-style:none;margin:0;padding:0}
+.hoy-l>li{border-top:1px solid var(--line)}
+.hoy-l>li:first-child{border-top:0}
+.hoy-f{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:11px 2px;cursor:pointer;min-height:52px}
+.hoy-f:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+.hoy-f .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:var(--green2);border:2px solid var(--green)}
+.hoy-f.ok .ic{background:var(--green);color:#fff}
+.hoy-f .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.hoy-f .tx b{font-weight:700;font-size:16px;color:var(--ink)}
+.hoy-f .tx span{font-size:13.5px;color:var(--soft)}
+.hoy-f .pt{flex:none;font-size:12.5px;font-weight:700;color:var(--gt);background:var(--green2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hoy-f.ok .pt{background:none;color:var(--soft);font-weight:600;padding:0}
+.hoy-f .fl{flex:none;color:var(--soft);font-size:18px;transition:transform .2s}
+.hoy-f[aria-expanded="true"] .fl{transform:rotate(90deg)}
+.hoy-d{padding:4px 2px 14px 42px}
+.hoy-d p{margin:0 0 10px}
+.hoy-q{font-size:16.5px;font-weight:600;line-height:1.4}
+.hoy-ops{display:grid;gap:8px;margin:0 0 10px}
+.hoy-ops button,.hoy-btn,.hoy-ch button,.hoy-fr button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.hoy-ops button:hover,.hoy-ch button:hover,.hoy-fr button:hover{background:var(--green2)}
+.hoy-ops button.si{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.hoy-ops button.no{background:#fbe3e4;border-color:var(--red);color:#8a1218}
+@media (prefers-color-scheme:dark){.hoy-ops button.no{background:#3a1416;color:#ffc9cc}}
+.hoy-ops button[disabled]{cursor:default}
+.hoy-btn{background:var(--red);border-color:var(--red);color:#fff;text-align:center}
+.hoy-btn:hover{filter:brightness(1.07)}
+.hoy-btn.sec{background:var(--card);color:var(--ink);border-color:var(--green)}
+.hoy-res{font-weight:700;font-size:16px}
+.hoy-res.si{color:#1f8f4e}.hoy-res.no{color:var(--red)}
+.hoy-nota{font-size:13.5px;color:var(--soft)}
+.hoy-nota a,.hoy-d a{color:var(--gt);font-weight:700}
+.hoy-pr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:2px 0 12px}
+.hoy-eq{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:700;font-size:14px;line-height:1.2;min-width:0}
+.hoy-eq img{width:40px;height:40px;object-fit:contain}
+.hoy-st{display:flex;align-items:center;gap:6px}
+.hoy-st button{font:inherit;font-weight:700;font-size:20px;width:40px;height:40px;border-radius:50%;border:2px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.hoy-st output{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:34px;min-width:28px;text-align:center;color:var(--ink)}
+.hoy-x{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:26px;color:var(--soft)}
+.hoy-ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 10px}
+.hoy-ch button{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}
+.hoy-ch img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--green2);flex:none}
+.hoy-ch .dn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green2);font-weight:800;flex:none}
+.hoy-fr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.hoy-fr button{border-radius:999px;text-align:center}
+.hoy-cu{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.hoy-cu li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}
+.hoy-cu li span{position:relative;padding:5px 8px;border-radius:4px;overflow:hidden;z-index:0}
+.hoy-cu li span i{position:absolute;inset:0 auto 0 0;background:var(--green2);z-index:-1;border-radius:4px}
+.hoy-cu li.yo span{font-weight:700}
+.hoy-cu li.yo span i{background:color-mix(in srgb,var(--green) 28%,transparent)}
+.hoy-cu li b{text-align:right}
+.hoy-info{font-size:14px;color:var(--soft);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.hoy-info b{color:var(--ink)}
+.hoy-guia{background:var(--green2);border-radius:6px;padding:12px 14px;margin:2px 0 10px;font-size:14.5px}
+.hoy-guia ol{margin:6px 0 10px;padding-left:20px}
+.hoy-guia li{margin:2px 0}
+.hoy-guia button{font:inherit;font-weight:700;border:0;background:var(--green);color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer}
+.hoy-toast{position:absolute;right:14px;top:-14px;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:hoyT 2.4s ease forwards;pointer-events:none}
+@keyframes hoyT{0%{opacity:0;transform:translateY(8px) scale(.9)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.hoy-toast{animation:none}.hoy-f .fl{transition:none}}
+.hoy-msg{font-size:14px;color:var(--red);font-weight:600;min-height:0}
+.hoy-hecho{display:flex;align-items:center;gap:10px;font-size:15px}
+.hoy-hecho .ic{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+/* «Yo estuve allí» en «Tal día como hoy» */
+.td-est{margin:12px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#5a4a1e}
+.td-est button{font:inherit;font-weight:700;border:2px solid #0d5c34;background:#fff;color:#0d5c34;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.td-est button[aria-pressed="true"]{background:#0d5c34;color:#fff}
+/* ranking: de dónde salen los puntos */
+.rk-des{font-size:14px;margin:6px 0 14px;opacity:.9}
+/* panel del club */
+.hd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 8px}
+.hd-g label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+.hd-conv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 10px;font-size:14px;margin:0 0 8px}
+.hd-conv label{display:flex;gap:6px;align-items:center}
+.hd-res{border:1px solid #d6e3db;border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.hd-g input{width:100%;box-sizing:border-box;min-width:0}
+.hd-tab{overflow-x:auto}.hd-tab table{font-size:13px;border-collapse:collapse;width:100%}.hd-tab th,.hd-tab td{padding:4px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #d6e3db}
 .taldia{max-width:820px;margin:30px auto 8px;padding:22px 24px 20px;border-radius:10px;background:#fbf6e6 repeating-linear-gradient(0deg,transparent 0 27px,rgba(13,92,52,.05) 27px 28px);border:1px solid #e3d6ad;box-shadow:0 6px 18px rgba(0,0,0,.08);text-align:center;position:relative}
 .taldia::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:10px 0 0 10px;background:linear-gradient(#c8202f 0 50%,#0d5c34 50%)}
 .td-k{margin:0;font:700 13px/1 Barlow,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c8202f}
