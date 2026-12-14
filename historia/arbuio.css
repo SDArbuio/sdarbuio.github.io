@@ -569,7 +569,7 @@ body.vp #patrocinar{flex:1 0 auto;width:100%;background:linear-gradient(var(--gr
 .team.solo .lead{margin-inline:auto}
 .team.solo .photo{max-width:720px;margin:20px auto 0}
 /* «Hoy en el Arbuio» (14/12/2026): lo de hoy, debajo del partido de la jornada */
-.hoy{background:var(--card);border:2px solid var(--green);border-radius:6px;padding:14px 16px 12px;margin-top:-10px;position:relative}
+.hoy{background:var(--card);border:2px solid var(--green);border-radius:6px;padding:14px 16px 12px;position:relative}
 .hoy[hidden]{display:none}
 .hoy-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
 .hoy-cab h3{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:21px;letter-spacing:.02em;text-transform:uppercase;color:var(--gt)}
