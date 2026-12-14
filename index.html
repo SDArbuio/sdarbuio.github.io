@@ -8130,7 +8130,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-202727';
+ const V='20261214-203846';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8266,7 +8266,7 @@ window.HD_VOTO=true;
  const carga=async()=>{if(PR){if(!(D&&D.prueba)){D=fake();T=fakeT();TKOK=true}pinta();return}
   try{const [d]=await Promise.all([rpc('hd_estado',{p_codigo:cod()||''}),cargaT()]);if(!d)return;D=d;LOAD=Date.now();pinta()}catch(_){/* aún no está el SQL: no se enseña nada */}};
  /* el día del partido el Txoko se refresca solo cada 30 s */
- setInterval(async()=>{if(PR||!T||!T.abierto||OCUP||document.visibilityState!=='visible')return;const a=document.activeElement;if(a&&a.id==='tk-ap')return;await cargaT();pinta()},30000);
+ setInterval(async()=>{if(PR||!T||!T.abierto||!esHoyT()||OCUP||document.visibilityState!=='visible')return;const a=document.activeElement;if(a&&a.id==='tk-ap')return;await cargaT();pinta()},30000);
  window.hdPrueba=()=>{PR=true;D=null;AB=null;carga();box.scrollIntoView({behavior:'smooth',block:'center'})};
  window.hdRecarga=()=>{if(!PR)carga()};
 
@@ -8299,14 +8299,17 @@ window.HD_VOTO=true;
   return `<p class="hoy-res si">¡Gracias! ${MSG.txoko?'+1 punto · ':''}${tot} ánimo${tot>1?'s':''} para el equipo</p><ul class="hoy-cu">${FR.map((f,i)=>`<li class="${i===t.mia?'yo':''}"><span><i style="width:${Math.round(c[i]/mx*100)}%"></i>${esc(f)}</span><b>${c[i]}</b></li>`).join('')}</ul>`};
  const DET={reto:detR,porra:detP,voto:detV,txoko:detT};
  /* Txoko como un grupo de WhatsApp (14/12/2026): lo ve todo el mundo; abajo, las frases con su contador */
- const chat=()=>{const t=T,c=t.cuentas||[0,0,0,0,0,0],tot=t.total||0,rival=nom(/^arbu[iy]o$/i.test(t.local)?t.visitante:t.local);
+ const cuandoM=x=>{const f=new Date(x),k=d=>d.toLocaleDateString('es-ES',{...MAD});return k(f)===k(new Date())?hora(x):f.toLocaleDateString('es-ES',{...MAD,weekday:'short'}).replace('.','')+' '+hora(x)};
+ const esHoyT=()=>!!T&&(T.hoy!=null?!!T.hoy:!!T.abierto);
+ const chat=()=>{const t=T,hoyT=esHoyT(),c=t.cuentas||[0,0,0,0,0,0],tot=t.total||0,rival=nom(/^arbu[iy]o$/i.test(t.local)?t.visitante:t.local);
   const dia=new Date(t.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long',day:'numeric',month:'long'});
-  const sub=t.abierto?`${esc(nom(t.local))} – ${esc(nom(t.visitante))} · hoy a las ${hora(t.inicio)}`:`Los ánimos de la afición ante ${esc(rival)}`;
-  const bb=(t.mensajes||[]).map(m=>`<div class="tk-bb${m.yo?' yo':''}"><i>${m.yo?'Tú':esc(m.n)}</i>${esc(FR[m.f]||'')}<small>${hora(m.t)}${m.yo?' ✓✓':''}</small></div>`).join('');
+  const cuando=hoyT?'hoy':new Date(t.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long'});
+  const sub=t.abierto?`${esc(nom(t.local))} – ${esc(nom(t.visitante))} · ${esc(cuando)} a las ${hora(t.inicio)}`:`Los ánimos de la afición ante ${esc(rival)}`;
+  const bb=(t.mensajes||[]).map(m=>`<div class="tk-bb${m.yo?' yo':''}"><i>${m.yo?'Tú':esc(m.n)}</i>${esc(FR[m.f]||'')}<small>${cuandoM(m.t)}${m.yo?' ✓✓':''}</small></div>`).join('');
   const vacio=!bb?`<p class="tk-sis">${t.abierto?'Todavía no ha animado nadie. ¡Sé el primero!':'Nadie mandó ánimos en este partido.'}</p>`:'';
   const pideApodo=t.abierto&&t.mia!=null&&!t.apodo&&!TKNO&&!PR?`<div class="tk-sis tk-ap"><p>Tu ánimo sale como «${esc((t.mensajes||[]).filter(m=>m.yo).map(m=>m.n)[0]||'Aficionado')}». ¿Quieres que salga tu nombre? Ponte un apodo: es el mismo del ranking.</p><p class="tk-apf"><label class="cs-vh" for="tk-ap">Tu apodo</label><input id="tk-ap" maxlength="18" autocomplete="nickname" placeholder="Tu apodo"><button type="button" data-hd="tkapodo">Guardar</button><button type="button" class="tk-no" data-hd="tkno">Ahora no</button></p><p class="tk-apm" role="status">${esc(MSG.tkap||'')}</p></div>`:'';
   const pie=FR.map((f,i)=>`<button type="button" class="tk-ch${t.mia===i?' mia':''}" data-hd="txoko" data-f="${i}"${!t.abierto||t.mia!=null?' disabled':''} aria-label="${esc(f)}: ${c[i]} ánimo${c[i]===1?'':'s'}${t.mia===i?' (el tuyo)':''}">${esc(f)}<b>${c[i]}</b></button>`).join('');
-  const nota=t.abierto?(t.mia==null?'Toca una frase para mandar tu ánimo al equipo · 1 punto':'Ya has mandado tu ánimo para este partido. ¡Gracias!'):'El Txoko se abre el día de cada partido.';
+  const nota=t.abierto?(t.mia==null?'Toca una frase para mandar tu ánimo al equipo · 1 punto':'Ya has mandado tu ánimo para este partido. ¡Gracias!'):'El Txoko se abre el lunes de la semana de cada partido.';
   return `<section class="tk" aria-label="Txoko del Arbuio"><div class="tk-cab"><span class="tk-es" aria-hidden="true">SDA</span><div><b>Txoko del Arbuio</b><span>${sub} · ${tot} ánimo${tot===1?'':'s'}</span></div></div>
    <div class="tk-chat" id="tk-chat" role="log" aria-label="Ánimos de la afición"><span class="tk-dia">${esc(dia)}</span>${vacio}${bb}${pideApodo}</div>
    <div class="tk-pie">${pie}</div><p class="tk-nota">${nota}</p><p class="hoy-msg" role="status">${esc(MSG.err&&MSG.err.k==='txoko'?MSG.err.t:'')}</p></section>`};
@@ -8332,7 +8335,7 @@ window.HD_VOTO=true;
   const guia=!guiaVista()&&!PR?`<div class="hoy-guia"><b>Así funciona:</b><ol><li>Cada día hay un <b>reto</b> de la historia del club.</li><li>Antes del partido, haz la <b>porra</b>.</li><li>El día del partido, manda tu <b>ánimo</b> al equipo${window.HD_VOTO?'; después, vota al <b>jugador del partido</b>':''}.</li></ol>Todo suma puntos para el ranking de seguidores. <button type="button" data-hd="guia">Entendido</button></div>`:'';
   const todo=!pend.length&&hech.length?`<li><button type="button" class="hoy-f ok" data-hd="ab" data-k="hecho" aria-expanded="${AB==='hecho'}"><span class="ic" aria-hidden="true">✓</span><span class="tx"><b>Hecho por hoy</b><span>${hech.map(x=>x.k==='reto'?'Reto':x.k==='porra'?'Porra':x.k==='voto'?'Voto':'Ánimo').join(' · ')} · vuelve mañana</span></span><span class="fl" aria-hidden="true">›</span></button></li>`:'';
   const lista=todo&&AB!=='hecho'&&!hech.some(x=>x.k===AB)?todo:[...pend,...hech].map(fila).join('');
-  $('hoy-c').innerHTML=`${guia}${tk&&T.abierto?tk:''}${L.length?`<ul class="hoy-l">${lista}</ul>`:''}${inf}${tk&&!T.abierto?tk:''}`;
+  $('hoy-c').innerHTML=`${guia}${tk&&T.abierto&&esHoyT()?tk:''}${L.length?`<ul class="hoy-l">${lista}</ul>`:''}${inf}${tk&&!(T.abierto&&esHoyT())?tk:''}`;
   box.hidden=false;const ch=$('tk-chat');if(ch)ch.scrollTop=ch.scrollHeight};
  const $=id=>document.getElementById(id);
  const irRank=()=>{location.hash='#cromos-ranking';window.albumVer&&albumVer('ranking');setTimeout(()=>{const c=document.querySelector('#alb .j-cab0')||$('cromos');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},150)};
