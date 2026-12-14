@@ -8130,7 +8130,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-203846';
+ const V='20261214-204457';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8260,7 +8260,7 @@ window.HD_VOTO=true;
   if(a==='reto'){const ok=p.o===d.reto._c;Object.assign(d.reto,{ya:true,opcion:p.o,acierto:ok,correcta:d.reto._c,explica:d.reto._e,enlace:d.reto._l});d.racha++;return {pts:ok?3:1,extra:0,racha:d.racha}}
   if(a==='porra'){const nueva=!d.porra.mia;d.porra.mia={gl:p.gl,gv:p.gv};if(nueva)d.porra.n++;return {ok:true,nueva}}
   if(a==='voto'){d.voto.mio=p.j;d.voto.n++;return {ok:true,pts:2}}
-  if(a==='txoko'){T.mia=p.f;T.cuentas[p.f]++;T.total++;T.mensajes.push({n:T.apodo||'Aficionado 5E8A',f:p.f,t:new Date().toISOString(),yo:true});return {ok:true,pts:1}}};
+  if(a==='txoko'){const dos=T.mia!=null;T.mias=[...(T.mias||[]),p.f];if(!dos)T.mia=p.f;T.puede=!dos&&esHoyT();T.cuentas[p.f]++;T.total++;T.mensajes.push({n:T.apodo||'Aficionado 5E8A',f:p.f,t:new Date().toISOString(),yo:true});return {ok:true,pts:dos?0:1}}};
 
  const cargaT=async()=>{try{T=await rpc('hd_txoko',{p_codigo:cod()||''});TKOK=true}catch(_){T=null;TKOK=false}};
  const carga=async()=>{if(PR){if(!(D&&D.prueba)){D=fake();T=fakeT();TKOK=true}pinta();return}
@@ -8300,16 +8300,19 @@ window.HD_VOTO=true;
  const DET={reto:detR,porra:detP,voto:detV,txoko:detT};
  /* Txoko como un grupo de WhatsApp (14/12/2026): lo ve todo el mundo; abajo, las frases con su contador */
  const cuandoM=x=>{const f=new Date(x),k=d=>d.toLocaleDateString('es-ES',{...MAD});return k(f)===k(new Date())?hora(x):f.toLocaleDateString('es-ES',{...MAD,weekday:'short'}).replace('.','')+' '+hora(x)};
+ const diaK=x=>new Date(x).toLocaleDateString('es-ES',MAD);
+ const frT=(i,x)=>{if(i!==1||!T)return FR[i]||'';return diaK(x)===diaK(T.inicio)?FR[1]:`El ${new Date(T.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long'})} se gana`};
  const esHoyT=()=>!!T&&(T.hoy!=null?!!T.hoy:!!T.abierto);
  const chat=()=>{const t=T,hoyT=esHoyT(),c=t.cuentas||[0,0,0,0,0,0],tot=t.total||0,rival=nom(/^arbu[iy]o$/i.test(t.local)?t.visitante:t.local);
   const dia=new Date(t.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long',day:'numeric',month:'long'});
   const cuando=hoyT?'hoy':new Date(t.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long'});
   const sub=t.abierto?`${esc(nom(t.local))} – ${esc(nom(t.visitante))} · ${esc(cuando)} a las ${hora(t.inicio)}`:`Los ánimos de la afición ante ${esc(rival)}`;
-  const bb=(t.mensajes||[]).map(m=>`<div class="tk-bb${m.yo?' yo':''}"><i>${m.yo?'Tú':esc(m.n)}</i>${esc(FR[m.f]||'')}<small>${cuandoM(m.t)}${m.yo?' ✓✓':''}</small></div>`).join('');
+  const bb=(t.mensajes||[]).map(m=>`<div class="tk-bb${m.yo?' yo':''}"><i>${m.yo?'Tú':esc(m.n)}</i>${esc(frT(m.f,m.t))}<small>${cuandoM(m.t)}${m.yo?' ✓✓':''}</small></div>`).join('');
   const vacio=!bb?`<p class="tk-sis">${t.abierto?'Todavía no ha animado nadie. ¡Sé el primero!':'Nadie mandó ánimos en este partido.'}</p>`:'';
   const pideApodo=t.abierto&&t.mia!=null&&!t.apodo&&!TKNO&&!PR?`<div class="tk-sis tk-ap"><p>Tu ánimo sale como «${esc((t.mensajes||[]).filter(m=>m.yo).map(m=>m.n)[0]||'Aficionado')}». ¿Quieres que salga tu nombre? Ponte un apodo: es el mismo del ranking.</p><p class="tk-apf"><label class="cs-vh" for="tk-ap">Tu apodo</label><input id="tk-ap" maxlength="18" autocomplete="nickname" placeholder="Tu apodo"><button type="button" data-hd="tkapodo">Guardar</button><button type="button" class="tk-no" data-hd="tkno">Ahora no</button></p><p class="tk-apm" role="status">${esc(MSG.tkap||'')}</p></div>`:'';
-  const pie=FR.map((f,i)=>`<button type="button" class="tk-ch${t.mia===i?' mia':''}" data-hd="txoko" data-f="${i}"${!t.abierto||t.mia!=null?' disabled':''} aria-label="${esc(f)}: ${c[i]} ánimo${c[i]===1?'':'s'}${t.mia===i?' (el tuyo)':''}">${esc(f)}<b>${c[i]}</b></button>`).join('');
-  const nota=t.abierto?(t.mia==null?'Toca una frase para mandar tu ánimo al equipo · 1 punto':'Ya has mandado tu ánimo para este partido. ¡Gracias!'):'El Txoko se abre el lunes de la semana de cada partido.';
+  const mias=t.mias||(t.mia!=null?[t.mia]:[]),puede=t.puede!=null?!!t.puede:(t.abierto&&t.mia==null),ahora=t.abierto?Date.now():t.inicio,diaP=new Date(t.inicio).toLocaleDateString('es-ES',{...MAD,weekday:'long'});
+  const pie=FR.map((_,i)=>{const f=frT(i,ahora);return `<button type="button" class="tk-ch${mias.includes(i)?' mia':''}" data-hd="txoko" data-f="${i}"${!puede?' disabled':''} aria-label="${esc(f)}: ${c[i]} ánimo${c[i]===1?'':'s'}${mias.includes(i)?' (el tuyo)':''}">${esc(f)}<b>${c[i]}</b></button>`}).join('');
+  const nota=t.abierto?(!mias.length?'Toca una frase para mandar tu ánimo al equipo · 1 punto':mias.length>1?'Ya has mandado tus dos ánimos para este partido. ¡Gracias!':puede?'Hoy es el día: puedes mandar un segundo ánimo (este no suma puntos).':`¡Gracias por tu ánimo! El ${diaP}, día del partido, podrás mandar otro.`):'El Txoko se abre el lunes de la semana de cada partido.';
   return `<section class="tk" aria-label="Txoko del Arbuio"><div class="tk-cab"><span class="tk-es" aria-hidden="true">SDA</span><div><b>Txoko del Arbuio</b><span>${sub} · ${tot} ánimo${tot===1?'':'s'}</span></div></div>
    <div class="tk-chat" id="tk-chat" role="log" aria-label="Ánimos de la afición"><span class="tk-dia">${esc(dia)}</span>${vacio}${bb}${pideApodo}</div>
    <div class="tk-pie">${pie}</div><p class="tk-nota">${nota}</p><p class="hoy-msg" role="status">${esc(MSG.err&&MSG.err.k==='txoko'?MSG.err.t:'')}</p></section>`};
@@ -8357,7 +8360,7 @@ window.HD_VOTO=true;
   if(a==='reto'){MSG.reto=r;toast(`+${r.pts+(r.extra||0)} pt${r.pts+(r.extra||0)===1?'':'s'}`)}
   if(a==='porra'){MSG.porra=r&&r.nueva?'¡Porra guardada! Los puntos, cuando acabe el partido.':'Porra cambiada.';toast(r&&r.nueva?'¡Porra hecha!':'Cambiada')}
   if(a==='voto'){MSG.voto=1;toast('+2 pts')}
-  if(a==='txoko'){MSG.txoko=1;toast('+1 pt')}
+  if(a==='txoko'){MSG.txoko=1;toast(r&&r.pts===0?'¡Ánimo enviado!':'+1 pt')}
   if(PR)pinta();else await carga();
   window.arbuioPuntos&&window.arbuioPuntos()};
 
