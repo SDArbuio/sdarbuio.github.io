@@ -7597,7 +7597,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const yo=R&&R.yo?`<p class="j-yo">Tu puesto: <b>${R.yo.puesto}.º</b> de ${R.total}, con ${R.yo.puntos} puntos.</p>`:'';
    return `<div class="j-caja"><h4>Los diez primeros</h4>${top}${yo}</div>
    <div class="j-caja"><h4>Tu apodo</h4>${c?`<p>Ponte un apodo aunque todavía no hayas contestado ninguna pregunta: saldrá en tu álbum («Álbum de cromos de…») y, cuando sumes puntos, en el ranking. Solo se ve el apodo y los puntos: nunca tu código ni tu nombre. Si no pones apodo, no sales en el ranking.</p><div class="j-form"><input id="j-apodo" maxlength="18" placeholder="Por ejemplo: Txuri del Arbuio" value="${E&&E.apodo?esc(E.apodo):''}" aria-label="Tu apodo para el ranking"><button type="button" id="j-apodo-ok">Guardar</button></div><p class="j-msg" id="j-apodo-msg" role="status"></p><p style="font-size:13px;margin:6px 0 0">De 3 a 18 letras o números. Déjalo vacío y guarda para salir del ranking.</p>`:`<p>Abre tu primer sobre de cromos para tener tu código de coleccionista y poder participar.</p>`}
-   <p style="font-size:13px;margin:12px 0 0">Puntos: pregunta sorpresa, 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar · reto del día, 3 por acierto y 1 por participar (5 más cada 7 días seguidos) · porra, 15 el resultado exacto, 5 quién gana o el empate y 1 por participar · jugador del partido, 2 por votar · Txoko, 1 por animar.</p></div>`};
+   <p style="font-size:13px;margin:12px 0 0">Puntos: pregunta sorpresa, 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar · reto del día, 3 por acierto y 1 por participar (5 más cada 7 días seguidos) · porra, 15 el resultado exacto, 5 quién gana o el empate y 1 por participar${window.HD_VOTO?' · jugador del partido, 2 por votar':''} · Txoko, 1 por animar.</p></div>`};
   const admHTML=()=>false?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
    <label for="ja-f">Día</label><input type="date" id="ja-f"><label for="ja-t">Pregunta</label><textarea id="ja-t" rows="2" placeholder="¿Quién marcó el primer gol del Arbuyo el domingo?"></textarea>
    <label>Respuestas (marca la buena)</label>${[0,1,2,3].map(i=>`<div class="op"><input type="radio" name="ja-c" value="${i}" aria-label="Correcta"${i?'':' checked'}><input id="ja-o${i}" placeholder="Opción ${'ABCD'[i]}"></div>`).join('')}
@@ -7622,7 +7622,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const verR=()=>{fondo(null);
    $('alb-sub').textContent='S.D. Arbuyo · Ranking de seguidores';rkCont();
    const E=PS.est;
-   $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo y los que más animan. Suman puntos la <b>pregunta sorpresa</b> y todo lo de <b>«Hoy en el Arbuio»</b> de la portada: el reto del día, la porra, el jugador del partido y los ánimos del Txoko. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
+   $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo y los que más animan. Suman puntos la <b>pregunta sorpresa</b> y todo lo de <b>«Hoy en el Arbuio»</b> de la portada: el reto del día, la porra${window.HD_VOTO?', el jugador del partido':''} y los ánimos del Txoko. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
    ${E?`<p class="j-yo rk-mis">Tienes <b>${E.puntos|0} puntos</b> · nivel <b>${NIV(E.puntos|0)}</b>${E.aciertos?` · ${E.aciertos} acierto${E.aciertos>1?'s':''}`:''}</p>`:''}${window.hdDesglose?hdDesglose():''}
    <div class="j-rank" id="j-rank">${rankHTML()}</div>`;
    $('alb-nota').innerHTML='';
@@ -8015,7 +8015,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-110440';
+ const V='20261214-111950';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -8110,6 +8110,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 </script>
 <script>
 /* «Hoy en el Arbuio» (14/12/2026): reto del día, porra, jugador del partido y Txoko, todo en una tarjeta */
+/* Votar al jugador del partido: apagado hasta tener los nombres y fotos de toda la plantilla. Para encenderlo, true. */
+window.HD_VOTO=false;
 (()=>{const box=document.getElementById('hoy');if(!box)return;
  const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
  const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return t?JSON.parse(t):null});
@@ -8149,7 +8151,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  /* --- qué toca hoy --- */
  const items=()=>{const d=D,L=[];if(!d)return L;
   if(d.txoko)L.push({k:'txoko',ic:'📣',tit:'Txoko: anima al equipo',sub:`Hoy jugamos · ${esc(nom(d.txoko.local))} – ${esc(nom(d.txoko.visitante))} · ${hora(d.txoko.inicio)}`,pt:'1 pt',ok:d.txoko.mia!=null,okt:'Ánimo enviado'});
-  if(d.voto)L.push({k:'voto',ic:'⭐',tit:'Vota al jugador del partido',sub:`${esc(nom(d.voto.local))} ${d.voto.gl}-${d.voto.gv} ${esc(nom(d.voto.visitante))} · hasta el ${dia(d.voto.hasta).split(',')[0]} a las ${hora(d.voto.hasta)}`,pt:'2 pts',ok:!!d.voto.mio,okt:'Has votado a '+esc(String(d.voto.mio||'').replace(/^\d+ · /,''))});
+  if(d.voto&&window.HD_VOTO)L.push({k:'voto',ic:'⭐',tit:'Vota al jugador del partido',sub:`${esc(nom(d.voto.local))} ${d.voto.gl}-${d.voto.gv} ${esc(nom(d.voto.visitante))} · hasta el ${dia(d.voto.hasta).split(',')[0]} a las ${hora(d.voto.hasta)}`,pt:'2 pts',ok:!!d.voto.mio,okt:'Has votado a '+esc(String(d.voto.mio||'').replace(/^\d+ · /,''))});
   if(d.porra)L.push({k:'porra',ic:'🎯',tit:`Porra: ${esc(nom(d.porra.local))} – ${esc(nom(d.porra.visitante))}`,sub:`${dia(d.porra.inicio)} · ${hora(d.porra.inicio)} · ${falta(d.porra.inicio)}`,pt:'hasta 15',ok:!!d.porra.mia,okt:d.porra.mia?`Tu porra: ${d.porra.mia.gl}-${d.porra.mia.gv} · puedes cambiarla`:''});
   if(d.reto)L.push({k:'reto',ic:'🔥',tit:'Reto del día',sub:d.racha>1?`Llevas ${d.racha} días seguidos`:'Una pregunta de la historia del club',pt:'3 pts',ok:!!d.reto.ya,okt:d.reto.ya?(d.reto.acierto?'Reto acertado':'Reto hecho')+(d.racha>1?` · racha de ${d.racha} días`:''):''});
   return L};
@@ -8180,7 +8182,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const pc=x=>n?Math.round(100*x/n)+'%':'';
    o.push(`🎯 <b>${esc(nom(p.local))} – ${esc(nom(p.visitante))}</b>: porra cerrada${p.mia?` · la tuya, <b>${p.mia.gl}-${p.mia.gv}</b>`:''}${n>2?` · la afición: ${pc(aL?r.l:r.v)} gana el Arbuio, ${pc(r.x)} empate`:''}. Los puntos, en cuanto esté el resultado.`)}
   if(d.voto&&d.voto.porra&&d.voto.porra.puntos!=null){const p=d.voto.porra;o.push(`🎯 Tu porra fue <b>${p.gl}-${p.gv}</b>: ${p.puntos===15?'¡resultado exacto! <b>+15</b>':p.puntos===5?'acertaste quién ganaba: <b>+5</b>':'<b>+1</b> por participar'}.`)}
-  if(d.ultimo){const u=d.ultimo,m=u.mvp||[];if(m.length)o.push(`⭐ Jugador del partido ante ${esc(nom(/^arbu[iy]o$/i.test(u.local)?u.visitante:u.local))}: <b>${m.map(x=>esc(String(x.jugador).replace(/^\d+ · /,''))).join(' y ')}</b>, con ${m[0].n} voto${m[0].n>1?'s':''}.`);
+  if(d.ultimo){const u=d.ultimo,m=u.mvp||[];if(m.length&&window.HD_VOTO)o.push(`⭐ Jugador del partido ante ${esc(nom(/^arbu[iy]o$/i.test(u.local)?u.visitante:u.local))}: <b>${m.map(x=>esc(String(x.jugador).replace(/^\d+ · /,''))).join(' y ')}</b>, con ${m[0].n} voto${m[0].n>1?'s':''}.`);
    if(u.porra&&u.porra.puntos!=null&&!(d.voto&&d.voto.porra))o.push(`🎯 Tu porra fue <b>${u.porra.gl}-${u.porra.gv}</b>: <b>+${u.porra.puntos}</b>.`)}
   const k=d.rank;if(k&&!k.apodo&&k.puntos>0)o.push(`🏆 Tienes <b>${k.puntos} punto${k.puntos===1?'':'s'}</b>. <a href="#cromos-ranking" data-hd="rk">Ponte un apodo</a> para salir en el ranking.`);
   return o.map(x=>`<p class="hoy-info">${x}</p>`).join('')};
@@ -8192,7 +8194,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const k=D.rank;$('hoy-rk').textContent=k&&k.puesto?`Vas ${k.puesto}.º de ${k.total} ›`:k&&k.puntos?`${k.puntos} punto${k.puntos===1?'':'s'} ›`:'Ranking ›';
   $('hoy-n').textContent=PR?'· prueba':pend.length?`· ${pend.length===1?'1 cosa':pend.length+' cosas'}`:'';
   const fila=x=>`<li><button type="button" class="hoy-f${x.ok?' ok':''}" data-hd="ab" data-k="${x.k}" aria-expanded="${AB===x.k}" aria-controls="hoy-d-${x.k}"><span class="ic" aria-hidden="true">${x.ok?'✓':x.ic}</span><span class="tx"><b>${x.ok?x.okt:x.tit}</b><span>${x.ok?x.tit.replace(/^Porra: .*/,'Porra'):x.sub}</span></span><span class="pt">${x.ok?'':x.pt}</span><span class="fl" aria-hidden="true">›</span></button>${AB===x.k?`<div class="hoy-d" id="hoy-d-${x.k}">${DET[x.k]()}<p class="hoy-msg" role="status">${esc(MSG.err&&MSG.err.k===x.k?MSG.err.t:'')}</p></div>`:''}</li>`;
-  const guia=!guiaVista()&&!PR?`<div class="hoy-guia"><b>Así funciona:</b><ol><li>Cada día hay un <b>reto</b> de la historia del club.</li><li>Antes del partido, haz la <b>porra</b>; el día del partido, manda tu <b>ánimo</b>.</li><li>Después, vota al <b>jugador del partido</b>.</li></ol>Todo suma puntos para el ranking de seguidores. <button type="button" data-hd="guia">Entendido</button></div>`:'';
+  const guia=!guiaVista()&&!PR?`<div class="hoy-guia"><b>Así funciona:</b><ol><li>Cada día hay un <b>reto</b> de la historia del club.</li><li>Antes del partido, haz la <b>porra</b>.</li><li>El día del partido, manda tu <b>ánimo</b> al equipo${window.HD_VOTO?'; después, vota al <b>jugador del partido</b>':''}.</li></ol>Todo suma puntos para el ranking de seguidores. <button type="button" data-hd="guia">Entendido</button></div>`:'';
   const todo=!pend.length&&hech.length?`<li><button type="button" class="hoy-f ok" data-hd="ab" data-k="hecho" aria-expanded="${AB==='hecho'}"><span class="ic" aria-hidden="true">✓</span><span class="tx"><b>Hecho por hoy</b><span>${hech.map(x=>x.k==='reto'?'Reto':x.k==='porra'?'Porra':x.k==='voto'?'Voto':'Ánimo').join(' · ')} · vuelve mañana</span></span><span class="fl" aria-hidden="true">›</span></button></li>`:'';
   const lista=todo&&AB!=='hecho'&&!hech.some(x=>x.k===AB)?todo:[...pend,...hech].map(fila).join('');
   $('hoy-c').innerHTML=`${guia}<ul class="hoy-l">${lista}</ul>${inf}`;
@@ -8269,7 +8271,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  const MAD={timeZone:'Europe/Madrid'};
  const cuando=t=>new Date(t).toLocaleString('es-ES',{...MAD,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
  const s=document.createElement('section');s.className='adm-c';s.id='adm-hd';
- s.innerHTML=`<h3>🎯 Porra y jugador del partido</h3><p>Después de cada partido: pon el resultado y marca los convocados. Al guardar se reparten los puntos de la porra, se abre la votación del jugador del partido (hasta el lunes a las 22:00) y se abre la porra del siguiente partido.</p><div id="hd-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="hd-m" role="status"></p>
+ s.innerHTML=`<h3>🎯 Porra${window.HD_VOTO?' y jugador del partido':''}</h3><p>Después de cada partido: pon el resultado${window.HD_VOTO?' y marca los convocados':''}. Al guardar se reparten los puntos de la porra${window.HD_VOTO?', se abre la votación del jugador del partido (hasta el lunes a las 22:00)':''} y se abre la porra del siguiente partido.</p><div id="hd-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="hd-m" role="status"></p>
   <div class="adm-fila"><button type="button" data-hx="prueba">🧪 Probar «Hoy en el Arbuio» (no cuenta)</button></div>`;
  const ref=[...caja.querySelectorAll('.adm-c')].find(x=>/Partido en directo/.test(x.textContent));(ref||caja.lastElementChild).after(s);
  let E=null,CONV=null;
@@ -8284,8 +8286,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   let h='';
   sinRes.forEach(p=>{const lista=[...new Set([...(PL),...(ultConv||[])])],marc=new Set(CONV&&CONV.id===p.id?CONV.sel:(ultConv||PL));CONV={id:p.id,sel:[...marc]};
    h+=`<div class="hd-res"><h4>🏁 Resultado · J${p.jornada} · ${cuando(p.inicio)}</h4><div class="adm-marc"><label>${esc(p.local)} <input type="number" id="hd-gl" min="0" max="30" value="0" inputmode="numeric"></label><b aria-hidden="true">–</b><label><input type="number" id="hd-gv" min="0" max="30" value="0" inputmode="numeric"> ${esc(p.visitante)}</label></div>
-    <p style="margin:10px 0 4px"><b>Convocados</b> (salen en la votación). Vienen marcados los de la última vez.</p><div class="hd-conv">${lista.map(n=>`<label><input type="checkbox" value="${esc(n)}"${marc.has(n)?' checked':''}> ${esc(n)}</label>`).join('')}</div>
-    <div class="adm-fila"><input id="hd-otro" placeholder="Otro jugador (por ejemplo: 19 · Nombre)"><button type="button" data-hx="otro">Añadir</button></div>
+    ${window.HD_VOTO?'':'<div hidden>'}<p style="margin:10px 0 4px"><b>Convocados</b> (salen en la votación). Vienen marcados los de la última vez.</p><div class="hd-conv">${lista.map(n=>`<label><input type="checkbox" value="${esc(n)}"${marc.has(n)?' checked':''}> ${esc(n)}</label>`).join('')}</div>
+    <div class="adm-fila"><input id="hd-otro" placeholder="Otro jugador (por ejemplo: 19 · Nombre)"><button type="button" data-hx="otro">Añadir</button></div>${window.HD_VOTO?'':'</div>'}
     <div class="adm-fila"><button type="button" data-hx="res" data-id="${p.id}">Guardar resultado y repartir puntos</button>${p.porras?'':`<button type="button" data-hx="quitar" data-id="${p.id}">Se ha aplazado: quitarlo</button>`}</div><p class="adm-nota">${p.porras} porras · ${p.animos} ánimos en el Txoko.</p></div>`});
   if(abierta)h+=`<h4>🎯 Porra abierta</h4><p>J${abierta.jornada} · <b>${esc(abierta.local)} – ${esc(abierta.visitante)}</b> · ${cuando(abierta.inicio)} · <b>${abierta.porras}</b> porra${abierta.porras===1?'':'s'}.</p><details><summary>Cambiar la fecha o la hora (si se mueve el partido)</summary>${formP([abierta.jornada,new Date(abierta.inicio).toLocaleDateString('sv',MAD),new Date(abierta.inicio).toLocaleTimeString('es-ES',{...MAD,hour:'2-digit',minute:'2-digit'}),abierta.local,abierta.visitante,abierta.campo||''],'Datos del partido')}${abierta.porras?'':`<div class="adm-fila"><button type="button" data-hx="quitar" data-id="${abierta.id}">Quitar esta porra</button></div>`}</details>`;
   else if(!sinRes.length){const ult=P.find(p=>p.gl!=null),c=sigCal(ult?ult.jornada:0);h+=formP(c,'🎯 Abrir la porra del próximo partido')+(c&&!c[2]?'<p class="adm-nota">Falta la hora: ponla en cuanto la sepas. La porra cierra a esa hora.</p>':'')}
@@ -8306,11 +8308,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    if(!j||!f||!h||!l||!v)return msg('Faltan datos: jornada, fecha, hora y los dos equipos.');
    try{const r=await abrir(j,f,h,l,v,$('hd-c').value.trim());msg(r.ok?'✅ Porra abierta. Ya sale en la portada.':'No se ha podido: '+esc(r.motivo));carga();window.hdRecarga&&hdRecarga()}catch(er){msg('No se ha podido guardar.')}return}
   if(x==='quitar'){if(conf!==2){conf=2;msg('Pulsa otra vez para quitarlo.');return}conf=0;try{await rpc('club_hd_quitar',{p_clave:clave(),p_id:+b.dataset.id});msg('Quitado.');carga();window.hdRecarga&&hdRecarga()}catch(er){msg('No se ha podido quitar.')}return}
-  if(x==='res'){const gl=+$('hd-gl').value,gv=+$('hd-gv').value,cv=[...s.querySelectorAll('.hd-conv input:checked')].map(i=>i.value);
+  if(x==='res'){const gl=+$('hd-gl').value,gv=+$('hd-gv').value,cv=window.HD_VOTO?[...s.querySelectorAll('.hd-conv input:checked')].map(i=>i.value):['(sin votación)'];
    if(!cv.length)return msg('Marca al menos un convocado.');
-   if(conf!==1){conf=1;msg(`¿Seguro? Resultado <b>${gl}-${gv}</b> y ${cv.length} convocados. Pulsa otra vez para guardar.`);return}conf=0;
+   if(conf!==1){conf=1;msg(`¿Seguro? Resultado <b>${gl}-${gv}</b>${window.HD_VOTO?` y ${cv.length} convocados`:''}. Pulsa otra vez para guardar.`);return}conf=0;
    try{const r=await rpc('club_hd_resultado',{p_clave:clave(),p_id:+b.dataset.id,p_gl:gl,p_gv:gv,p_convocados:cv});
-    let t=`✅ Guardado. ${r.porras} porra${r.porras===1?'':'s'}, ${r.exactos} con el resultado exacto. Votación abierta hasta el ${cuando(r.voto_hasta)}.`;
+    let t=`✅ Guardado. ${r.porras} porra${r.porras===1?'':'s'}, ${r.exactos} con el resultado exacto.${window.HD_VOTO?` Votación abierta hasta el ${cuando(r.voto_hasta)}.`:''}`;
     const P=(E.partidos||[]).find(p=>p.id===+b.dataset.id),c=sigCal(P?P.jornada:0);
     if(c&&c[2]){try{await abrir(c[0],c[1],c[2],c[3],c[4],c[5]);t+=` Abierta la porra de la jornada ${c[0]} (${esc(c[3])} – ${esc(c[4])}).`}catch(_){}}
     else if(c)t+=` La porra de la jornada ${c[0]} se abrirá cuando pongas la hora.`;
