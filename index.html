@@ -7085,10 +7085,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   {dorsal:23,nombre:"Eneko Arroyo",foto:"fotos/cromos/2026-27/eneko-arroyo.webp"},
   {dorsal:24,nombre:"Ander Ulibarri",foto:"fotos/cromos/2026-27/ander-ulibarri.webp"},
   {nombre:"Alain Etxeandia",grupo:"Cuerpo técnico",rol:"Entrenador",sig:"E",foto:"fotos/cromos/2026-27/alain-etxeandia.webp"},
-  {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",sig:"EP",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp?v=5"},
+  {nombre:"Endika",grupo:"Cuerpo técnico",rol:"Entrenador de porteros",sig:"EP",foto:"fotos/cromos/2026-27/endika-entrenador-porteros.webp?v=6"},
+  {nombre:"Iñaki Boada «Pirri»",ape:"«Pirri»",grupo:"Cuerpo técnico",rol:"Delegado",sig:"D",foto:"fotos/cromos/2026-27/inaki-boada-pirri.webp"},
  ];
  window.ARB_PLANT=PLANTILLA;
- const HUECOS=26;
+ const HUECOS=27;
  {
   const $=id=>document.getElementById(id);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -8042,7 +8043,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-190817';
+ const V='20261214-194143';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
