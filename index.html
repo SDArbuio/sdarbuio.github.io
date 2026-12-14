@@ -2013,6 +2013,12 @@ body.vc #cromos.vint.ppg.joy,#cromos.vint.ppg.joy{color:#e9dfc4;background:#0c0c
 .j-top .a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .j-top .pt{font-weight:700;color:#f3e3b0}
 .j-top li.yo{background:#2a2110;border-radius:8px}
+.j-top{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#6b5420 transparent}
+.j-top li.yo{position:sticky;bottom:0;z-index:1;background:#3a2c10;box-shadow:0 -6px 10px #0009,0 0 0 1px #d6a93f inset}
+.j-top li.yo small{color:#d6a93f;font-weight:700}
+.j-top li.j-sep{justify-content:center;color:#8a7440;padding:2px 0;border-bottom:0;letter-spacing:.3em}
+.j-baja{margin:-4px 0 8px;font-size:13.5px;color:#bfae7c}
+.j-top:focus-visible{outline:2px solid #d6a93f;outline-offset:2px}
 .j-yo{margin-top:10px;font-size:14.5px;color:#e8cd78}
 .j-form{display:flex;gap:8px;flex-wrap:wrap}
 .j-form input{flex:1;min-width:150px;padding:10px 12px;border-radius:8px;border:1px solid #6b5420;background:#0c0a06;color:#fff3c4;font:500 16px Barlow,sans-serif}
@@ -7596,9 +7602,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const jBarra=()=>{const E=PS.est;if(!psCod()&&!PSP)return `<div class="j-bar"><b class="t">TU PRÓXIMA JOYA</b>${jSeg(0)}<small>Para participar, abre antes tu primer sobre de cromos: te dará tu código de coleccionista.</small></div>`;
    const b=E?E.barra|0:0;return `<div class="j-bar"><b class="t">TU PRÓXIMA JOYA</b>${jSeg(b)}<small>${b} de 3 aciertos</small>${E?`<span class="niv">${E.puntos|0} puntos · <b>${NIV(E.puntos|0)}</b></span>`:''}</div>`};
   const rankHTML=()=>{const R=PS.rank,E=PS.est,c=psCod()||PSP;
-   const top=R&&R.top&&R.top.length?`<ol class="j-top">${R.top.map(r=>`<li class="${E&&E.apodo&&r.apodo===E.apodo?'yo':''}"><span class="p">${r.puesto}</span><span class="a">${esc(r.apodo)}</span><span class="pt">${r.puntos} pts</span></li>`).join('')}</ol>`:`<p>${R?'Todavía no hay nadie en el ranking. ¡Acierta la próxima pregunta y ponte un apodo para ser el primero!':'Cargando el ranking…'}</p>`;
+   /* 14/12/2026: la lista entera, con scroll; tu fila se queda abajo hasta que llegas a tu puesto */
+   const mio=r=>r.yo!==undefined?r.yo===true:!!(E&&E.apodo&&r.apodo===E.apodo);
+   const L=R&&R.top||[],dentro=L.some(mio),fila=(r,yo)=>`<li class="${yo?'yo':''}"><span class="p">${r.puesto}</span><span class="a">${esc(r.apodo)}${yo?'<small> · tú</small>':''}</span><span class="pt">${r.puntos} pts</span></li>`;
+   const top=L.length?`<ol class="j-top" id="j-top" tabindex="0" aria-label="Ranking de seguidores">${L.map(r=>fila(r,mio(r))).join('')}${!dentro&&R.yo?`<li class="j-sep" aria-hidden="true">···</li>${fila({puesto:R.yo.puesto,apodo:E&&E.apodo||'Tú',puntos:R.yo.puntos},true)}`:''}</ol>`:`<p>${R?'Todavía no hay nadie en el ranking. ¡Acierta la próxima pregunta y ponte un apodo para ser el primero!':'Cargando el ranking…'}</p>`;
    const yo=R&&R.yo?`<p class="j-yo">Tu puesto: <b>${R.yo.puesto}.º</b> de ${R.total}, con ${R.yo.puntos} puntos.</p>`:'';
-   return `<div class="j-caja"><h4>Los diez primeros</h4>${top}${yo}</div>
+   return `<div class="j-caja"><h4>${L.length>10?`Ranking · ${R.total} seguidores`:'Los primeros'}</h4>${L.length>10?'<p class="j-baja">Desliza la lista para verla entera.</p>':''}${top}${yo}</div>
    <div class="j-caja"><h4>Tu apodo</h4>${c?`<p>Ponte un apodo aunque todavía no hayas contestado ninguna pregunta: saldrá en tu álbum («Álbum de cromos de…») y, cuando sumes puntos, en el ranking. Solo se ve el apodo y los puntos: nunca tu código ni tu nombre. Si no pones apodo, no sales en el ranking.</p><div class="j-form"><input id="j-apodo" maxlength="18" placeholder="Por ejemplo: Txuri del Arbuio" value="${E&&E.apodo?esc(E.apodo):''}" aria-label="Tu apodo para el ranking"><button type="button" id="j-apodo-ok">Guardar</button></div><p class="j-msg" id="j-apodo-msg" role="status"></p><p style="font-size:13px;margin:6px 0 0">De 3 a 18 letras o números. Déjalo vacío y guarda para salir del ranking.</p>`:`<p>Abre tu primer sobre de cromos para tener tu código de coleccionista y poder participar.</p>`}
    <p style="font-size:13px;margin:12px 0 0">Puntos: pregunta sorpresa, 10 por acierto (15 si llevas 3 o más seguidos) y 2 por participar · reto del día, 3 por acierto y 1 por participar (5 más cada 7 días seguidos) · porra, 15 el resultado exacto, 5 quién gana o el empate y 1 por participar${window.HD_VOTO?' · jugador del partido, 2 por votar':''} · Txoko, 1 por animar.</p></div>`};
   const admHTML=()=>false?`<div class="j-caja j-adm"><h4>Modo club · pregunta del partido</h4><p>Sustituye a la pregunta de historia de esa semana. Elige un día a partir de mañana; la gente solo podrá contestar ese día.</p>
@@ -7621,15 +7630,18 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   };
   const cargaRank=()=>{if(PSP){PS.rank={top:[{puesto:1,apodo:'Txuri del Arbuio',puntos:45},{puesto:2,apodo:'La Guía 1929',puntos:30},{puesto:3,apodo:'Kadagua',puntos:12}],yo:null,total:3};return Promise.resolve(PS.rank)}
    return NUBE.rpc('ps_ranking',{p_codigo:psCod()||''}).then(r=>(PS.rank=r||{top:[],total:0})).catch(()=>(PS.rank=PS.rank||{top:[],total:0}))};
+  /* alto de la lista: los 10 primeros (y tu fila, si no estás entre ellos) */
+  const rkAlto=()=>{const ol=$('j-top');if(!ol)return;const L=[...ol.children],k=L.findIndex(x=>x.classList.contains('yo'))>=10?11:10;
+   if(L.length<=k+1){ol.style.maxHeight='';return}const t=ol.getBoundingClientRect().top-ol.scrollTop;ol.style.maxHeight=Math.ceil(L[k].getBoundingClientRect().top-t)+'px'};
   const rkCont=()=>{const R=PS.rank;$('alb-cont').innerHTML=R&&R.yo?`<b>${R.yo.puesto}.º</b><span>de ${R.total}</span>`:`<b>${R&&R.total||0}</b><span>en la lista</span>`};
   const verR=()=>{fondo(null);
    $('alb-sub').textContent='S.D. Arbuyo · Ranking de seguidores';rkCont();
    const E=PS.est;
    $('alb').innerHTML=`<div class="j-cab0"><h3>🏆 Ranking de <span>seguidores</span></h3><p>Los que más saben del Arbuyo y los que más animan. Suman puntos la <b>pregunta sorpresa</b> y todo lo de <b>«Hoy en el Arbuio»</b> de la portada: el reto del día, la porra${window.HD_VOTO?', el jugador del partido':''} y los ánimos del Txoko. Para salir en la lista, ponte un apodo: solo se ve el apodo y los puntos, nunca tu código ni tu nombre.</p></div>
    ${E?`<p class="j-yo rk-mis">Tienes <b>${E.puntos|0} puntos</b> · nivel <b>${NIV(E.puntos|0)}</b>${E.aciertos?` · ${E.aciertos} acierto${E.aciertos>1?'s':''}`:''}</p>`:''}${window.hdDesglose?hdDesglose():''}
-   <div class="j-rank" id="j-rank">${rankHTML()}</div>`;
+   <div class="j-rank" id="j-rank">${rankHTML()}</div>`;rkAlto();
    $('alb-nota').innerHTML='';
-   const pinta=()=>{if(CUR!=='ranking')return;const r=$('j-rank');if(r)r.innerHTML=rankHTML();rkCont()};
+   const pinta=()=>{if(CUR!=='ranking')return;const r=$('j-rank');if(r)r.innerHTML=rankHTML();rkAlto();rkCont()};
    psEstado().then(()=>cargaRank()).then(pinta)};
   /* ===== EL AMBIGÚ (07/12/2026): cambio de cromos repetidos entre coleccionistas =====
      Datos en Supabase (amb_*): ofertas en la barra, propuestas y cambios. Hace falta apodo. Las Joyas no se cambian.
@@ -8018,7 +8030,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261214-113420';
+ const V='20261214-135810';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)

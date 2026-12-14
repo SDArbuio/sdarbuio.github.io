@@ -1986,6 +1986,12 @@ body.vc #cromos.vint.ppg.joy,#cromos.vint.ppg.joy{color:#e9dfc4;background:#0c0c
 .j-top .a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .j-top .pt{font-weight:700;color:#f3e3b0}
 .j-top li.yo{background:#2a2110;border-radius:8px}
+.j-top{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#6b5420 transparent}
+.j-top li.yo{position:sticky;bottom:0;z-index:1;background:#3a2c10;box-shadow:0 -6px 10px #0009,0 0 0 1px #d6a93f inset}
+.j-top li.yo small{color:#d6a93f;font-weight:700}
+.j-top li.j-sep{justify-content:center;color:#8a7440;padding:2px 0;border-bottom:0;letter-spacing:.3em}
+.j-baja{margin:-4px 0 8px;font-size:13.5px;color:#bfae7c}
+.j-top:focus-visible{outline:2px solid #d6a93f;outline-offset:2px}
 .j-yo{margin-top:10px;font-size:14.5px;color:#e8cd78}
 .j-form{display:flex;gap:8px;flex-wrap:wrap}
 .j-form input{flex:1;min-width:150px;padding:10px 12px;border-radius:8px;border:1px solid #6b5420;background:#0c0a06;color:#fff3c4;font:500 16px Barlow,sans-serif}
