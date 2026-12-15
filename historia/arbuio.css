@@ -262,7 +262,7 @@ blockquote{margin:12px 0;padding:0;font-style:italic}
 @media(max-width:700px){.cent-in{grid-template-columns:minmax(0,1fr)}.cent-100{order:-1;width:min(62%,230px);margin:-14px auto -4px}}
 @media(max-width:480px){.centb .row span:last-child{display:none}.centb .row{justify-content:space-between}}
 
-.jorb{padding-bottom:12px}
+.jorb{padding-bottom:12px}.prec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--card);border:2px solid var(--red,#d7262e);border-radius:6px;overflow:hidden;margin-top:14px}.prec figure{margin:0;background:#efe7d6}.prec img{display:block;width:100%;height:auto}.prec figcaption{font-size:13px;line-height:1.35;padding:8px 12px;opacity:.85}.prec .pt{padding:18px 22px}.prec .pk{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red,#d7262e)}.prec h3{margin:0 0 8px;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1;color:var(--green)}.prec p{margin:0 0 10px;line-height:1.45}.prec .pf{font-weight:700}.prec .pb{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.prec .pb .btn{margin-top:0}@media(max-width:760px){.prec{grid-template-columns:minmax(0,1fr)}}
 .tempb{padding-top:20px}
 .tempb h2,.tempb .lead{text-align:center;margin-inline:auto}
 .tempb .temp{margin-top:20px}
