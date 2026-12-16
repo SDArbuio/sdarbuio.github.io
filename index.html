@@ -8199,7 +8199,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   $('cs-pend').addEventListener('click',e=>{if(e.target.closest('[data-a="cs-abrir"]')&&(COL.s.pend||[]).length)verSobre(false,0,COL.s.pend[0])});
   {const q=new URLSearchParams(location.search).get('codigo');if(q){const d=$('cod-sobre');d.open=true;$('cs-cod').value=csNorm(q)||q.toUpperCase().slice(0,12);setTimeout(()=>{d.scrollIntoView({behavior:'smooth',block:'center'})},900)}}
   csPend();
-  const SOB_ED=[{k:'ley',nom:'EDICIÓN LEYENDAS',src:'fotos/sobres/leyendas.webp'},{k:'pla',nom:'EDICIÓN PLANTILLA 2026-27',src:'fotos/sobres/plantilla.webp'},{k:'cam',nom:'EDICIÓN CAMPEONES 1983-84',src:'fotos/sobres/campeones.webp'}];
+  const SOB_ED=[{k:'ley',nom:'EDICIÓN LEYENDAS',src:'fotos/sobres/leyendas.webp'},{k:'pla',nom:'EDICIÓN PLANTILLA 2026-27',src:'fotos/sobres/plantilla-1.webp',n:6},{k:'cam',nom:'EDICIÓN CAMPEONES 1983-84',src:'fotos/sobres/campeones.webp'}];
   const verSobre=(prueba,pesp,extra)=>{
    EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;EXTRA=EN_PRUEBA?null:(extra==='partido'||extra==='normal'?extra:null);
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
@@ -8207,7 +8207,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('sobre-t').textContent=EXTRA==='partido'?'¡Sobre especial de día de partido!':EXTRA?'¡Sobre de día de partido!':esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
    $('sobre-sub').textContent=EXTRA==='partido'?'Trae 6 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y tres sorpresas que pueden ser muy buenas. Más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y dos más. No gasta tu sobre de la semana.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
    /* Tres ediciones del sobre de la semana (16/12/2026): van rotando, una cada sobre */
-   const ED=(!esp&&!EXTRA)?SOB_ED[(window.__ED!=null?window.__ED:COL.s.n)%SOB_ED.length]:null;
+   /* La de la plantilla tiene 6 versiones con todos los jugadores de 2026-27: cada persona las ve en orden, una cada tres sobres */
+   const nS=window.__ED!=null?window.__ED:COL.s.n,ED0=(!esp&&!EXTRA)?SOB_ED[nS%SOB_ED.length]:null,ED=ED0&&ED0.n?{...ED0,src:`fotos/sobres/plantilla-${Math.floor(nS/SOB_ED.length)%ED0.n+1}.webp`}:ED0;
    $('sobre-escena').className='sobre-escena'+(esp?' esp':'');$('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><button type="button" class="sobre${esp?' esp':''}${esp===2?' e2':''}${EXTRA==='partido'?' pt':''}${ED?' ed ed-'+ED.k:''}" id="sobre-btn" aria-label="Abrir el sobre"><span class="s-cuerpo">${ED?`<img class="s-art" src="${ED.src}" alt="" width="500" height="720">`:''}${esp===2?'<span class="s-foto"></span>':''}<span class="s-rayas"></span><span class="s-marco"></span><span class="s-top">ÁLBUM OFICIAL</span><span class="s-num">${EXTRA==='partido'?'6':EXTRA?'5':String(COL.s.n+1).padStart(2,'0')}</span><img class="s-escudo" src="escudo.png" alt="" width="70" height="75"><span class="s-tit">S.D. Arbuio</span><span class="s-sub">${ED?ED.nom:'CROMOS · DESDE 1929'}</span><span class="s-badge">${EXTRA==='partido'?'★ DÍA DE PARTIDO · ESPECIAL ★':EXTRA?'★ DÍA DE PARTIDO · 5 CROMOS ★':esp===1?'★ ESPECIAL · FOTO ★':esp===2?'★ ESPECIAL · DESTACADO ★':COL.s.n===0?'BIENVENIDA · 6 CROMOS':'5 CROMOS'}</span></span><span class="sobre-tira">TIRA PARA ABRIR</span><span class="sobre-hint">Toca para abrir</span></button>`;
    const sb=$('sobre-btn');sb.addEventListener('pointermove',e=>{if(sb.classList.contains('abierto'))return;const r=sb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sb.style.setProperty('--ry',((x-.5)*26).toFixed(1)+'deg');sb.style.setProperty('--rx',((.5-y)*22).toFixed(1)+'deg');sb.style.setProperty('--mx',(x*100).toFixed(0)+'%');sb.style.setProperty('--my',(y*100).toFixed(0)+'%')});
    sb.addEventListener('pointerleave',()=>{sb.style.setProperty('--rx','0deg');sb.style.setProperty('--ry','0deg')});
@@ -8852,7 +8853,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261216-181252';
+ const V='20261216-181615';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
