@@ -812,6 +812,14 @@ body.vc #cromos{flex:1 0 auto;width:100%;background:repeating-linear-gradient(90
 .sobre-cod b{display:block;font:900 30px/1.1 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;color:#0d5c34;margin:6px 0}
 .sobre-cod p{margin:0;font-size:14px}
 .sobre-cod{border:3px dashed #f3d36a}
+.sobre-av{margin:16px auto 0;max-width:460px;background:#fff8dc;color:#0b1a12;border-radius:12px;padding:14px 16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35);border:3px solid #f3d36a}
+.sobre-av b{display:block;font:800 19px/1.2 "Barlow",system-ui,sans-serif;color:#0d5c34;margin-bottom:4px}
+.sobre-av p{margin:0;font-size:14px;line-height:1.4}
+.sobre-av .sa-bt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.sobre-av button{font:700 15px/1 "Barlow",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
+.sobre-av button.sa-no{background:transparent;color:#555;text-decoration:underline;padding:10px 8px}
+.sobre-av [data-avmsg]{display:block;margin-top:8px;font-size:13px;color:#0d5c34;font-weight:600}
+.sobre-av [data-avmsg]:empty{display:none}
 .sobre-cod .sc-pin{display:inline-block;margin-bottom:6px;background:#c9272e;color:#fff;font:700 13px/1 "Barlow",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .sobre-cod button{margin:8px 0 6px;font:700 14px/1 "Barlow",system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:0;background:#0d5c34;color:#fff;cursor:pointer}
 .cod-sobre{margin:-6px 0 18px;border-radius:12px;background:#fff;border:2px solid #1e7a3e;color:#1d2a20;box-shadow:0 6px 16px rgba(0,0,0,.10)}.cod-sobre summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;color:#0d5c34;list-style:none}.cod-sobre summary::-webkit-details-marker{display:none}.cod-sobre summary::after{content:" ›";font-weight:900}.cod-sobre[open] summary::after{content:" ⌄"}.cs-in{padding:0 14px 12px}.cs-in p{margin:0 0 10px;font-size:14px}#cs-form{display:flex;gap:8px;flex-wrap:wrap}#cs-cod{flex:1 1 160px;min-height:44px;padding:0 12px;border:2px solid #9bb5a2;border-radius:10px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}#cs-form button,#cs-pend button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#0d5c34;color:#fff;font-weight:700;font-size:15px;cursor:pointer}#cs-pend button{background:#c8202f;margin-top:4px}.cs-msg{margin-top:8px!important;font-weight:600}.cs-msg.ok{color:#0d5c34}.cs-msg.mal{color:#b3261e}.cs-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -8577,6 +8585,10 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
    const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.go||(t.foto?t.foto.go||t.foto.t:t.t);
    if(sale.codNuevo||EN_PRUEBA)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><span class="sc-pin">📌 ¡Guárdalo!</span><p>Este es tu <strong>código de coleccionista</strong>${EN_PRUEBA?' (ejemplo de prueba)':''}:</p><b id="sobre-codtxt">${EN_PRUEBA?nuevoCod():COL.s.cod}</b><button type="button" data-a="copcod">Copiar código</button><p>Apúntalo o hazle una captura de pantalla. <strong>Sin él no podrás recuperar tus cromos</strong> si cambias de móvil o se borran los datos del navegador.</p></div>`);
+   /* Aviso tras abrir el sobre (18/12/2026): a quien abre su primer sobre (y luego, como mucho una vez por semana) y aún no tiene los avisos */
+   if(!txt&&!EN_PRUEBA&&window.avPuede){const q=window.avPuede();let ult=0;try{ult=+localStorage.getItem('arbuioAvSobre')||0}catch(_){}
+    if(q&&(COL.s.n<=1||Date.now()-ult>7*864e5)){try{localStorage.setItem('arbuioAvSobre',Date.now())}catch(_){}
+     $('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-av" role="region" aria-label="Avisos del sobre"><b>🔔 ¿Te avisamos del próximo sobre?</b><p>${q==='ios'?'En iPhone los avisos llegan con la app del Arbuio instalada. Instálala, ábrela desde su icono y actívalos allí: te avisaremos':'Te mandamos un aviso al móvil'} los lunes y los jueves a las 10:00, cuando tengas sobre nuevo, y el día de la pregunta sorpresa.</p><div class="sa-bt"><button type="button" data-av="1">${q==='ios'?'📲 Instalar la app':'Sí, avisadme'}</button><button type="button" class="sa-no" data-a="avno">Ahora no</button></div><span data-avmsg></span></div>`)}}
    $('sobre-acc').innerHTML=`<button type="button" data-a="ir" data-t="${dest}">Ver mi álbum</button><button type="button" class="sec" data-a="cerrar">Cerrar</button>`;
   };
   const cerrar=()=>{$('sobre-ov').hidden=true;document.body.style.overflow='';if(window.psTras)psTras()};
@@ -8596,6 +8608,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   $('sobre-x').addEventListener('click',cerrar);
   $('sobre-ov').addEventListener('click',e=>{if(e.target.id==='sobre-ov')cerrar();const b=e.target.closest('button');if(!b)return;
    if(b.id==='sobre-btn')abrir();else if(b.dataset.a==='cerrar')cerrar();
+   else if(b.dataset.a==='avno'){const c=b.closest('.sobre-av');if(c)c.remove();try{localStorage.setItem('arbuioAvNo',Date.now())}catch(_){}}
    else if(b.dataset.a==='ir'){cerrar();MODO='mia';location.hash='#cromos-'+b.dataset.t;albumVer(b.dataset.t)}
    else if(b.dataset.a==='copcod'){const t=($('sobre-codtxt')||{}).textContent||'';copia(t).then(ok=>{b.textContent=ok?'¡Copiado!':'Apúntalo a mano'})}
    else if(b.classList.contains('cv')||b.classList.contains('cmv')){b.classList.toggle('on')}});
@@ -8994,6 +9007,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   document.querySelectorAll('[data-av]').forEach(b=>{b.innerHTML=activos?'<span aria-hidden="true">✓</span> Avisos activados · enviarme uno de prueba':(b.classList.contains('av-btn')?'<span aria-hidden="true">🔔</span> ':'')+'Activar avisos'});
   if(!vale&&!(ios&&!dentro))msg('Este navegador no permite avisos. Prueba con Chrome o instalando la app.');};
  const reg=()=>navigator.serviceWorker.ready;
+ /* ¿Se puede ofrecer activar avisos? 'si' | 'ios' (iPhone sin la app instalada) | false */
+ window.avPuede=()=>{if(!oficial||activos)return false;if(ios&&!dentro)return 'ios';if(!vale||Notification.permission!=='default')return false;return 'si'};
  const estado=async()=>{if(!oficial||!vale)return;try{const r=await reg();const s=await r.pushManager.getSubscription();activos=!!s&&Notification.permission==='granted';if(s&&activos)rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:cod()}).catch(()=>{})}catch(_){}avPinta()};
  const activar=async()=>{
   if(ios&&!dentro){msg('En iPhone, primero instala la app (botón «📲 Instala la app del Arbuio»), ábrela desde su icono y pulsa aquí dentro.');const a=document.querySelector('[data-app]');if(a)a.click();return}
@@ -9010,7 +9025,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    activos=true;avPinta();msg('¡Listo! Te avisaremos los lunes y los jueves a las 10:00 con el sobre, y a las 11:00 el día de la pregunta sorpresa.');
   }catch(e){msg('No se han podido activar los avisos. Inténtalo otra vez en un rato.')}
  };
- document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const c=document.getElementById('av-aviso');if(c&&c.contains(b)){c.dataset.usado=1;c.querySelectorAll('button').forEach(x=>x.remove());c.querySelector('b').textContent='Avisos del Arbuio';c.querySelector('span').textContent='Un momento…'}activar()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const c=document.getElementById('av-aviso');if(c&&c.contains(b)){c.dataset.usado=1;c.querySelectorAll('button').forEach(x=>x.remove());c.querySelector('b').textContent='Avisos del Arbuio';c.querySelector('span').textContent='Un momento…'}activar().then(()=>{if(activos)document.querySelectorAll('.sobre-av .sa-bt').forEach(x=>x.remove())})});
  /* Tarjeta que pregunta sola si quieres los avisos: en la app instalada siempre (hasta que conteste);
     en el navegador (Android/ordenador) solo a quien ya tiene colección. «Ahora no» la calla 7 días. */
  const tarjeta=()=>{
@@ -9022,7 +9037,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   c.innerHTML='<img src="icono-192.png" alt="" width="44" height="44"><div><b>🔔 ¿Te avisamos?</b><span>Sobre nuevo, pregunta sorpresa y porra, en tu móvil</span></div><button type="button" class="app-si" data-av="1">Sí, avisadme</button><button type="button" class="app-no" aria-label="Ahora no">×</button>';
   c.querySelector('.app-no').addEventListener('click',()=>{c.hidden=true;try{localStorage.setItem('arbuioAvNo',Date.now())}catch(_){}});
   document.body.appendChild(c);
-  let n=0;const prueba=()=>{if(activos||Notification.permission!=='default')return;
+  let n=0;const prueba=()=>{if(activos||Notification.permission!=='default')return;try{if(Date.now()-(+localStorage.getItem('arbuioAvNo')||0)<7*864e5)return}catch(_){}
    const ocupado=document.querySelector('.ps-ov:not([hidden]),#sobre-ov:not([hidden]),.app-ov:not([hidden])')||!(document.getElementById('app-aviso')||{hidden:true}).hidden;
    if(ocupado){if(++n<24)setTimeout(prueba,5000);return}c.hidden=false};
   setTimeout(prueba,dentro?2500:9000);
@@ -9180,7 +9195,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261217-182911';
+ const V='20261218-105119';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
