@@ -8215,13 +8215,13 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 {
  /* TEMPORADA 2026-27 · Tercera División (3A) Grupo 1 · Federación Vizcaína
     Para actualizar: añade el resultado (gl, gv) en el calendario y cambia la clasificación. */
- const actualizado="tras la jornada 9 (12 dic. 2026)";
+ const actualizado="tras la jornada 10 (20 dic. 2026)";
  const clasif=[
-  [1,"Begoñako Arteagabe",21,25,12,"GGGGG",8,7,0,1],[2,"Gallarta B",18,26,15,"EGGGG",8,5,3,0],[3,"Peña Ath. Santurtzi",17,30,15,"PEGGG",9,5,2,2],
-  [4,"Arbuio",16,22,13,"GPGPG",8,5,1,2],[5,"Inter Trapa Minero",16,21,16,"GPGGG",8,5,1,2],[6,"Larramendi B",13,16,15,"GEEGP",9,3,4,2],
-  [7,"Somorrostro B",11,19,17,"GPPGP",8,3,2,3],[8,"San Pedro B",11,23,22,"GPEPE",9,3,2,4],[9,"Menes",11,12,17,"GPGPG",8,3,2,3],
-  [10,"La Arboleda",9,16,36,"GGPPP",9,3,0,6],[11,"Ortuella B",4,13,18,"PGPPP",8,1,1,6],[12,"Sodupe B",4,12,28,"PPPPE",8,1,1,6],
-  [13,"Kastretxetxua",1,14,25,"PPPPP",8,0,1,7]
+  [1,"Begoñako Arteagabe",21,26,14,"GGGGP",9,7,0,2],[2,"Peña Ath. Santurtzi",20,32,15,"EGGGG",10,6,2,2],[3,"Gallarta B",19,28,17,"GGGGE",9,5,4,0],
+  [4,"Inter Trapa Minero",19,23,17,"PGGGG",9,6,1,2],[5,"Arbuio",17,24,15,"PGPGE",9,5,2,2],[6,"Somorrostro B",14,21,17,"PPGPG",9,4,2,3],
+  [7,"San Pedro B",14,26,23,"PEPEG",10,4,2,4],[8,"Larramendi B",13,16,15,"GEEGP",9,3,4,2],[9,"Menes",11,12,19,"PGPGP",9,3,2,4],
+  [10,"La Arboleda",9,17,39,"GPPPP",10,3,0,7],[11,"Ortuella B",5,15,20,"GPPPE",9,1,2,6],[12,"Sodupe B",4,12,30,"PPPEP",9,1,1,7],
+  [13,"Kastretxetxua",2,16,27,"PPPPE",9,0,2,7]
  ];
  // clasif: [pos, nombre, pts, gf, gc, racha, (opcional) pj, g, e, p]
  // [jornada, fecha, hora, local, visitante, campo, goles local, goles visitante]
@@ -9696,7 +9696,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261220-220226';
+ const V='20261220-220658';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
