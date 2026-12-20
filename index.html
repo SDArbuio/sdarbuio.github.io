@@ -9692,7 +9692,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261220-104317';
+ const V='20261220-104523';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -9831,6 +9831,8 @@ window.HD_VOTO=true;
  setInterval(async()=>{if(PR||!T||!T.abierto||!esHoyT()||OCUP||document.visibilityState!=='visible')return;const a=document.activeElement;if(a&&a.id==='tk-ap')return;await cargaT();pinta()},30000);
  window.hdPrueba=()=>{PR=true;D=null;AB=null;carga();box.scrollIntoView({behavior:'smooth',block:'center'})};
  window.hdRecarga=()=>{if(!PR)carga()};
+ /* al volver a la web o a la app, vuelve a mirar el partido (como mucho cada 2 min): así sale el sobre de la victoria sin recargar */
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!PR&&Date.now()-(LOAD||0)>12e4)carga()});
 
  /* --- qué toca hoy --- */
  const items=()=>{const d=D,L=[];if(!d)return L;
