@@ -2179,6 +2179,7 @@ body.vc #cromos.vint.ppg.joy,#cromos.vint.ppg.joy{color:#e9dfc4;background:#0c0c
 #f-tienda{margin-top:8px;display:grid;gap:16px}#f-tienda h3{margin:0}#f-tienda input:not([type=checkbox]){font:inherit;font-size:16px;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#f-tienda input:focus-visible{outline:none;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}#f-tienda .btn{justify-self:start}
 /* MENÚ NUEVO (21/12/2026): Inicio · Equipo · Historia · Cromos · Club · Tienda; en el móvil, barra fija abajo */
 .bnav{display:none}
+@media(min-width:701px){nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;flex-wrap:nowrap;column-gap:24px}nav .links{margin:0;justify-self:center;flex-wrap:nowrap;gap:4px 26px;font-size:17px}nav .links .nav-adm{position:absolute;right:max(5vw,16px)}nav .brand{white-space:nowrap}nav .brand img{flex:none}}@media(min-width:701px) and (max-width:1000px){nav .links{gap:4px 16px;font-size:16px}}
 nav .links a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:#ffd23f}
 #club{display:none}
 body.vk .hero,body.vk .centb,body.vk section:not(#club):not(#patrocinadores){display:none}
@@ -9739,7 +9740,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261221-110430';
+ const V='20261221-110931';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
