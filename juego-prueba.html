@@ -252,7 +252,7 @@ c=document.createElement('canvas');c.width=SW*M;c.height=SH*M;const g=c.getConte
 /* ---------- mundo y cámara con perspectiva ----------
    x: a lo largo (0 = portería izquierda, L = derecha) · y: ancho (0 = banda del fondo, D = banda cercana) · z: altura.
    Cámara baja, detrás de la banda cercana, que sigue al balón: lo lejano se ve más pequeño. */
-const L=1100,D=560,GW=104,GY0=D/2-GW/2,GY1=D/2+GW/2,GZ=40,ALT=37;// ALT: lo que mide un jugador
+const L=1400,D=700,GW=104,GY0=D/2-GW/2,GY1=D/2+GW/2,GZ=40,ALT=37;// ALT: lo que mide un jugador
 const CAMH=380,FOC=1215,DB=900;let HZ=0;// altura de la cámara, focal, distancia al punto que sigue
 const cam={x:L/2,y:D/2};let shx=0,shy=0;
 const calibra=()=>{HZ=Math.round(H*.58)-CAMH*FOC/DB};calibra();
@@ -260,7 +260,7 @@ const DI=y=>cam.y+DB-y, SC=y=>FOC/DI(y);
 const SX=(x,y)=>W/2+(x-cam.x)*SC(y)+shx, SYp=(y,z)=>HZ+(CAMH-(z||0))*SC(y)+shy;
 const PP=(x,y,z)=>[SX(x,y),SYp(y,z)];
 // suelo visto desde arriba, a 2 píxeles por unidad
-const TS=2,MX=300,MY=90,TW=(L+MX*2)*TS,TH=(D+MY*2)*TS;
+const TS=1.6,MX=300,MY=90,TW=(L+MX*2)*TS,TH=(D+MY*2)*TS;
 const suelo=document.createElement('canvas');suelo.width=TW;suelo.height=TH;
 (function pintaSuelo(){const g=suelo.getContext('2d');
  g.fillStyle='#c6a070';g.fillRect(0,0,TW,TH);
@@ -273,7 +273,7 @@ const suelo=document.createElement('canvas');suelo.width=TW;suelo.height=TH;
  const charco=(wx,wy,r)=>{const x=MX+wx,y=MY+wy;g.fillStyle='rgba(120,86,52,.8)';g.beginPath();g.ellipse(x,y+1,r+4,r*.62+3,0,0,7);g.fill();
   const gr=g.createLinearGradient(x,y-r*.6,x,y+r*.6);gr.addColorStop(0,'#8e9ca6');gr.addColorStop(1,'#5e6a72');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r,r*.6,0,0,7);g.fill();
   g.fillStyle='rgba(225,235,242,.55)';g.beginPath();g.ellipse(x-r*.15,y-r*.2,r*.55,r*.1,0,0,7);g.fill()};
- charco(250,150,22);charco(720,430,28);charco(990,250,15);charco(130,470,18);charco(520,80,14);charco(870,110,18);charco(380,330,12);
+ [[250,150,22],[720,430,28],[990,250,15],[130,470,18],[520,80,14],[870,110,18],[380,330,12],[1250,560,20],[1180,130,14]].forEach(([a,b,r])=>charco(a*L/1100>L-60?a:a*L/1100,b*D/560,r));
  // cal: algo desigual, como pintada a mano
  const P0=(x,y)=>[MX+x,MY+y];
  const cal=(x0,y0,x1,y1)=>{const n=Math.ceil(hyp(x1-x0,y1-y0)*1.5);for(let k=0;k<=n;k++){if(R()<.93){g.fillStyle=R()<.75?'#f3eee0':'#ddd3bd';const [a,b]=P0(lerp(x0,x1,k/n),lerp(y0,y1,k/n));g.beginPath();g.arc(a+(R()-.5)*.5,b+(R()-.5)*.5,1.45+R()*.4,0,7);g.fill()}}};
@@ -369,11 +369,11 @@ function pase(p,dx,dy){const dm=hyp(dx,dy);if(dm<.1){dx=dirAt(p.t);dy=0}else{dx/
   const s=d*.5+(1-cos)*260+rivalesEnLinea(p,q.x,q.y)*140-(ex*dirAt(p.t))*.15;if(s<ms){ms=s;mejor=q}});
  if(mejor){const tx=mejor.x+mejor.vx*.3,ty=mejor.y+mejor.vy*.3,d=hyp(tx-p.x,ty-p.y);chuta(p,Math.atan2(ty-p.y,tx-p.x),cl(150+d*.9,190,430),d>250?80:14,0);return mejor}
  chuta(p,Math.atan2(dy,dx),300,20,0);return null}
-function tira(p,carga,ay){const gx=metaAt(p.t);const sup=carga>=.9;const ty=D/2+(ay||0)*36+(R()-.5)*(sup?10:30);
+function tira(p,carga,ay){const gx=metaAt(p.t);const sup=carga>=.9;const lado_=Math.abs(ay||0)>.2?Math.sign(ay):(R()<.5?-1:1);const ty=sup?D/2+lado_*GW*.36+(R()-.5)*8:D/2+(ay||0)*36+(R()-.5)*30;
  const vel=sup?680:cl(380+carga*320,380,640);chuta(p,Math.atan2(ty-p.y,gx-p.x),vel,sup?40:cl(30+carga*70,25,110),sup);
- if(sup){superT={t:.8,nom:p.nom,eq:p.t,kit:p.kit};sSuper();flash=.25;shake=.4}}
+ if(sup){estampa('¡SUPERTIRO!',1.1);sSuper();flash=.12;shake=.35}}
 function fisicaBalon(dt){if(B.dest&&B.z<=0&&B.vz<=0)B.dest=null;B.x+=B.vx*dt;B.y+=B.vy*dt;B.vz-=(B.g||420)*dt;if(B.z<=0)B.g=420;B.z+=B.vz*dt;if(B.z<=0){B.z=0;if(B.vz<-60)B.vz=-B.vz*.42;else B.vz=0}
- const fr=B.z>0?.994:Math.pow(.36,dt);B.vx*=fr;B.vy*=fr;if(B.super){rastro.push({x:B.x,y:B.y,z:B.z,t:.25});if(hyp(B.vx,B.vy)<260)B.super=0}}
+ const fr=B.z>0?.994:Math.pow(B.super?.72:.36,dt);B.vx*=fr;B.vy*=fr;if(B.super){rastro.push({x:B.x,y:B.y,z:B.z,t:.25});if(hyp(B.vx,B.vy)<260)B.super=0}}
 
 /* ---------- IA ---------- */
 function asigna(){// marcas: cada defensor/medio sin balón vigila a un atacante, del lado de su portería
@@ -454,10 +454,11 @@ function paso(dt){
  else{fisicaBalon(dt);B.giro=(B.giro||0)+hyp(B.vx,B.vy)*dt*.2;
   P.forEach(q=>{if(B.o||q.cd>0)return;const dd=hyp(q.x-B.x,q.y-B.y);
    if(q.gk){if(dd>=20||B.z>=GZ+8)return;
-    if(hyp(B.vx,B.vy)>260){const dl=hyp((B.x0||0)-q.x,(B.y0||0)-q.y);const prob=(B.super?.25:cl(.5+dl/520,.55,.88)+(B.cab?.04:0))+(q.t===1?DIF.porto:0);q.dive=B.y<q.y?-1:1;q.dvt=.5;
+    if(hyp(B.vx,B.vy)>260){const dl=hyp((B.x0||0)-q.x,(B.y0||0)-q.y);const prob=(B.super?.12:cl(.5+dl/520,.55,.88)+(B.cab?.04:0))+(q.t===1?DIF.porto:0);q.dive=B.y<q.y?-1:1;q.dvt=.5;
      if(R()<prob){if(hyp(B.vx,B.vy)>380)estampa('¡QUÉ PARADA!');if(B.z>17||R()<.22){q.puno=.4;q.dive=0;q.cd=.45;const sg=Math.sign(q.x-L/2)||1;B.vx=-sg*(160+R()*120);B.vy=(R()-.5)*320;B.vz=120+R()*60;B.z=Math.max(B.z,6);B.last=q.t;B.tir=q;B.super=0;B.cab=0;tono(200,.08,'square',.06);return}B.o=q;B.last=q.t;q.acc=0;B.vx=B.vy=0;q.prot=1;tono(330,.08,'square',.05);if(q.t===0)ctrl=q}else{q.cd=.6}return}
     if(B.z>16&&Math.abs(q.x-metaPr(q.t))>170)return;// los centros solo los coge dentro del área
     B.o=q;B.last=q.t;q.acc=0;B.super=0;q.prot=.8;B.cab=0;if(q.t===0)ctrl=q;return}
+   if(B.super){if(dd<11&&B.z<30&&R()<.03){B.vx*=-.25;B.vy=(R()-.5)*300;B.vz=90;B.super=0;B.last=q.t;q.cd=.4;tono(200,.08,'square',.06)}return}// el supertiro solo se desvía de rebote
    if(B.z<=12){if(dd<13){B.o=q;B.last=q.t;q.acc=0;B.super=0;q.prot=.55;B.cab=0}return}
    const suyo=B.dest&&B.dest.q===q;if(B.z<(suyo?44:34)&&dd<(suyo?19:13)&&(suyo||R()<.07)){if(suyo){const riv=P.find(r=>r.t!==q.t&&!r.gk&&hyp(r.x-q.x,r.y-q.y)<18);if(riv&&R()<(q.t===0?.35:.45)){aereo(riv);return}}aereo(q)}})}
  // el portero se estira si el tiro va a su lado
@@ -653,7 +654,7 @@ function flecha(B0,dx,dy){const m=hyp(dx,dy);if(m<.1)return;dx/=m;dy/=m;const g=
  const pts=[PP(B0.x+dx*24,B0.y+dy*24,0),PP(B0.x+dx*14+nx*6,B0.y+dy*14+ny*6,0),PP(B0.x+dx*14-nx*6,B0.y+dy*14-ny*6,0)];
  g.fillStyle='rgba(0,0,0,.5)';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+1,p[1]+1):g.moveTo(p[0]+1,p[1]+1));g.fill();
  g.fillStyle='#9fd8ff';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()}
-function sigueCamara(fuerza){const tx=cl(B.x+B.vx*.22,70,L-70),ty=cl(B.y+B.vy*.12,110,472);cam.x=lerp(cam.x,tx,fuerza);cam.y=lerp(cam.y,ty,fuerza*.8)}
+function sigueCamara(fuerza){const tx=cl(B.x+B.vx*.22,70,L-70),ty=cl(B.y+B.vy*.12,110,D-88);cam.x=lerp(cam.x,tx,fuerza);cam.y=lerp(cam.y,ty,fuerza*.8)}
 function dibuja(){const g=cx;
  if(est==='pen'){penDibuja();return}
  sigueCamara(.09);shx=shake>0?(R()-.5)*5:0;shy=shake>0?(R()-.5)*5:0;
@@ -697,7 +698,7 @@ let ult=0;
 const CAMPOS=['x','y','vx','vy','mir','an','kick','salto','dive','pose','vistaF','lanza','ult'];let GRAB=[],REP=null;
 function graba(){GRAB.push({p:P.concat(OFI).map(q=>CAMPOS.map(k=>q[k])),b:[B.x,B.y,B.z,B.giro,B.vx,B.vy]});if(GRAB.length>230)GRAB.shift()}
 function aplica(f){P.concat(OFI).forEach((q,i)=>CAMPOS.forEach((k,j)=>q[k]=f.p[i][j]));[B.x,B.y,B.z,B.giro,B.vx,B.vy]=f.b;B.o=null;B.saque=null;B.dest=null}
-function repIni(fin){if(GRAB.length<30){fin();return}REP={i:Math.max(0,GRAB.length-200),fin,t:0,vuelve:est};est='rep';aplica(GRAB[REP.i|0]);cam.x=B.x;cam.y=cl(B.y,110,472)}
+function repIni(fin){if(GRAB.length<30){fin();return}REP={i:Math.max(0,GRAB.length-200),fin,t:0,vuelve:est};est='rep';aplica(GRAB[REP.i|0]);cam.x=B.x;cam.y=cl(B.y,110,D-88)}
 function repPaso(dt){REP.t+=dt;REP.i+=dt*30;// a mitad de velocidad
  if(REP.t>.6&&(IN.paseP||IN.tiroSol)||REP.i>=GRAB.length-1){const f=REP.fin,v=REP.vuelve;REP=null;GRAB=[];est=v;f();return}aplica(GRAB[REP.i|0])}
 function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.05,(t-ult)/1000||0);ult=t;if(document.hidden)return;
