@@ -179,60 +179,101 @@ const PIEL=['#eab993','#d9a27a','#f1c8a2','#c48a60','#e0aa80'],PELO=['#2a1a10','
 const tono2=(h,k)=>{const n=parseInt(h.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;const f=v=>Math.max(0,Math.min(255,k>1?v+(255-v)*(k-1):v*k))|0;return `rgb(${f(r)},${f(g)},${f(b)})`};
 const osc=tono2;
 function lineaP(g,x0,y0,x1,y1,gr,c){g.fillStyle=c;const n=Math.max(1,Math.ceil(hyp(x1-x0,y1-y0)));for(let k=0;k<=n;k++){g.fillRect(Math.round(lerp(x0,x1,k/n)-gr/2),Math.round(lerp(y0,y1,k/n)-gr/2),gr,gr)}}
-function pintaSprite(g,k,vista,pose,f){const ph=f/8*6.283;const c1=k.c1,c2=k.c2,pt=k.pt,me=k.me,piel=k.piel,pelo=k.pelo,gk=k.gk;
- const corre=pose==='corre',chuta=pose==='chuta',cel=pose==='celebra';
- const bob=corre?Math.round(Math.abs(Math.cos(ph))*1.5):0;
- const hipY=35-bob,sh=hipY-14,hx0=18;
- const raya=(i,ancho)=>gk?c1:(Math.floor(i/2)%2?c2:c1);
- const bota=(x,y,der)=>{g.fillStyle='#141414';g.fillRect(x-2,y,5,2);g.fillRect(der?x+2:x-3,y+1,2,1);g.fillStyle='#3a3a3a';g.fillRect(x-1,y,2,1)};
+function pintaSprite(g,k,vista,pose,f){const ph=f/8*6.283;const c1=k.c1,c2=k.c2,pt=k.pt,me=k.me,piel=k.piel,pelo=k.pelo,gk=k.gk,est=k.estilo||0;
+ const corre=pose==='corre',chuta=pose==='chuta',cel=pose==='celebra',manos=pose==='manos';
+ const bob=corre?Math.round(Math.abs(Math.cos(ph))*1.6):0;
+ const hipY=34-bob,sh=hipY-14,hx0=18;
+ const px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ const D_=c=>osc(c,.66),Lg=c=>osc(c,1.2);
+ const raya=i=>gk?c1:(Math.floor(i/2)%2?c2:c1);
+ const pielD=D_(piel),pielL=Lg(piel),peloL=osc(pelo,1.6);
+ const guante='#f0f0f0';
+ // ----- cabeza -----
+ const cabeza=(cxh,hy,v)=>{// cxh = centro x de la cabeza
+  const x0=cxh-4;
+  // cuello
+  px(cxh-2,hy+9,4,3,pielD);
+  // cráneo
+  px(x0,hy+1,9,9,piel);px(x0+1,hy,7,1,piel);px(x0+1,hy+10,7,1,pielD);px(x0,hy+8,9,2,osc(piel,.88));
+  if(v==='lado'){// mirando a la derecha
+   px(x0+9,hy+4,1,3,piel);px(x0+9,hy+5,1,1,pielD);// nariz
+   px(x0+6,hy+4,1,2,'#1b120c');px(x0+5,hy+3,2,1,pelo);// ojo y ceja
+   px(x0+6,hy+8,2,1,osc(piel,.6));// boca
+   if(k.bigote)px(x0+5,hy+7,4,1,pelo);
+   px(x0+2,hy+4,2,3,pielD);px(x0+2,hy+5,1,1,osc(piel,.5));// oreja
+   // pelo
+   if(est===0){px(x0,hy-1,8,3,pelo);px(x0-1,hy,3,6,pelo);px(x0+3,hy+1,4,1,pelo);px(x0+1,hy-1,4,1,peloL)}
+   else if(est===1){px(x0,hy-2,9,4,pelo);px(x0-1,hy-1,3,8,pelo);px(x0+6,hy+1,3,1,pelo);px(x0+2,hy-2,4,1,peloL);px(x0+5,hy-1,2,1,peloL)}
+   else if(est===2){px(x0,hy-1,9,3,pelo);px(x0-1,hy,4,11,pelo);px(x0+6,hy+2,3,1,pelo);px(x0+1,hy-1,4,1,peloL);px(x0-1,hy+3,1,5,peloL)}
+   else{px(x0+1,hy,5,1,pelo);px(x0-1,hy+2,3,5,pelo);px(x0+2,hy-1,3,1,osc(pelo,1.3))}
+  }else if(v==='frente'){
+   px(x0-1,hy+4,1,3,pielD);px(x0+9,hy+4,1,3,pielD);// orejas
+   px(x0+2,hy+5,1,2,'#1b120c');px(x0+6,hy+5,1,2,'#1b120c');// ojos
+   px(x0+1,hy+4,3,1,pelo);px(x0+5,hy+4,3,1,pelo);// cejas
+   px(x0+4,hy+6,1,2,pielD);// nariz
+   px(x0+3,hy+9,3,1,osc(piel,.6));// boca
+   if(k.bigote)px(x0+2,hy+8,5,1,pelo);
+   if(est===0){px(x0,hy-1,9,3,pelo);px(x0-1,hy,1,3,pelo);px(x0+9,hy,1,3,pelo);px(x0+2,hy-1,4,1,peloL)}
+   else if(est===1){px(x0-1,hy-2,11,4,pelo);px(x0+1,hy+2,3,1,pelo);px(x0+2,hy-2,5,1,peloL)}
+   else if(est===2){px(x0-1,hy-1,11,4,pelo);px(x0-1,hy+3,2,8,pelo);px(x0+8,hy+3,2,8,pelo);px(x0+2,hy-1,5,1,peloL)}
+   else{px(x0+1,hy,7,1,pelo);px(x0-1,hy+2,2,4,pelo);px(x0+8,hy+2,2,4,pelo)}
+  }else{// espalda
+   px(x0-1,hy+4,1,3,pielD);px(x0+9,hy+4,1,3,pielD);
+   if(est===3){px(x0,hy+1,9,3,piel);px(x0-1,hy+2,11,6,pelo);px(x0+2,hy+1,5,1,osc(piel,1.1))}
+   else{px(x0-1,hy-1,11,est===1?10:8,pelo);px(x0,hy+(est===1?9:7),9,est===2?5:2,pelo);px(x0+2,hy,5,1,peloL);px(x0+1,hy+2,1,3,peloL)}
+   px(x0+1,hy+9,7,1,pielD)}
+ };
  if(vista==='lado'){
+  const lean=corre?1:0;
   let pA=0,pB=0,bA=0,bB=0;
-  if(corre){pA=Math.sin(ph)*.8;pB=-pA;bA=-Math.sin(ph)*1;bB=-bA}
-  else if(chuta){pA=-1.3;pB=.3;bA=1;bB=-.8}else if(cel||pose==='manos'){pA=.15;pB=-.15;bA=-2.9;bB=-2.6}else{pA=.16;pB=-.16;bA=.08;bB=-.18}
-  const pierna=(a,atras)=>{const kx=hx0+Math.sin(a)*9,ky=hipY+Math.cos(a)*9;let a2=a;if(corre){const s=Math.sin(ph*(atras?-1:1));a2=a-Math.max(0,s)*1.1}if(chuta&&!atras)a2=a+.5;
-   const fx=kx+Math.sin(a2)*9,fy=ky+Math.cos(a2)*9;lineaP(g,hx0,hipY,kx,ky,4,atras?osc(piel,.78):piel);lineaP(g,kx,ky+1,fx,fy-1,4,atras?osc(me,.7):me);lineaP(g,kx,ky+3,fx,fy-2,1,atras?osc(me,.55):osc(me,1.25));bota(Math.round(fx)+1,Math.round(fy),1)};
-  const brazo=(a,atras)=>{const ex=hx0+1+Math.sin(a)*7,ey=sh+3+Math.cos(a)*7;lineaP(g,hx0+1,sh+3,ex,ey,3,atras?osc(gk?c1:c2,.7):(gk?c1:c1));const a2=a+(corre?.9:.3),hx=ex+Math.sin(a2)*6,hy=ey+Math.cos(a2)*6;lineaP(g,ex,ey,hx,hy,3,gk?(atras?'#bbb':'#f2f2f2'):(atras?osc(piel,.8):piel))};
-  pierna(pB,1);brazo(bB,1);
+  if(corre){pA=Math.sin(ph)*.85;pB=-pA;bA=-Math.sin(ph)*1.05;bB=-bA}
+  else if(chuta){pA=-1.35;pB=.3;bA=1;bB=-.9}else if(cel||manos){pA=.15;pB=-.15;bA=-2.9;bB=-2.6}else{pA=.16;pB=-.16;bA=.08;bB=-.18}
+  const pierna=(a,atras)=>{const kx=hx0+Math.sin(a)*8.5,ky=hipY+Math.cos(a)*8.5;let a2=a;if(corre){const s=Math.sin(ph*(atras?-1:1));a2=a-Math.max(0,s)*1.15}if(chuta&&!atras)a2=a+.55;
+   const fx=kx+Math.sin(a2)*9,fy=ky+Math.cos(a2)*9;const sk=atras?osc(piel,.8):piel,so=atras?osc(me,.7):me;
+   lineaP(g,hx0,hipY,kx,ky,5,sk);lineaP(g,kx,ky,lerp(kx,fx,.22),lerp(ky,fy,.22),4,sk);
+   lineaP(g,lerp(kx,fx,.22),lerp(ky,fy,.22),fx,fy-1,4,so);lineaP(g,lerp(kx,fx,.25),lerp(ky,fy,.25),lerp(kx,fx,.25)+1,lerp(ky,fy,.25),2,osc(me,atras?.9:1.45));
+   const bx=Math.round(fx),by=Math.round(fy);px(bx-2,by-1,6,3,'#151515');px(bx+3,by,2,2,'#151515');px(bx-1,by-1,3,1,'#3d3d3d');px(bx-2,by+2,7,1,atras?'#2a2a2a':'#5a5a5a')};
+  const brazo=(a,atras)=>{const sx0=hx0+lean+1,sy0=sh+3;const ex=sx0+Math.sin(a)*6,ey=sy0+Math.cos(a)*6;const manga=gk?c1:(atras?c2:c1);
+   lineaP(g,sx0,sy0,ex,ey,4,atras?osc(manga,.72):manga);const a2=a+(corre?1:(cel||manos?0:.3)),hx=ex+Math.sin(a2)*6,hy2=ey+Math.cos(a2)*6;
+   lineaP(g,ex,ey,hx,hy2,3,gk?(atras?'#bdbdbd':guante):(atras?osc(piel,.8):piel));px(hx-1,hy2-1,3,3,gk?(atras?'#bdbdbd':guante):(atras?osc(piel,.85):pielL))};
+  pierna(pB,1);brazo(bB,1);pierna(pA,0);
   // pantalón
-  g.fillStyle=osc(pt,.8);g.fillRect(hx0-5,hipY-4,11,6);g.fillStyle=pt;g.fillRect(hx0-4,hipY-4,9,5);g.fillStyle=osc(pt,1.15);g.fillRect(hx0+2,hipY-4,2,4);
+  px(hx0-6,hipY-5,12,7,D_(pt));px(hx0-5,hipY-5,10,6,pt);px(hx0+2,hipY-5,2,5,Lg(pt));px(hx0-1,hipY,2,2,D_(pt));
   // tronco
-  for(let i=0;i<11;i++){const col=raya(i+1);g.fillStyle=i<3?osc(col,.72):i>8?osc(col,1.12):col;g.fillRect(hx0-5+i,sh,1,hipY-sh-3)}
-  g.fillStyle=osc(gk?c1:c1,.55);g.fillRect(hx0-5,sh,11,1);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(hx0-5,hipY-5,11,1);
-  pierna(pA,0);brazo(bA,0);
-  // cabeza (de perfil)
-  const hy=sh-11;g.fillStyle=osc(piel,.85);g.fillRect(hx0-1,sh-2,4,3);
-  g.fillStyle=piel;g.fillRect(hx0-4,hy+1,9,9);g.fillRect(hx0+5,hy+4,1,3);g.fillStyle=osc(piel,.82);g.fillRect(hx0-4,hy+7,4,3);
-  g.fillStyle=pelo;g.fillRect(hx0-4,hy,9,3);g.fillRect(hx0-5,hy+1,4,7);g.fillRect(hx0-1,hy+2,3,1);if(k.melena)g.fillRect(hx0-5,hy+7,3,3);
-  g.fillStyle=osc(pelo,1.5);g.fillRect(hx0-2,hy,4,1);
-  g.fillStyle='#1a1010';g.fillRect(hx0+3,hy+4,1,2);g.fillStyle=osc(piel,.65);g.fillRect(hx0+3,hy+8,2,1);g.fillStyle=osc(piel,.75);g.fillRect(hx0-2,hy+4,1,2);
+  for(let i=0;i<11;i++){const col=raya(i+1);const x=hx0-5+i+lean;const top=sh+(i>8?1:0);g.fillStyle=i<2?D_(col):i>8?Lg(col):col;g.fillRect(x,top,1,hipY-sh-4-(i>8?1:0))}
+  px(hx0-5+lean,hipY-5,11,1,'rgba(0,0,0,.25)');px(hx0+lean-1,sh,4,1,gk?D_(c1):'#f2f2f2');
+  cabeza(hx0+lean+1,sh-11,'lado');
+  brazo(bA,0);
  }else{
-  const fr=vista==='frente';
-  // piernas: una adelantada (más baja en pantalla si va de frente) y otra levantada
-  const s=corre?Math.sin(ph):0;
-  const pie=(x,lev,atras)=>{const top=hipY;const fy=54-Math.max(0,lev)*5;const ky=top+(fy-top)*.5-Math.max(0,lev)*2;lineaP(g,x,top,x,ky,4,atras?osc(piel,.82):piel);lineaP(g,x,ky+1,x,fy-1,4,atras?osc(me,.75):me);lineaP(g,x+1,ky+2,x+1,fy-2,1,osc(me,1.25));bota(x,fy,0)};
-  if(chuta){pie(hx0-3,0,0);pie(hx0+3,1.4,0)}else{pie(hx0-3,s,s<0);pie(hx0+3,-s,s>0)}
+  const fr=vista==='frente';const s=corre?Math.sin(ph):0;
+  const pie=(x,lev,atras)=>{const fy=54-Math.max(0,lev)*5;const ky=hipY+(fy-hipY)*.48-Math.max(0,lev)*2;const sk=atras?osc(piel,.85):piel,so=atras?osc(me,.78):me;
+   lineaP(g,x,hipY,x,ky,5,sk);px(x-2,ky,4,2,osc(sk,fr?1.12:.95));lineaP(g,x,ky+2,x,fy-1,4,so);px(x-2,ky+2,4,1,osc(me,1.45));
+   px(x-2,fy-1,5,3,'#151515');px(x-1,fy-1,2,1,'#444');px(x-2,fy+1,5,1,'#555')};
+  if(chuta){pie(hx0-3,0,0);pie(hx0+3,1.5,0)}else{pie(hx0-3,s,s<0);pie(hx0+3,-s,s>0)}
   // pantalón
-  g.fillStyle=osc(pt,.85);g.fillRect(hx0-6,hipY-4,13,6);g.fillStyle=pt;g.fillRect(hx0-6,hipY-4,13,4);g.fillStyle=osc(pt,.7);g.fillRect(hx0,hipY-1,1,3);
-  // brazos (balanceo)
+  px(hx0-7,hipY-5,14,7,D_(pt));px(hx0-6,hipY-5,12,5,pt);px(hx0-6,hipY-5,3,5,Lg(pt));px(hx0,hipY-1,1,3,D_(pt));
+  // brazos
   const bz=corre?Math.round(Math.sin(ph)*2):0;
-  const brazo=(x,dy,lado)=>{const manga=gk?c1:(lado<0?c1:c2);g.fillStyle=osc(manga,lado<0?.85:1);g.fillRect(x,sh+1,3,5);g.fillStyle=gk?'#f2f2f2':piel;g.fillRect(x,sh+6+dy,3,6);g.fillStyle=gk?'#dcdcdc':osc(piel,.8);g.fillRect(x,sh+11+dy,3,2)};
-  if(cel||pose==='manos'){const mg=gk?c1:c1;g.fillStyle=osc(mg,.9);g.fillRect(hx0-9,sh-3,3,5);g.fillRect(hx0+7,sh-3,3,5);g.fillStyle=gk?'#f2f2f2':piel;g.fillRect(hx0-9,sh-12,3,10);g.fillRect(hx0+7,sh-12,3,10)}else{brazo(hx0-9,bz,-1);brazo(hx0+7,-bz,1)}
-  // tronco a rayas
-  for(let i=0;i<14;i++){const col=raya(i);g.fillStyle=i<2?osc(col,.78):i>11?osc(col,.86):col;g.fillRect(hx0-7+i,sh,1,hipY-sh-3)}
-  g.fillStyle='rgba(0,0,0,.2)';g.fillRect(hx0-7,hipY-5,14,1);
-  if(fr){g.fillStyle='#f4f4f4';g.fillRect(hx0-2,sh,5,1);g.fillRect(hx0-1,sh+1,3,1)}else{g.fillStyle=osc(gk?c1:c1,.6);g.fillRect(hx0-3,sh,7,1);if(k.num){const n=String(k.num);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(hx0-1-n.length*2,sh+3,n.length*4+1,7);txtSmall(g,n,hx0-n.length*2,sh+4,'#fff')}}
-  // cabeza
-  const hy=sh-11;g.fillStyle=osc(piel,.85);g.fillRect(hx0-2,sh-2,5,3);
-  g.fillStyle=piel;g.fillRect(hx0-4,hy+1,9,9);g.fillRect(hx0-5,hy+4,1,3);g.fillRect(hx0+5,hy+4,1,3);
-  if(fr){g.fillStyle=pelo;g.fillRect(hx0-4,hy,9,3);g.fillRect(hx0-5,hy+1,1,3);g.fillRect(hx0+5,hy+1,1,3);g.fillStyle=osc(pelo,1.5);g.fillRect(hx0-1,hy,3,1);
-   g.fillStyle='#1a1010';g.fillRect(hx0-2,hy+5,1,2);g.fillRect(hx0+2,hy+5,1,2);g.fillStyle=osc(piel,.7);g.fillRect(hx0-1,hy+8,3,1);g.fillStyle=osc(piel,.85);g.fillRect(hx0,hy+6,1,2)}
-  else{g.fillStyle=pelo;g.fillRect(hx0-4,hy,9,8);g.fillRect(hx0-5,hy+1,11,6);if(k.melena)g.fillRect(hx0-4,hy+8,9,2);g.fillStyle=osc(pelo,1.45);g.fillRect(hx0-2,hy+1,3,1);g.fillStyle=osc(piel,.85);g.fillRect(hx0-3,hy+8,7,2)}
+  const brazo=(x,dy,lado)=>{const manga=gk?c1:(lado<0?c1:c2);px(x,sh+1,4,6,lado<0?Lg(manga):D_(manga));const pl=gk?guante:(lado<0?piel:pielD);px(x,sh+7+dy,3,6,pl);px(x,sh+12+dy,3,2,gk?'#d8d8d8':pielL)};
+  if(cel||manos){const manga=gk?c1:c1;px(hx0-10,sh-4,4,6,Lg(manga));px(hx0+7,sh-4,4,6,D_(manga));const pl=gk?guante:piel;px(hx0-10,sh-12,3,9,pl);px(hx0+8,sh-12,3,9,gk?guante:pielD)}
+  else{brazo(hx0-10,bz,-1);brazo(hx0+7,-bz,1)}
+  // tronco a rayas con volumen (luz desde arriba a la izquierda)
+  for(let i=0;i<15;i++){const col=raya(i);g.fillStyle=i<2?Lg(col):i>12?D_(col):col;g.fillRect(hx0-7+i,sh,1,hipY-sh-4)}
+  px(hx0-7,hipY-5,15,1,'rgba(0,0,0,.25)');px(hx0-7,sh,15,1,'rgba(255,255,255,.12)');
+  if(fr){px(hx0-2,sh,5,1,'#f2f2f2');px(hx0-1,sh+1,3,1,'#f2f2f2');px(hx0,sh+2,1,1,'#f2f2f2')}
+  else{px(hx0-3,sh,7,1,gk?D_(c1):'#f2f2f2');if(k.num){const n=String(k.num);px(hx0-1-n.length*2,sh+3,n.length*4+1,7,'rgba(0,0,0,.4)');txtSmall(g,n,hx0-n.length*2,sh+4,'#fff')}}
+  cabeza(hx0,sh-11,fr?'frente':'espalda');
  }}
+function selOut(g,w,h){// luz por arriba/izquierda, sombra abajo/derecha y contorno «sel-out» del color de al lado
+ const im=g.getImageData(0,0,w,h),d=im.data,o=new Uint8ClampedArray(d);const op=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>40;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;
+  if(d[i+3]>40){let k=1;if(!op(x-1,y)||!op(x,y-1))k=1.14;else if(!op(x+1,y)||!op(x,y+1))k=.84;if(k!==1){o[i]=Math.min(255,d[i]*k);o[i+1]=Math.min(255,d[i+1]*k);o[i+2]=Math.min(255,d[i+2]*k)}continue}
+  let best=null,lum=1e9;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){if(op(x+dx,y+dy)){const j=((y+dy)*w+x+dx)*4;const l=d[j]+d[j+1]+d[j+2];if(l<lum){lum=l;best=j}}}
+  if(best!==null){o[i]=d[best]*.28;o[i+1]=d[best+1]*.24;o[i+2]=d[best+2]*.22;o[i+3]=255}}
+ im.data.set(o);g.putImageData(im,0,0)}
 const SPR={};
 function sprite(k,vista,pose,f){const key=k.id+'|'+vista+'|'+pose+'|'+f;let c=SPR[key];if(c)return c;c=document.createElement('canvas');c.width=36;c.height=56;const g=c.getContext('2d');pintaSprite(g,k,vista,pose,f);
- // contorno oscuro de 1 píxel, como en las recreativas
- const im=g.getImageData(0,0,36,56),d=im.data,o=new Uint8ClampedArray(d);for(let y=0;y<56;y++)for(let x=0;x<36;x++){const i=(y*36+x)*4;if(d[i+3]>40)continue;let v=false;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=36||yy>=56)continue;if(d[((yy*36+xx)*4)+3]>40){v=true;break}}if(v){o[i]=28;o[i+1]=16;o[i+2]=8;o[i+3]=255}}
- im.data.set(o);g.putImageData(im,0,0);SPR[key]=c;return c}
+ selOut(g,36,56);SPR[key]=c;return c}
 function sombra(x,y,w){// sombra de cuadritos, como en las recreativas
  x=Math.round(x);y=Math.round(y);const h=Math.max(2,Math.round(w*.38));cx.fillStyle='rgba(35,20,8,.75)';
  for(let yy=-h;yy<=h;yy++){const ww=Math.round(w*Math.sqrt(1-(yy*yy)/(h*h+.01)));for(let xx=-ww;xx<=ww;xx++)if(((xx+yy)&1)===0)cx.fillRect(x+xx,y+yy,1,1)}}
@@ -257,7 +298,7 @@ let P=[],B,est='intro',marc,tiempo,parte,ctrl=null,cam={x:0,y:0},flash=0,shake=0
 const DUR=90;
 const dirAt=t=>t===lado[0]?1:-1;                 // hacia dónde ataca (x)
 const metaAt=t=>dirAt(t)>0?L:0, metaPr=t=>dirAt(t)>0?0:L;
-function crea(){P=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++){const e=EQ[t];const kit=i===0?{...e.ar}:{c1:e.c1,c2:e.c2,pt:e.pt,me:e.me};kit.piel=PIEL[(i*3+t)%5];kit.pelo=PELO[(i*5+t*2)%6];kit.gk=i===0;kit.melena=(i+t)%3===0;kit.id=t+'-'+i;kit.num=i+1;
+function crea(){P=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++){const e=EQ[t];const kit=i===0?{...e.ar}:{c1:e.c1,c2:e.c2,pt:e.pt,me:e.me};kit.piel=PIEL[(i*3+t)%5];kit.pelo=PELO[(i*5+t*2)%6];kit.gk=i===0;kit.melena=(i+t)%3===0;kit.id=t+'-'+i;kit.num=i+1;kit.estilo=(i*7+t*3)%4;kit.bigote=i>0&&(i*5+t)%4===0;
  P.push({t,i,nom:e.jug[i],gk:i===0,kit,x:0,y:0,vx:0,vy:0,mir:1,an:0,cd:0,kick:0,dive:0,vel:i===0?120:(128+((i*7+t*3)%5)*4),prot:0})}}
 function casa(p,fase){const f=FORM[p.i],d=dirAt(p.t),own=metaPr(p.t);
  if(p.gk)return{x:own+d*14,y:D/2};
@@ -499,7 +540,7 @@ function dibuja(){const g=cx;
   if(ctrl){const sx=PX(ctrl.x,ctrl.y)-camx,sy=PY(ctrl.y)-camy;
    if(B.o===ctrl){const dx=IN.x||ctrl.mir,dy=IN.y||0;flecha(PX(B.x,B.y)-camx,PY(B.y)-camy-3,dx,dy)}}}
  hud();
- if(ctrl&&!banner){const sx=PX(ctrl.x,ctrl.y)-camx;let sy=PY(ctrl.y)-camy;sy=Math.max(sy,96);marca1P(sx,sy);txtC(ctrl.nom,sx,sy-90+Math.round(Math.sin(performance.now()/160)),1,'#fff','#000')}
+ if(ctrl&&!banner){const sx=PX(ctrl.x,ctrl.y)-camx;let sy=PY(ctrl.y)-camy;sy=Math.max(sy,124);marca1P(sx,sy);txtC(ctrl.nom,sx,sy-90+Math.round(Math.sin(performance.now()/160)),1,'#fff','#000')}
  const rw=56,rh=27,rx=Math.round(W/2-rw/2),ry=H-rh-6;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(rx+rw/2,ry,1,rh);
  P.forEach(p=>{g.fillStyle=p===ctrl?'#fff':p.t?'#efc81e':'#3ad06a';g.fillRect(rx+cl(p.x/L,0,1)*(rw-2)|0,ry+cl(p.y/D,0,1)*(rh-2)|0,2,2)});g.fillStyle='#fff';g.fillRect(rx+cl(B.x/L,0,1)*(rw-1)|0,ry+cl(B.y/D,0,1)*(rh-1)|0,1,1);
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*2})`;g.fillRect(0,0,W,H)}
@@ -528,7 +569,7 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  setTimeout(()=>{document.getElementById('fin').hidden=false},600);if(gana)sGol()}
 document.getElementById('jugar').onclick=()=>{ac();empieza()};document.getElementById('otra').onclick=()=>{ac();empieza()};
 crea();marc=[0,0];tiempo=0;parte=1;colocar(0);requestAnimationFrame(bucle);
-window.__arcade={get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v};
+window.__spr=sprite;window.__arcade={get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v};
 })();
 </script>
 </body>
