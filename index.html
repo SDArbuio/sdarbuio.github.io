@@ -1592,6 +1592,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-cab h2{margin:0;font:900 32px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
 .adm-x{width:40px;height:40px;border:0;border-radius:50%;background:#e2ddd0;font-size:26px;line-height:1;cursor:pointer;color:#0b1a12}
 .adm-intro{margin:6px 0 14px;color:#3c4a42}
+.adm-ov section.adm-c:not([hidden]){display:block!important}/* que las páginas (cromos, tienda…) no escondan el panel */
 .adm-c{background:#fff;border-radius:14px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 1px 0 #ddd6c6}
 .adm-c h3{margin:0 0 8px;font:900 22px/1.1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}
 .adm-c h4{margin:14px 0 6px;font:700 15px Barlow,sans-serif;color:#0b1a12}
@@ -9740,7 +9741,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261221-111502';
+ const V='20261221-111942';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
