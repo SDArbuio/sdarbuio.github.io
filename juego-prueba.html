@@ -500,7 +500,7 @@ function dibuja(){const g=cx;
    if(B.o===ctrl){const dx=IN.x||ctrl.mir,dy=IN.y||0;flecha(PX(B.x,B.y)-camx,PY(B.y)-camy-3,dx,dy)}}}
  hud();
  if(ctrl&&!banner){const sx=PX(ctrl.x,ctrl.y)-camx;let sy=PY(ctrl.y)-camy;sy=Math.max(sy,96);marca1P(sx,sy);txtC(ctrl.nom,sx,sy-90+Math.round(Math.sin(performance.now()/160)),1,'#fff','#000')}
- const rw=56,rh=27,rx=6,ry=30;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(rx+rw/2,ry,1,rh);
+ const rw=56,rh=27,rx=Math.round(W/2-rw/2),ry=H-rh-6;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(rx+rw/2,ry,1,rh);
  P.forEach(p=>{g.fillStyle=p===ctrl?'#fff':p.t?'#efc81e':'#3ad06a';g.fillRect(rx+cl(p.x/L,0,1)*(rw-2)|0,ry+cl(p.y/D,0,1)*(rh-2)|0,2,2)});g.fillStyle='#fff';g.fillRect(rx+cl(B.x/L,0,1)*(rw-1)|0,ry+cl(B.y/D,0,1)*(rh-1)|0,1,1);
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*2})`;g.fillRect(0,0,W,H)}
  if(superT){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);
