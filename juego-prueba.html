@@ -214,7 +214,7 @@ function leeEntrada(dt){let x=jx,y=jy;if(K.arrowleft||K.a)x=-1;if(K.arrowright||
  barra.style.width=(t&&B&&B.o===ctrl[0]?Math.min(100,IN.tiroT/.9*100):0)+'%'}
 
 /* ---------- acciones con el balón ---------- */
-function chuta(p,ang,vel,vz,sup){B.o=null;B.vx=Math.cos(ang)*vel;B.vy=Math.sin(ang)*vel;B.vz=vz;B.z=Math.max(B.z,2);B.last=p.t;B.super=sup?1:0;p.cd=.35;sPata();p.acc=.25}
+function chuta(p,ang,vel,vz,sup){B.o=null;B.x0=p.x;B.y0=p.y;B.vx=Math.cos(ang)*vel;B.vy=Math.sin(ang)*vel;B.vz=vz;B.z=Math.max(B.z,2);B.last=p.t;B.super=sup?1:0;p.cd=.35;sPata();p.acc=.25}
 function pase(p,dx,dy){// busca compañero hacia donde mira
  let mejor=null,ms=1e9;const dm=hyp(dx,dy)||1;dx/=dm;dy/=dm;
  P.forEach(q=>{if(q.t!==p.t||q===p)return;const ex=q.x-p.x,ey=q.y-p.y,d=hyp(ex,ey);if(d<14||d>190)return;const cos=(ex*dx+ey*dy)/d;if(cos<.45)return;
@@ -233,7 +233,7 @@ function ia(p,dt){const yo=p.t,att=B.o&&B.o.t===yo,gk=p.gk;let tx,ty;const h=cas
   const gy=goalY(yo),dg=hyp(MX+PW/2-p.x,gy-p.y);
   let rival=1e9;P.forEach(q=>{if(q.t!==yo){const d=hyp(q.x-p.x,q.y-p.y);if(d<rival)rival=d}});
   if(gk){if(p.cd<=0&&(p.acc+=dt)>.8){const dir=yo===0?-1:1;pase(p,(R()-.5)*.6,dir)}tx=p.x;ty=p.y}
-  else if(dg<105&&(R()<dt*1.5||dg<62)){tira(p,R()*.7+(R()<.12?.25:0),(R()-.5)*1.6);return}
+  else if(dg<95&&(R()<dt*1.1||dg<55)){tira(p,R()*.7+(R()<.12?.25:0),(R()-.5)*1.6);return}
   else if(rival<15&&R()<dt*3.2){const dir=yo===0?-1:1;if(!pase(p,(R()-.5)*1.2,dir*.8+.2*(R()-.5)))return;return}
   else{const dir=yo===0?-1:1;tx=p.x+(MX+PW/2-p.x)*.3+Math.sin(performance.now()/700+p.i)*30;ty=p.y+dir*60}
  }else if(gk){const oy=ownY(yo);tx=cl(B.x,GX0+3,GX1-3);ty=oy+(yo===0?-10:10);
@@ -242,12 +242,12 @@ function ia(p,dt){const yo=p.t,att=B.o&&B.o.t===yo,gk=p.gk;let tx,ty;const h=cas
   const libre=!B.o,deb=!att;
   // el más cercano de su equipo va a por el balón
   let cerca=null,dc=1e9;P.forEach(q=>{if(q.t!==yo||q.gk||q===ctrl[yo])return;const d=hyp(B.x-q.x,B.y-q.y);if(d<dc){dc=d;cerca=q}});
-  if((deb||libre)&&cerca===p){tx=B.x+B.vx*.15;ty=B.y+B.vy*.15}
+  p.caza=0;if((deb||libre)&&cerca===p){p.caza=1;tx=B.x+B.vx*.15;ty=B.y+B.vy*.15}
   else{const sx=(B.x-(MX+PW/2))*.45,sy=(B.y-(MY+PL/2))*.55;tx=h.x+sx;ty=h.y+sy+(att?(yo===0?-30:30):0);
    if(!att){const oy=ownY(yo);ty=lerp(ty,oy,.08)}}
  }
  mueve(p,tx-p.x,ty-p.y,dt,1)}
-function mueve(p,dx,dy,dt,ia){const d=hyp(dx,dy);let v=p.vel*(B.o===p?.86:1);if(ia&&d<3){dx=dy=0}
+function mueve(p,dx,dy,dt,ia){const d=hyp(dx,dy);let v=p.vel*(B.o===p?(ia?.86:.94):(p.caza?.95:1));if(ia&&d<3){dx=dy=0}
  let ux=0,uy=0;if(d>0.5){ux=dx/d;uy=dy/d}if(ia)v*=cl(d/12,0,1);
  p.vx=lerp(p.vx,ux*v,cl(dt*10,0,1));p.vy=lerp(p.vy,uy*v,cl(dt*10,0,1));
  p.x=cl(p.x+p.vx*dt,LEFT-14,RIGHT+14);p.y=cl(p.y+p.vy*dt,TOP-20,BOT+20);
@@ -273,11 +273,11 @@ function paso(dt){
   }else ia(p,dt)});
  // posesión y robos
  if(B.o){const o=B.o;const ang=[-Math.PI/2,0,Math.PI/2,Math.PI][o.dir];B.x=o.x+Math.cos(ang)*5+o.vx*.02;B.y=o.y+Math.sin(ang)*5+2+o.vy*.02;B.z=0;B.vx=o.vx;B.vy=o.vy;
-  P.forEach(q=>{if(q.t===o.t||q.cd>0)return;const d=hyp(q.x-B.x,q.y-B.y);if(d<7){const tasa=q===c?3.4:(q.gk?6:(o===c?1.25:1.9));if(R()<tasa*dt){B.o=q;B.last=q.t;q.cd=.3;o.cd=.5;tono(220,.05,'square',.05)}}})}
+  if(o.prot>0)o.prot-=dt;else P.forEach(q=>{if(q.t===o.t||q.cd>0)return;const d=hyp(q.x-B.x,q.y-B.y);if(d<7){const tasa=q===c?3.4:(q.gk?6:(o===c?1.1:1.9));if(R()<tasa*dt){B.o=q;B.last=q.t;q.cd=.3;o.cd=.5;q.prot=.5;tono(220,.05,'square',.05)}}})}
  else{fisicaBalon(dt);if(B.z<10)P.forEach(q=>{if(B.o||q.cd>0)return;const d=hyp(q.x-B.x,q.y-B.y);const r=q.gk?11:7;if(d<r){
    if(q.gk&&hyp(B.vx,B.vy)>120){// parada
-    const prob=B.super?.25:.62;if(R()<prob){B.o=q;B.last=q.t;q.acc=0;B.vx=B.vy=0;q.salto=.35;tono(330,.08,'square',.05)}else{q.cd=.5;q.salto=.35}return}
-   B.o=q;B.last=q.t;q.acc=0;B.super=0}})}
+    const dl=hyp((B.x0||0)-q.x,(B.y0||0)-q.y);const prob=B.super?.25:cl(.5+dl/260,.55,.88);if(R()<prob){B.o=q;B.last=q.t;q.acc=0;B.vx=B.vy=0;q.salto=.35;tono(330,.08,'square',.05)}else{q.cd=.5;q.salto=.35}return}
+   B.o=q;B.last=q.t;q.acc=0;B.super=0;q.prot=.6}})}
  // portero se lanza
  P.forEach(q=>{if(q.salto>0)q.salto-=dt});
  limites()}
@@ -422,7 +422,7 @@ function acaba(){est='fin';document.getElementById('app').classList.remove('pen'
 document.getElementById('jugar').onclick=()=>{ac();empieza()};
 document.getElementById('otra').onclick=()=>{ac();empieza()};
 est='intro';crea();marc=[0,0];tiempo=0;parte=1;colocar(0);requestAnimationFrame(bucle);
-window.__arcade={get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},empieza,setT:v=>tiempo=v};
+window.__arcade={get ctrl(){return ctrl[0]},get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},empieza,setT:v=>tiempo=v};
 })();
 </script>
 </body>
