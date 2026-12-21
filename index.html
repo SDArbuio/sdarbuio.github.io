@@ -657,6 +657,16 @@ body.vp #patrocinar{flex:1 0 auto;width:100%;background:linear-gradient(var(--gr
 .hoy-cu li b{text-align:right}
 .hoy-info{font-size:14px;color:var(--soft);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
 .hoy-info b{color:var(--ink)}
+.hoy-mvp{display:flex;gap:14px;align-items:center;margin:10px 0 0;padding:12px;border-radius:16px;background:radial-gradient(120% 140% at 0 0,#8a6514,#3a2606 70%);box-shadow:inset 0 0 0 1px rgba(247,224,138,.45)}
+.hoy-mvp-c{display:flex;gap:6px;flex:0 0 auto}
+.hoy-mvp-c .cm,.hoy-mvp-c .cm-in{display:block}
+.hoy-mvp-c .cm{width:118px;border-radius:9px}
+.hoy-mvp.dos .hoy-mvp-c .cm{width:84px}
+.hoy-mvp-t{min-width:0}
+.hoy-mvp-t .k{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f7e08a}
+.hoy-mvp-t b{display:block;font-size:21px;line-height:1.1;margin:4px 0;color:#fff}
+.hoy-mvp.dos .hoy-mvp-t b{font-size:17px}
+.hoy-mvp-t span:last-child{display:block;font-size:13px;color:#f0d27a}
 .hoy-guia{background:var(--green2);border-radius:6px;padding:12px 14px;margin:2px 0 10px;font-size:14.5px}
 .hoy-guia ol{margin:6px 0 10px;padding-left:20px}
 .hoy-guia li{margin:2px 0}
@@ -8760,6 +8770,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const hueco=i=>`<div class="cm vacio" aria-label="Hueco para un cromo que aún no ha salido"><b>${i+1}</b><span>Próximamente</span></div>`;
   const orden=['Porteros','Defensas','Centrocampistas','Delanteros','Cuerpo técnico'];
   const ACTID=p=>'2026-27/'+(p.dorsal!=null?p.dorsal:p.nombre);
+  /* La cara del cromo DORADO de un jugador, para destacar al jugador del partido en «Hoy en el Arbuio» (21/12/2026) */
+  window.ARB_ORO=p=>llenoF(p,0,1);
   const renderActual=()=>{
    const todo=MODO==='todo';let n=0;
    const tiene=PLANTILLA.filter(p=>COL.has(ACTID(p))).length;
@@ -9741,7 +9753,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261221-111942';
+ const V='20261221-221930';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -9863,7 +9875,7 @@ window.HD_VOTO=true;
    porra:{id:1,jornada:px[0],local:px[3],visitante:px[4],campo:px[5],inicio:ini,n:23,mia:null},
    txoko:{id:2,local:px[3],visitante:px[4],inicio:hoyI,cuentas:[41,18,25,9,12,7],mia:null},
    voto:{id:3,local:ul[3],visitante:ul[4],gl:ul[6],gv:ul[7],convocados:P.length?P:['9 · Jugador'],hasta:new Date(Date.now()+864e5).toISOString(),n:17,mio:null,porra:{gl:2,gv:1,puntos:15}},
-   ultimo:null,pendiente:null,racha:4,cuenta:{reto:12,porra:20,voto:4,animo:2,mejor:6},rank:{puesto:3,total:41,puntos:58,apodo:'Prueba'}}};
+   ultimo:/[?&]hdmvp/.test(location.search)?{local:ul[3],visitante:ul[4],mvp:/hdmvp=2/.test(location.search)?[{jugador:P[0]||'9 · Jugador',n:6},{jugador:P[3]||'9 · Jugador',n:6}]:[{jugador:P[1]||'9 · Jugador',n:9}]}:null,pendiente:null,racha:4,cuenta:{reto:12,porra:20,voto:4,animo:2,mejor:6},rank:{puesto:3,total:41,puntos:58,apodo:'Prueba'}}};
  const fakeT=()=>{const n=['Txuri','Aficionado 7K3F','LaGuia29','Aficionado 0B21','Basteita','Aficionado C9D4'],f=[0,1,4,3,0,2],ah=Date.now();
   return {id:2,local:'Gallarta B',visitante:'Arbuio',inicio:new Date(ah+5*36e5).toISOString(),abierto:true,total:312,cuentas:[120,85,46,31,18,12],mia:null,apodo:null,
    mensajes:n.map((x,i)=>({n:x,f:f[i],t:new Date(ah-(6-i)*9e5).toISOString(),yo:false}))}};
@@ -9935,10 +9947,14 @@ window.HD_VOTO=true;
    const pc=x=>n?Math.round(100*x/n)+'%':'';
    o.push(`🎯 <b>${esc(nom(p.local))} – ${esc(nom(p.visitante))}</b>: porra cerrada${p.mia?` · la tuya, <b>${p.mia.gl}-${p.mia.gv}</b>`:''}${n>2?` · la afición: ${pc(aL?r.l:r.v)} gana el Arbuio, ${pc(r.x)} empate`:''}. Los puntos, en cuanto esté el resultado.`)}
   if(d.voto&&d.voto.porra&&d.voto.porra.puntos!=null){const p=d.voto.porra;o.push(`🎯 Tu porra fue <b>${p.gl}-${p.gv}</b>: ${p.puntos===15?'¡resultado exacto! <b>+15</b>':p.puntos===5?'acertaste quién ganaba: <b>+5</b>':'<b>+1</b> por participar'}.`)}
-  if(d.ultimo){const u=d.ultimo,m=u.mvp||[];if(m.length&&window.HD_VOTO)o.push(`⭐ Jugador del partido ante ${esc(nom(/^arbu[iy]o$/i.test(u.local)?u.visitante:u.local))}: <b>${m.map(x=>esc(String(x.jugador).replace(/^\d+ · /,''))).join(' y ')}</b>, con ${m[0].n} voto${m[0].n>1?'s':''}.`);
+  if(d.ultimo){const u=d.ultimo,m=u.mvp||[];if(m.length&&window.HD_VOTO){const riv=esc(nom(/^arbu[iy]o$/i.test(u.local)?u.visitante:u.local)),P=window.ARB_PLANT||[];
+    /* Jugador del partido con su cromo DORADO (21/12/2026, idea del usuario); si no se encuentra en la plantilla, la línea de texto de antes */
+    const cs=m.map(x=>{const t=String(x.jugador),dm=t.match(/^(\d+) · /),n=t.replace(/^\d+ · /,'');return {n,p:dm?P.find(q=>String(q.dorsal)===dm[1]&&!q.leyenda):P.find(q=>q.nombre===n&&!q.leyenda)}}),noms=cs.map(c=>esc(c.n)).join(' y '),vt=`${m[0].n} voto${m[0].n>1?'s':''}`;
+    let h='';try{if(window.ARB_ORO&&cs.every(c=>c.p))h=`<div class="hoy-mvp${cs.length>1?' dos':''}" role="group" aria-label="Jugador del partido ante ${riv}: ${noms}"><div class="hoy-mvp-c">${cs.map(c=>window.ARB_ORO(c.p)).join('')}</div><div class="hoy-mvp-t"><span class="k">⭐ ${cs.length>1?'Jugadores':'Jugador'} del partido</span><b>${noms}</b><span>ante ${riv} · ${vt} de la afición</span></div></div>`}catch(_){h=''}
+    o.push(h?{h}:`⭐ Jugador del partido ante ${riv}: <b>${noms}</b>, con ${vt}.`)}
    if(u.porra&&u.porra.puntos!=null&&!(d.voto&&d.voto.porra))o.push(`🎯 Tu porra fue <b>${u.porra.gl}-${u.porra.gv}</b>: <b>+${u.porra.puntos}</b>.`)}
   const k=d.rank;if(k&&!k.apodo&&k.puntos>0)o.push(`🏆 Tienes <b>${k.puntos} punto${k.puntos===1?'':'s'}</b>. <a href="#cromos-ranking" data-hd="rk">Ponte un apodo</a> para salir en el ranking.`);
-  return o.map(x=>`<p class="hoy-info">${x}</p>`).join('')};
+  return o.map(x=>x.h||`<p class="hoy-info">${x}</p>`).join('')};
 
  const pinta=()=>{if(OCUP)return;const L=items();
   const inf=D?info():'';
