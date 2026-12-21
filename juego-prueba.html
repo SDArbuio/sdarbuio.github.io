@@ -63,7 +63,7 @@ a.vuelve{color:#d9b45a;font-size:14px}
 .pbt:first-child span{text-shadow:2px 2px 0 #0b3d24}
 .pbt.off{background:linear-gradient(#6a6258,#4a443c);color:#c9bfae;box-shadow:0 4px 0 #2a2620;cursor:default}.pbt.off small{color:#a89c88}
 .pbt.mini{padding:5px 10px;background:rgba(0,0,0,.55);color:#ffd23f;border-color:#ffd23f;box-shadow:none;font:900 clamp(14px,4vh,18px)/1 BS,Impact,sans-serif;letter-spacing:.05em}
-.vuelve.pv{position:absolute;left:10px;bottom:6px;z-index:2;font-size:12px}
+.vuelve.pv{position:absolute;left:10px;top:4px;z-index:2;font-size:12px}
 #pcomo{position:absolute;inset:0;z-index:3;background:rgba(6,24,14,.92);display:flex;align-items:safe center;justify-content:center;padding:12px;overflow:auto}
 #pcomo .caja{max-width:560px;color:#e9dcc3;font:500 14px/1.4 Barlow,system-ui,sans-serif;text-align:left}#pcomo p{margin:6px 0}#pcomo b{color:#ffd23f}#pcomo .cab{text-align:center}
 .go.gris{background:#4a443c;box-shadow:0 4px 0 #2a2620}
@@ -956,28 +956,30 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
   const tw=g.measureText('A R C A D E').width/2+12;for(const sgn of [-1,1]){for(let i=0;i<4;i++){g.fillStyle=i%2?'#c42129':'#1f8a4c';g.fillRect(cx0+sgn*(tw+i*9)-(sgn<0?7:0),y2+f2*.15,7,f2*.62)}}
   if(listo(IMG.escudo)){const eh=h*.17,ew=eh*IMG.escudo.width/IMG.escudo.height;g.drawImage(IMG.escudo,cx0-g.measureText('A R C A D E').width/2-ew*1.6-34,y2-eh*.55,ew,eh);g.drawImage(IMG.escudo,cx0+g.measureText('A R C A D E').width/2+ew*.6+34,y2-eh*.55,ew,eh)}
   g.restore()};
+ const FOT={};['pp-30-abril-1969','arbuyo-1968-69','hierro-1969-02-26-pachuco-prats-foto','pp-luchana-1968-69','cromos/1968-69/trofeo-pachuco-prats-cartel','cromos/1968-69/joma','cromos/1968-69/cuesta'].forEach(n=>{const i=new Image();i.src='fotos/'+n+'.jpg';FOT[n]=i});
+ const cubre=(im,x,y,w,h,z,fx0,fy0)=>{if(!listo(im))return;const r=Math.max(w/im.width,h/im.height)*(z||1),dw=im.width*r,dh=im.height*r;g.drawImage(im,x+(w-dw)*(fx0??.5),y+(h-dh)*(fy0??.5),dw,dh)};
+ const carta=(im,cx0,cy0,ch,rot,nom,txt,oro)=>{if(!listo(im))return;const cw=ch*.74;g.save();g.translate(cx0,cy0);g.rotate(rot);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=18;g.shadowOffsetY=8;
+  g.fillStyle=oro?'#d9b45a':'#f3ead2';g.fillRect(-cw/2,-ch/2,cw,ch);g.shadowColor='transparent';
+  const p=ch*.04,ib=nom?ch*.2:p;g.save();g.beginPath();g.rect(-cw/2+p,-ch/2+p,cw-2*p,ch-p-ib);g.clip();cubre(im,-cw/2+p,-ch/2+p,cw-2*p,ch-p-ib,1,.5,oro?.5:.3);g.restore();
+  g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.strokeRect(-cw/2+p,-ch/2+p,cw-2*p,ch-p-ib);
+  if(nom){g.fillStyle='#1f8a4c';g.fillRect(-cw/2+p,ch/2-ib+p*.5,cw-2*p,ib*.5);g.fillStyle='#fff';g.font=`900 ${Math.round(ib*.38)}px BS, Impact, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(nom,0,ch/2-ib*.75+p*.5);
+   g.fillStyle='#3a2a1a';g.font=`700 ${Math.round(ib*.2)}px Barlow, system-ui, sans-serif`;g.fillText(txt,0,ch/2-ib*.28+p*.3)}
+  if(oro){g.strokeStyle='#8a6a2a';g.lineWidth=2;g.strokeRect(-cw/2+2,-ch/2+2,cw-4,ch-4)}g.restore()};
  const paso=()=>{if(!vivo()){PORT=null;return}PORT=requestAnimationFrame(paso);const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}g.setTransform(dpr,0,0,dpr,0,0);const t=(performance.now()-t0)/1000;
-  // fondo: verde oscuro con paneles de nuestro campo, grada y fábrica
-  const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0e4a2a');bg.addColorStop(1,'#04140b');g.fillStyle=bg;g.fillRect(0,0,w,h);
-  const pan=[[0,w*.3],[w*.3,w*.7],[w*.7,w]];g.imageSmoothingEnabled=true;
-  pan.forEach(([a,b],i)=>{g.save();g.beginPath();g.rect(a+4,6,b-a-8,h-12);g.clip();g.globalAlpha=.28;
-   if(i===0)g.drawImage(grada,0,0,700,150,a,0,(b-a)*1.6,h);else if(i===1){g.drawImage(suelo,(MX+L/2-300)*TS,(MY+D/2-150)*TS,600*TS,300*TS,a,0,b-a,h)}else if(listo(IMG.rica)){g.fillStyle='#9fb7a4';g.fillRect(a,0,b-a,h);g.drawImage(IMG.rica,a-20,h*.25,(b-a)+40,((b-a)+40)*IMG.rica.height/IMG.rica.width)}
-   g.globalAlpha=1;g.fillStyle='rgba(10,40,90,.35)';g.fillRect(a,0,b-a,h);g.restore();g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=2;g.strokeRect(a+4,6,b-a-8,h-12)});
-  // rayos
-  g.save();g.translate(w/2,h*.2);g.rotate(t*.05);for(let i=0;i<18;i++){g.rotate(Math.PI*2/18);g.fillStyle=i%2?'rgba(255,210,63,.05)':'rgba(255,255,255,.025)';g.beginPath();g.moveTo(0,0);g.lineTo(w,-40);g.lineTo(w,40);g.fill()}g.restore();
-  const kA=(P.find(p=>p.t===0&&p.i===9)||P[0]).kit,kB=(P.find(p=>p.t===0&&p.i===10)||P[0]).kit;
-  // fuego detrás del de la izquierda
-  const fx=w*.19,fb=h*1.02,fa=h*.8;for(let i=0;i<9;i++)fuego.push({x:fx+(Math.random()-.5)*fa*.6,y:fb-Math.random()*fa*.35,v:80+Math.random()*150,r:fa*(.08+Math.random()*.1),l:1});
-  g.save();g.globalCompositeOperation='lighter';for(let i=fuego.length-1;i>=0;i--){const p=fuego[i];p.l-=.016;p.y-=p.v*.016;p.x+=Math.sin(p.y*.05+i)*.6;if(p.l<=0||p.y<fb-fa*1.05){fuego.splice(i,1);continue}
-   const gr=g.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,`rgba(255,${190+60*p.l|0},90,${.55*p.l})`);gr.addColorStop(.5,`rgba(255,${90*p.l|0},10,${.35*p.l})`);gr.addColorStop(1,'rgba(200,20,0,0)');g.fillStyle=gr;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}g.restore();
-  fig(kA,'frente','celebra',fx,fb,fa,false);
-  // el de la derecha, de espaldas con los brazos arriba
-  fig(kB,'espalda','celebra',w*.875,h*1.1,h*.98,false);
-  // balón gigante
-  balon(w*.06,h*.9+Math.sin(t*2)*3,h*.27,t*.15);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}g.setTransform(dpr,0,0,dpr,0,0);const t=(performance.now()-t0)/1000;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  g.fillStyle='#061a2e';g.fillRect(0,0,w,h);
+  // detrás, fotos del Trofeo Pachuco Prats en paneles, que se mueven despacio
+  const PAN=[[0,.27,'pp-30-abril-1969',.5],[.27,.52,'hierro-1969-02-26-pachuco-prats-foto',.5],[.52,.76,'arbuyo-1968-69',.5],[.76,1,'pp-luchana-1968-69',.5]];
+  PAN.forEach(([a,b,n,fx0],i)=>{const x=a*w,ww=(b-a)*w;g.save();g.beginPath();g.rect(x+3,4,ww-6,h-8);g.clip();g.filter='grayscale(1) contrast(1.15)';cubre(FOT[n],x,0,ww,h,1.12+.06*Math.sin(t*.25+i*1.7),fx0+.12*Math.sin(t*.18+i),.5);g.filter='none';
+   g.fillStyle='rgba(16,70,120,.55)';g.fillRect(x,0,ww,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(4,16,30,.1)');gr.addColorStop(1,'rgba(4,16,30,.75)');g.fillStyle=gr;g.fillRect(x,0,ww,h);g.restore();
+   g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;g.strokeRect(x+3,4,ww-6,h-8)});
+  g.save();g.translate(w/2,h*.2);g.rotate(t*.04);for(let i=0;i<18;i++){g.rotate(Math.PI*2/18);g.fillStyle=i%2?'rgba(255,210,63,.045)':'rgba(255,255,255,.02)';g.beginPath();g.moveTo(0,0);g.lineTo(w,-40);g.lineTo(w,40);g.fill()}g.restore();
+  // delante: el cartel del trofeo y los héroes de la final, en cromo
+  carta(FOT['cromos/1968-69/trofeo-pachuco-prats-cartel'],w*.15,h*.53,h*.86,-.06,null,null,true);
+  carta(FOT['cromos/1968-69/joma'],w*.875,h*.3,h*.5,.06,'JOMA','Paró dos penaltis en la final');
+  carta(FOT['cromos/1968-69/cuesta'],w*.835,h*.765,h*.45,-.05,'CUESTA','El penalti del título');
   titulo(w,h);
-  g.save();g.font='700 11px Barlow, system-ui, sans-serif';g.textAlign='right';g.fillStyle='rgba(255,255,255,.55)';g.fillText('S.D. ARBUIO · 1929',w-10,h-8);g.restore()};
+  };
  if(!PORT)paso()}
 function muestraPortada(){document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.getElementById('portada').hidden=false;document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');AZAR=false;ponPartido(Math.min(progreso,2));demoIni();portadaIni()}
 document.getElementById('p-torneo').onclick=()=>{ac();document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false};
