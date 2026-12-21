@@ -709,6 +709,10 @@ function fondoArbuio(){preparaArbuio();const g=cx;g.imageSmoothingEnabled=true;
 function penFondoArbuio(g){preparaArbuio();const cg=g.createLinearGradient(0,0,0,PT);cg.addColorStop(0,'#b9cdd6');cg.addColorStop(1,'#dfe6e2');g.fillStyle=cg;g.fillRect(0,0,W,PT);
  g.drawImage(GENTE.montes,0,40,800,120,0,PT-40,W,34);
  const im=IMG[PEN&&PEN.porteria==='der'?'guia':'casas'];if(listo(im)){const hh=PEN.porteria==='der'?42:40,ww=hh*im.width/im.height;g.drawImage(im,W/2-ww/2+(PEN.porteria==='der'?-30:20),PT-hh+3,ww,hh)}
+ if(PEN&&PEN.porteria!=='der'){// asoma el ambigú por la derecha
+  const ah=31,aw=ah*GENTE.ambigu.width/GENTE.ambigu.height,ax=W-aw*.5,ay=PT-ah-2;g.drawImage(GENTE.ambigu,ax,ay,aw,ah);
+  g.fillStyle='#b52626';g.beginPath();g.moveTo(ax-5,ay+1);g.lineTo(ax+aw,ay+1);g.lineTo(ax+aw,ay-6);g.lineTo(ax+2,ay-6);g.closePath();g.fill();g.fillStyle='#9aa1a6';g.fillRect(ax-5,ay,aw+5,1.6);
+  g.drawImage(GENTE.bar,0,0,60,70,ax+6,PT-27,22,26)}
  g.fillStyle='#6f9a64';g.fillRect(0,PT-3,W,4);g.fillStyle='#f2f0ea';g.fillRect(0,PT-8,W,1.2);for(let x=4;x<W;x+=22)g.fillRect(x,PT-9,1.2,8)}
 
 function fondo(){const g=cx;g.fillStyle='#1a120c';g.fillRect(0,0,W,H);
