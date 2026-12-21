@@ -54,15 +54,15 @@ a.vuelve{color:#d9b45a;font-size:14px}
 [hidden]{display:none!important}
 #portada{position:fixed;inset:0;z-index:7;overflow:hidden;background:#06180e}
 #pcv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pmenu{position:absolute;left:50%;top:44%;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;width:min(300px,40vw);z-index:2}
+.pmenu{position:absolute;left:50%;top:44%;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;width:min(300px,calc(var(--pw)*.4));z-index:2}
 .pbt{position:relative;border:3px solid #120a04;border-radius:12px;background:linear-gradient(#ffe14a,#ff9a1a);color:#3a0a04;padding:6px 12px 5px;cursor:pointer;box-shadow:0 4px 0 #8a1a10,0 6px 14px rgba(0,0,0,.5);text-align:center;transition:transform .08s}
-.pbt span{display:block;font:900 clamp(17px,5.2vh,26px)/1 BS,Impact,sans-serif;letter-spacing:.04em;font-style:italic}
-.pbt small{display:block;font:700 clamp(10px,2.9vh,13px)/1.2 Barlow,system-ui,sans-serif;color:#5a1a08}
+.pbt span{display:block;font:900 clamp(17px,calc(var(--ph)*.052),26px)/1 BS,Impact,sans-serif;letter-spacing:.04em;font-style:italic}
+.pbt small{display:block;font:700 clamp(10px,calc(var(--ph)*.029),13px)/1.2 Barlow,system-ui,sans-serif;color:#5a1a08}
 .pbt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a1a10}
 .pbt:first-child{background:linear-gradient(#5be38a,#1f8a4c);color:#fff;box-shadow:0 4px 0 #0b3d24,0 6px 14px rgba(0,0,0,.5)}.pbt:first-child small{color:#d8ffe4}
 .pbt:first-child span{text-shadow:2px 2px 0 #0b3d24}
 .pbt.off{background:linear-gradient(#6a6258,#4a443c);color:#c9bfae;box-shadow:0 4px 0 #2a2620;cursor:default}.pbt.off small{color:#a89c88}
-.pbt.mini{padding:5px 10px;background:rgba(0,0,0,.55);color:#ffd23f;border-color:#ffd23f;box-shadow:none;font:900 clamp(14px,4vh,18px)/1 BS,Impact,sans-serif;letter-spacing:.05em}
+.pbt.mini{padding:5px 10px;background:rgba(0,0,0,.55);color:#ffd23f;border-color:#ffd23f;box-shadow:none;font:900 clamp(14px,calc(var(--ph)*.04),18px)/1 BS,Impact,sans-serif;letter-spacing:.05em}
 .vuelve.pv{position:absolute;left:8px;top:6px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #ffd23f;color:#ffd23f!important;text-decoration:none!important;font:900 14px/1 BS,Impact,sans-serif!important;letter-spacing:.04em;z-index:2;font-size:12px}
 #pcomo{position:absolute;inset:0;z-index:3;background:rgba(6,24,14,.92);display:flex;align-items:safe center;justify-content:center;padding:12px;overflow:auto}
 #pcomo .caja{max-width:560px;color:#e9dcc3;font:500 14px/1.4 Barlow,system-ui,sans-serif;text-align:left}#pcomo p{margin:6px 0}#pcomo b{color:#ffd23f}#pcomo .cab{text-align:center}
@@ -79,6 +79,9 @@ a.vuelve{color:#d9b45a;font-size:14px}
 #gira small{font:600 15px/1.4 Barlow,system-ui,sans-serif;color:#e9dcc3}
 @keyframes gira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 body.rot #rot{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+/* Con el móvil en vertical, la portada y las pantallas del menú también salen ya en horizontal (22/12/2026) */
+#portada{--pw:100vw;--ph:100vh}body.rot #portada{--pw:100vh;--ph:100vw}
+body.rot #portada,body.rot .capa{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 #rot{position:fixed;inset:0}
 #gira{display:none}
 body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;background:rgba(0,0,0,.7);font-size:18px;padding:8px;flex-direction:row;animation:fuera 0s 3.5s forwards}
