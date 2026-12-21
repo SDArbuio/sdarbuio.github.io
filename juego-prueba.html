@@ -29,7 +29,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .pen .pen-bots{display:flex}.pen #joy,.pen .bots{display:none}
 .pen-bots button{width:min(22vh,86px);height:min(15vh,58px);border-radius:14px;border:3px solid #000;background:#d9b45a;color:#1a120a;font:900 28px/1 BS,Impact,sans-serif;opacity:.92}
 .fuera #mandos{display:none}
-.capa{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.94);padding:12px 16px;overflow:auto}
+.capa{position:fixed;inset:0;z-index:6;display:flex;align-items:safe center;justify-content:center;background:rgba(10,6,3,.94);padding:12px 16px;overflow:auto}
 .capa[hidden]{display:none}
 .caja{width:100%;max-width:760px;text-align:center}
 .logo{font:900 44px/0.9 BS,Impact,sans-serif;color:#ffd23f;text-shadow:3px 3px 0 #d7262e,6px 6px 0 #000;margin:0 0 2px;transform:skew(-8deg);display:inline-block}
@@ -47,10 +47,15 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .verdad{background:#2a1d10;border:2px solid #d9b45a;border-radius:12px;padding:10px 12px;margin:8px auto;font-size:14px;line-height:1.4;text-align:left;max-width:600px}
 .fin-marc{font:900 40px/1.05 BS,Impact,sans-serif;margin:4px 0}.fin-marc span{color:#ffd23f}
 a.vuelve{color:#d9b45a;font-size:14px}
+.torneo{display:flex;gap:8px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.tor{border:2px solid #6a5a48;background:rgba(0,0,0,.35);color:#cdbb9a;border-radius:12px;padding:6px 10px;font:600 12px/1.25 Barlow,system-ui,sans-serif;text-align:left;cursor:pointer;min-width:150px}
+.tor b{display:block;font:900 16px/1 BS,Impact,sans-serif;letter-spacing:.04em;color:#fff}
+.tor.on{border-color:#ffd23f;box-shadow:0 0 0 2px rgba(255,210,63,.3)}.tor.hecho b::after{content:' ✓';color:#3ad06a}.tor:disabled{opacity:.45;cursor:default}
 .difs{display:flex;gap:8px;justify-content:center;align-items:center;margin:6px 0 2px;font:900 15px/1 BS,Impact,sans-serif;color:#d9b45a;letter-spacing:.05em}
 .difs button{border:2px solid #d9b45a;background:transparent;color:#e9dcc3;border-radius:10px;padding:6px 12px;font:900 16px/1 BS,Impact,sans-serif;letter-spacing:.05em;cursor:pointer}
 .difs button.on{background:#d9b45a;color:#1a120a}
 #intro{background:rgba(10,6,3,.8)}
+@media (max-height:460px){.logo{font-size:34px}.logo small{font-size:19px}.esc{height:36px}.cab{margin-top:2px;font-size:17px}.ali{padding:5px 8px;font-size:12.5px}.ali h3{font-size:16px}.alis{margin:4px 0}.go{padding:9px 24px;font-size:22px;margin:5px 6px 2px}.como{font-size:11.5px;margin:3px 0}.difs{margin:3px 0}.tor{padding:4px 9px;font-size:11px}.tor b{font-size:14px}}
 .esc{height:46px;vertical-align:middle;margin-right:10px;filter:drop-shadow(2px 2px 0 #000)}
 .parpa{animation:parpa 1s steps(2) infinite}@keyframes parpa{50%{opacity:.35}}
 #gira{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#120c07;text-align:center;padding:24px;font:900 26px/1.1 BS,Impact,sans-serif;color:#ffd23f}
@@ -82,10 +87,11 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 <div class="capa" id="intro">
  <div class="caja">
   <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUIO<small>ARCADE</small></div>
-  <div class="cab">I Trofeo Pachuco Prats · Final · Lasesarre, 15 de mayo de 1969</div>
+  <div class="cab">I Trofeo Pachuco Prats · 1969</div>
+  <div class="torneo" id="torneo"></div>
   <div class="alis">
-   <div class="ali a"><h3>ARBUYO</h3><p>Joma; Lubián, Márquez, Lemus, Amézaga, Salva, Acha, Aurelio, Cuesta, Sarría y Luis. <small>Entrenador: Raúl Ruiz.</small></p></div>
-   <div class="ali b"><h3>BARAKALDO</h3><p>Cedrún; De Pablo, Tito, Méndez, Tache, Gorostiaga, Arteche, Bustillo, Zuluaga, Casas y Ramón.</p></div>
+   <div class="ali a"><h3>ARBUYO</h3><p id="ali-a"></p></div>
+   <div class="ali b" id="ali-bb"><h3 id="ali-bn"></h3><p id="ali-b"></p></div>
   </div>
   <div class="difs">DIFICULTAD <button data-d="facil">FÁCIL</button><button data-d="normal">NORMAL</button><button data-d="dificil">DIFÍCIL</button></div>
   <button class="go parpa" id="jugar">¡A JUGAR!</button>
@@ -98,8 +104,8 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
   <div class="cab" id="fin-t">Final del partido</div>
   <div class="fin-marc" id="fin-m"></div>
   <p class="sub" id="fin-s"></p>
-  <div class="verdad"><b>Así fue de verdad:</b> el 15 de mayo de 1969 la final acabó 0-0 tras la prórroga. En los penaltis, Joma falló el primero y después paró dos: Arbuyo 4, Barakaldo 3. El trofeo se quedó en Arbuio.</div>
-  <button class="go" id="otra">JUGAR OTRA VEZ</button><br>
+  <div class="verdad"><b>Así fue de verdad:</b> <span id="fin-v"></span></div>
+  <button class="go" id="sig" hidden>SIGUIENTE PARTIDO</button><button class="go" id="otra">JUGAR OTRA VEZ</button><br>
   <a class="vuelve" href="/#pachuco-prats">Leer la historia de la final →</a>
  </div>
 </div>
@@ -313,13 +319,34 @@ const EQ=[
   jug:['Joma','Lubián','Márquez','Lemus','Amézaga','Salva','Acha','Aurelio','Cuesta','Sarría','Luis']},
  {nom:'BARAKALDO',cor:'BAR',c1:'#efc81e',c2:'#1b1b1b',pt:'#1b1b1b',me:'#1b1b1b',ar:{c1:'#2d4f9a',c2:'#2d4f9a',pt:'#1a1a1a',me:'#2d4f9a'},
   jug:['Cedrún','De Pablo','Tito','Méndez','Tache','Gorostiaga','Arteche','Bustillo','Zuluaga','Casas','Ramón']}];
+// ---- el torneo: cuartos y semifinal en Arbuio, final en Lasesarre (idea del usuario) ----
+const ARB_FINAL=EQ[0].jug.slice(),BARA={...EQ[1]};const dors=n=>Array.from({length:11},(_,i)=>'Nº '+(i+1));
+const TORNEO=[
+ {ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'CAMPO DE ARBUIO, 23-2-1969',lugarTxt:'Campo de Arbuio',
+  arb:['Joma','Arri','Salva','Lubián','Chache','Ariño','Luis','Joaquín','Acha','Sarría','Beascoechea'],
+  riv:{nom:'SAN VICENTE',cor:'SVI',c1:'#f2f0ea',c2:'#f2f0ea',pt:'#1b1b1b',me:'#1b1b1b',ar:{c1:'#6a6a6a',c2:'#6a6a6a',pt:'#1a1a1a',me:'#6a6a6a'},jug:['Olaiz','Juanchu','Arechavala','Carlos','Arias','Bustamante','Ibáñez','Aguirre','Salmón','Juan','Lucas']},
+  verdad:'el 23 de febrero de 1969, en el campo de Arbuyo, el Arbuyo ganó 5-1 al San Vicente: dos goles de Sarría y tres de Acha. En la vuelta, el 19 de marzo, se clasificó para la semifinal.'},
+ {ronda:'SEMIFINAL',corto:'Semifinal',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:ARB_FINAL,
+  riv:{nom:'LUCHANA',cor:'LUC',c1:'#f2f0ea',c2:'#2d4f9a',pt:'#2d4f9a',me:'#2d4f9a',ar:{c1:'#2b2b2b',c2:'#2b2b2b',pt:'#1a1a1a',me:'#2b2b2b'},jug:dors(),sinAli:1},
+  verdad:'la semifinal se jugó el 1 de mayo de 1969 en Lasesarre: Arbuyo 4, Luchana 2, con goles de Aurelio, Sarría (de penalti) y Cuesta (2).'},
+ {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE, 15 DE MAYO DE 1969',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA,
+  verdad:'el 15 de mayo de 1969 la final acabó 0-0 tras la prórroga. En los penaltis, Joma falló el primero y después paró dos: Arbuyo 4, Barakaldo 3. El trofeo se quedó en Arbuio.'}];
+let PI=0,progreso=0;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){}progreso=cl(progreso,0,3);PI=Math.min(progreso,2);
+function ponPartido(i){PI=i;const T=TORNEO[i];CAMPO=T.campo;Object.assign(EQ[1],{...T.riv});EQ[0].jug=T.arb.slice();for(const k in SPR)delete SPR[k];tierra=null;pintaTorneo()}
+function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');if(!el)return;
+ el.innerHTML=TORNEO.map((t,i)=>`<button class="tor${i===PI?' on':''}${i<progreso?' hecho':''}" data-i="${i}"${i>progreso?' disabled':''}><b>${t.corto}</b>Arbuyo – ${t.riv.nom[0]+t.riv.nom.slice(1).toLowerCase()}<br>${t.lugarTxt}</button>`).join('');
+ el.querySelectorAll('.tor').forEach(b=>b.onclick=()=>{if(b.disabled)return;ponPartido(+b.dataset.i);demoIni()});
+ const lista=a=>a[0]+'; '+a.slice(1,-1).join(', ')+' y '+a[a.length-1]+'.';
+ document.getElementById('ali-a').innerHTML=lista(T.arb)+' <small>Entrenador: Raúl Ruiz.'+(PI===1?' (La alineación de la semifinal no la tenemos: va la de la final.)':'')+'</small>';
+ document.getElementById('ali-bn').textContent=T.riv.nom;document.getElementById('ali-b').innerHTML=T.riv.sinAli?'<small>Alineación por confirmar.</small>':lista(T.riv.jug);
+ const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;bb.style.color=PI===0?'#1a1a1a':'#fff'}
 // 1-4-3-3: [avance 0 = su portería .. 1 = contraria, profundidad 0..1]
 const FORM=[[0,.5],[.2,.14],[.16,.38],[.16,.62],[.2,.86],[.42,.24],[.38,.5],[.42,.76],[.66,.16],[.72,.5],[.66,.84]];
 let P=[],B,est='intro',marc,tiempo,parte,ctrl=null,flash=0,shake=0,banner=null,pausa=0,superT=null,rastro=[],lado=[0,1];
 const DUR=90;
 const dirAt=t=>t===lado[0]?1:-1;                 // hacia dónde ataca (x)
 const metaAt=t=>dirAt(t)>0?L:0, metaPr=t=>dirAt(t)>0?0:L;
-function crea(){P=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++){const e=EQ[t];const kit=i===0?{...e.ar}:{c1:e.c1,c2:e.c2,pt:e.pt,me:e.me};kit.piel=PIEL[(i*3+t)%5];kit.pelo=PELO[(i*5+t*2)%6];kit.gk=i===0;kit.melena=(i+t)%3===0;kit.id=t+'-'+i;kit.num=i+1;kit.estilo=(i*7+t*3)%4;kit.bigote=i>0&&(i*5+t)%4===0;
+function crea(){P=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++){const e=EQ[t];const kit=i===0?{...e.ar}:{c1:e.c1,c2:e.c2,pt:e.pt,me:e.me};kit.piel=PIEL[(i*3+t)%5];kit.pelo=PELO[(i*5+t*2)%6];kit.gk=i===0;kit.melena=(i+t)%3===0;kit.id=PI+'-'+t+'-'+i;kit.num=i+1;kit.estilo=(i*7+t*3)%4;kit.bigote=i>0&&(i*5+t)%4===0;
  P.push({t,i,nom:e.jug[i],gk:i===0,kit,x:0,y:0,vx:0,vy:0,mir:1,an:0,cd:0,kick:0,dive:0,vel:i===0?120:(128+((i*7+t*3)%5)*4),prot:0})}}
 function casa(p,fase){const f=FORM[p.i],d=dirAt(p.t),own=metaPr(p.t);
  if(p.gk)return{x:own+d*14,y:D/2};
@@ -542,7 +569,7 @@ function finParte(){if(DEMO){demoIni();return}sPito(3);if(parte===1){banner={t:2
 
 /* ---------- penaltis ---------- */
 let PEN;
-function penIni(){est='pen';document.body.classList.add('pen');PEN={r:[[],[]],turno:0};penSig()}
+function penIni(){est='pen';document.body.classList.add('pen');PEN={r:[[],[]],turno:0,porteria:R()<.5?'izq':'der'};penSig()}
 function penSig(){Object.assign(PEN,{fase:PEN.turno===0?'apunta':'para',t:0,res:null,anim:0,kd:0,aim:null,cur:0});IN.pen=null;
  const n=PEN.r[PEN.turno].length;PEN.nom=EQ[PEN.turno].jug[[9,5,7,8,10,6,3,2,1,4][n%10]];PEN.kit=P.find(p=>p.t===PEN.turno&&p.i===[9,5,7,8,10,6,3,2,1,4][n%10]).kit;PEN.gkit=P.find(p=>p.t!==PEN.turno&&p.gk).kit;
  if(PEN.turno===1){PEN.aim=[-1,0,1][R()*3|0];if(R()<.14)PEN.aim*=1.3}}
@@ -556,8 +583,8 @@ function penPaso(dt){PEN.t+=dt;
   if(fin){marc.pen=[ga,gb];acaba();return}PEN.turno=1-PEN.turno;penSig()}}
 let tierra=null;
 const PT=HUD+48,PG=PT+26,PS=H-46;// grada, línea de gol y punto de penalti en la pantalla de penaltis
-function penFondo(){if(tierra&&tierra.width===W)return;tierra=document.createElement('canvas');tierra.width=W;tierra.height=H;const g=tierra.getContext('2d');
- g.imageSmoothingEnabled=true;g.drawImage(grada,0,96,W*.9,54,0,HUD-12,W,48);g.drawImage(vallas,0,0,W*2.3,28,0,HUD+36,W,12);g.imageSmoothingEnabled=false;
+function penFondo(){const key=CAMPO+PEN.porteria;if(tierra&&tierra.width===W&&tierra.k===key)return;tierra=document.createElement('canvas');tierra.width=W;tierra.height=H;tierra.k=key;const g=tierra.getContext('2d');
+ g.imageSmoothingEnabled=true;if(CAMPO==='arbuio')penFondoArbuio(g);else{g.drawImage(grada,0,96,W*.9,54,0,HUD-12,W,48);g.drawImage(vallas,0,0,W*2.3,28,0,HUD+36,W,12)}g.imageSmoothingEnabled=false;
  g.fillStyle='#c9a273';g.fillRect(0,PT,W,H);for(let k=0;k<5000;k++){const t=R();g.fillStyle=t<.3?'#d4b083':t<.6?'#bd9566':t<.85?'#c49b6c':'#dcbb90';g.fillRect(R()*W|0,PT+R()*H|0,1+(R()<.25),1)}
  for(let k=0;k<22;k++){g.fillStyle=R()<.5?'rgba(150,105,60,.16)':'rgba(230,200,150,.18)';g.beginPath();g.ellipse(R()*W,PT+10+R()*(H-PT),10+R()*28,5+R()*8,0,0,7);g.fill()}
  for(let k=0;k<1800;k++){const a=R()*6.28,d=Math.sqrt(R());g.fillStyle=R()<.5?'#a98257':'#9c774e';g.fillRect(W/2+Math.cos(a)*110*d|0,PG+8+Math.sin(a)*20*d|0,1,1)}
@@ -611,6 +638,79 @@ function pintaSueloP(){const g=cx;g.imageSmoothingEnabled=true;g.imageSmoothingQ
   if(sxx<0){const cut=-sxx;dx=cut/sww*W;dw-=dx;sww-=cut;sxx=0}if(sxx+sww>TW){const cut=sxx+sww-TW;dw-=cut/sww*dw;sww-=cut}
   if(sww<=0||dw<=0)continue;g.drawImage(suelo,sxx,(MY+y)*TS,sww,Math.max(1,fil*TS),dx,r,dw,1)}}
 function plano(img,x0,x1,y,z0,z1){const s=SC(y);if(s<=0)return;const a=SX(x0,y),b=SX(x1,y),t=SYp(y,z1),u=SYp(y,z0);if(u<0||t>H)return;cx.drawImage(img,a,t,b-a,u-t)}
+/* ---------- el campo antiguo de Arbuio ---------- */
+let CAMPO='arbuio';try{CAMPO=localStorage.getItem('arcadeCampo')||'arbuio'}catch(_){}
+const IMG={};['rica','ermita','casas','guia'].forEach(n=>{const i=new Image();i.src='juego/'+n+'.png';IMG[n]=i});
+const listo=i=>i&&i.complete&&i.naturalWidth>0;
+const lienzo=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
+// gente de pie y sentada (dibujo propio, ropa de los 60)
+const ROPA=['#3b3a36','#5a4632','#2f3b4a','#6b5a44','#45403a','#24303a','#7a6a52','#4a3a2e','#1f8a4c','#c42129','#8a7f70','#36454f'];
+function gente(w,h,sent,dens){return lienzo(w,h,(g)=>{for(let x=4;x<w-4;x+=(sent?9:11)+R()*(sent?3:6)){if(R()>dens)continue;const c=ROPA[R()*ROPA.length|0],sc=.85+R()*.3,bx=x+(R()-.5)*3;
+  const piel=R()<.9?'#e0b28a':'#a8764e',top=h-(sent?h*.92:h)*sc;
+  if(!sent){g.fillStyle='#2a2622';g.fillRect(bx-2.5,h-h*.42*sc,2.2,h*.42*sc);g.fillRect(bx+.5,h-h*.42*sc,2.2,h*.42*sc)}
+  g.fillStyle=c;const by=top+h*.17*sc,bh=(sent?h*.55:h*.42)*sc;g.beginPath();g.moveTo(bx-4.5*sc,by+bh);g.lineTo(bx-3.8*sc,by+1);g.quadraticCurveTo(bx,by-1.5,bx+3.8*sc,by+1);g.lineTo(bx+4.5*sc,by+bh);g.fill();
+  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(bx+1.5*sc,by+1,3*sc,bh-1);
+  if(R()<.18){g.fillStyle=R()<.5?'#1f8a4c':'#c42129';g.fillRect(bx-3*sc,by,6*sc,2)}// bufanda
+  g.fillStyle=piel;g.beginPath();g.arc(bx,top+h*.09*sc,h*.085*sc,0,7);g.fill();
+  if(R()<.45){g.fillStyle=R()<.6?'#2a2420':'#5a5048';g.beginPath();g.ellipse(bx,top+h*.045*sc,h*.1*sc,h*.04*sc,0,0,7);g.fill();g.fillRect(bx-h*.06*sc,top,h*.12*sc,h*.05*sc)}// boina o gorra
+  else{g.fillStyle=R()<.5?'#2a1a10':'#6a5038';g.beginPath();g.arc(bx,top+h*.07*sc,h*.085*sc,3.2,6.2);g.fill()}}})}
+let GENTE=null;
+function preparaArbuio(){if(GENTE)return;GENTE={pie:gente(1040,70,0,.85),pie2:gente(420,70,0,.75),gradas:[0,1,2,3].map(()=>gente(960,52,1,.9)),bar:gente(120,70,0,.9),
+ ambigu:lienzo(360,96,(g,w,h)=>{// fachada del ambigú: pilares blancos, paneles rojos con triángulos verdes, mostrador
+  g.fillStyle='#f1efe8';g.fillRect(0,0,w,h);g.fillStyle='#c62a2a';g.fillRect(0,0,w,10);g.fillStyle='#9aa1a6';g.fillRect(0,0,w,4);
+  const pil=[0,170,342],pw=18;const pan=[[pw,170],[170+pw,342]];
+  pan.forEach(([a,b])=>{const n=2,ww=(b-a)/n;for(let i=0;i<n;i++){const x0=a+i*ww,y0=12,y1=62;g.fillStyle='#c42129';g.fillRect(x0,y0,ww,y1-y0);g.fillStyle='#246b3a';g.beginPath();g.moveTo(x0,y1);g.lineTo(x0+ww,y0+6);g.lineTo(x0+ww,y1);g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1.5;g.strokeRect(x0+.5,y0,ww-1,y1-y0)}});
+  pil.forEach(x=>{g.fillStyle='#f4f2ec';g.fillRect(x,8,pw,h);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x+pw-4,8,4,h)});
+  g.fillStyle='#8a6a44';g.fillRect(pw,62,w-2*pw,6);g.fillStyle='#e9e6dc';g.fillRect(pw,68,w-2*pw,h-68);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,h-6,w,6)}),
+ montes:lienzo(1600,160,(g,w,h)=>{const capa=(c,amp,base,f)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=8)g.lineTo(x,base-amp*(.55+.45*Math.sin(x*f+1.3)*Math.sin(x*f*.37+.4)));g.lineTo(w,h);g.fill()};
+  capa('#9fb7a4',60,90,.006);capa('#7fa58a',50,118,.009);capa('#5e8f6c',34,140,.013);
+  for(let i=0;i<90;i++){const x=R()*w,y=110+R()*45;g.fillStyle=R()<.5?'#4c7d5a':'#3f6e4c';g.beginPath();g.arc(x,y,4+R()*7,0,7);g.fill()}})}}
+function planoX(img,x,y0,y1,z0,z1){const N=48,g=cx;for(let k=0;k<N;k++){const ya=lerp(y0,y1,k/N),yb=lerp(y0,y1,(k+1)/N);if(DI(yb)<40)continue;const a=PP(x,ya,z1),b=PP(x,yb,z0),c=PP(x,ya,z0),d=PP(x,yb,z1);
+  const top=Math.min(a[1],d[1]),bot=Math.max(b[1],c[1]),x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]);g.drawImage(img,img.width*k/N,0,img.width/N+.5,img.height,x0,top,x1-x0+.6,bot-top)}}
+const quad=(pts,col)=>{const g=cx;g.fillStyle=col;g.beginPath();pts.forEach((p,i)=>{const q=PP(p[0],p[1],p[2]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fill()};
+const linea3=(a,b,col,w)=>{const g=cx,p=PP(...a),q=PP(...b);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()};
+function fondoArbuio(){preparaArbuio();const g=cx;g.imageSmoothingEnabled=true;
+ // cielo
+ const cg=g.createLinearGradient(0,0,0,H);cg.addColorStop(0,'#b9cdd6');cg.addColorStop(1,'#dfe6e2');g.fillStyle=cg;g.fillRect(0,0,W,H);
+ // al fondo, con paralaje: montes, fábrica RICA y la ermita (al ver la portería derecha)
+ const base=SYp(-110,0);
+ if(base>-10){const mx=-((cam.x-L/2)*.25)%800-400;for(let k=-1;k<2;k++)g.drawImage(GENTE.montes,mx+k*800,base-78,800,80);
+  if(listo(IMG.rica)){const hh=104,ww=hh*IMG.rica.width/IMG.rica.height;g.drawImage(IMG.rica,W/2+(L*.3-cam.x)*.42-ww/2,base-hh+4,ww,hh)}
+  if(listo(IMG.ermita)){const hh=46,ww=hh*IMG.ermita.width/IMG.ermita.height;g.drawImage(IMG.ermita,W/2+(L+60-cam.x)*.6-ww/2,base-hh+3,ww,hh)}
+  g.fillStyle='#6f9a64';g.fillRect(0,base,W,H)}
+ else{g.fillStyle='#6f9a64';g.fillRect(0,0,W,H)}
+ pintaSueloP();g.imageSmoothingEnabled=true;
+ const bob=banner&&banner.tipo==='gol'?Math.abs(Math.sin(performance.now()/90))*3:0;
+ // grada de tejavana con escalerines
+ const X0=640,X1=1120;
+ quad([[X0,-88,0],[X1,-88,0],[X1,-88,96],[X0,-88,96]],'#5a4634');
+ for(let k=3;k>=0;k--){const yf=-40-k*11,yb=yf-11,z=7*(k+1);
+  quad([[X0,yf,z],[X1,yf,z],[X1,yb,z],[X0,yb,z]],'#b9b2a4');quad([[X0,yf,z-7],[X1,yf,z-7],[X1,yf,z],[X0,yf,z]],'#8d8678');
+  plano(GENTE.gradas[k],X0+6,X1-6,yf-6,z+bob,z+25+bob)}
+ for(const x of [X0,800,960,X1]){linea3([x,-38,0],[x,-38,80],'#4a3c30',Math.max(1.2,2.4*SC(-38)));}
+ quad([[X0-14,-34,80],[X1+14,-34,80],[X1+14,-92,98],[X0-14,-92,98]],'#6e6a64');
+ {const a=PP(X0-14,-34,80),b=PP(X1+14,-34,80);g.strokeStyle='#4c4844';g.lineWidth=1.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ // gente de pie a los lados de la grada
+ plano(GENTE.pie,90,600,-44,bob,31+bob);plano(GENTE.pie2,1160,1420,-44,bob,31+bob);
+ // el ambigú, en la esquina de la portería de la izquierda, de cara al campo
+ {const xa=-235,xb=-45,yf=-36,yb=-76,hz=46;
+  quad([[xb,yf,0],[xb,yb,0],[xb,yb,hz],[xb,yf,hz]],'#dedbd2');
+  plano(GENTE.ambigu,xa,xb,yf,0,hz);
+  quad([[xa-8,yf+7,hz+2],[xb+8,yf+7,hz+2],[xb+8,yb,hz+10],[xa-8,yb,hz+10]],'#b52626');
+  linea3([xa-8,yf+7,hz+2],[xb+8,yf+7,hz+2],'#9aa1a6',Math.max(1,1.6*SC(yf)));
+  plano(GENTE.bar,xa+12,xa+62,yf+9,0,32);plano(GENTE.bar,xb-80,xb-30,yf+11,0,32)}
+ // valla blanca alrededor del campo
+ const sv=SC(-26),wv=Math.max(.8,1.4*sv);
+ linea3([-160,-26,10],[L+160,-26,10],'#f2f0ea',wv);linea3([-160,-26,5],[L+160,-26,5],'rgba(242,240,234,.7)',wv*.7);
+ for(let x=-160;x<=L+160;x+=46)linea3([x,-26,0],[x,-26,11],'#e8e6df',wv);
+ for(const xv of [-80,L+80]){for(let y=-26;y<=D+90;y+=46){if(DI(y)<80)continue;linea3([xv,y,0],[xv,y,11],'#e8e6df',Math.max(.8,1.4*SC(y)))}
+  const a=Math.min(D+90,cam.y+DB-80);linea3([xv,-26,10],[xv,a,10],'#f2f0ea',wv)}}
+// penaltis: casas de Arbuio (portería de la izquierda) o La Guía (derecha)
+function penFondoArbuio(g){preparaArbuio();const cg=g.createLinearGradient(0,0,0,PT);cg.addColorStop(0,'#b9cdd6');cg.addColorStop(1,'#dfe6e2');g.fillStyle=cg;g.fillRect(0,0,W,PT);
+ g.drawImage(GENTE.montes,0,40,800,120,0,PT-40,W,34);
+ const im=IMG[PEN&&PEN.porteria==='der'?'guia':'casas'];if(listo(im)){const hh=PEN.porteria==='der'?42:40,ww=hh*im.width/im.height;g.drawImage(im,W/2-ww/2+(PEN.porteria==='der'?-30:20),PT-hh+3,ww,hh)}
+ g.fillStyle='#6f9a64';g.fillRect(0,PT-3,W,4);g.fillStyle='#f2f0ea';g.fillRect(0,PT-8,W,1.2);for(let x=4;x<W;x+=22)g.fillRect(x,PT-9,1.2,8)}
+
 function fondo(){const g=cx;g.fillStyle='#1a120c';g.fillRect(0,0,W,H);
  g.imageSmoothingEnabled=true;plano(grada,-500,L+500,-64,6,150);
  // muro bajo de la grada
@@ -654,11 +754,11 @@ function flecha(B0,dx,dy){const m=hyp(dx,dy);if(m<.1)return;dx/=m;dy/=m;const g=
  const pts=[PP(B0.x+dx*24,B0.y+dy*24,0),PP(B0.x+dx*14+nx*6,B0.y+dy*14+ny*6,0),PP(B0.x+dx*14-nx*6,B0.y+dy*14-ny*6,0)];
  g.fillStyle='rgba(0,0,0,.5)';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]+1,p[1]+1):g.moveTo(p[0]+1,p[1]+1));g.fill();
  g.fillStyle='#9fd8ff';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()}
-function sigueCamara(fuerza){const tx=cl(B.x+B.vx*.22,70,L-70),ty=cl(B.y+B.vy*.12,110,D-88);cam.x=lerp(cam.x,tx,fuerza);cam.y=lerp(cam.y,ty,fuerza*.8)}
+function sigueCamara(fuerza){const mxc=CAMPO==='arbuio'?-20:70,tx=cl(B.x+B.vx*.22,mxc,L-mxc),ty=CAMPO==='arbuio'?cl((B.y<170?B.y-(170-B.y)*.35:B.y)+B.vy*.12,-30,D-88):cl(B.y+B.vy*.12,110,D-88);cam.x=lerp(cam.x,tx,fuerza);cam.y=lerp(cam.y,ty,fuerza*.8)}
 function dibuja(){const g=cx;
  if(est==='pen'){penDibuja();return}
  sigueCamara(.09);shx=shake>0?(R()-.5)*5:0;shy=shake>0?(R()-.5)*5:0;
- fondo();porteriaAtras(0);porteriaAtras(L);
+ CAMPO==='arbuio'?fondoArbuio():fondo();porteriaAtras(0);porteriaAtras(L);
  g.imageSmoothingEnabled=true;
  rastro=rastro.filter(r=>(r.t-=1/60)>0);rastro.forEach(r=>{const s=SC(r.y),[x,y]=PP(r.x,r.y,r.z+2.6);g.fillStyle=`rgba(255,${(120+r.t*500)|0},40,${Math.min(1,r.t*3)})`;g.beginPath();g.arc(x,y,3.4*s,0,7);g.fill()});
  // todo lo que está de pie, de atrás hacia delante
@@ -674,7 +774,7 @@ function dibuja(){const g=cx;
  hud();
  if(ctrl&&!banner&&!REP&&!DEMO&&!SAL){const s=SC(ctrl.y),sx=SX(ctrl.x,ctrl.y);let top=SYp(ctrl.y,0)-ALT*s;top=Math.max(top,86);marca1P(Math.round(sx),Math.round(top));if(energia<.99){const bx=Math.round(sx)-9,by=Math.round(top)-24;g.fillStyle='#000';g.fillRect(bx,by,19,4);g.fillStyle=energia>.3?'#3ad06a':'#e0362e';g.fillRect(bx+1,by+1,Math.round(17*energia),2)}txtC(ctrl.nom,sx,top-33+Math.round(Math.sin(performance.now()/160)),1,'#fff','#000')}
  const rw=56,rh=27,rx=Math.round(W/2-rw/2),ry=H-rh-6;if(!REP&&!SAL){const tapa=q=>{const sx=SX(q.x,q.y),sy=SYp(q.y,0);return sx>rx-14&&sx<rx+rw+14&&sy>ry-6&&sy-ALT*SC(q.y)<ry+rh};g.globalAlpha=(tapa(B)||(ctrl&&tapa(ctrl)))?.3:1;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(rx,ry,rw,rh);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(rx+rw/2,ry,1,rh);
- P.forEach(p=>{g.fillStyle=p===ctrl?'#fff':p.t?'#efc81e':'#3ad06a';g.fillRect(rx+cl(p.x/L,0,1)*(rw-2)|0,ry+cl(p.y/D,0,1)*(rh-2)|0,2,2)});g.fillStyle='#fff';g.fillRect(rx+cl(B.x/L,0,1)*(rw-1)|0,ry+cl(B.y/D,0,1)*(rh-1)|0,1,1);g.globalAlpha=1}
+ P.forEach(p=>{g.fillStyle=p===ctrl?'#fff':p.t?EQ[1].c1:'#3ad06a';g.fillRect(rx+cl(p.x/L,0,1)*(rw-2)|0,ry+cl(p.y/D,0,1)*(rh-2)|0,2,2)});g.fillStyle='#fff';g.fillRect(rx+cl(B.x/L,0,1)*(rw-1)|0,ry+cl(B.y/D,0,1)*(rh-1)|0,1,1);g.globalAlpha=1}
  if(flash>0){g.fillStyle=`rgba(255,255,255,${flash*2})`;g.fillRect(0,0,W,H)}
  if(superT){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);
   for(let i=0;i<22;i++){g.fillStyle=i%2?'#d7262e':'#ffd23f';const x=(i*29+performance.now()/2)%(W+40)-20;g.fillRect(x,0,3,H)}
@@ -683,7 +783,7 @@ function dibuja(){const g=cx;
   txt('SUPER',W/2-50,H/2-30,4,'#fff','#000');txt('TIRO',W/2-50,H/2+2,4,'#ffd23f','#d7262e');txt(superT.nom,W/2-48,H/2+34,1,'#fff','#000')}
  if(banner){if(banner.tipo==='gol'){const k=2.6-banner.t,sc=k<.25?Math.round(9-k*16):5;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,H/2-42,W,84);txtC('¡GOOOL!',W/2+(R()-.5)*2,H/2-30,Math.max(5,sc),'#ffd23f','#d7262e');txtC(banner.nom,W/2,H/2+14,2,'#fff','#000');txtC(EQ[banner.eq].nom,W/2,H/2+32,1,'#d9b45a','#000')}
   else{const T={desc:'DESCANSO',final:'FINAL',pen:'¡PENALTIS!'}[banner.tipo];g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,H/2-28,W,56);txtC(T,W/2,H/2-18,3,'#fff','#000');txtC(marc[0]+' - '+marc[1],W/2,H/2+8,2,'#ffd23f','#000')}}
- if(SAL&&SAL.t>2.4){const a=Math.min(1,(SAL.t-2.4)*3);g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,34,W,44);txtC('FINAL DEL I TROFEO PACHUCO PRATS',W/2,38,1,'#d9b45a','#000');txtC('ARBUYO - BARAKALDO',W/2,49,2,'#fff','#000');txtC('LASESARRE, 15 DE MAYO DE 1969',W/2,66,1,'#e9dcc3','#000');g.globalAlpha=1}
+ if(SAL&&SAL.t>2.4){const a=Math.min(1,(SAL.t-2.4)*3);g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,34,W,44);txtC(TORNEO[PI].ronda+' DEL I TROFEO PACHUCO PRATS',W/2,38,1,'#d9b45a','#000');txtC('ARBUYO - '+EQ[1].nom,W/2,49,2,'#fff','#000');txtC(TORNEO[PI].lugar,W/2,66,1,'#e9dcc3','#000');g.globalAlpha=1}
  if(SAL&&SAL.t>.6&&Math.floor(performance.now()/500)%2)txtC('PULSA PARA EMPEZAR',W/2,H-12,1,'#ffd23f','#000');
  if(REP){const y=36,w=txtW('REPETICION',2)+22,x0=Math.round(W/2-w/2);g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x0-4,y-3,w+8,20);if(Math.floor(performance.now()/400)%2){g.fillStyle='#e0362e';g.beginPath();g.arc(x0+6,y+7,4,0,7);g.fill()}txt('REPETICION',x0+18,y,2,'#fff','#000');txtC('PULSA PARA SEGUIR',W/2,H-12,1,'#e9dcc3','#000')}
  if(cartel&&!banner&&!superT){cartel.t-=1/60;if(cartel.t<=0)cartel=null;else{const k=cartel.d-cartel.t,sc=k<.1?3:2,y=36;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,y-3,W,sc*7+6);txtC(cartel.txt,W/2,y,sc,'#ffd23f','#d7262e')}}
@@ -718,16 +818,19 @@ function empieza(){DEMO=false;document.getElementById('intro').hidden=true;docum
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
  publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
 function acaba(){est='fin';document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');const pen=marc.pen;
- document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> BARAKALDO`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
- document.getElementById('fin-t').textContent=gana?'¡Campeones del Pachuco Prats!':'Final del partido';
- document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?'¡El trofeo se queda en Arbuio!':'Esta vez se lo lleva el Barakaldo. ¿La revancha?');
+ document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
+ if(gana&&PI+1>progreso){progreso=PI+1;try{localStorage.setItem('arcadeTorneo',progreso)}catch(_){}}
+ document.getElementById('fin-t').textContent=gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
+ document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?['Ahora, el Luchana.','Ahora, el Barakaldo en Lasesarre.','¡El trofeo se queda en Arbuio!'][PI]:(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom[0]+EQ[1].nom.slice(1).toLowerCase()+'. ¿Lo intentas otra vez?'));
+ document.getElementById('fin-v').textContent=TORNEO[PI].verdad;document.getElementById('sig').hidden=!(gana&&PI<2);pintaTorneo();
  setTimeout(()=>{document.getElementById('fin').hidden=false},600);if(gana)sGol()}
 const DIFS={facil:{vel:.9,robo:.6,porto:-.14},normal:{vel:1,robo:1,porto:0},dificil:{vel:1.08,robo:1.45,porto:.07}};
 let difN='normal';try{difN=localStorage.getItem('arcadeDif')||'normal'}catch(_){}if(!DIFS[difN])difN='normal';
-const pintaDif=()=>{DIF=DIFS[difN];document.querySelectorAll('.difs button').forEach(b=>b.classList.toggle('on',b.dataset.d===difN))};pintaDif();
-document.querySelectorAll('.difs button').forEach(b=>b.onclick=()=>{difN=b.dataset.d;try{localStorage.setItem('arcadeDif',difN)}catch(_){}pintaDif()});
-document.getElementById('jugar').onclick=()=>{ac();empieza()};document.getElementById('otra').onclick=()=>{ac();empieza()};
-demoIni();precarga();requestAnimationFrame(bucle);
+const pintaDif=()=>{DIF=DIFS[difN];document.querySelectorAll('.difs:not(.campos) button').forEach(b=>b.classList.toggle('on',b.dataset.d===difN));document.querySelectorAll('.campos button').forEach(b=>b.classList.toggle('on',b.dataset.c===CAMPO))};pintaDif();
+document.querySelectorAll('.campos button').forEach(b=>b.onclick=()=>{CAMPO=b.dataset.c;try{localStorage.setItem('arcadeCampo',CAMPO)}catch(_){}tierra=null;pintaDif()});
+document.querySelectorAll('.difs:not(.campos) button').forEach(b=>b.onclick=()=>{difN=b.dataset.d;try{localStorage.setItem('arcadeDif',difN)}catch(_){}pintaDif()});
+document.getElementById('jugar').onclick=()=>{ac();empieza()};document.getElementById('otra').onclick=()=>{ac();empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);empieza()};
+ponPartido(PI);demoIni();precarga();requestAnimationFrame(bucle);
 window.__spr=sprite;window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
 </script>
