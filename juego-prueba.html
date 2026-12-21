@@ -51,12 +51,18 @@ a.vuelve{color:#d9b45a;font-size:14px}
 #gira span{font-size:64px;animation:gira 1.6s ease-in-out infinite;display:inline-block}
 #gira small{font:600 15px/1.4 Barlow,system-ui,sans-serif;color:#e9dcc3}
 @keyframes gira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait){#gira{display:flex}}
+body.rot #rot{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+#rot{position:fixed;inset:0}
+#gira{display:none}
+body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;background:rgba(0,0,0,.7);font-size:18px;padding:8px;flex-direction:row;animation:fuera 0s 3.5s forwards}
+#gira span{font-size:22px}
+@keyframes fuera{to{opacity:0;visibility:hidden}}
 #mute{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:15px;display:none}
 body.jugando #mute{display:block;top:auto;bottom:6px}body.pen #mute{display:none}
 </style>
 </head>
 <body class="fuera">
+<div id="rot">
 <div id="pant"><canvas id="cv" width="400" height="225"></canvas></div>
 <div id="mandos">
  <div id="joy" aria-label="Mover"><i></i></div>
@@ -64,7 +70,8 @@ body.jugando #mute{display:block;top:auto;bottom:6px}body.pen #mute{display:none
  <div class="pen-bots"><button data-p="-1" aria-label="Izquierda">◀</button><button data-p="0" aria-label="Centro">●</button><button data-p="1" aria-label="Derecha">▶</button></div>
 </div>
 <button id="mute" aria-label="Sonido">🔊</button>
-<div id="gira"><span>📱</span>Gira el móvil<small>El partido se juega en horizontal.</small></div>
+</div>
+<div id="gira"><span>📱</span>Pon el móvil en horizontal</div>
 
 <div class="capa" id="intro">
  <div class="caja">
@@ -98,7 +105,7 @@ const R=Math.random,cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,lerp=(a,b,t)=>a+(b-
 let W=400;const H=225,HUD=16;
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
 const pant=document.getElementById('pant');
-const ajusta=()=>{const vw=innerWidth,vh=innerHeight;const nw=Math.round(cl(H*vw/vh,360,500));if(nw!==W){W=nw;cv.width=W;cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
+const ajusta=()=>{const rot=innerHeight>innerWidth;document.body.classList.toggle('rot',rot);const vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;const nw=Math.round(cl(H*vw/vh,360,500));if(nw!==W){W=nw;cv.width=W;cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
 addEventListener('resize',ajusta);addEventListener('orientationchange',()=>setTimeout(ajusta,250));ajusta();
 const sinAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
 
@@ -240,7 +247,7 @@ function colocar(saca){P.forEach(p=>{const d=dirAt(p.t),own=metaPr(p.t),f=FORM[p
 const IN={x:0,y:0,paseP:false,tiroSol:false,tiro:false,tiroT:0,pen:null};
 const K={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=1;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();ac();if(est==='pen'){if(k==='arrowleft')IN.pen=-1;if(k==='arrowright')IN.pen=1;if(k==='arrowup'||k==='arrowdown')IN.pen=0}});addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
 const joy=document.getElementById('joy'),pomo=joy.querySelector('i');let joyId=null,jx=0,jy=0;
-const joyMove=e=>{const r=joy.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=hyp(dx,dy),mx=r.width*.36;if(m>mx){dx*=mx/m;dy*=mx/m}pomo.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;jx=dx/mx;jy=dy/mx};
+const joyMove=e=>{const r=joy.getBoundingClientRect();let sx=e.clientX-(r.left+r.width/2),sy=e.clientY-(r.top+r.height/2);const rot=document.body.classList.contains('rot');let dx=rot?sy:sx,dy=rot?-sx:sy;const m=hyp(dx,dy),mx=Math.max(r.width,r.height)*.36;if(m>mx){dx*=mx/m;dy*=mx/m}pomo.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;jx=dx/mx;jy=dy/mx};
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e);ac()});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
 const joyFin=e=>{if(e.pointerId!==joyId)return;joyId=null;jx=jy=0;pomo.style.transform=''};joy.addEventListener('pointerup',joyFin);joy.addEventListener('pointercancel',joyFin);
@@ -441,7 +448,7 @@ function dibuja(){const g=cx;
 let ult=0;
 function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.05,(t-ult)/1000||0);ult=t;if(document.hidden)return;
  leeEntrada(dt);if(flash>0)flash-=dt;if(shake>0)shake-=dt;
- if(est==='juego'&&!matchMedia('(orientation:portrait)').matches)paso(dt);else if(est==='pen')penPaso(dt);
+ if(est==='juego')paso(dt);else if(est==='pen')penPaso(dt);
  if(est!=='intro')dibuja()}
 function empieza(){document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
