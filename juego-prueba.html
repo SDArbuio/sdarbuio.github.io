@@ -324,22 +324,22 @@ const ARB_FINAL=EQ[0].jug.slice(),BARA={...EQ[1]};const dors=n=>Array.from({leng
 const TORNEO=[
  {ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'CAMPO DE ARBUIO, 23-2-1969',lugarTxt:'Campo de Arbuio',
   arb:['Joma','Arri','Salva','Lubián','Chache','Ariño','Luis','Joaquín','Acha','Sarría','Beascoechea'],
-  riv:{nom:'SAN VICENTE',cor:'SVI',c1:'#f2f0ea',c2:'#f2f0ea',pt:'#1b1b1b',me:'#1b1b1b',ar:{c1:'#6a6a6a',c2:'#6a6a6a',pt:'#1a1a1a',me:'#6a6a6a'},jug:['Olaiz','Juanchu','Arechavala','Carlos','Arias','Bustamante','Ibáñez','Aguirre','Salmón','Juan','Lucas']},
+  riv:{nom:'SAN VICENTE',cor:'SVI',c1:'#2d56a8',c2:'#f2f0ea',pt:'#f2f0ea',me:'#2d56a8',ar:{c1:'#7a4a2a',c2:'#7a4a2a',pt:'#1a1a1a',me:'#7a4a2a'},jug:['Olaiz','Juanchu','Arechavala','Carlos','Arias','Bustamante','Ibáñez','Aguirre','Salmón','Juan','Lucas']},
   verdad:'el 23 de febrero de 1969, en el campo de Arbuyo, el Arbuyo ganó 5-1 al San Vicente: dos goles de Sarría y tres de Acha. En la vuelta, el 19 de marzo, se clasificó para la semifinal.'},
  {ronda:'SEMIFINAL',corto:'Semifinal',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:ARB_FINAL,
-  riv:{nom:'LUCHANA',cor:'LUC',c1:'#f2f0ea',c2:'#2d4f9a',pt:'#2d4f9a',me:'#2d4f9a',ar:{c1:'#2b2b2b',c2:'#2b2b2b',pt:'#1a1a1a',me:'#2b2b2b'},jug:dors(),sinAli:1},
+  riv:{nom:'LUCHANA',cor:'LUC',c1:'#c8262c',c2:'#f2f0ea',pt:'#1b1b1b',me:'#c8262c',ar:{c1:'#6a6a6a',c2:'#6a6a6a',pt:'#1a1a1a',me:'#6a6a6a'},jug:dors(),sinAli:1},
   verdad:'la semifinal se jugó el 1 de mayo de 1969 en Lasesarre: Arbuyo 4, Luchana 2, con goles de Aurelio, Sarría (de penalti) y Cuesta (2).'},
  {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE, 15 DE MAYO DE 1969',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA,
   verdad:'el 15 de mayo de 1969 la final acabó 0-0 tras la prórroga. En los penaltis, Joma falló el primero y después paró dos: Arbuyo 4, Barakaldo 3. El trofeo se quedó en Arbuio.'}];
 let PI=0,progreso=0;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){}progreso=cl(progreso,0,3);PI=Math.min(progreso,2);
 function ponPartido(i){PI=i;const T=TORNEO[i];CAMPO=T.campo;Object.assign(EQ[1],{...T.riv});EQ[0].jug=T.arb.slice();for(const k in SPR)delete SPR[k];tierra=null;pintaTorneo()}
 function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');if(!el)return;
- el.innerHTML=TORNEO.map((t,i)=>`<button class="tor${i===PI?' on':''}${i<progreso?' hecho':''}" data-i="${i}"${i>progreso?' disabled':''}><b>${t.corto}</b>Arbuyo – ${t.riv.nom[0]+t.riv.nom.slice(1).toLowerCase()}<br>${t.lugarTxt}</button>`).join('');
+ el.innerHTML=TORNEO.map((t,i)=>`<button class="tor${i===PI?' on':''}${i<progreso?' hecho':''}" data-i="${i}"${i>progreso?' disabled':''}><b>${t.corto}</b>Arbuyo – ${t.riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}<br>${t.lugarTxt}</button>`).join('');
  el.querySelectorAll('.tor').forEach(b=>b.onclick=()=>{if(b.disabled)return;ponPartido(+b.dataset.i);demoIni()});
  const lista=a=>a[0]+'; '+a.slice(1,-1).join(', ')+' y '+a[a.length-1]+'.';
  document.getElementById('ali-a').innerHTML=lista(T.arb)+' <small>Entrenador: Raúl Ruiz.'+(PI===1?' (La alineación de la semifinal no la tenemos: va la de la final.)':'')+'</small>';
  document.getElementById('ali-bn').textContent=T.riv.nom;document.getElementById('ali-b').innerHTML=T.riv.sinAli?'<small>Alineación por confirmar.</small>':lista(T.riv.jug);
- const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;bb.style.color=PI===0?'#1a1a1a':'#fff'}
+ const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;bb.style.color='#fff'}
 // 1-4-3-3: [avance 0 = su portería .. 1 = contraria, profundidad 0..1]
 const FORM=[[0,.5],[.2,.14],[.16,.38],[.16,.62],[.2,.86],[.42,.24],[.38,.5],[.42,.76],[.66,.16],[.72,.5],[.66,.84]];
 let P=[],B,est='intro',marc,tiempo,parte,ctrl=null,flash=0,shake=0,banner=null,pausa=0,superT=null,rastro=[],lado=[0,1];
@@ -825,7 +825,7 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
  if(gana&&PI+1>progreso){progreso=PI+1;try{localStorage.setItem('arcadeTorneo',progreso)}catch(_){}}
  document.getElementById('fin-t').textContent=gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
- document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?['Ahora, el Luchana.','Ahora, el Barakaldo en Lasesarre.','¡El trofeo se queda en Arbuio!'][PI]:(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom[0]+EQ[1].nom.slice(1).toLowerCase()+'. ¿Lo intentas otra vez?'));
+ document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?['Ahora, el Luchana.','Ahora, el Barakaldo en Lasesarre.','¡El trofeo se queda en Arbuio!'][PI]:(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
  document.getElementById('fin-v').textContent=TORNEO[PI].verdad;document.getElementById('sig').hidden=!(gana&&PI<2);pintaTorneo();
  setTimeout(()=>{document.getElementById('fin').hidden=false},600);if(gana)sGol()}
 const DIFS={facil:{vel:.9,robo:.6,porto:-.14},normal:{vel:1,robo:1,porto:0},dificil:{vel:1.08,robo:1.45,porto:.07}};
