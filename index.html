@@ -8258,9 +8258,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  const actualizado="tras la jornada 10 (20 dic. 2026)";
  const clasif=[
   [1,"Begoñako Arteagabe",21,26,14,"GGGGP",9,7,0,2],[2,"Peña Ath. Santurtzi",20,32,15,"EGGGG",10,6,2,2],[3,"Gallarta B",19,28,17,"GGGGE",9,5,4,0],
-  [4,"Inter Trapa Minero",19,23,17,"PGGGG",9,6,1,2],[5,"Arbuio",17,24,15,"PGPGE",9,5,2,2],[6,"Somorrostro B",14,21,17,"PPGPG",9,4,2,3],
+  [4,"Inter Trapa Minero",19,23,17,"PGGGG",9,6,1,2],[5,"Arbuio",17,24,15,"PGPGE",9,5,2,2],[6,"Somorrostro B",14,24,17,"PPGPG",9,4,2,3],
   [7,"San Pedro B",14,26,23,"PEPEG",10,4,2,4],[8,"Larramendi B",13,16,15,"GEEGP",9,3,4,2],[9,"Menes",11,12,19,"PGPGP",9,3,2,4],
-  [10,"La Arboleda",9,17,39,"GPPPP",10,3,0,7],[11,"Ortuella B",5,15,20,"GPPPE",9,1,2,6],[12,"Sodupe B",4,12,30,"PPPEP",9,1,1,7],
+  [10,"La Arboleda",9,17,39,"GPPPP",10,3,0,7],[11,"Ortuella B",5,15,20,"GPPPE",9,1,2,6],[12,"Sodupe B",4,12,33,"PPPEP",9,1,1,7],
   [13,"Kastretxetxua",2,16,27,"PPPPE",9,0,2,7]
  ];
  // clasif: [pos, nombre, pts, gf, gc, racha, (opcional) pj, g, e, p]
@@ -8276,7 +8276,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   [8,"2026-12-08","17:00","Inter Trapa Minero","Arbuio","Errotarte",3,2],
   [9,"2026-12-12","17:00","Arbuio","Kastretxetxua","Basteita",2,1],
   [10,"2026-12-20","18:30","Gallarta B","Arbuio","San Miguel-Gallarta",2,2],
-  [11,"2027-01-03","","Arbuio","Larramendi B","Basteita"],
+  [11,"2027-01-03","17:00","Arbuio","Larramendi B","Basteita"],
   [12,"2027-01-10","","Peña Ath. Santurtzi","Arbuio","Benjamín Martínez"],
   [13,"2027-01-17","","Arbuio","San Pedro B","Basteita"],
   [14,"2027-01-24","","Arbuio","La Arboleda","Basteita"],
@@ -9739,7 +9739,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261221-110341';
+ const V='20261221-110430';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
