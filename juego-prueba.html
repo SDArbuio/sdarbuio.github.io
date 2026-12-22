@@ -44,6 +44,8 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .ali p{margin:0;background:rgba(0,0,0,.6);border-radius:8px;padding:6px 8px}
 .go{display:inline-block;margin:8px 6px 4px;padding:12px 30px;border:0;border-radius:14px;background:#d7262e;color:#fff;font:900 26px/1 BS,Impact,sans-serif;letter-spacing:.06em;box-shadow:0 6px 0 #6b0f13;cursor:pointer}
 .como{font-size:13px;color:#cdbb9a;margin:6px 0 4px;line-height:1.45}.como b{color:#fff}
+.sorteo{display:block;margin:6px auto 0;padding:6px 14px;border-radius:999px;border:2px solid #d9b45a;background:#2a1d10;color:#ffd23f;font:800 14px/1 Barlow,system-ui,sans-serif;cursor:pointer}
+.sorteo[hidden]{display:none}
 .verdad{background:#2a1d10;border:2px solid #d9b45a;border-radius:12px;padding:10px 12px;margin:8px auto;font-size:14px;line-height:1.4;text-align:left;max-width:600px}
 .fin-marc{font:900 40px/1.05 BS,Impact,sans-serif;margin:4px 0}.fin-marc span{color:#ffd23f}
 a.vuelve{color:#d9b45a;font-size:14px}
@@ -106,9 +108,9 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 <div id="portada">
  <canvas id="pcv"></canvas>
  <div class="pmenu">
-  <button class="pbt" id="p-torneo"><span>TORNEO</span><small>I Trofeo Pachuco Prats · 1969</small></button>
+  <button class="pbt" id="p-torneo"><span>TORNEO</span><small>Rivales por sorteo · final en Lasesarre</small></button>
   <button class="pbt" id="p-azar"><span>PARTIDO AL AZAR</span><small>Rival y campo, por sorteo</small></button>
-  <button class="pbt off" disabled><span>MODO HISTORIA</span><small>Muy pronto</small></button>
+  <button class="pbt" id="p-historia"><span>MODO HISTORIA</span><small>Lo que pasó de verdad · 1969</small></button>
   <button class="pbt mini" id="p-como">CÓMO SE JUEGA</button>
  </div>
  <a class="vuelve pv" href="/">← VOLVER A LA WEB</a>
@@ -124,8 +126,9 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 <div class="capa" id="intro" hidden>
  <div class="caja">
   <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUIO<small>ARCADE</small></div>
-  <div class="cab">I Trofeo Pachuco Prats · 1969</div>
+  <div class="cab" id="i-cab">I Trofeo Pachuco Prats · 1969</div>
   <div class="torneo" id="torneo"></div>
+  <button class="sorteo" id="sorteo" hidden>🎲 Nuevo sorteo</button>
   <div class="alis">
    <div class="ali a"><h3>ARBUYO</h3><p id="ali-a"></p></div>
    <div class="ali b" id="ali-bb"><h3 id="ali-bn"></h3><p id="ali-b"></p></div>
@@ -358,7 +361,7 @@ const EQ=[
   jug:['Cedrún','De Pablo','Tito','Méndez','Tache','Gorostiaga','Arteche','Bustillo','Zuluaga','Casas','Ramón']}];
 // ---- el torneo: cuartos y semifinal en Arbuio, final en Lasesarre (idea del usuario) ----
 const ARB_FINAL=EQ[0].jug.slice(),BARA={...EQ[1],esc:{tipo:'cuartel',ini:'B',jefe:'#1b1b1b',letra:'#efc81e'}};const dors=n=>Array.from({length:11},(_,i)=>'Nº '+(i+1));
-const TORNEO=[
+const HIST=[
  {ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'CAMPO DE ARBUIO, 23-2-1969',lugarTxt:'Campo de Arbuio',
   arb:['Joma','Arri','Salva','Lubián','Chache','Ariño','Luis','Joaquín','Acha','Sarría','Beascoechea'],
   riv:{nom:'SAN VICENTE',cor:'SVI',esc:{tipo:'rayas',ini:'SV',jefe:'#2d56a8'},c1:'#2d56a8',c2:'#f2f0ea',pt:'#f2f0ea',me:'#2d56a8',ar:{c1:'#7a4a2a',c2:'#7a4a2a',pt:'#1a1a1a',me:'#7a4a2a'},jug:['Olaiz','Juanchu','Arechavala','Carlos','Arias','Bustamante','Ibáñez','Aguirre','Salmón','Juan','Lucas']},
@@ -368,15 +371,28 @@ const TORNEO=[
   verdad:'la semifinal se jugó el 1 de mayo de 1969 en Lasesarre: Arbuyo 4, Luchana 2, con goles de Aurelio, Sarría (de penalti) y Cuesta (2).'},
  {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE, 15 DE MAYO DE 1969',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA,
   verdad:'el 15 de mayo de 1969 la final acabó 0-0 tras la prórroga. En los penaltis, Joma falló el primero y después paró dos: Arbuyo 4, Barakaldo 3. El trofeo se quedó en Arbuio.'}];
-let PI=0,progreso=0;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){}progreso=cl(progreso,0,3);PI=Math.min(progreso,2);
-function ponPartido(i){PI=i;const T=TORNEO[i];CAMPO=T.campo;cesped(CAMPO==='arbuio');Object.assign(EQ[1],{...T.riv});EQ[0].jug=T.arb.slice();for(const k in SPR)delete SPR[k];tierra=null;pintaTorneo()}
+/* 22/12/2026, idea del usuario:
+   MODO HISTORIA = lo que pasó de verdad (HIST, con «Así fue de verdad»; guarda en arcadeTorneo, como antes).
+   TORNEO = cuartos y semifinal en Arbuio contra dos rivales sorteados entre San Vicente, Luchana y Larramendi; la final, siempre el Barakaldo en Lasesarre (arcadeLibre). */
+const LARRA={nom:'LARRAMENDI',cor:'LAR',esc:{tipo:'cuartel',ini:'CL',jefe:'#2d56a8',a:'#2d56a8',b:'#f2f0ea'},c1:'#f2f0ea',c2:'#f2f0ea',pt:'#2d56a8',me:'#f2f0ea',ar:{c1:'#d9772a',c2:'#d9772a',pt:'#1a1a1a',me:'#d9772a'},jug:dors(),sinAli:1};
+const RIVS=[HIST[0].riv,HIST[1].riv,LARRA];
+const libre=r=>[{ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:HIST[0].arb,riv:RIVS[r[0]]},
+ {ronda:'SEMIFINAL',corto:'Semifinal',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:ARB_FINAL,riv:RIVS[r[1]]},
+ {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA}];
+const sortea=()=>{const a=[0,1,2];for(let i=2;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)};
+let MODO='historia',TORNEO=HIST,PI=0,progreso=0,LIB={r:sortea(),p:0};
+try{const o=JSON.parse(localStorage.getItem('arcadeLibre')||'null');if(o&&Array.isArray(o.r)&&o.r.length===2&&o.r.every(x=>x>=0&&x<3)&&o.r[0]!==o.r[1])LIB={r:o.r,p:cl(+o.p||0,0,3)}}catch(_){}
+const guarda=()=>{try{if(MODO==='historia')localStorage.setItem('arcadeTorneo',progreso);else{LIB.p=progreso;localStorage.setItem('arcadeLibre',JSON.stringify(LIB))}}catch(_){}};
+function ponModo(m,nuevo){MODO=m;if(m==='historia'){TORNEO=HIST;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){progreso=0}}else{if(nuevo||LIB.p>=3)LIB={r:sortea(),p:0};TORNEO=libre(LIB.r);progreso=LIB.p;guarda()}
+ progreso=cl(progreso,0,3);const h=m==='historia';document.getElementById('i-cab').textContent=h?'Modo historia · I Trofeo Pachuco Prats · 1969':'Torneo · I Trofeo Pachuco Prats';document.getElementById('sorteo').hidden=h;ponPartido(Math.min(progreso,2))}
+function ponPartido(i){PI=i;const T=TORNEO[i];CAMPO=T.campo;cesped(CAMPO==='arbuio');for(const k of ['esc','sinAli'])delete EQ[1][k];Object.assign(EQ[1],{...T.riv});EQ[0].jug=T.arb.slice();for(const k in SPR)delete SPR[k];tierra=null;pintaTorneo()}
 function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');if(!el)return;
  el.innerHTML=TORNEO.map((t,i)=>`<button class="tor${i===PI?' on':''}${i<progreso?' hecho':''}" data-i="${i}"${i>progreso?' disabled':''}><b>${t.corto}</b>Arbuyo – ${t.riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}<br>${t.lugarTxt}</button>`).join('');
  el.querySelectorAll('.tor').forEach(b=>b.onclick=()=>{if(b.disabled)return;ponPartido(+b.dataset.i);demoIni()});
  const lista=a=>a[0]+'; '+a.slice(1,-1).join(', ')+' y '+a[a.length-1]+'.';
- document.getElementById('ali-a').innerHTML=lista(T.arb)+' <small>Entrenador: Raúl Ruiz.'+(PI===1?' (La alineación de la semifinal no la tenemos: va la de la final.)':'')+'</small>';
+ document.getElementById('ali-a').innerHTML=lista(T.arb)+' <small>Entrenador: Raúl Ruiz.'+(PI===1&&MODO==='historia'?' (La alineación de la semifinal no la tenemos: va la de la final.)':'')+'</small>';
  document.getElementById('ali-bn').textContent=T.riv.nom;document.getElementById('ali-b').innerHTML=T.riv.sinAli?'<small>Alineación por confirmar.</small>':lista(T.riv.jug);
- const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;bb.style.color='#fff'}
+ const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;const claro=/^#f/i.test(T.riv.c1)&&T.riv.c1===T.riv.c2;bb.style.color=claro?'#1a120a':'#fff';bb.style.textShadow=claro?'none':''}
 // 1-4-3-3: [avance 0 = su portería .. 1 = contraria, profundidad 0..1]
 const FORM=[[0,.5],[.2,.14],[.16,.38],[.16,.62],[.2,.86],[.42,.24],[.38,.5],[.42,.76],[.66,.16],[.72,.5],[.66,.84]];
 let P=[],B,est='intro',marc,tiempo,parte,ctrl=null,flash=0,shake=0,banner=null,pausa=0,superT=null,rastro=[],lado=[0,1];
@@ -647,7 +663,7 @@ function penDibuja(){const g=cx;penFondo();g.fillStyle='#2a1d12';g.fillRect(0,0,
 /* ---------- dibujo ---------- */
 // escudos en el marcador: el del Arbuyo, el de verdad; los rivales, inventados con sus colores
 const ESCH={};try{document.fonts.load('900 22px BS').then(()=>{for(const k in ESCH)delete ESCH[k]})}catch(_){}
-function escudoRival(e){const k=e.nom+e.c1+e.c2;if(ESCH[k])return ESCH[k];const E=e.esc||{tipo:'rayas',ini:e.cor[0]};const w=88,h=100;
+function escudoRival(e){const k=e.nom+e.c1+e.c2;if(ESCH[k])return ESCH[k];const E0=e.esc||{tipo:'rayas',ini:e.cor[0]};const E=E0,e1=E0.a?{...e,c1:E0.a,c2:E0.b}:e;e=e1;const w=88,h=100;
  const c=lienzo(w,h,(g)=>{const forma=()=>{g.beginPath();g.moveTo(8,8);g.lineTo(w-8,8);g.lineTo(w-8,46);g.quadraticCurveTo(w-10,80,w/2,h-6);g.quadraticCurveTo(10,80,8,46);g.closePath()};
   g.save();forma();g.clip();g.fillStyle=E.fondo||'#f2efe6';g.fillRect(0,0,w,h);
   if(E.tipo==='rayas'){for(let x=8,k=0;x<w;x+=12,k++){g.fillStyle=k%2?e.c2:e.c1;g.fillRect(x,30,12,h)}}
@@ -929,10 +945,10 @@ function empieza(){DEMO=false;document.getElementById('intro').hidden=true;docum
  publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
 function acaba(){est='fin';document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');const pen=marc.pen;
  document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
- if(!AZAR&&gana&&PI+1>progreso){progreso=PI+1;try{localStorage.setItem('arcadeTorneo',progreso)}catch(_){}}
+ if(!AZAR&&gana&&PI+1>progreso){progreso=PI+1;guarda()}
  document.getElementById('fin-t').textContent=AZAR?(gana?'¡Victoria!':(marc[0]===marc[1]&&!pen?'Empate':'Derrota')):gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
- document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?['Ahora, el Luchana.','Ahora, el Barakaldo en Lasesarre.','¡El trofeo se queda en Arbuio!'][PI]:(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
- document.getElementById('fin-v').textContent=TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
+ document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?(PI<2?'Ahora, el '+TORNEO[PI+1].riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(PI===1?' en Lasesarre.':'.'):'¡El trofeo se queda en Arbuio!'):(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
+ document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
  setTimeout(()=>{document.getElementById('fin').hidden=false},600);if(gana)sGol()}
 const DIFS={facil:{vel:.9,robo:.6,porto:-.14},normal:{vel:1,robo:1,porto:0},dificil:{vel:1.08,robo:1.45,porto:.07}};
 let difN='normal';try{difN=localStorage.getItem('arcadeDif')||'normal'}catch(_){}if(!DIFS[difN])difN='normal';
@@ -986,15 +1002,17 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
   titulo(w,h);
   };
  if(!PORT)paso()}
-function muestraPortada(){document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.getElementById('portada').hidden=false;document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');AZAR=false;ponPartido(Math.min(progreso,2));demoIni();portadaIni()}
-document.getElementById('p-torneo').onclick=()=>{ac();document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false};
-document.getElementById('p-azar').onclick=()=>{ac();const i=R()*3|0;ponPartido(i);AZAR=true;CAMPO=R()<.5?'arbuio':'lasesarre';cesped(CAMPO==='arbuio');tierra=null;document.getElementById('portada').hidden=true;empieza()};
+function muestraPortada(){document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.getElementById('portada').hidden=false;document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');AZAR=false;ponModo(MODO);demoIni();portadaIni()}
+const abre=m=>{ac();ponModo(m);demoIni();document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false};
+document.getElementById('p-torneo').onclick=()=>abre('torneo');document.getElementById('p-historia').onclick=()=>abre('historia');
+document.getElementById('sorteo').onclick=()=>{ponModo('torneo',true);demoIni()};
+document.getElementById('p-azar').onclick=()=>{ac();ponPartido(0);const rv=[...RIVS,BARA][R()*4|0];for(const k of ['esc','sinAli'])delete EQ[1][k];Object.assign(EQ[1],{...rv});for(const k in SPR)delete SPR[k];AZAR=true;CAMPO=R()<.5?'arbuio':'lasesarre';cesped(CAMPO==='arbuio');tierra=null;document.getElementById('portada').hidden=true;empieza()};
 document.getElementById('p-como').onclick=()=>{document.getElementById('pcomo').hidden=false};
 document.getElementById('p-cierra').onclick=()=>{document.getElementById('pcomo').hidden=true};
 document.getElementById('a-menu').onclick=e=>{e.preventDefault();muestraPortada()};
 document.getElementById('f-menu').onclick=()=>muestraPortada();
 document.getElementById('jugar').onclick=()=>{ac();AZAR=false;empieza()};document.getElementById('otra').onclick=()=>{ac();empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);empieza()};
-ponPartido(PI);demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
+ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
 window.__spr=sprite;window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
 </script>
