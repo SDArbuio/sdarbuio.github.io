@@ -523,6 +523,8 @@ function cortos(lista){const ape=n=>{const m=n.match(/«(.+)»/);if(m)return m[1
 /* (22/12) los cromos de la web para elegir el once. Solo los que se sabe seguro quién es; el resto, cromo sin foto. */
 const CROMOS={'1983-84':{'Emilio':'emilio','José Vázquez':'vazquez','Santi García':'santi','José Ramón Maderal':'maderal','José Manuel Sánchez':'sanchez','Juanjo Antón':'juanjo','Jesús Urkiza':'urkiza','Adolfo Melón':'melon','Edi Molina':'molina','Esteban Castaños':'castanos','Luiscar Valcárcel':'valcarcel'},
  '2003-04':{'Unai Marcos':'unai','Víctor Linares':'victor','Iñaki Gorostiza':'gorostiza','Aitor Alonso':'alonso','Sergio Balbás':'balbas','Iker Aurrekoetxea':'aurre','Rubén Martin':'ruben','Iñaki Boada «Pirri»':'pirri','Edu Miño':'edu','Eneko Aurrekoetxea':'eneko','Javi Martínez':'javi','J. Manuel Vallejuelo':'juanma','Txiflin':'asier','Jonan':'jonan'}};
+// (22/12, el usuario) solo salen los jugadores que tienen cromo
+for(const e of ['1983-84','2003-04'])ERAS[e].jug=ERAS[e].jug.filter(n=>CROMOS[e][n]);
 const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fotoCromo=(era,n)=>era==='2026-27'?'fotos/cromos/2026-27/'+slug(n)+'.webp':CROMOS[era]&&CROMOS[era][n]?'fotos/cromos/'+era+'/'+CROMOS[era][n]+'.jpg':null;
 const partes=n=>{const m=n.match(/^(.*?)\s*«(.+)»$/);if(m)return [m[1],m[2]];const p=n.split(' ');return p.length>1?[p.slice(0,-1).join(' '),p[p.length-1]]:['',n]};
@@ -530,8 +532,8 @@ function cromoHTML(era,n,j){const f=fotoCromo(era,n),[a,b]=partes(n),mod=era==='
  return `<span class="cc e${era.slice(0,4)}${f?'':' sin'}${mod?' mod':''}">${mod?`<span class="cc-n${d.length<2?' uno':''}"><b>${d[0]}</b>${d[1]?`<i>${d[1]}</i>`:''}</span>`:''}${f?`<img src="${f}" alt="" loading="lazy">`:'<span class="cc-x"></span>'}<span class="cc-t">${era.replace('-','·')}</span><span class="cc-b"><small>${a}</small><b>${b}</b></span></span>`}
 const HUECO=['Portero','Defensa','Defensa','Defensa','Defensa','Medio','Medio','Medio','Delantero','Delantero','Delantero'];
 const onceDe=era=>{const E=ERAS[era],gk=E.gk.length?E.jug.indexOf(E.gk[0]):0;const otros=E.jug.map((_,i)=>i).filter(i=>i!==gk&&!E.gk.includes(E.jug[i])).sort((a,b)=>(!fotoCromo(era,E.jug[a]))-(!fotoCromo(era,E.jug[b]))||a-b);return [gk,...otros.slice(0,10)]};// primero los que tienen cromo con foto
-let CAP={era:null,r:sortea(),p:0,res:[],ali:[],v:2};
-try{const o=JSON.parse(localStorage.getItem('arcadeCapaz')||'null');if(o&&ERAS[o.era]&&Array.isArray(o.r)&&o.r.length===2&&Array.isArray(o.ali)&&o.ali.length===11)CAP={era:o.era,r:o.r,p:cl(+o.p||0,0,3),res:Array.isArray(o.res)?o.res:[],ali:o.ali,hechos:o.hechos||{}};if(CAP.ali.some(i=>!(i>=0&&i<ERAS[CAP.era].jug.length))||(CAP.era==='1983-84'&&o.v!==2))CAP.ali=onceDe(CAP.era);CAP.v=2}catch(_){}
+let CAP={era:null,r:sortea(),p:0,res:[],ali:[],v:3};
+try{const o=JSON.parse(localStorage.getItem('arcadeCapaz')||'null');if(o&&ERAS[o.era]&&Array.isArray(o.r)&&o.r.length===2&&Array.isArray(o.ali)&&o.ali.length===11)CAP={era:o.era,r:o.r,p:cl(+o.p||0,0,3),res:Array.isArray(o.res)?o.res:[],ali:o.ali,hechos:o.hechos||{}};if(CAP.ali.some(i=>!(i>=0&&i<ERAS[CAP.era].jug.length))||(CAP.era!=='2026-27'&&o.v!==3))CAP.ali=onceDe(CAP.era);CAP.v=3}catch(_){}
 let MODO='historia',TORNEO=HIST,PI=0,progreso=0,LIB={r:sortea(),p:0};
 try{const o=JSON.parse(localStorage.getItem('arcadeLibre')||'null');if(o&&Array.isArray(o.r)&&o.r.length===2&&o.r.every(x=>x>=0&&x<3)&&o.r[0]!==o.r[1])LIB={r:o.r,p:cl(+o.p||0,0,3),res:Array.isArray(o.res)?o.res:[]}}catch(_){}
 const guarda=()=>{try{if(MODO==='historia')localStorage.setItem('arcadeTorneo',progreso);else if(MODO==='capaz'){CAP.p=progreso;localStorage.setItem('arcadeCapaz',JSON.stringify(CAP))}else{LIB.p=progreso;localStorage.setItem('arcadeLibre',JSON.stringify(LIB))}}catch(_){}};
