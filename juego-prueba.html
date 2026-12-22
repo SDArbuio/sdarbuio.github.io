@@ -76,10 +76,10 @@ a.vuelve{color:#d9b45a;font-size:14px}
 [hidden]{display:none!important}
 #portada{position:fixed;inset:0;z-index:7;overflow:hidden;background:#06180e}
 #pcv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pmenu{position:absolute;left:50%;top:44%;transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;width:min(300px,calc(var(--pw)*.4));z-index:2}
-.pbt{position:relative;border:3px solid #120a04;border-radius:12px;background:linear-gradient(#ffe14a,#ff9a1a);color:#3a0a04;padding:6px 12px 5px;cursor:pointer;box-shadow:0 4px 0 #8a1a10,0 6px 14px rgba(0,0,0,.5);text-align:center;transition:transform .08s}
-.pbt span{display:block;font:900 clamp(17px,calc(var(--ph)*.052),26px)/1 BS,Impact,sans-serif;letter-spacing:.04em;font-style:italic}
-.pbt small{display:block;font:700 clamp(10px,calc(var(--ph)*.029),13px)/1.2 Barlow,system-ui,sans-serif;color:#5a1a08}
+.pmenu{position:absolute;left:50%;top:42%;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;width:min(300px,calc(var(--pw)*.4));z-index:2}
+.pbt{position:relative;border:3px solid #120a04;border-radius:12px;background:linear-gradient(#ffe14a,#ff9a1a);color:#3a0a04;padding:4px 12px 3px;cursor:pointer;box-shadow:0 4px 0 #8a1a10,0 6px 14px rgba(0,0,0,.5);text-align:center;transition:transform .08s}
+.pbt span{display:block;font:900 clamp(15px,calc(var(--ph)*.046),24px)/1 BS,Impact,sans-serif;letter-spacing:.04em;font-style:italic}
+.pbt small{display:block;font:700 clamp(9px,calc(var(--ph)*.026),12px)/1.15 Barlow,system-ui,sans-serif;color:#5a1a08}
 .pbt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a1a10}
 .pbt:first-child{background:linear-gradient(#5be38a,#1f8a4c);color:#fff;box-shadow:0 4px 0 #0b3d24,0 6px 14px rgba(0,0,0,.5)}.pbt:first-child small{color:#d8ffe4}
 .pbt:first-child span{text-shadow:2px 2px 0 #0b3d24}
@@ -160,8 +160,8 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
  <div class="pmenu">
   <button class="pbt" id="p-torneo"><span>TORNEO</span><small>Rivales por sorteo · final en Lasesarre</small></button>
   <button class="pbt" id="p-azar"><span>PARTIDO AL AZAR</span><small>Rival y campo, por sorteo</small></button>
-  <button class="pbt" id="p-capaz"><span>¿SERÍAS CAPAZ…?</span><small>El trofeo, con otro Arbuyo</small></button>
   <button class="pbt" id="p-historia"><span>MODO HISTORIA</span><small>Lo que pasó de verdad · 1969</small></button>
+  <button class="pbt" id="p-capaz"><span>¿SERÍAS CAPAZ…?</span><small>El trofeo, con otro Arbuyo</small></button>
   <button class="pbt mini" id="p-como">CÓMO SE JUEGA</button>
  </div>
  <a class="vuelve pv" href="/">← VOLVER A LA WEB</a>
@@ -1187,6 +1187,10 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
   const f2=Math.round(h*.085),y2=y+fs*.98;g.font=`900 ${f2}px BS, Impact, sans-serif`;g.lineWidth=f2*.2;g.strokeStyle='#0b3d24';g.strokeText('A R C A D E',cx0,y2);g.fillStyle='#f4f0e4';g.fillText('A R C A D E',cx0,y2);
   // las rayas del Arbuyo a los lados de ARCADE
   const tw=g.measureText('A R C A D E').width/2+12;for(const sgn of [-1,1]){for(let i=0;i<4;i++){g.fillStyle=i%2?'#c42129':'#1f8a4c';g.fillRect(cx0+sgn*(tw+i*9)-(sgn<0?7:0),y2+f2*.15,7,f2*.62)}}
+  // (22/12) el nombre completo: «Edición Trofeo Pachuco Prats»
+  {const f3=Math.round(h*.042),y3=y2+f2*1.12;g.font=`900 ${f3}px BS, Impact, sans-serif`;const t3='EDICIÓN TROFEO PACHUCO PRATS';const tw3=g.measureText(t3).width;
+   g.fillStyle='rgba(0,0,0,.55)';g.fillRect(cx0-tw3/2-14,y3-f3*.18,tw3+28,f3*1.36);g.fillStyle='#d9b45a';g.fillRect(cx0-tw3/2-14,y3-f3*.18,tw3+28,1.5);g.fillRect(cx0-tw3/2-14,y3+f3*1.16,tw3+28,1.5);
+   g.fillStyle='#ffd23f';g.fillText(t3,cx0,y3);g.font=`900 ${f2}px BS, Impact, sans-serif`}
   if(listo(IMG.escudo)){const eh=h*.17,ew=eh*IMG.escudo.width/IMG.escudo.height;g.drawImage(IMG.escudo,cx0-g.measureText('A R C A D E').width/2-ew*1.6-34,y2-eh*.55,ew,eh);g.drawImage(IMG.escudo,cx0+g.measureText('A R C A D E').width/2+ew*.6+34,y2-eh*.55,ew,eh)}
   g.restore()};
  const FOT={};['pp-30-abril-1969','arbuyo-1968-69','hierro-1969-02-26-pachuco-prats-foto','pp-luchana-1968-69','cromos/1968-69/trofeo-pachuco-prats-cartel','cromos/1968-69/joma','cromos/1968-69/cuesta'].forEach(n=>{const i=new Image();i.src='fotos/'+n+'.jpg';FOT[n]=i});
