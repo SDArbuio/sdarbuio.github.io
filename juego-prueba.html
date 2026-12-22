@@ -52,6 +52,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .cz-era::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
 .cz-era b{position:absolute;left:10px;bottom:24px;z-index:1;font:900 28px/1 BS,Impact,sans-serif;text-shadow:2px 2px 0 #000}
 .cz-era span{position:absolute;left:10px;bottom:8px;z-index:1;font:700 12.5px/1.1 Barlow,system-ui,sans-serif;color:#f7e08a}
+body.rot .cz-era{width:min(220px,calc(var(--VH,100vh)*0.3))}
 .cz-era.hecho::before{content:"🏆";position:absolute;right:8px;top:6px;z-index:1;font-size:20px}
 .cz-sl{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:6px 0}
 .cz-s{border:2px solid #6a5a48;border-radius:9px;background:rgba(0,0,0,.4);color:#e9dcc3;padding:3px 2px;font:700 10.5px/1.15 Barlow,system-ui,sans-serif;cursor:pointer;min-height:52px;overflow:hidden}
@@ -169,6 +170,9 @@ body.rot #rot{position:fixed;top:0;left:var(--VW,100vw);width:var(--VH,100vh);he
 /* Con el móvil en vertical, la portada y las pantallas del menú también salen ya en horizontal (22/12/2026) */
 #portada,#cine{--pw:var(--VW,100vw);--ph:var(--VH,100vh)}body.rot #portada,body.rot #cine{--pw:var(--VH,100vh);--ph:var(--VW,100vw)}
 body.rot #portada,body.rot .capa,body.rot #cine{inset:auto;top:0;left:var(--VW,100vw);width:var(--VH,100vh);height:var(--VW,100vw);transform-origin:0 0;transform:rotate(90deg)}
+/* (22/12) Chrome de Android pinta mal una capa girada que además hace scroll (la cortaba a la mitad):
+   la capa girada no hace scroll y el scroll lo hace la caja de dentro */
+body.rot .capa{overflow:hidden}body.rot .capa>.caja{max-height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #rot{position:fixed;inset:0}
 #gira{display:none}
 body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;background:rgba(0,0,0,.7);font-size:18px;padding:8px;flex-direction:row;animation:fuera 0s 3.5s forwards}
