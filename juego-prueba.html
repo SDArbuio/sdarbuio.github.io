@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#120c07">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Arbuio Arcade · Final del Pachuco Prats 1969</title>
+<title>Arbuyo Arcade · Edición Trofeo Pachuco Prats</title>
 <style>
 @font-face{font-family:BS;src:url(fuentes/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900}
 @font-face{font-family:Barlow;src:url(fuentes/barlow-latin-600-normal.woff2) format("woff2");font-weight:600}
@@ -192,7 +192,7 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
 <div id="cine" hidden></div>
 <div class="capa" id="capaz" hidden>
  <div class="caja">
-  <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUIO<small>ARCADE</small></div>
+  <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUYO<small>ARCADE</small></div>
   <div class="cab">¿Serías capaz de ganar el Pachuco Prats con…?</div>
   <div id="cz-1"><p class="sub">Elige un Arbuyo de otra época y juega el torneo de 1969: dos rivales por sorteo en Arbuio y la final contra el Barakaldo en Lasesarre.</p><div class="cz-eras" id="cz-eras"></div></div>
   <div id="cz-2" hidden>
@@ -208,7 +208,7 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
 </div>
 <div class="capa" id="intro" hidden>
  <div class="caja">
-  <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUIO<small>ARCADE</small></div>
+  <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUYO<small>ARCADE</small></div>
   <div class="cab" id="i-cab">I Trofeo Pachuco Prats · 1969</div>
   <div class="torneo" id="torneo"></div>
   <button class="sorteo" id="sorteo" hidden>🎲 Nuevo sorteo</button><a class="vuelve" href="#" id="i-cambia" hidden>Cambiar de época o de once</a>
@@ -1215,10 +1215,10 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
   g.restore();g.strokeStyle='#120a04';g.lineWidth=r*.05;g.beginPath();g.arc(0,0,r,0,7);g.stroke();g.restore()};
  const fig=(kit,vista,pose,x,pie,alto,vol)=>{const im=sprite(kit,vista,pose,0,5);const k=alto/FIG;g.save();g.translate(x,pie);if(vol)g.scale(-1,1);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,-FX*k,-FY*k,SW*k,SH*k);g.restore()};
  const titulo=(w,h)=>{const cx0=w/2,fs=Math.round(h*.2),y=h*.05;g.save();g.textAlign='center';g.textBaseline='top';g.font=`italic 900 ${fs}px BS, Impact, sans-serif`;
-  for(let d=9;d>0;d--){g.fillStyle=d>6?'#120a04':'#7a1208';g.fillText('ARBUIO',cx0+d*.8,y+d)}
-  g.lineJoin='round';g.lineWidth=fs*.12;g.strokeStyle='#120a04';g.strokeText('ARBUIO',cx0,y);
-  const gr=g.createLinearGradient(0,y,0,y+fs);gr.addColorStop(0,'#fff6a0');gr.addColorStop(.35,'#ffd23f');gr.addColorStop(.7,'#ff8a1a');gr.addColorStop(1,'#e0362e');g.fillStyle=gr;g.fillText('ARBUIO',cx0,y);
-  g.globalAlpha=.55;g.fillStyle='#fff';g.save();g.beginPath();g.rect(0,y+fs*.08,w,fs*.1);g.clip();g.fillText('ARBUIO',cx0,y);g.restore();g.globalAlpha=1;
+  for(let d=9;d>0;d--){g.fillStyle=d>6?'#120a04':'#7a1208';g.fillText('ARBUYO',cx0+d*.8,y+d)}
+  g.lineJoin='round';g.lineWidth=fs*.12;g.strokeStyle='#120a04';g.strokeText('ARBUYO',cx0,y);
+  const gr=g.createLinearGradient(0,y,0,y+fs);gr.addColorStop(0,'#fff6a0');gr.addColorStop(.35,'#ffd23f');gr.addColorStop(.7,'#ff8a1a');gr.addColorStop(1,'#e0362e');g.fillStyle=gr;g.fillText('ARBUYO',cx0,y);
+  g.globalAlpha=.55;g.fillStyle='#fff';g.save();g.beginPath();g.rect(0,y+fs*.08,w,fs*.1);g.clip();g.fillText('ARBUYO',cx0,y);g.restore();g.globalAlpha=1;
   const f2=Math.round(h*.085),y2=y+fs*.98;g.font=`900 ${f2}px BS, Impact, sans-serif`;g.lineWidth=f2*.2;g.strokeStyle='#0b3d24';g.strokeText('A R C A D E',cx0,y2);g.fillStyle='#f4f0e4';g.fillText('A R C A D E',cx0,y2);
   // las rayas del Arbuyo a los lados de ARCADE
   const tw=g.measureText('A R C A D E').width/2+12;for(const sgn of [-1,1]){for(let i=0;i<4;i++){g.fillStyle=i%2?'#c42129':'#1f8a4c';g.fillRect(cx0+sgn*(tw+i*9)-(sgn<0?7:0),y2+f2*.15,7,f2*.62)}}
