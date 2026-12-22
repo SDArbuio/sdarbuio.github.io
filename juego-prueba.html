@@ -16,18 +16,18 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 #cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 #mandos{position:fixed;inset:0;pointer-events:none;z-index:3}
 #mandos>*{pointer-events:auto}
-#joy{position:absolute;left:calc(env(safe-area-inset-left) + 18px);bottom:18px;width:min(34vh,150px);height:min(34vh,150px);border-radius:50%;background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.35);touch-action:none}
+#joy{position:absolute;left:calc(env(safe-area-inset-left) + 18px);bottom:18px;width:min(calc(var(--VH,100vh)*0.34),150px);height:min(calc(var(--VH,100vh)*0.34),150px);border-radius:50%;background:rgba(0,0,0,.28);border:3px solid rgba(255,255,255,.35);touch-action:none}
 #joy i{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(140,230,170,.95),rgba(31,138,76,.95) 60%,rgba(11,61,36,.95));border:3px solid rgba(0,0,0,.5)}
 .bots{position:absolute;right:calc(env(safe-area-inset-right) + 16px);bottom:16px;display:flex;gap:14px;align-items:flex-end}
-.bot{width:min(22vh,92px);height:min(22vh,92px);border-radius:50%;border:3px solid rgba(0,0,0,.55);color:#fff;font:900 min(5.5vh,22px)/1 BS,Impact,sans-serif;letter-spacing:.04em;opacity:.88;touch-action:none;position:relative;text-shadow:1px 1px 0 #000}
+.bot{width:min(calc(var(--VH,100vh)*0.22),92px);height:min(calc(var(--VH,100vh)*0.22),92px);border-radius:50%;border:3px solid rgba(0,0,0,.55);color:#fff;font:900 min(calc(var(--VH,100vh)*0.055),22px)/1 BS,Impact,sans-serif;letter-spacing:.04em;opacity:.88;touch-action:none;position:relative;text-shadow:1px 1px 0 #000}
 .bot.on{transform:scale(.93);opacity:1}
 #bp{background:radial-gradient(circle at 35% 30%,#6fdc98,#1f8a4c 60%,#0b5a30)}
-#bt{background:radial-gradient(circle at 35% 30%,#ff8585,#d7262e 60%,#8a1015);margin-bottom:min(12vh,48px)}
+#bt{background:radial-gradient(circle at 35% 30%,#ff8585,#d7262e 60%,#8a1015);margin-bottom:min(calc(var(--VH,100vh)*0.12),48px)}
 #bt b{display:none;position:absolute;left:14%;right:14%;bottom:13%;height:7%;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden}
 #bt b s{display:block;height:100%;width:0;background:#ffd23f}
 .pen-bots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;gap:12px}
 .pen .pen-bots{display:none}.pen #bp{display:none}
-.pen-bots button{width:min(22vh,86px);height:min(15vh,58px);border-radius:14px;border:3px solid #000;background:#d9b45a;color:#1a120a;font:900 28px/1 BS,Impact,sans-serif;opacity:.92}
+.pen-bots button{width:min(calc(var(--VH,100vh)*0.22),86px);height:min(calc(var(--VH,100vh)*0.15),58px);border-radius:14px;border:3px solid #000;background:#d9b45a;color:#1a120a;font:900 28px/1 BS,Impact,sans-serif;opacity:.92}
 .fuera #mandos{display:none}
 .capa{position:fixed;inset:0;z-index:6;display:flex;align-items:safe center;justify-content:center;background:rgba(10,6,3,.94);padding:12px 16px;overflow:auto}
 .capa[hidden]{display:none}
@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .sorteo[hidden]{display:none}
 /* ¿Serías capaz…? (22/12/2026, idea del usuario) */
 .cz-eras{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
-.cz-era{position:relative;width:min(220px,30vw);aspect-ratio:4/3;border-radius:14px;border:3px solid #d9b45a;overflow:hidden;cursor:pointer;background:#1a120a center/cover no-repeat;padding:0;color:#fff;text-align:left}
+.cz-era{position:relative;width:min(220px,calc(var(--VW,100vw)*0.3));aspect-ratio:4/3;border-radius:14px;border:3px solid #d9b45a;overflow:hidden;cursor:pointer;background:#1a120a center/cover no-repeat;padding:0;color:#fff;text-align:left}
 .cz-era::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
 .cz-era b{position:absolute;left:10px;bottom:24px;z-index:1;font:900 28px/1 BS,Impact,sans-serif;text-shadow:2px 2px 0 #000}
 .cz-era span{position:absolute;left:10px;bottom:8px;z-index:1;font:700 12.5px/1.1 Barlow,system-ui,sans-serif;color:#f7e08a}
@@ -58,19 +58,19 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .cz-s i{display:block;font:900 9px/1 Barlow,system-ui,sans-serif;font-style:normal;color:#d9b45a;letter-spacing:.06em;margin-bottom:2px}
 .cz-s.sel{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f inset}
 .cz-s.gk{background:rgba(31,138,76,.25)}
-.cz-pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:34vh;overflow:auto;padding:4px;border-radius:10px;background:rgba(0,0,0,.25)}
+.cz-pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:calc(var(--VH,100vh)*0.34);overflow:auto;padding:4px;border-radius:10px;background:rgba(0,0,0,.25)}
 .cz-p{border:2px solid #6a5a48;border-radius:999px;background:#2a1d10;color:#fff;padding:4px 10px;font:700 13px/1.1 Barlow,system-ui,sans-serif;cursor:pointer}
 .cz-p.usado{background:#1f5c36;border-color:#3ad06a;color:#d8ffe4}.cz-p.usado::after{content:" ✓"}
 .cz-p.gk::before{content:"🧤 "}
 .cz-p:disabled{opacity:.28;cursor:default}
 .cz-bots{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .cz-ayuda{font-size:12.5px;color:#cdbb9a;margin:2px 0}
-body.rot #capaz .cz-pool{max-height:34vw}
+body.rot #capaz .cz-pool{max-height:calc(var(--VW,100vw)*0.34)}
 /* cromos en la elección del once */
 #capaz .caja.paso2 .esc,#capaz .caja.paso2 .logo,#capaz .caja.paso2 .cab{display:none}
 #capaz .cz-pool{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(70px,calc(var(--ph)*.24),98px);grid-template-rows:1fr;gap:8px;overflow-x:auto;overflow-y:hidden;max-height:none;justify-content:start;padding:6px;scroll-snap-type:x proximity}
 body.rot #capaz .cz-pool{max-height:none}
-#capaz,#capaz .caja{--ph:100vh}body.rot #capaz,body.rot #capaz .caja{--ph:100vw}
+#capaz,#capaz .caja{--ph:var(--VH,100vh)}body.rot #capaz,body.rot #capaz .caja{--ph:var(--VW,100vw)}
 .cz-p{position:relative;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;scroll-snap-align:start;transition:transform .12s}
 .cz-p:active{transform:scale(.96)}
 .cz-p.gk::before,.cz-p.usado::after{content:none}
@@ -135,7 +135,7 @@ body.fondo-fotos #intro,body.fondo-fotos #capaz{background:rgba(6,14,9,.6)}
 #gira span{font-size:64px;animation:gira 1.6s ease-in-out infinite;display:inline-block}
 #gira small{font:600 15px/1.4 Barlow,system-ui,sans-serif;color:#e9dcc3}
 @keyframes gira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-body.rot #rot{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+body.rot #rot{position:fixed;top:0;left:var(--VW,100vw);width:var(--VH,100vh);height:var(--VW,100vw);transform-origin:0 0;transform:rotate(90deg)}
 
 /* ===== Epílogo «de película antigua» (modo historia) y pantalla de campeón (torneo) · 22/12/2026, ideas del usuario ===== */
 #cine{position:fixed;inset:0;z-index:8;background:#000;overflow:hidden;color:#efe4c8;font-family:Georgia,'Times New Roman',serif}
@@ -167,8 +167,8 @@ body.rot #rot{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform
 #cine.camp .c-lado .go{margin-top:.9em}
 #cine.camp canvas.c-grano{mix-blend-mode:normal;opacity:1;image-rendering:pixelated}
 /* Con el móvil en vertical, la portada y las pantallas del menú también salen ya en horizontal (22/12/2026) */
-#portada,#cine{--pw:100vw;--ph:100vh}body.rot #portada,body.rot #cine{--pw:100vh;--ph:100vw}
-body.rot #portada,body.rot .capa,body.rot #cine{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+#portada,#cine{--pw:var(--VW,100vw);--ph:var(--VH,100vh)}body.rot #portada,body.rot #cine{--pw:var(--VH,100vh);--ph:var(--VW,100vw)}
+body.rot #portada,body.rot .capa,body.rot #cine{inset:auto;top:0;left:var(--VW,100vw);width:var(--VH,100vh);height:var(--VW,100vw);transform-origin:0 0;transform:rotate(90deg)}
 #rot{position:fixed;inset:0}
 #gira{display:none}
 body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;background:rgba(0,0,0,.7);font-size:18px;padding:8px;flex-direction:row;animation:fuera 0s 3.5s forwards}
@@ -184,7 +184,7 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 .fin-pts .est a{color:#ffd23f}
 #pcomo .creditos{font-size:.82em;opacity:.75;border-top:1px solid rgba(255,255,255,.18);padding-top:6px;margin-top:8px}
 #records{z-index:9;background:rgba(5,9,6,.97)!important}
-#records{--ph:100vh}body.rot #records{--ph:100vw}
+#records{--ph:var(--VH,100vh)}body.rot #records{--ph:var(--VW,100vw)}
 #records .tabla{margin:4px auto;width:min(420px,90%);border-collapse:collapse;font:900 clamp(12px,calc(var(--ph)*.036),19px)/1.2 BS,Impact,sans-serif;letter-spacing:.06em}
 #records .sub{margin:2px 0}#records .go{margin-top:4px}
 #records .tabla td{padding:1px 8px;color:#fff}
@@ -307,8 +307,9 @@ const cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.imageSmoothingE
 /* (22/12) más definición: se dibuja al doble de resolución; las coordenadas del juego no cambian */
 const RS=2,MSP=1.5;
 const pant=document.getElementById('pant');
-const ajusta=()=>{const rot=innerHeight>innerWidth;document.body.classList.toggle('rot',rot);const vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;const nw=window.__PANO||Math.round(cl(H*vw/vh,300,440));if(nw!==W||cv.height!==H*RS){W=nw;cv.width=W*RS;cv.height=H*RS;cx.setTransform(RS,0,0,RS,0,0);cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
-addEventListener('resize',ajusta);addEventListener('orientationchange',()=>setTimeout(ajusta,250));ajusta();
+const ajusta=()=>{const de=document.documentElement;de.style.setProperty('--VW',innerWidth+'px');de.style.setProperty('--VH',innerHeight+'px');// (22/12) medidas reales: en algunos móviles 100vh/100vw no coinciden con la pantalla y la portada girada se cortaba
+ const rot=innerHeight>innerWidth;document.body.classList.toggle('rot',rot);const vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;const nw=window.__PANO||Math.round(cl(H*vw/vh,300,440));if(nw!==W||cv.height!==H*RS){W=nw;cv.width=W*RS;cv.height=H*RS;cx.setTransform(RS,0,0,RS,0,0);cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
+addEventListener('resize',ajusta);addEventListener('orientationchange',()=>{setTimeout(ajusta,250);setTimeout(ajusta,800)});if(window.visualViewport)visualViewport.addEventListener('resize',ajusta);ajusta();
 const sinAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
 
 /* ---------- fuente de píxel 5x7 ---------- */
