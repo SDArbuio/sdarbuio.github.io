@@ -367,7 +367,7 @@ const HIST=[
   riv:{nom:'SAN VICENTE',cor:'SVI',esc:{tipo:'rayas',ini:'SV',jefe:'#2d56a8'},c1:'#2d56a8',c2:'#f2f0ea',pt:'#f2f0ea',me:'#2d56a8',ar:{c1:'#7a4a2a',c2:'#7a4a2a',pt:'#1a1a1a',me:'#7a4a2a'},jug:['Olaiz','Juanchu','Arechavala','Carlos','Arias','Bustamante','Ibáñez','Aguirre','Salmón','Juan','Lucas']},
   verdad:'el 23 de febrero de 1969, en el campo de Arbuyo, el Arbuyo ganó 5-1 al San Vicente: dos goles de Sarría y tres de Acha. En la vuelta, el 19 de marzo, se clasificó para la semifinal.'},
  {ronda:'SEMIFINAL',corto:'Semifinal',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:ARB_FINAL,
-  riv:{nom:'LUCHANA',cor:'LUC',esc:{tipo:'banda',ini:'L',jefe:'#c8262c'},c1:'#c8262c',c2:'#f2f0ea',pt:'#1b1b1b',me:'#c8262c',ar:{c1:'#6a6a6a',c2:'#6a6a6a',pt:'#1a1a1a',me:'#6a6a6a'},jug:dors(),sinAli:1},
+  riv:{nom:'LUCHANA',cor:'LUC',esc:{tipo:'banda',ini:'L',jefe:'#c8262c'},c1:'#c8262c',c2:'#f2f0ea',pt:'#1b1b1b',me:'#c8262c',ar:{c1:'#6a6a6a',c2:'#6a6a6a',pt:'#1a1a1a',me:'#6a6a6a'},jug:['Gómez','Toni','Nano','Carlos','Jugo','Félix','José Mari','Quique','Paco','Arámburu','Salva'],aliNota:'La de la ida de los cuartos del torneo: Luchana 1-0 Larramendi (Hierro).'},
   verdad:'la semifinal se jugó el 1 de mayo de 1969 en Lasesarre: Arbuyo 4, Luchana 2, con goles de Aurelio, Sarría (de penalti) y Cuesta (2).'},
  {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE, 15 DE MAYO DE 1969',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA,
   verdad:'el 15 de mayo de 1969 la final acabó 0-0 tras la prórroga. En los penaltis, Joma falló el primero y después paró dos: Arbuyo 4, Barakaldo 3. El trofeo se quedó en Arbuio.'}];
@@ -375,7 +375,7 @@ const HIST=[
    MODO HISTORIA = lo que pasó de verdad (HIST, con «Así fue de verdad»; guarda en arcadeTorneo, como antes).
    TORNEO = cuartos y semifinal en Arbuio contra dos rivales sorteados entre San Vicente, Luchana y Larramendi; la final, siempre el Barakaldo en Lasesarre (arcadeLibre). */
 const LARRA={nom:'LARRAMENDI',cor:'LAR',esc:{tipo:'cuartel',ini:'CL',jefe:'#2d56a8',a:'#2d56a8',b:'#f2f0ea'},c1:'#f2f0ea',c2:'#f2f0ea',pt:'#2d56a8',me:'#f2f0ea',ar:{c1:'#d9772a',c2:'#d9772a',pt:'#1a1a1a',me:'#d9772a'},
- jug:['Melchi','Julio','Charroalde','Castro','Peña','Zárraga','Trápaga','Garay I','Peral','Garay II','Peiró'],aliNota:'La de la liga del 5-I-1969 (Arbuyo 5-0 Larramendi), la más cercana al torneo.'};
+ jug:['Melchi','Camaño','Charroalde','Zárraga','Lara','Garay','Peral','Aldama','Martín','Juanchu','Angulo'],aliNota:'La de la ida de los cuartos del torneo: Luchana 1-0 Larramendi (Hierro).'};
 const RIVS=[HIST[0].riv,HIST[1].riv,LARRA];
 const libre=r=>[{ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:HIST[0].arb,riv:RIVS[r[0]]},
  {ronda:'SEMIFINAL',corto:'Semifinal',campo:'arbuio',lugar:'CAMPO DE ARBUIO',lugarTxt:'Campo de Arbuio',arb:ARB_FINAL,riv:RIVS[r[1]]},
