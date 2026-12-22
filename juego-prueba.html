@@ -118,7 +118,7 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
   <p><b>PASE</b>: pasa al compañero hacia donde apuntes. Sin balón, cambia de jugador o entra a robar.</p>
   <p><b>TIRO</b>: chuta. Mantenlo para cargar: arriba sale la barra de fuerza y, llena, el <b>SUPERTIRO</b>.</p>
   <p>Los saques (banda, puerta, córner y faltas) los haces tú: apunta y pulsa. Con el balón en el aire, TIRO remata de cabeza o de volea.</p>
-  <p>En el ordenador: <b>W A S D</b> para moverte, <b>K</b> pase y <b>L</b> tiro (mantenla para el supertiro). También valen las flechas, <b>X</b> y <b>Z</b>/<b>espacio</b>.</p>
+  <p>En el ordenador: <b>W A S D</b> para moverte, <b>K</b> pase y <b>Ñ</b> tiro (mantenla para el supertiro). También valen las flechas, <b>X</b> y <b>Z</b>/<b>espacio</b>.</p>
   <button class="go" id="p-cierra">¡ENTENDIDO!</button></div></div>
 </div>
 <div class="capa" id="intro" hidden>
@@ -132,7 +132,7 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
   </div>
   <div class="difs">DIFICULTAD <button data-d="facil">FÁCIL</button><button data-d="normal">NORMAL</button><button data-d="dificil">DIFÍCIL</button></div>
   <button class="go parpa" id="jugar">¡A JUGAR!</button>
-  <p class="como"><b>Joystick</b> para moverte. <b>PASE</b>: pasa; sin balón, cambia de jugador o entra a robar. <b>TIRO</b>: chuta; <b>mantenlo</b> para cargar el <b>SUPERTIRO</b>. Ordenador: <b>W A S D</b> para moverte, <b>K</b> pase, <b>L</b> tiro. Si hay empate… ¡penaltis!</p>
+  <p class="como"><b>Joystick</b> para moverte. <b>PASE</b>: pasa; sin balón, cambia de jugador o entra a robar. <b>TIRO</b>: chuta; <b>mantenlo</b> para cargar el <b>SUPERTIRO</b>. Ordenador: <b>W A S D</b> para moverte, <b>K</b> pase, <b>Ñ</b> tiro. Si hay empate… ¡penaltis!</p>
   <a class="vuelve" href="#" id="a-menu">← Menú principal</a>
  </div>
 </div>
@@ -408,7 +408,7 @@ function colocar(saca){colocaOfi();if(B)B.saque=null;P.forEach(p=>{p.vistaF=null
 
 /* ---------- entrada ---------- */
 const IN={x:0,y:0,paseP:false,tiroSol:false,tiro:false,tiroT:0,pen:null};
-let pulP=false,pulT=false;const K={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!e.repeat){if(k==='x'||k==='k')pulP=true;if(k==='z'||k===' '||k==='l')pulT=true}K[k]=1;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();ac();if(est==='pen'){if(k==='arrowleft'||k==='a')IN.pen=-1;if(k==='arrowright'||k==='d')IN.pen=1;if(k==='arrowup'||k==='arrowdown'||k==='w'||k==='s')IN.pen=0}});addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
+let pulP=false,pulT=false;const K={};addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!e.repeat){if(k==='x'||k==='k')pulP=true;if(k==='z'||k===' '||k==='ñ'||e.code==='Semicolon')pulT=true}K[k]=1;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();ac();if(est==='pen'){if(k==='arrowleft'||k==='a')IN.pen=-1;if(k==='arrowright'||k==='d')IN.pen=1;if(k==='arrowup'||k==='arrowdown'||k==='w'||k==='s')IN.pen=0}});addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
 const joy=document.getElementById('joy'),pomo=joy.querySelector('i');let joyId=null,jx=0,jy=0;
 const joyMove=e=>{const r=joy.getBoundingClientRect();let sx=e.clientX-(r.left+r.width/2),sy=e.clientY-(r.top+r.height/2);const rot=document.body.classList.contains('rot');let dx=rot?sy:sx,dy=rot?-sx:sy;const m=hyp(dx,dy),mx=Math.max(r.width,r.height)*.36;if(m>mx){dx*=mx/m;dy*=mx/m}pomo.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;jx=dx/mx;jy=dy/mx};
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e);ac()});
@@ -421,7 +421,7 @@ bT.addEventListener('pointerdown',e=>{e.preventDefault();tT=true;pulT=true;bT.cl
 document.querySelectorAll('.pen-bots button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();IN.pen=+b.dataset.p;ac()}));
 let antP=false,antT=false;
 function leeEntrada(dt){let x=jx,y=jy;if(K.arrowleft||K.a)x=-1;if(K.arrowright||K.d)x=1;if(K.arrowup||K.w)y=-1;if(K.arrowdown||K.s)y=1;const m=hyp(x,y);if(m>1){x/=m;y/=m}if(m<.2){x=0;y=0}IN.x=x;IN.y=y;IN.full=hyp(x,y)>.95?(IN.full||0)+dt:0;
- const p=tP||K.x||K.k,t=tT||K.z||K[' ']||K.l;IN.paseP=(p&&!antP)||(pulP&&!p);if(IN.paseP)IN.tP0=performance.now();if((t&&!antT)||pulT)IN.tT0=performance.now();IN.tiroSol=(!t&&antT)||(pulT&&!t&&!antT);pulP=false;pulT=false;IN.tiroT=t?(antT?IN.tiroT+dt:0):IN.tiroT;IN.tiro=t;antP=p;antT=t;
+ const p=tP||K.x||K.k,t=tT||K.z||K[' ']||K['ñ']||K[';'];IN.paseP=(p&&!antP)||(pulP&&!p);if(IN.paseP)IN.tP0=performance.now();if((t&&!antT)||pulT)IN.tT0=performance.now();IN.tiroSol=(!t&&antT)||(pulT&&!t&&!antT);pulP=false;pulT=false;IN.tiroT=t?(antT?IN.tiroT+dt:0):IN.tiroT;IN.tiro=t;antP=p;antT=t;
  barra.style.width=(t&&B&&B.o===ctrl?Math.min(100,IN.tiroT/.9*100):0)+'%'}
 
 /* ---------- balón ---------- */
