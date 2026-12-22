@@ -756,6 +756,59 @@ function preparaPena(){if(PENA||!listo(IMG.escudo))return;const E=IMG.escudo;con
   const n=12;for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,x0=lerp(30,120,t0),x1=lerp(30,120,t1),sag=t=>9*Math.sin(Math.PI*t);
    g.fillStyle=k%2?'#1f8a4c':'#c42129';g.beginPath();g.moveTo(x0,40+sag(t0));g.lineTo(x1,40+sag(t1));g.lineTo(x1,49+sag(t1));g.lineTo(x0,49+sag(t0));g.fill()}
   g.strokeStyle='#f2efe6';g.lineWidth=1;for(const x of [30,120]){for(let k=0;k<4;k++){g.beginPath();g.moveTo(x+(x<75?-2:2),41+k*2.4);g.lineTo(x+(x<75?-5:5),42+k*2.4);g.stroke()}}})}}
+
+/* Los chavales sentados en la hierba detrás de la portería de la derecha (foto del libro que mandó el usuario, 22/12/2026):
+   en grupitos, algunos con bufanda o chapela verde y roja, uno con la camiseta a rayas, alguno con el brazo arriba. Dibujo propio. */
+let CHAV=null;
+function chaval(g,x,by,h,o){const P=['#e0b28a','#d9a27a','#eab993','#c99470'],piel=P[o.p%4];
+ const hip=by-h*.17,sh=by-h*.62,hw=h*.15;
+ // tronco
+ g.fillStyle=o.cam;g.beginPath();g.moveTo(x-hw*1.2,hip+h*.04);g.lineTo(x-hw*1.1,sh+2);g.quadraticCurveTo(x,sh-2,x+hw*1.1,sh+2);g.lineTo(x+hw*1.2,hip+h*.04);g.closePath();g.fill();
+ if(o.rayas){g.save();g.clip();for(let k=0;k<6;k++){g.fillStyle=k%2?'#1f8a4c':'#c42129';g.fillRect(x-hw*1.3,sh+k*(hip-sh)/5,hw*2.6,(hip-sh)/10)}g.restore()}
+ g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x+hw*.4,sh+2,hw*.75,hip-sh);
+ // bufanda a rayas al cuello, con una punta colgando
+ if(o.buf){const n=7;for(let k=0;k<n;k++){g.fillStyle=k%2?'#1f8a4c':'#c42129';g.fillRect(x-hw*1.1+k*hw*2.2/n,sh-1,hw*2.2/n+.3,h*.07)}
+  for(let k=0;k<4;k++){g.fillStyle=k%2?'#1f8a4c':'#c42129';g.fillRect(x-hw*.8,sh+h*.06+k*h*.05,hw*.5,h*.05)}}
+ // piernas: sentados en la hierba con las rodillas arriba (por delante del cuerpo)
+ g.lineCap='round';g.lineJoin='round';
+ const kn=o.cruz?[[x-hw*2.1,by-h*.12],[x+hw*2.1,by-h*.12]]:[[x-hw*1.7,by-h*.38],[x+hw*1.7,by-h*.36]],ft=o.cruz?[[x+hw*.6,by-h*.03],[x-hw*.6,by-h*.03]]:[[x-hw*1.45,by-h*.03],[x+hw*1.55,by-h*.03]];
+ for(const i of [0,1]){const s=i?1:-1;g.strokeStyle=o.pan;g.lineWidth=hw*.95;g.beginPath();g.moveTo(x+s*hw*.55,hip);g.lineTo(kn[i][0],kn[i][1]);g.lineTo(ft[i][0],ft[i][1]);g.stroke();
+  g.fillStyle='#f2f0ea';g.beginPath();g.ellipse(ft[i][0]+s*hw*.2,ft[i][1],hw*.6,hw*.36,0,0,7);g.fill()}
+ // brazos: sobre las rodillas, o uno arriba
+ g.lineWidth=hw*.62;
+ const manos=o.arriba?[[kn[0][0]+hw*.3,kn[0][1]-hw*.2],[x+hw*1.9,sh-h*.34]]:[[kn[0][0]+hw*.3,kn[0][1]-hw*.2],[kn[1][0]-hw*.3,kn[1][1]-hw*.2]];
+ manos.forEach(([hx,hy],i)=>{g.strokeStyle=o.cam;const sx=x+(i?1:-1)*hw;g.beginPath();g.moveTo(sx,sh+3);g.lineTo(hx,hy);g.stroke();g.fillStyle=piel;g.beginPath();g.arc(hx,hy,hw*.36,0,7);g.fill()});
+ if(o.arriba&&o.trapo){const [hx,hy]=manos[1];for(let k=0;k<6;k++){g.fillStyle=k%2?'#1f8a4c':'#c42129';g.fillRect(hx-1+k*hw*.45,hy-hw*.5+Math.sin(k)*1.5,hw*.45,hw*.9)}}
+ if(o.lata){const [hx,hy]=manos[0];g.fillStyle=o.lata;g.fillRect(hx-hw*.3,hy-hw*1.1,hw*.6,hw*1.1);g.fillStyle='#ddd';g.fillRect(hx-hw*.3,hy-hw*1.1,hw*.6,hw*.18)}
+ // cabeza y pelo
+ const hy=sh-h*.11,hr=h*.115;g.fillStyle=piel;g.beginPath();g.arc(x,hy,hr,0,7);g.fill();
+ g.fillStyle=o.pelo;g.beginPath();g.arc(x,hy-hr*.15,hr*1.04,3.2,6.2);g.fill();if(o.melena){g.fillRect(x-hr*1.05,hy-hr*.2,hr*.45,hr*1.1);g.fillRect(x+hr*.6,hy-hr*.2,hr*.45,hr*1.1)}
+ g.fillStyle='rgba(60,30,15,.55)';g.fillRect(x-hr*.45,hy,hr*.25,hr*.22);g.fillRect(x+hr*.2,hy,hr*.25,hr*.22);
+ // chapela verde o roja, ladeada, con su txertena
+ if(o.chap){g.fillStyle=o.chap;g.beginPath();g.ellipse(x+hr*.15,hy-hr*.8,hr*1.35,hr*.48,-.12,0,7);g.fill();g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(x+hr*.15,hy-hr*.62,hr*1.3,hr*.22,-.12,0,3.1);g.fill();
+  g.strokeStyle=o.chap;g.lineWidth=Math.max(1,hr*.22);g.beginPath();g.moveTo(x+hr*.2,hy-hr*1.2);g.lineTo(x+hr*.35,hy-hr*1.55);g.stroke()}}
+function tumbado(g,x,by,h,o){// uno echado en la hierba, apoyado en el codo
+ const P=['#e0b28a','#d9a27a','#eab993'],piel=P[o.p%3];
+ g.fillStyle=o.pan;g.beginPath();g.moveTo(x,by-h*.16);g.lineTo(x+h*.95,by-h*.1);g.lineTo(x+h*.95,by);g.lineTo(x,by);g.fill();g.fillStyle='#f2f0ea';g.fillRect(x+h*.92,by-h*.12,h*.12,h*.12);
+ g.fillStyle=o.cam;g.beginPath();g.moveTo(x-h*.55,by);g.lineTo(x-h*.5,by-h*.3);g.quadraticCurveTo(x-h*.1,by-h*.34,x+h*.05,by-h*.18);g.lineTo(x+h*.05,by);g.fill();
+ g.strokeStyle=o.cam;g.lineCap='round';g.lineWidth=h*.08;g.beginPath();g.moveTo(x-h*.45,by-h*.26);g.lineTo(x-h*.55,by-h*.02);g.stroke();
+ g.fillStyle=piel;g.beginPath();g.arc(x-h*.6,by-h*.38,h*.1,0,7);g.fill();g.fillStyle=o.pelo;g.beginPath();g.arc(x-h*.62,by-h*.41,h*.1,3.3,6.1);g.fill();
+ if(o.buf){for(let k=0;k<5;k++){g.fillStyle=k%2?'#1f8a4c':'#c42129';g.fillRect(x-h*.58+k*h*.07,by-h*.3,h*.07,h*.06)}}}
+function preparaChavales(){if(CHAV)return;
+ const CAM=['#9fb8d8','#f2f0ea','#d8a8c0','#b8c8e8','#e8e2d0','#7fa0c8','#c8d8e8','#f0c8a0'],PAN=['#4a5a78','#3a4a68','#8a8070','#2e3a52','#5a6a88'],PELO=['#2a1a10','#4a3626','#1a120c','#6a5038'];
+ let sem=7;const r=()=>{sem=(sem*9301+49297)%233280;return sem/233280},pick=a=>a[r()*a.length|0];
+ const nuevo=(o)=>({p:r()*4|0,cam:pick(CAM),pan:pick(PAN),pelo:pick(PELO),melena:r()<.3,...o});
+ const G=[ // cada grupito: lienzo de 120×64 (unos 40 de ancho y 21 de alto en el campo)
+  [nuevo({chap:'#c42129',buf:1}),nuevo({arriba:1,trapo:1}),nuevo({cam:'#f2f0ea',lata:'#d8d8d0',cruz:1})],
+  [nuevo({rayas:1,cam:'#c42129',chap:'#1f8a4c'}),nuevo({buf:1,cruz:1}),nuevo({})],
+  [nuevo({chap:'#1f8a4c',buf:1,arriba:1}),nuevo({cruz:1}),nuevo({chap:'#c42129'})],
+  [nuevo({buf:1,lata:'#e8c21c'}),nuevo({rayas:1,cam:'#c42129'}),{tumb:1,...nuevo({buf:1})}],
+  [nuevo({arriba:1,trapo:1,chap:'#c42129'}),nuevo({cam:'#9fb8d8',cruz:1})]];
+ CHAV=G.map(gr=>lienzo(150,70,(g,w,h)=>{const n=gr.length;gr.forEach((o,i)=>{const x=26+i*(98/Math.max(1,n-1))+(r()-.5)*8,hh=50+(r()*8|0);
+   g.fillStyle='rgba(30,50,20,.28)';g.beginPath();g.ellipse(x,h-2,22,3.5,0,0,7);g.fill();
+   if(o.tumb)tumbado(g,x-4,h-2,46,o);else chaval(g,x,h-2-(i%2)*2,hh,o)})}))}
+// dónde se sientan: detrás de la portería de la derecha, entre la red y la valla (x de L+36 a L+78)
+const SITIOS=[[L+34,236,0],[L+40,282,1],[L+33,328,2],[L+39,372,3],[L+34,416,4],[L+40,462,1]];
 const listo=i=>i&&i.complete&&i.naturalWidth>0;
 const lienzo=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
 // gente de pie y sentada (dibujo propio, ropa de los 60)
@@ -832,7 +885,8 @@ function penFondoArbuio(g){preparaArbuio();const cg=g.createLinearGradient(0,0,0
   g.fillStyle='#b52626';g.beginPath();g.moveTo(ax-5,ay+1);g.lineTo(ax+aw,ay+1);g.lineTo(ax+aw,ay-6);g.lineTo(ax+2,ay-6);g.closePath();g.fill();g.fillStyle='#9aa1a6';g.fillRect(ax-5,ay,aw+5,1.6);
   g.drawImage(GENTE.bar,0,0,60,70,ax+6,PT-27,22,26)}
  preparaPena();if(PENA){const hh=40,f=(c,x)=>g.drawImage(c,x,PT-hh+1,hh*c.width/c.height,hh);f(PENA.pancarta,W/2-74-72);f(PENA.bombo,W/2+76);f(PENA.bufanda,W/2+120)}
- g.fillStyle='#6f9a64';g.fillRect(0,PT-3,W,4);g.fillStyle='#f2f0ea';g.fillRect(0,PT-8,W,1.2);for(let x=4;x<W;x+=22)g.fillRect(x,PT-9,1.2,8)}
+ g.fillStyle='#6f9a64';g.fillRect(0,PT-3,W,4);g.fillStyle='#f2f0ea';g.fillRect(0,PT-8,W,1.2);for(let x=4;x<W;x+=22)g.fillRect(x,PT-9,1.2,8)
+ if(PEN&&PEN.porteria==='der'){preparaChavales();const hh=25;[[0,-118],[2,-62],[3,-4],[1,52]].forEach(([k,dx])=>{const c=CHAV[k];g.drawImage(c,W/2+dx,PT+5-hh,hh*c.width/c.height,hh)})}}
 
 function fondo(){const g=cx;g.fillStyle='#1a120c';g.fillRect(0,0,W,H);
  g.imageSmoothingEnabled=true;plano(grada,-500,L+500,-64,6,150);
@@ -890,6 +944,7 @@ function dibuja(){const g=cx;
  OFI.forEach(o=>lista.push({y:o.y,f:()=>{const s=SC(o.y),sx=SX(o.x,o.y),sy=SYp(o.y,0);if(sx<-40||sx>W+40)return;dibJug(o,sx,sy,ALT*s*.97);
   if(o.ofi){const k=ALT*s/FIG,hx=sx+o.mir*7*k,hy=sy-30*k;g.strokeStyle='#222';g.lineWidth=Math.max(.8,k);g.beginPath();g.moveTo(hx,hy);g.lineTo(hx,hy-12*k);g.stroke();g.fillStyle=o.ofi===1?'#ffd23f':'#e0362e';g.fillRect(hx+(o.mir>0?0:-7*k),hy-12*k,7*k,5*k)}}}));
  lista.push({y:GY1,f:()=>porteriaDelante(0)},{y:GY1+.01,f:()=>porteriaDelante(L)});
+ if(CAMPO==='arbuio'){preparaChavales();const bob=banner&&banner.tipo==='gol'?Math.abs(Math.sin(performance.now()/110))*2.5:0;SITIOS.forEach(([x,y,k],i)=>lista.push({y,f:()=>plano(CHAV[k],x,x+44,y,(i%2?bob:bob*.6),22+(i%2?bob:bob*.6))}))}
  lista.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
  if(!banner&&!REP&&!DEMO&&!SAL){P.forEach(p=>{if(p.t===0&&p!==ctrl&&HEROES.includes(p.nom)){const s=SC(p.y),sx=SX(p.x,p.y),sy=SYp(p.y,0);if(sx>-10&&sx<W+10)estrella(Math.round(sx),Math.round(sy-ALT*s-6))}});
   if(ctrl&&B.o===ctrl){flecha(B,IN.x||ctrl.mir,IN.y||0)}}
