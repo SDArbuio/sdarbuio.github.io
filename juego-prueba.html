@@ -652,7 +652,7 @@ function paso(dt){
  else{fisicaBalon(dt);B.giro=(B.giro||0)+hyp(B.vx,B.vy)*dt*.2;
   P.forEach(q=>{if(B.o||q.cd>0)return;const dd=hyp(q.x-B.x,q.y-B.y);
    if(q.gk){if(dd>=20||B.z>=GZ+8)return;
-    if(hyp(B.vx,B.vy)>260){const dl=hyp((B.x0||0)-q.x,(B.y0||0)-q.y);const prob=(B.super?cl(.12+(dl-230)/400*.72,.12,.86):cl(.5+dl/520,.55,.88)+(B.cab?.04:0))+(q.t===1?DIF.porto:0);// (22/12) supertiro: lejos, fácil de parar; desde el borde del área, difícilq.dive=B.y<q.y?-1:1;q.dvt=.5;
+    if(hyp(B.vx,B.vy)>260){const dl=hyp((B.x0||0)-q.x,(B.y0||0)-q.y);const prob=(B.super?(dl<=230?.25:dl<=420?lerp(.25,.625,(dl-230)/190):lerp(.625,.75,Math.min(1,(dl-420)/280))):cl(.5+dl/520,.55,.88)+(B.cab?.04:0))+(q.t===1?DIF.porto:0);// (22/12, el usuario) supertiro: el portero para 1 de cada 4 desde el borde del área, 5 de 8 desde 30 m y 6 de 8 desde el medio campoq.dive=B.y<q.y?-1:1;q.dvt=.5;
      if(R()<prob){if(hyp(B.vx,B.vy)>380)estampa('¡QUÉ PARADA!');if(B.z>17||R()<.22){q.puno=.4;q.dive=0;q.cd=.45;const sg=Math.sign(q.x-L/2)||1;B.vx=-sg*(160+R()*120);B.vy=(R()-.5)*320;B.vz=120+R()*60;B.z=Math.max(B.z,6);B.last=q.t;B.tir=q;B.super=0;B.cab=0;tono(200,.08,'square',.06);return}B.o=q;B.last=q.t;q.acc=0;B.vx=B.vy=0;q.prot=1;tono(330,.08,'square',.05);if(q.t===0)ctrl=q}else{q.cd=.6}return}
     if(B.z>16&&Math.abs(q.x-metaPr(q.t))>170)return;// los centros solo los coge dentro del área
     B.o=q;B.last=q.t;q.acc=0;B.super=0;q.prot=.8;B.cab=0;if(q.t===0)ctrl=q;return}
