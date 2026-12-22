@@ -176,6 +176,26 @@ body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;
 @keyframes fuera{to{opacity:0;visibility:hidden}}
 #mute{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:15px;display:none}
 body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body.pen #mute{display:none}
+/* clasificación por puntos (22/12/2026) */
+.fin-pts{margin:6px auto 4px;max-width:360px;border:2px solid #d9b45a;border-radius:10px;background:rgba(0,0,0,.45);padding:6px 12px;text-align:left;font:600 12.5px/1.45 Barlow,system-ui,sans-serif;color:#e9dcc3}
+.fin-pts .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #6a5a48;margin-top:3px;padding-top:3px;font:900 22px/1.1 BS,Impact,sans-serif;color:#ffd23f;letter-spacing:.04em}
+.fin-pts .li{display:flex;justify-content:space-between}
+.fin-pts .est{display:block;margin-top:3px;font-size:12px;color:#9fd8ff}
+.fin-pts .est a{color:#ffd23f}
+#records{z-index:9;background:rgba(5,9,6,.97)!important}
+#records{--ph:100vh}body.rot #records{--ph:100vw}
+#records .tabla{margin:4px auto;width:min(420px,90%);border-collapse:collapse;font:900 clamp(12px,calc(var(--ph)*.036),19px)/1.2 BS,Impact,sans-serif;letter-spacing:.06em}
+#records .sub{margin:2px 0}#records .go{margin-top:4px}
+#records .tabla td{padding:1px 8px;color:#fff}
+#records .tabla td.p{color:#d9b45a;text-align:right;width:3em}
+#records .tabla td.n{text-align:left;text-transform:uppercase}
+#records .tabla td.s{text-align:right;color:#ffd23f}
+#records .tabla tr:nth-child(1) td{color:#ffd23f;font-size:1.15em}#records .tabla tr:nth-child(2) td.n{color:#e6e6e6}#records .tabla tr:nth-child(3) td.n{color:#e0a060}
+#records .tabla tr.yo td{background:rgba(31,138,76,.45)}
+#records .rec-yo{color:#cdbb9a;font:600 13px/1.4 Barlow,system-ui,sans-serif}
+#records .parpa{animation:rp 1s steps(2) infinite}@keyframes rp{50%{opacity:.25}}
+#p-rec{position:absolute;right:8px;top:6px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #ffd23f;color:#ffd23f;font:900 14px/1 BS,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
+#portada.fondo #p-rec{display:none}
 /* pausa y salir del partido (22/12/2026) */
 #bpausa{position:absolute;right:8px;top:calc(22% + 42px);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:900 14px/1 Barlow,system-ui,sans-serif;display:none;cursor:pointer}
 body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
@@ -209,7 +229,7 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <button class="pbt" id="p-capaz"><span>¿SERÍAS CAPAZ…?</span><small>El trofeo, con otro Arbuyo</small></button>
   <button class="pbt mini" id="p-como">CÓMO SE JUEGA</button>
  </div>
- <a class="vuelve pv" href="/">← VOLVER A LA WEB</a>
+ <a class="vuelve pv" href="/">← VOLVER A LA WEB</a><button id="p-rec">🏆 RÉCORDS</button>
  <script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){var _v=document.querySelector('.vuelve.pv');_v.textContent='← VOLVER A LA APP';_v.href='/?app=1'}}catch(_){}</script>
  <div id="pcomo" hidden><div class="caja"><div class="cab">Cómo se juega</div>
   <p><b>Joystick</b>: mueves a tu jugador (el del «1P»). Al tope, esprinta.</p>
@@ -222,6 +242,15 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <button class="go" id="p-cierra">¡ENTENDIDO!</button></div></div>
 </div>
 <div id="cine" hidden></div>
+<div class="capa" id="records" hidden>
+ <div class="caja">
+  <div class="cab">🏆 CLASIFICACIÓN · RÉCORDS</div>
+  <p class="sub">El mejor partido de cada uno. Salen todos los que tienen apodo en la web.</p>
+  <table class="tabla" id="rec-t"></table>
+  <p class="rec-yo" id="rec-yo"></p>
+  <button class="go" id="rec-vuelve">VOLVER</button>
+ </div>
+</div>
 <div class="capa" id="capaz" hidden>
  <div class="caja">
   <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUYO<small>ARCADE</small></div>
@@ -260,7 +289,8 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <div class="fin-marc" id="fin-m"></div>
   <p class="sub" id="fin-s"></p>
   <div class="verdad"><b>Así fue de verdad:</b> <span id="fin-v"></span></div>
-  <button class="go" id="sig" hidden>SIGUIENTE PARTIDO</button><button class="go" id="otra">JUGAR OTRA VEZ</button><button class="go gris" id="f-menu">MENÚ</button><br>
+  <div class="fin-pts" id="fin-pts" hidden></div>
+  <button class="go" id="sig" hidden>SIGUIENTE PARTIDO</button><button class="go" id="otra">JUGAR OTRA VEZ</button><button class="go gris" id="f-menu">MENÚ</button><button class="go gris" id="f-rec">🏆 CLASIFICACIÓN</button><br>
   <a class="vuelve" href="/#pachuco-prats">Leer la historia de la final →</a>
  </div>
 </div>
@@ -803,6 +833,7 @@ function gol(s){marc[s]++;sGol();shake=.6;flash=.15;
  // (22/12) si el último que la tocó es del otro equipo, es en propia puerta y se dice quién fue
  const pp=B.last!=null&&B.last!==s,eqT=pp?B.last:s;
  const p=(B.tir&&B.tir.t===eqT)?B.tir:[...P].filter(q=>q.t===eqT&&(pp||!q.gk)).sort((a,b)=>hyp(a.x-B.x,a.y-B.y)-hyp(b.x-B.x,b.y-B.y))[0];
+ if(s===0&&!pp){if(B.super)GOLX.sup++;else if(B.cab)GOLX.cab++}
  banner={t:2.6,tipo:'gol',eq:s,pp,nom:p.nom,x:B.x,y:B.y,fin:()=>repIni(()=>{P.forEach(q=>q.pose=null);colocar(1-s)})};B.vx*=.15;B.vy*=.15;B.vz=0}
 function finParte(){if(DEMO){demoIni();return}sPito(3);if(parte===1){banner={t:2.2,tipo:'desc',fin:()=>{parte=2;tiempo=0;lado=[1,0];colocar(1)}}}else{
  if(marc[0]===marc[1])banner={t:2.4,tipo:'pen',fin:()=>penIni()};else banner={t:2.2,tipo:'final',fin:()=>acaba()}}}
@@ -1214,7 +1245,7 @@ function salidaPaso(dt){SAL.t+=dt;mueveOfiSal(dt);
  if(SAL.t>.4&&(IN.paseP||IN.tiroSol)||SAL.t>8.6){P.forEach(p=>{p.vistaF=null;p.sal=null});SAL=null;est='juego';colocar(0);cam.x=L/2;cam.y=D/2;sPito(1)}}
 function mueveOfiSal(dt){OFI.forEach(o=>{const dx=o.sal.x-o.x,dy=o.sal.y-o.y,d=hyp(dx,dy);if(d>3){const v=Math.min(112,d*3);o.vx=dx/d*v;o.vy=dy/d*v;o.x+=o.vx*dt;o.y+=o.vy*dt;o.an+=dt*v/70;o.vistaF=null}else{o.vx=o.vy=0;o.vistaF='frente'}})}
 function fondoFotos(on){const p=document.getElementById('portada');p.classList.toggle('fondo',on);document.body.classList.toggle('fondo-fotos',on);if(on){p.hidden=false;portadaIni()}}
-function empieza(){fondoFotos(false);document.getElementById('portada').hidden=true;DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
+function empieza(){GOLX={sup:0,cab:0};document.getElementById('fin-pts').hidden=true;fondoFotos(false);document.getElementById('portada').hidden=true;DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
  publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
 
@@ -1261,6 +1292,40 @@ function cineCampeon(){const c=document.getElementById('cine');c.className='camp
   <div class="c-lado"><div class="k">${MODO==='capaz'?'¡HAS SIDO CAPAZ! · ARBUYO '+CAP.era:'I TROFEO PACHUCO PRATS'}</div><h2>¡CAMPEONES!</h2><div class="s">${MODO==='capaz'?'El Arbuyo de '+CAP.era+' también gana el I Trofeo Pachuco Prats.':'El trofeo se queda en Arbuio.'}</div><ul>${TORNEO.map(fila).join('')}</ul><button class="go" id="c-sigue">CONTINUAR</button></div></div>`;
  c.hidden=false;CINE={camp:1,cv:c.querySelector('canvas')};grano(CINE.cv,true);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelector('.c-esc').classList.add('on')));
  c.querySelector('#c-sigue').onclick=()=>cineFin()}
+
+/* ===== Clasificación por puntos, como en las recreativas (22/12/2026, idea del usuario) =====
+   Cada partido da puntos. Se guardan con el código de coleccionista de la web; en la clasificación sale el apodo (nunca el código). */
+const ARC={u:'https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',k:'sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC',prueba:/[?&]recprueba/.test(location.search),
+ async rpc(f,b){const r=await fetch(this.u+f,{method:'POST',headers:{apikey:this.k,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}};
+const miCodigo=()=>{try{const o=JSON.parse(localStorage.getItem('arbuioColeccion')||'null');return o&&o.cod&&o.codOk!==false?o.cod:null}catch(_){return null}};
+let GOLX={sup:0,cab:0};
+const DIFM={facil:.7,normal:1,dificil:1.4};
+function puntos(gana,pen){const L0=[],ad=(t,n)=>{if(n)L0.push([t,n])};
+ ad('Goles ('+marc[0]+' × 1.000)',marc[0]*1000);ad('Goles de supertiro',GOLX.sup*500);ad('Goles de cabeza o volea',GOLX.cab*300);
+ ad(gana?(pen?'Victoria en los penaltis':'Victoria'):(!pen&&marc[0]===marc[1]?'Empate':''),gana?(pen?2000:3000):(!pen&&marc[0]===marc[1]?1000:0));
+ ad('Portería a cero',gana&&marc[1]===0?1000:0);ad('Goles en contra ('+marc[1]+')',-marc[1]*300);
+ const base=Math.max(0,L0.reduce((a,x)=>a+x[1],0)),mr=AZAR?1:[1,1.25,1.5][PI],md=DIFM[difN]||1;const tot=Math.round(base*mr*md/10)*10;
+ return {L:L0,mr,md,tot}}
+const fmt=n=>n.toLocaleString('es-ES');
+async function apuntaPuntos(gana,pen){const el=document.getElementById('fin-pts');const P0=puntos(gana,pen);
+ el.innerHTML=P0.L.map(([t,n])=>`<span class="li"><span>${t}</span><b>${n>0?'+':''}${fmt(n)}</b></span>`).join('')+(P0.mr!==1?`<span class="li"><span>${['','Semifinal','Final'][PI]}</span><b>× ${String(P0.mr).replace('.',',')}</b></span>`:'')+(P0.md!==1?`<span class="li"><span>Dificultad ${difN==='facil'?'fácil':'difícil'}</span><b>× ${String(P0.md).replace('.',',')}</b></span>`:'')+`<span class="tot"><span>PUNTOS</span><span>${fmt(P0.tot)}</span></span><span class="est" id="fin-est">Guardando…</span>`;
+ el.hidden=false;const est=document.getElementById('fin-est'),cod=miCodigo();
+ if(ARC.prueba){est.textContent='¡Nuevo récord! Vas 3.º en la clasificación (prueba).';return}
+ if(!cod){est.innerHTML='Para salir en la clasificación necesitas el álbum de la web y un apodo. <a href="/#cromos-ranking">Ponte un apodo →</a>';return}
+ const det=(AZAR?'Al azar':['Cuartos','Semifinal','Final'][PI])+' '+marc[0]+'-'+marc[1]+(pen?' (pen. '+pen[0]+'-'+pen[1]+')':'')+(MODO==='capaz'&&CAP.era?' · '+CAP.era:'');
+ try{const r=await ARC.rpc('arcade_guardar',{p_codigo:cod,p_puntos:P0.tot,p_modo:AZAR?'azar':MODO,p_detalle:det});
+  if(r&&r.ok)est.innerHTML=(r.record?'<b>¡Nuevo récord!</b> ':'Tu récord: '+fmt(r.mejor)+'. ')+'Vas <b>'+r.puesto+'.º</b> en la clasificación, «'+r.apodo+'».';
+  else if(r&&r.motivo==='sin_apodo')est.innerHTML='Aún no tienes apodo. <a href="/#cromos-ranking">Ponte uno en la web</a> y tus próximos partidos saldrán en la clasificación.';
+  else if(r&&r.motivo==='espera')est.textContent='Muy seguido: este partido no se ha guardado.';
+  else est.textContent=''}catch(_){est.textContent=''}}
+async function verRecords(){const c=document.getElementById('records'),t=document.getElementById('rec-t'),yo=document.getElementById('rec-yo');c.hidden=false;t.innerHTML='<tr><td class="parpa" colspan="3">CARGANDO…</td></tr>';yo.textContent='';
+ let r=null;try{r=ARC.prueba?{top:[{pos:1,apodo:'Txapeldun',puntos:18400},{pos:2,apodo:'Pajarito',puntos:15250},{pos:3,apodo:'Tú',puntos:12100,yo:true},{pos:4,apodo:'Bombo',puntos:9800},{pos:5,apodo:'Lasesarre',puntos:7600}],yo:{pos:3,puntos:12100},total:5}:await ARC.rpc('arcade_ranking',{p_codigo:miCodigo()||''})}catch(_){r=null}
+ if(!r){t.innerHTML='<tr><td colspan="3">La clasificación no se puede ver ahora.</td></tr>';return}
+ const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}</td><td class="s">${fmt(x.puntos)}</td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0</td></tr>`)}
+ t.innerHTML=filas.join('');yo.innerHTML=r.yo?`Tu récord: <b>${fmt(r.yo.puntos)}</b> · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo?'Juega un partido y saldrás aquí.':'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
+document.getElementById('p-rec').onclick=()=>{ac();verRecords()};
+document.getElementById('f-rec').onclick=()=>verRecords();
+document.getElementById('rec-vuelve').onclick=()=>{document.getElementById('records').hidden=true};
 function acaba(){est='fin';document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');const pen=marc.pen;
  document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
  if(!AZAR&&MODO!=='historia'&&gana){const ST=MODO==='capaz'?CAP:LIB;ST.res=ST.res||[];ST.res[PI]={m:marc[0]+'-'+marc[1],p:pen?pen[0]+'-'+pen[1]:''};if(MODO==='capaz'&&PI===2){CAP.hechos=CAP.hechos||{};CAP.hechos[CAP.era]=1}guarda()}
@@ -1269,6 +1334,7 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  document.getElementById('fin-t').textContent=AZAR?(gana?'¡Victoria!':(marc[0]===marc[1]&&!pen?'Empate':'Derrota')):gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
  document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?(PI<2?'Ahora, el '+TORNEO[PI+1].riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(PI===1?' en Lasesarre.':'.'):'¡El trofeo se queda en Arbuio!'):(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
  document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
+ apuntaPuntos(gana,pen);
  setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
 const DIFS={facil:{vel:.9,robo:.6,porto:-.14},normal:{vel:1,robo:1,porto:0},dificil:{vel:1.08,robo:1.45,porto:.07}};
 let difN='normal';try{difN=localStorage.getItem('arcadeDif')||'normal'}catch(_){}if(!DIFS[difN])difN='normal';
