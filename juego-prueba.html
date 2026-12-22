@@ -979,9 +979,10 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
    g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;g.strokeRect(x+3,4,ww-6,h-8)});
   g.save();g.translate(w/2,h*.2);g.rotate(t*.04);for(let i=0;i<18;i++){g.rotate(Math.PI*2/18);g.fillStyle=i%2?'rgba(255,210,63,.045)':'rgba(255,255,255,.02)';g.beginPath();g.moveTo(0,0);g.lineTo(w,-40);g.lineTo(w,40);g.fill()}g.restore();
   // delante: el cartel del trofeo y los héroes de la final, en cromo
-  carta(FOT['cromos/1968-69/trofeo-pachuco-prats-cartel'],w*.15,h*.53,h*.86,-.06,null,null,true);
-  carta(FOT['cromos/1968-69/joma'],w*.875,h*.3,h*.5,.06,'JOMA','Paró dos penaltis en la final');
-  carta(FOT['cromos/1968-69/cuesta'],w*.835,h*.765,h*.45,-.05,'CUESTA','El penalti del título');
+  /* Sin tarjetas por ahora (22/12/2026, el usuario): solo las fotos del torneo detrás, el título y el menú */
+  //carta(FOT['cromos/1968-69/trofeo-pachuco-prats-cartel'],w*.15,h*.53,h*.86,-.06,null,null,true);
+  //carta(FOT['cromos/1968-69/joma'],w*.875,h*.3,h*.5,.06,'JOMA','Paró dos penaltis en la final');
+  //carta(FOT['cromos/1968-69/cuesta'],w*.835,h*.765,h*.45,-.05,'CUESTA','El penalti del título');
   titulo(w,h);
   };
  if(!PORT)paso()}
