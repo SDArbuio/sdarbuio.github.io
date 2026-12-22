@@ -81,9 +81,39 @@ a.vuelve{color:#d9b45a;font-size:14px}
 #gira small{font:600 15px/1.4 Barlow,system-ui,sans-serif;color:#e9dcc3}
 @keyframes gira{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 body.rot #rot{position:fixed;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+
+/* ===== Epílogo «de película antigua» (modo historia) y pantalla de campeón (torneo) · 22/12/2026, ideas del usuario ===== */
+#cine{position:fixed;inset:0;z-index:8;background:#000;overflow:hidden;color:#efe4c8;font-family:Georgia,'Times New Roman',serif}
+#cine .c-esc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 8%;opacity:0;transition:opacity .9s}
+#cine .c-esc.on{opacity:1}
+#cine .c-foto{position:relative;height:66%;max-width:86%;display:flex;align-items:center;justify-content:center}
+#cine .c-foto img{max-height:100%;max-width:100%;border:6px solid #e9dfc6;box-shadow:0 6px 30px rgba(0,0,0,.8);filter:sepia(.55) contrast(1.08) brightness(.95);animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+#cine .c-txt{margin-top:2.2%;max-width:84%;text-align:center;font-style:italic;font-size:clamp(14px,calc(var(--ph)*.052),24px);line-height:1.35;min-height:2.7em;text-shadow:0 2px 4px #000}
+#cine .c-int{border:3px double #cbb98e;outline:1px solid #6d6046;outline-offset:6px;padding:4% 6%;max-width:82%;text-align:center;background:radial-gradient(#15110b,#050403)}
+#cine .c-int h2{font:400 clamp(22px,calc(var(--ph)*.09),44px)/1.15 Georgia,serif;margin:0 0 .4em;letter-spacing:.03em;color:#f3e7c7}
+#cine .c-int p{margin:.25em 0;font-size:clamp(14px,calc(var(--ph)*.05),23px);font-style:italic;line-height:1.35}
+#cine .c-int .orn{color:#b9a46e;font-size:.9em;letter-spacing:.5em}
+#cine canvas.c-grano{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+#cine .c-vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
+#cine .c-salta{position:absolute;right:10px;top:8px;z-index:3;border:1px solid #cbb98e;background:rgba(0,0,0,.6);color:#efe4c8;font:italic 14px Georgia,serif;padding:5px 12px;border-radius:4px;cursor:pointer}
+#cine .c-pie{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:italic 12px Georgia,serif;color:rgba(239,228,200,.55);pointer-events:none}
+/* campeón del torneo */
+#cine.camp{background:radial-gradient(circle at 50% 40%,#2c6b3c,#0b2414 70%);font-family:Barlow,system-ui,sans-serif;color:#fff}
+#cine.camp .c-esc{flex-direction:row;gap:5%;padding:3% 5%}
+#cine.camp .c-cart{height:88%;display:flex;align-items:center}
+#cine.camp .c-cart img{max-height:100%;border:5px solid #d9b45a;border-radius:6px;box-shadow:0 0 0 2px #6b4f12,0 10px 40px rgba(0,0,0,.6);animation:kb 8s ease-out forwards;transform-origin:50% 60%}
+#cine.camp .c-lado{max-width:52%;text-align:left}
+#cine.camp .c-lado .k{font:900 clamp(13px,calc(var(--ph)*.045),18px)/1 BS,Impact,sans-serif;letter-spacing:.14em;color:#f7e08a}
+#cine.camp .c-lado h2{font:900 italic clamp(34px,calc(var(--ph)*.16),74px)/.95 BS,Impact,sans-serif;margin:.12em 0 .1em;background:linear-gradient(#fff6c2,#ffd23f 45%,#e8701c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6b1d08)}
+#cine.camp .c-lado .s{font:800 clamp(14px,calc(var(--ph)*.05),22px)/1.2 Barlow,system-ui,sans-serif}
+#cine.camp .c-lado ul{list-style:none;padding:0;margin:.7em 0 0;font:600 clamp(12px,calc(var(--ph)*.042),17px)/1.5 Barlow,system-ui,sans-serif}
+#cine.camp .c-lado ul b{color:#ffd23f}
+#cine.camp .c-lado .go{margin-top:.9em}
+#cine.camp canvas.c-grano{mix-blend-mode:normal;opacity:1;image-rendering:pixelated}
 /* Con el móvil en vertical, la portada y las pantallas del menú también salen ya en horizontal (22/12/2026) */
-#portada{--pw:100vw;--ph:100vh}body.rot #portada{--pw:100vh;--ph:100vw}
-body.rot #portada,body.rot .capa{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+#portada,#cine{--pw:100vw;--ph:100vh}body.rot #portada,body.rot #cine{--pw:100vh;--ph:100vw}
+body.rot #portada,body.rot .capa,body.rot #cine{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 #rot{position:fixed;inset:0}
 #gira{display:none}
 body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;background:rgba(0,0,0,.7);font-size:18px;padding:8px;flex-direction:row;animation:fuera 0s 3.5s forwards}
@@ -124,6 +154,7 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
   <p>En el ordenador: <b>W A S D</b> para moverte, <b>K</b> pase y <b>Ñ</b> tiro (mantenla para el supertiro). También valen las flechas, <b>X</b> y <b>Z</b>/<b>espacio</b>.</p>
   <button class="go" id="p-cierra">¡ENTENDIDO!</button></div></div>
 </div>
+<div id="cine" hidden></div>
 <div class="capa" id="intro" hidden>
  <div class="caja">
   <img class="esc" src="escudo.png" alt=""><div class="logo">ARBUIO<small>ARCADE</small></div>
@@ -383,9 +414,9 @@ const libre=r=>[{ronda:'CUARTOS DE FINAL',corto:'Cuartos',campo:'arbuio',lugar:'
  {ronda:'FINAL',corto:'Final',campo:'lasesarre',lugar:'LASESARRE',lugarTxt:'Lasesarre',arb:ARB_FINAL,riv:BARA}];
 const sortea=()=>{const a=[0,1,2];for(let i=2;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)};
 let MODO='historia',TORNEO=HIST,PI=0,progreso=0,LIB={r:sortea(),p:0};
-try{const o=JSON.parse(localStorage.getItem('arcadeLibre')||'null');if(o&&Array.isArray(o.r)&&o.r.length===2&&o.r.every(x=>x>=0&&x<3)&&o.r[0]!==o.r[1])LIB={r:o.r,p:cl(+o.p||0,0,3)}}catch(_){}
+try{const o=JSON.parse(localStorage.getItem('arcadeLibre')||'null');if(o&&Array.isArray(o.r)&&o.r.length===2&&o.r.every(x=>x>=0&&x<3)&&o.r[0]!==o.r[1])LIB={r:o.r,p:cl(+o.p||0,0,3),res:Array.isArray(o.res)?o.res:[]}}catch(_){}
 const guarda=()=>{try{if(MODO==='historia')localStorage.setItem('arcadeTorneo',progreso);else{LIB.p=progreso;localStorage.setItem('arcadeLibre',JSON.stringify(LIB))}}catch(_){}};
-function ponModo(m,nuevo){MODO=m;if(m==='historia'){TORNEO=HIST;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){progreso=0}}else{if(nuevo||LIB.p>=3)LIB={r:sortea(),p:0};TORNEO=libre(LIB.r);progreso=LIB.p;guarda()}
+function ponModo(m,nuevo){MODO=m;if(m==='historia'){TORNEO=HIST;try{progreso=+localStorage.getItem('arcadeTorneo')||0}catch(_){progreso=0}}else{if(nuevo||LIB.p>=3)LIB={r:sortea(),p:0,res:[]};TORNEO=libre(LIB.r);progreso=LIB.p;guarda()}
  progreso=cl(progreso,0,3);const h=m==='historia';document.getElementById('i-cab').textContent=h?'Modo historia · I Trofeo Pachuco Prats · 1969':'Torneo · I Trofeo Pachuco Prats';document.getElementById('sorteo').hidden=h;ponPartido(Math.min(progreso,2))}
 function ponPartido(i){PI=i;const T=TORNEO[i];CAMPO=T.campo;cesped(CAMPO==='arbuio');for(const k of ['esc','sinAli','aliNota'])delete EQ[1][k];Object.assign(EQ[1],{...T.riv});EQ[0].jug=T.arb.slice();for(const k in SPR)delete SPR[k];tierra=null;pintaTorneo()}
 function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');if(!el)return;
@@ -1015,13 +1046,59 @@ function mueveOfiSal(dt){OFI.forEach(o=>{const dx=o.sal.x-o.x,dy=o.sal.y-o.y,d=h
 function empieza(){DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
  publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
+
+/* ===== Epílogo del modo historia: como en las películas antiguas, texto y fotos de lo que pasó de verdad ===== */
+const HIST_FIN=[
+ {int:['Lasesarre','15 de mayo de 1969'],sub:['La final del I Trofeo Pachuco Prats.','En las gradas, 4.000 personas.']},
+ {f:'fotos/pp-prats.jpg',t:'El torneo era un homenaje a Manuel «Pachuco» Prats, la gran figura que dio el viejo campo de Lasesarre.'},
+ {f:'fotos/pp-comida.jpg',t:'Antes del partido, el Barakaldo invitó a comer a los presidentes de los clubes. Prats, emocionado, abrazó a los dos presidentes.'},
+ {f:'fotos/pp-prats-bernabeu.jpg',t:'En la tribuna, junto a Prats, don Santiago Bernabéu, presidente del Real Madrid. Había venido a entregar la copa.'},
+ {int:['Barakaldo 0 · Arbuyo 0'],sub:['Ni en los noventa minutos ni en la prórroga.','Joma, bajo los palos, hizo paradas de mucho mérito.']},
+ {int:['Los penaltis'],sub:['Joma falló el primero… y después paró dos.','Sarría, Ariño, Aurelio y Cuesta no perdonaron.','Arbuyo 4, Barakaldo 3.']},
+ {f:'fotos/pp-entrega-trofeo.jpg',t:'Bernabéu entregó el trofeo de campeón a la S.D. Arbuyo, entre abrazos, en el césped de Lasesarre.'},
+ {f:'fotos/pp-entrega-cuadro.jpg',t:'El presidente del Arbuyo recibió además, de manos de Bernabéu, un cuadro del Real Madrid dedicado al club.'},
+ {f:'fotos/arbuyo-1968-69.jpg',t:'La S.D. Arbuyo de 1968-69, el equipo de Raúl Ruiz.'},
+ {f:'fotos/cromos/1968-69/trofeo-pachuco-prats-cartel.jpg',t:'El trofeo se quedó en Arbuio.',fin:1}];
+let CINE=null;
+function grano(cv,camp){const g=cv.getContext('2d');cv.width=160;cv.height=90;const conf=camp?Array.from({length:70},()=>({x:Math.random()*160,y:-Math.random()*90,v:12+Math.random()*20,c:['#ffd23f','#1f8a4c','#c42129','#ffffff','#f7e08a'][Math.random()*5|0],r:Math.random()*6})):null;
+ let t0=performance.now();const paso=()=>{if(!CINE||CINE.cv!==cv)return;const t=(performance.now()-t0)/1000;g.clearRect(0,0,160,90);
+  if(camp){conf.forEach(p=>{p.y+=p.v/60;p.x+=Math.sin(t*2+p.r)*.3;if(p.y>92){p.y=-4;p.x=Math.random()*160}g.fillStyle=p.c;g.fillRect(p.x,p.y,1.6,1+Math.abs(Math.sin(t*5+p.r))*1.4)})}
+  else{for(let k=0;k<260;k++){const v=Math.random()*255|0;g.fillStyle=`rgba(${v},${v},${v},${Math.random()*.5})`;g.fillRect(Math.random()*160,Math.random()*90,1,1)}
+   if(Math.random()<.35){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(Math.random()*160,0,.5,90)}
+   if(Math.random()<.08){g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.arc(Math.random()*160,Math.random()*90,Math.random()*2,0,7);g.fill()}
+   cv.style.opacity=(.42+Math.random()*.16).toFixed(2)}
+  requestAnimationFrame(paso)};paso()}
+function cineFin(){if(!CINE)return;clearTimeout(CINE.to);CINE=null;const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=false}
+function cineEsc(i){const c=document.getElementById('cine');if(!CINE)return;if(i>=HIST_FIN.length){cineFin();return}CINE.i=i;const S=HIST_FIN[i];
+ const prev=c.querySelector('.c-esc.on');if(prev){prev.classList.remove('on');setTimeout(()=>prev.remove(),900)}
+ const e=document.createElement('div');e.className='c-esc';
+ if(S.int)e.innerHTML=`<div class="c-int"><div class="orn">❦ ❦ ❦</div><h2>${S.int.join('<br>')}</h2>${S.sub.map(x=>`<p>${x}</p>`).join('')}<div class="orn">❦</div></div>`;
+ else e.innerHTML=`<div class="c-foto"><img src="${S.f}" alt=""></div><div class="c-txt"></div>`+(S.fin?'':'');
+ c.insertBefore(e,c.querySelector('canvas'));requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));
+ let dur=S.int?5200+S.sub.join('').length*35:4200+S.t.length*45;
+ if(S.t){const el=e.querySelector('.c-txt');let n=0;CINE.escribe=1;const esc=()=>{if(!CINE||CINE.i!==i||!CINE.escribe)return;n+=2;el.textContent=S.t.slice(0,n);if(n<S.t.length)setTimeout(esc,45);else CINE.escribe=0};setTimeout(esc,700);CINE.lleno=()=>{CINE.escribe=0;el.textContent=S.t}}else CINE.escribe=0;
+ if(S.fin){dur+=2500;setTimeout(()=>{if(CINE&&CINE.i===i){const el=e.querySelector('.c-txt');el.innerHTML=S.t+'<br><span style="font-style:normal;letter-spacing:.4em;font-size:1.3em">FIN</span>'}},3200)}
+ clearTimeout(CINE.to);CINE.to=setTimeout(()=>cineEsc(i+1),dur)}
+function cineHistoria(){const c=document.getElementById('cine');c.className='';c.innerHTML='<canvas class="c-grano"></canvas><div class="c-vin"></div><button class="c-salta">Saltar ›</button><div class="c-pie">Toca la pantalla para pasar</div>';c.hidden=false;
+ CINE={i:-1,cv:c.querySelector('canvas')};grano(CINE.cv,false);
+ c.querySelector('.c-salta').onclick=e=>{e.stopPropagation();cineFin()};
+ c.onclick=()=>{if(!CINE||CINE.camp)return;if(CINE.escribe&&CINE.lleno){CINE.lleno();return}cineEsc(CINE.i+1)};cineEsc(0)}
+/* ===== Torneo con sorteo: pantalla de campeón con el cartel del trofeo ===== */
+function cineCampeon(){const c=document.getElementById('cine');c.className='camp';c.onclick=null;
+ const fila=(t,i)=>{const r=LIB.res&&LIB.res[i];return `<li>${t.corto}: Arbuyo <b>${r?r.m:'—'}</b> ${t.riv.nom.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase())}${r&&r.p?` <small>(penaltis ${r.p})</small>`:''}</li>`};
+ c.innerHTML=`<canvas class="c-grano"></canvas><div class="c-esc"><div class="c-cart"><img src="fotos/cromos/1968-69/trofeo-pachuco-prats-cartel.jpg" alt="El cartel del I Trofeo Pachuco Prats con la copa y los escudos del Arbuyo y del Barakaldo"></div>
+  <div class="c-lado"><div class="k">I TROFEO PACHUCO PRATS</div><h2>¡CAMPEONES!</h2><div class="s">El trofeo se queda en Arbuio.</div><ul>${TORNEO.map(fila).join('')}</ul><button class="go" id="c-sigue">CONTINUAR</button></div></div>`;
+ c.hidden=false;CINE={camp:1,cv:c.querySelector('canvas')};grano(CINE.cv,true);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelector('.c-esc').classList.add('on')));
+ c.querySelector('#c-sigue').onclick=()=>cineFin()}
 function acaba(){est='fin';document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');const pen=marc.pen;
  document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
+ if(!AZAR&&MODO==='torneo'&&gana){LIB.res=LIB.res||[];LIB.res[PI]={m:marc[0]+'-'+marc[1],p:pen?pen[0]+'-'+pen[1]:''};guarda()}
  if(!AZAR&&gana&&PI+1>progreso){progreso=PI+1;guarda()}
+ const final=!AZAR&&gana&&PI===2;
  document.getElementById('fin-t').textContent=AZAR?(gana?'¡Victoria!':(marc[0]===marc[1]&&!pen?'Empate':'Derrota')):gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
  document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?(PI<2?'Ahora, el '+TORNEO[PI+1].riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(PI===1?' en Lasesarre.':'.'):'¡El trofeo se queda en Arbuio!'):(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
  document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
- setTimeout(()=>{document.getElementById('fin').hidden=false},600);if(gana)sGol()}
+ setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
 const DIFS={facil:{vel:.9,robo:.6,porto:-.14},normal:{vel:1,robo:1,porto:0},dificil:{vel:1.08,robo:1.45,porto:.07}};
 let difN='normal';try{difN=localStorage.getItem('arcadeDif')||'normal'}catch(_){}if(!DIFS[difN])difN='normal';
 const pintaDif=()=>{DIF=DIFS[difN];document.querySelectorAll('.difs:not(.campos) button').forEach(b=>b.classList.toggle('on',b.dataset.d===difN));document.querySelectorAll('.campos button').forEach(b=>b.classList.toggle('on',b.dataset.c===CAMPO))};pintaDif();
