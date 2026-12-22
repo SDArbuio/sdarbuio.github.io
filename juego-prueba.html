@@ -807,8 +807,9 @@ function preparaChavales(){if(CHAV)return;
  CHAV=G.map(gr=>lienzo(150,70,(g,w,h)=>{const n=gr.length;gr.forEach((o,i)=>{const x=26+i*(98/Math.max(1,n-1))+(r()-.5)*8,hh=50+(r()*8|0);
    g.fillStyle='rgba(30,50,20,.28)';g.beginPath();g.ellipse(x,h-2,22,3.5,0,0,7);g.fill();
    if(o.tumb)tumbado(g,x-4,h-2,46,o);else chaval(g,x,h-2-(i%2)*2,hh,o)})}))}
-// dónde se sientan: detrás de la portería de la derecha, entre la red y la valla (x de L+36 a L+78)
-const SITIOS=[[L+34,236,0],[L+40,282,1],[L+33,328,2],[L+39,372,3],[L+34,416,4],[L+40,462,1]];
+// dónde se sientan: detrás de la portería de la derecha, entre la red y la valla
+// 22/12: todos a la izquierda de la portería (mirándola desde el campo), «ellos siempre se ponían ahí»
+const SITIOS=[[L+38,150,1],[L+33,186,0],[L+41,220,2],[L+34,254,3],[L+40,290,4]];
 const listo=i=>i&&i.complete&&i.naturalWidth>0;
 const lienzo=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
 // gente de pie y sentada (dibujo propio, ropa de los 60)
@@ -886,7 +887,7 @@ function penFondoArbuio(g){preparaArbuio();const cg=g.createLinearGradient(0,0,0
   g.drawImage(GENTE.bar,0,0,60,70,ax+6,PT-27,22,26)}
  preparaPena();if(PENA){const hh=40,f=(c,x)=>g.drawImage(c,x,PT-hh+1,hh*c.width/c.height,hh);f(PENA.pancarta,W/2-74-72);f(PENA.bombo,W/2+76);f(PENA.bufanda,W/2+120)}
  g.fillStyle='#6f9a64';g.fillRect(0,PT-3,W,4);g.fillStyle='#f2f0ea';g.fillRect(0,PT-8,W,1.2);for(let x=4;x<W;x+=22)g.fillRect(x,PT-9,1.2,8)
- if(PEN&&PEN.porteria==='der'){preparaChavales();const hh=25;[[0,-118],[2,-62],[3,-4],[1,52]].forEach(([k,dx])=>{const c=CHAV[k];g.drawImage(c,W/2+dx,PT+5-hh,hh*c.width/c.height,hh)})}}
+ if(PEN&&PEN.porteria==='der'){preparaChavales();const hh=25;[[1,-132],[0,-92],[2,-54],[3,-16]].forEach(([k,dx])=>{const c=CHAV[k];g.drawImage(c,W/2+dx,PT+5-hh,hh*c.width/c.height,hh)})}}
 
 function fondo(){const g=cx;g.fillStyle='#1a120c';g.fillRect(0,0,W,H);
  g.imageSmoothingEnabled=true;plano(grada,-500,L+500,-64,6,150);
