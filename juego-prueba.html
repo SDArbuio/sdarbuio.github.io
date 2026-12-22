@@ -721,6 +721,8 @@ function ia(p,dt){const yo=p.t,d=dirAt(yo),att=B.o&&B.o.t===yo;let tx,ty,pm=1;
   const gx=metaAt(yo),dg=hyp(gx-p.x,D/2-p.y);let rival=1e9,rv=null;P.forEach(q=>{if(q.t!==yo){const dd=hyp(q.x-p.x,q.y-p.y);if(dd<rival){rival=dd;rv=q}}});
   if(p.gk){p.acc=(p.acc||0)+dt;if(p.acc>.9){pase(p,d,(R()-.5)*.8);return}tx=p.x;ty=p.y}
   else if(dg<250&&(R()<dt*1.4||dg<150)){tira(p,R()*.75+(R()<.1?.3:0),(R()-.5)*1.7);return}
+  // (22/12, el usuario) dentro del área no centra: chuta (si va solo, se acerca un poco antes)
+  else if(Math.abs(gx-p.x)<178&&Math.abs(p.y-D/2)<172){if(rival<40||dg<140||R()<dt*2){tira(p,R()*.6,(R()-.5)*1.7);return}tx=gx-d*90;ty=D/2}
   else if(rival<34&&R()<dt*2.6){if(pase(p,d*.8,(R()-.5)))return;return}
   else if(Math.abs(gx-p.x)<120&&Math.abs(p.y-D/2)>70){if(Math.abs(gx-p.x)<75||R()<dt*2.5){centro(p,0,0);return}tx=p.x+d*30;ty=lerp(p.y,D/2,.6)}// (22/12) cerca de la línea de fondo y abierto: centra
   else if(Math.abs(gx-p.x)<60){tx=p.x;ty=lerp(p.y,D/2,.8)}
