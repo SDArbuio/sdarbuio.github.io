@@ -220,7 +220,7 @@ body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
 #records{z-index:9;background:rgba(5,9,6,.97)!important}
 #records{--ph:var(--VH,100vh)}body.rot #records{--ph:var(--VW,100vw)}
 #records .tabla{margin:4px auto;width:min(420px,90%);border-collapse:collapse;font:900 clamp(12px,calc(var(--ph)*.036),19px)/1.2 BS,Impact,sans-serif;letter-spacing:.06em}
-#records .sub{margin:2px 0}#records .rec-tabs{display:flex;gap:6px;justify-content:center;margin:2px 0}#records .rec-tabs button{font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:2px solid #d9b45a;background:transparent;color:#d9b45a;cursor:pointer}#records .rec-tabs button.on{background:#d9b45a;color:#1a120a}#records .go{margin-top:4px}
+#records .sub{margin:2px 0}#records .rec-tabs{display:flex;gap:6px;justify-content:center;margin:2px 0}#records .tabla td.n small{font:700 .55em/1 Barlow,system-ui,sans-serif;color:#9a8a70;letter-spacing:0}#records .rec-tabs button{font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:2px solid #d9b45a;background:transparent;color:#d9b45a;cursor:pointer}#records .rec-tabs button.on{background:#d9b45a;color:#1a120a}#records .go{margin-top:4px}
 #records .tabla td{padding:1px 8px;color:#fff}
 #records .tabla td.p{color:#d9b45a;text-align:right;width:3em}
 #records .tabla td.n{text-align:left;text-transform:uppercase}
@@ -280,8 +280,8 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
 <div id="cine" hidden></div>
 <div class="capa" id="records" hidden>
  <div class="caja">
-  <div class="cab">🏆 CLASIFICACIÓN · RÉCORDS</div>
-  <div class="rec-tabs"><button id="rec-sem" class="on">ESTA SEMANA</button><button id="rec-siem">DE SIEMPRE</button></div>
+  <div class="cab">🏆 CLASIFICACIÓN</div>
+  <div class="rec-tabs"><button id="rec-semana" class="on">ESTA SEMANA</button><button id="rec-mes">ESTE MES</button><button id="rec-record">RÉCORDS</button></div>
   <p class="sub" id="rec-sub">El mejor partido de cada uno. Salen todos los que tienen apodo en la web.</p>
   <table class="tabla" id="rec-t"></table>
   <p class="rec-yo" id="rec-yo"></p>
@@ -1533,21 +1533,31 @@ async function apuntaPuntos(gana,pen){const el=document.getElementById('fin-pts'
  const det=(AZAR?'Al azar':['Cuartos','Semifinal','Final'][PI])+' '+marc[0]+'-'+marc[1]+(pen?' (pen. '+pen[0]+'-'+pen[1]+')':'')+(MODO==='capaz'&&CAP.era?' · '+CAP.era:'');
  try{const r=await ARC.rpc('arcade_guardar',{p_codigo:cod,p_puntos:P0.tot,p_modo:AZAR?'azar':MODO,p_detalle:det});
   if(r&&r.ok){est.innerHTML=(r.record?'<b>¡Nuevo récord!</b> ':'Tu récord: '+fmt(r.mejor)+'. ')+'Vas <b>'+r.puesto+'.º</b> en la clasificación, «'+r.apodo+'».';
-   try{const w=await ARC.rpc('arcade_ranking_semana',{p_codigo:cod});if(w&&w.yo)est.innerHTML+=' Esta semana vas <b>'+w.yo.pos+'.º</b>'+(w.yo.puntos===P0.tot?' con este partido':'')+'.'}catch(_){}}
+   try{const S=await sumas(true);if(S&&S.semana&&S.semana.yo)est.innerHTML+=`<br>Esta semana llevas <b>${fmt(S.semana.yo.puntos)}</b> (vas <b>${S.semana.yo.pos}.º</b>)`+(S.mes&&S.mes.yo?` · este mes <b>${fmt(S.mes.yo.puntos)}</b> (vas <b>${S.mes.yo.pos}.º</b>)`:'')+'.'}catch(_){}}
   else if(r&&r.motivo==='sin_apodo')est.innerHTML='Aún no tienes apodo. <a href="/#cromos-ranking">Ponte uno en la web</a> y tus próximos partidos saldrán en la clasificación.';
   else if(r&&r.motivo==='espera')est.textContent='Muy seguido: este partido no se ha guardado.';
   else est.textContent=''}catch(_){est.textContent=''}}
-let REC_SEM=true;// (23/12) récord semanal: se reinicia cada lunes
+/* (23/12, el usuario) tres clasificaciones:
+   ESTA SEMANA = suma de todos tus puntos desde el lunes · ESTE MES = la general, suma desde el día 1 · RÉCORDS = el mejor partido de siempre */
+let REC='semana',SUMAS=null,SUMAS_T=0;
+const RECX={semana:{sub:'Se suman todos los puntos de tus partidos desde el lunes. Cada lunes empieza de cero.',yo:'Llevas esta semana'},
+ mes:{sub:'La general: se suman todos los puntos de tus partidos del mes. Cada día 1 empieza de cero.',yo:'Llevas este mes'},
+ record:{sub:'El mejor partido de cada uno, de siempre.',yo:'Tu récord'}};
+async function sumas(fuerza){if(!fuerza&&SUMAS&&performance.now()-SUMAS_T<30000)return SUMAS;
+ if(ARC.prueba){const t=[{pos:1,apodo:'Txapeldun',puntos:64200,partidos:9},{pos:2,apodo:'Pajarito',puntos:51800,partidos:7},{pos:3,apodo:'Tú',puntos:40100,partidos:6,yo:true},{pos:4,apodo:'Bombo',puntos:22800,partidos:4}];
+  SUMAS={semana:{top:t,yo:{pos:3,puntos:40100,partidos:6},total:4},mes:{top:t.map(x=>({...x,puntos:x.puntos*3,partidos:x.partidos*3})),yo:{pos:3,puntos:120300,partidos:18},total:4}};return SUMAS}
+ try{const r=await ARC.rpc('arcade_sumas',{p_codigo:miCodigo()||''});if(r&&r.semana){SUMAS=r;SUMAS_T=performance.now()}else SUMAS=null}catch(_){SUMAS=null}return SUMAS}
 async function verRecords(){const c=document.getElementById('records'),t=document.getElementById('rec-t'),yo=document.getElementById('rec-yo');c.hidden=false;t.innerHTML='<tr><td class="parpa" colspan="3">CARGANDO…</td></tr>';yo.textContent='';
- document.getElementById('rec-sem').classList.toggle('on',REC_SEM);document.getElementById('rec-siem').classList.toggle('on',!REC_SEM);
- document.getElementById('rec-sub').textContent=REC_SEM?'El mejor partido de cada uno desde el lunes. Cada lunes empieza de cero.':'El mejor partido de cada uno, de siempre. Salen todos los que tienen apodo en la web.';
- let r=null;try{r=ARC.prueba?{top:[{pos:1,apodo:'Txapeldun',puntos:18400},{pos:2,apodo:'Pajarito',puntos:15250},{pos:3,apodo:'Tú',puntos:12100,yo:true},{pos:4,apodo:'Bombo',puntos:9800},{pos:5,apodo:'Lasesarre',puntos:7600}],yo:{pos:3,puntos:12100},total:5}:await ARC.rpc(REC_SEM?'arcade_ranking_semana':'arcade_ranking',{p_codigo:miCodigo()||''})}catch(_){r=null}
- if(!r){t.innerHTML='<tr><td colspan="3">'+(REC_SEM?'La clasificación de la semana aún no está activada.':'La clasificación no se puede ver ahora.')+'</td></tr>';return}
- const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}</td><td class="s">${fmt(x.puntos)}</td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0</td></tr>`)}
- t.innerHTML=filas.join('');yo.innerHTML=r.yo?`${REC_SEM?'Tu mejor partido de la semana':'Tu récord'}: <b>${fmt(r.yo.puntos)}</b> · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo?(REC_SEM?'Esta semana aún no has jugado. ¡Juega un partido!':'Juega un partido y saldrás aquí.'):'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
+ ['semana','mes','record'].forEach(k=>document.getElementById('rec-'+k).classList.toggle('on',REC===k));document.getElementById('rec-sub').textContent=RECX[REC].sub;
+ let r=null;
+ if(REC==='record'){try{r=ARC.prueba?{top:[{pos:1,apodo:'Txapeldun',puntos:18400},{pos:2,apodo:'Pajarito',puntos:15250},{pos:3,apodo:'Tú',puntos:12100,yo:true},{pos:4,apodo:'Bombo',puntos:9800},{pos:5,apodo:'Lasesarre',puntos:7600}],yo:{pos:3,puntos:12100},total:5}:await ARC.rpc('arcade_ranking',{p_codigo:miCodigo()||''})}catch(_){r=null}}
+ else{const S=await sumas();r=S&&S[REC];if(S&&!r.apodo)r.apodo=S.apodo}
+ if(!r){t.innerHTML='<tr><td colspan="3">'+(REC==='record'?'La clasificación no se puede ver ahora.':'Esta clasificación aún no está activada.')+'</td></tr>';return}
+ const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}${x.partidos?`<small> ${x.partidos} part.</small>`:''}</td><td class="s">${fmt(x.puntos)}</td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0</td></tr>`)}
+ t.innerHTML=filas.join('');yo.innerHTML=r.yo?`${RECX[REC].yo}: <b>${fmt(r.yo.puntos)}</b>${r.yo.partidos?' en '+r.yo.partidos+' partido'+(r.yo.partidos>1?'s':''):''} · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo||(SUMAS&&SUMAS.apodo)?(REC==='record'?'Juega un partido y saldrás aquí.':'Aún no has jugado en este tiempo. ¡Juega un partido y empieza a sumar!'):'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
 document.getElementById('p-rec').onclick=()=>{ac();verRecords()};
 document.getElementById('f-rec').onclick=()=>verRecords();
-document.getElementById('rec-sem').onclick=()=>{REC_SEM=true;verRecords()};document.getElementById('rec-siem').onclick=()=>{REC_SEM=false;verRecords()};
+['semana','mes','record'].forEach(k=>document.getElementById('rec-'+k).onclick=()=>{REC=k;verRecords()});
 document.getElementById('rec-vuelve').onclick=()=>{document.getElementById('records').hidden=true};
 /* (23/12) PASAR DE RONDA: «¡CLASIFICADOS!» con la llave del torneo; y antes del siguiente partido, la presentación VS */
 let RONDA_T=0,RONDA_F=null;
