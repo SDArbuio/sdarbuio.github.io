@@ -1632,7 +1632,7 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);document.getElementById('sig').textContent=PI===0?'¡A LA SEMIFINAL! ▶':'¡A LA FINAL! ▶';if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
  apuntaPuntos(gana,pen);
  setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else if(!AZAR&&gana&&PI<2)ronda('pasa',()=>{document.getElementById('fin').hidden=false});else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
-const DIFS={facil:{vel:.92,robo:.75,porto:-.12,pres:0},normal:{vel:1.04,robo:1.6,porto:.03,pres:.5},dificil:{vel:1.1,robo:2.2,porto:.08,pres:1}};// (22/12) normal más difícil que antes
+const DIFS={facil:{vel:.99,robo:1.15,porto:-.02,pres:.2},normal:{vel:1.04,robo:1.6,porto:.03,pres:.5},dificil:{vel:1.1,robo:2.2,porto:.08,pres:1}};// (22/12) normal más difícil que antes
 // cada ronda del torneo (cuartos, semifinal, final) el rival aprieta un poco más
 function nivel(){const b=DIFS[difN]||DIFS.normal,r=AZAR?0:PI;DIF={vel:b.vel+r*.03,robo:b.robo*(1+r*.18),porto:b.porto+r*.03,pres:b.pres+r*.25}}
 let difN='normal';try{difN=localStorage.getItem('arcadeDif')||'normal'}catch(_){}if(!DIFS[difN])difN='normal';
