@@ -70,7 +70,7 @@ body.rot #capaz .cz-pool{max-height:calc(var(--VW,100vw)*0.34)}
 /* cromos en la elección del once */
 #capaz .caja.paso2 .esc,#capaz .caja.paso2 .logo,#capaz .caja.paso2 .cab{display:none}
 #capaz .cz-pool{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(70px,calc(var(--ph)*.24),98px);grid-template-rows:1fr;gap:8px;overflow-x:auto;overflow-y:hidden;max-height:none;justify-content:start;padding:6px;scroll-snap-type:x proximity}
-body.rot #capaz .cz-pool{max-height:none}
+body.rot #capaz .cz-pool{max-height:none;touch-action:none;scroll-snap-type:none}body.rot #capaz .cz-pool *{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}/* (23/12) girado: se arrastra a mano (arrastraFila) */
 #capaz,#capaz .caja{--ph:var(--VH,100vh)}body.rot #capaz,body.rot #capaz .caja{--ph:var(--VW,100vw)}
 .cz-p{position:relative;padding:0;border:0;border-radius:8px;background:none;cursor:pointer;scroll-snap-align:start;transition:transform .12s}
 .cz-p:active{transform:scale(.96)}
@@ -1471,6 +1471,15 @@ document.getElementById('p-torneo').onclick=()=>abre('torneo');document.getEleme
 document.getElementById('sorteo').onclick=()=>{ponModo(MODO==='capaz'?'capaz':'torneo',true);demoIni()};
 document.getElementById('p-azar').onclick=()=>{ac();ponPartido(0);const rv=[...RIVS,BARA][R()*4|0];for(const k of ['esc','sinAli'])delete EQ[1][k];Object.assign(EQ[1],{...rv});for(const k in SPR)delete SPR[k];AZAR=true;CAMPO=R()<.5?'arbuio':'lasesarre';cesped(CAMPO==='arbuio');suelo=CAMPO==='lasesarre'?sueloH:sueloT;tierra=null;document.getElementById('portada').hidden=true;empieza()};
 
+// (23/12) con el móvil en vertical la pantalla va girada y Chrome no deja deslizar la fila de cromos: se arrastra a mano
+(()=>{const pool=document.getElementById('cz-pool');let d=null,mov=false,anim=0;
+ const pos=e=>e.clientY;// girada 90°: lo que en la pantalla es arriba/abajo, en la fila es izquierda/derecha
+ pool.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('rot'))return;cancelAnimationFrame(anim);d={p:pos(e),s:pool.scrollLeft,v:0,lp:pos(e),lt:performance.now()};mov=false});
+ pool.addEventListener('pointermove',e=>{if(!d)return;const p=pos(e),dl=p-d.p;if(Math.abs(dl)>8&&!mov){mov=true;try{pool.setPointerCapture(e.pointerId)}catch(_){}}
+  if(mov){pool.scrollLeft=d.s-dl;const t=performance.now(),dt=Math.max(1,t-d.lt);d.v=d.v*.6+((p-d.lp)/dt)*.4;d.lp=p;d.lt=t}});
+ const suelta=()=>{if(!d)return;let v=d.v*16;d=null;if(!mov)return;const paso=()=>{if(Math.abs(v)<.5)return;pool.scrollLeft-=v;v*=.93;anim=requestAnimationFrame(paso)};anim=requestAnimationFrame(paso)};
+ pool.addEventListener('pointerup',suelta);pool.addEventListener('pointercancel',suelta);pool.addEventListener('dragstart',e=>e.preventDefault());
+ pool.addEventListener('click',e=>{if(mov){e.stopPropagation();e.preventDefault();mov=false}},true)})();
 function czEras(){const el=document.getElementById('cz-eras');document.querySelector('#capaz .caja').classList.remove('paso2');document.getElementById('cz-1').hidden=false;document.getElementById('cz-2').hidden=true;
  el.innerHTML=Object.keys(ERAS).map(k=>{const E=ERAS[k];return `<button class="cz-era${CAP.hechos&&CAP.hechos[k]?' hecho':''}" data-e="${k}" style="background-image:url('${E.foto}')"><b>${E.tit}</b><span>${E.sub}</span></button>`}).join('');
  el.querySelectorAll('.cz-era').forEach(b=>b.onclick=()=>{ac();const e=b.dataset.e;CZ={era:e,ali:CAP.era===e&&CAP.ali.length===11?CAP.ali.slice():onceDe(e),sel:0};czAli()})}
