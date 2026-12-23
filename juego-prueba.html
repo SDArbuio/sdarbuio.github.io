@@ -1515,7 +1515,7 @@ function cineEsc(i){const c=document.getElementById('cine');if(!CINE)return;if(i
  c.insertBefore(e,c.querySelector('canvas'));requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));
  let dur=S.int?5200+S.sub.join('').length*35:4200+S.t.length*45;
  if(S.t){const el=e.querySelector('.c-txt');let n=0;CINE.escribe=1;const esc=()=>{if(!CINE||CINE.i!==i||!CINE.escribe)return;n+=2;el.textContent=S.t.slice(0,n);if(n<S.t.length)setTimeout(esc,45);else CINE.escribe=0};setTimeout(esc,700);CINE.lleno=()=>{CINE.escribe=0;el.textContent=S.t}}else CINE.escribe=0;
- if(S.fin){dur+=2500;setTimeout(()=>{if(CINE&&CINE.i===i){const el=e.querySelector('.c-txt');el.innerHTML=S.t+'<br><span style="font-style:normal;letter-spacing:.4em;font-size:1.3em">FIN</span>'}},3200)}
+ if(S.fin){dur+=2500;setTimeout(()=>{if(CINE&&CINE.i===i){const el=e.querySelector('.c-txt');el.innerHTML=S.t+'<br><span style="font-style:normal;letter-spacing:.22em;font-size:1.3em">¡AUPA ARBUYO!</span>'}},3200)}
  clearTimeout(CINE.to);CINE.to=setTimeout(()=>cineEsc(i+1),dur)}
 /* (23/12, el usuario) MÚSICA DE PIANO para la película del final de la historia.
    Pieza original y sencilla en La menor, a 66 por minuto: la mano izquierda hace arpegios y la derecha una melodía tranquila.
