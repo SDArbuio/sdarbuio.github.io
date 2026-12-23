@@ -9627,6 +9627,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  document.body.insertAdjacentHTML('beforeend',`<div class="adm-ov" id="adm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="adm-t"><div class="adm-box">
   <div class="adm-cab"><h2 id="adm-t">⚙️ Panel del club</h2><button type="button" class="adm-x" data-ax="cerrar" aria-label="Cerrar">×</button></div>
   <p class="adm-intro">Todo lo del club en un sitio. Solo lo ves tú, porque tienes el modo club.</p>
+  <section class="adm-c" id="adm-juego"><h3>🎮 Arbuyo Arcade</h3><p>El juego, en su versión de prueba. Solo se entra desde aquí: en la web todavía no hay ningún botón para la gente.</p><div class="adm-fila"><button type="button" data-ax="jugar">🎮 Jugar al Arbuyo Arcade</button></div></section>
   <section class="adm-c" id="adm-cl"><h3>🔑 Clave del club</h3><p>Hace falta para mandar avisos y guardar preguntas. Se recuerda solo mientras tengas abierta esta pestaña.</p><div class="adm-fila"><input type="password" id="adm-k" autocomplete="off" placeholder="Clave del club" aria-label="Clave del club"><button type="button" data-ax="entrar">Entrar</button></div><p class="adm-msg" id="adm-k-msg" role="status"></p></section>
   <section class="adm-c"><h3>📈 Cómo va</h3><p>Totales de toda la gente que usa la web (sin contar las pruebas del club). No se ve el código ni el nombre de nadie.</p><div id="adm-est"><p>Cargando…</p></div><p class="adm-nota" id="adm-est-t"></p></section>
   <section class="adm-c" id="adm-dd"><h3>📅 Día a día</h3><p>Elige un día y mira qué pasó en la web. Toca una barra de la gráfica para ir a ese día.</p>
@@ -9727,6 +9728,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(e.target===ov){cerrar();return}
   const b=e.target.closest('button');if(!b)return;const ax=b.dataset.ax;
   if(ax==='cerrar'){cerrar();return}
+  if(ax==='jugar'){location.href='juego-prueba.html?v='+Date.now();return}// (23/12) el juego, de momento solo para el modo club
   if(ax==='entrar'){const v=$('adm-k').value;if(!v)return;clave=v;try{sessionStorage.setItem('arbuioClave',v)}catch(_){}$('adm-k').value='';$('adm-k-msg').textContent='Comprobando…';carga();return}
   if(ax==='descanso'||ax==='final'){if(armado!==b){ov.querySelectorAll('.adm-arm').forEach(x=>{x.classList.remove('adm-arm');x.textContent=x.dataset.t});b.dataset.t=b.textContent;b.textContent='¿Seguro? Pulsa otra vez';b.classList.add('adm-arm');armado=b;setTimeout(()=>{if(armado===b){b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null}},5000);return}
    b.classList.remove('adm-arm');b.textContent=b.dataset.t;armado=null;manda(ax);return}
@@ -9758,7 +9760,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261222-103430';
+ const V='20261223-220100';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
