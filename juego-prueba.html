@@ -120,6 +120,7 @@ body.fondo-fotos #intro,body.fondo-fotos #capaz{background:rgba(6,14,9,.6)}
 .pbt:first-child{background:linear-gradient(#5be38a,#1f8a4c);color:#fff;box-shadow:0 4px 0 #0b3d24,0 6px 14px rgba(0,0,0,.5)}.pbt:first-child small{color:#d8ffe4}
 .pbt:first-child span{text-shadow:2px 2px 0 #0b3d24}
 .pbt.off{background:linear-gradient(#6a6258,#4a443c);color:#c9bfae;box-shadow:0 4px 0 #2a2620;cursor:default}.pbt.off small{color:#a89c88}
+.pmenu .pdif{margin:1px 0;gap:5px}.pmenu .pdif button{flex:1;padding:4px 0;font-size:clamp(12px,calc(var(--ph)*.034),16px);background:rgba(0,0,0,.55);border-radius:9px}.pmenu .pdif button.on{background:#d9b45a;color:#1a120a}/* (23/12) la dificultad también en la portada: vale para todos los modos */
 .pbt.mini{padding:5px 10px;background:rgba(0,0,0,.55);color:#ffd23f;border-color:#ffd23f;box-shadow:none;font:900 clamp(14px,calc(var(--ph)*.04),18px)/1 BS,Impact,sans-serif;letter-spacing:.05em}
 .vuelve.pv{position:absolute;left:8px;top:6px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #ffd23f;color:#ffd23f!important;text-decoration:none!important;font:900 14px/1 BS,Impact,sans-serif!important;letter-spacing:.04em;z-index:2;font-size:12px}
 #pcomo{position:absolute;inset:0;z-index:3;background:rgba(6,24,14,.92);display:flex;align-items:safe center;justify-content:center;padding:12px;overflow:auto}
@@ -230,7 +231,8 @@ body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
 #records .rec-yo{color:#cdbb9a;font:600 13px/1.4 Barlow,system-ui,sans-serif}
 #records .parpa{animation:rp 1s steps(2) infinite}@keyframes rp{50%{opacity:.25}}
 #p-rec{position:absolute;right:8px;top:6px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #ffd23f;color:#ffd23f;font:900 14px/1 BS,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
-#portada.fondo #p-rec{display:none}
+#portada.fondo #p-rec,#portada.fondo #p-como{display:none}
+#p-como{position:absolute;right:8px;top:40px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #d9b45a;color:#e9dcc3;font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}/* (23/12) arriba a la derecha, bajo los récords: abajo va la dificultad */
 /* pausa y salir del partido (22/12/2026) */
 #bpausa{position:absolute;right:8px;top:calc(22% + 42px);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:900 14px/1 Barlow,system-ui,sans-serif;display:none;cursor:pointer}
 body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
@@ -262,9 +264,9 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <button class="pbt" id="p-azar"><span>PARTIDO AL AZAR</span><small>Rival y campo, por sorteo</small></button>
   <button class="pbt" id="p-historia"><span>MODO HISTORIA</span><small>Lo que pasó de verdad · 1969</small></button>
   <button class="pbt" id="p-capaz"><span>¿SERÍAS CAPAZ…?</span><small>El trofeo, con otro Arbuyo</small></button>
-  <button class="pbt mini" id="p-como">CÓMO SE JUEGA</button>
+  <div class="difs pdif"><button data-d="facil">FÁCIL</button><button data-d="normal">NORMAL</button><button data-d="dificil">DIFÍCIL</button></div>
  </div>
- <a class="vuelve pv" href="/">← VOLVER A LA WEB</a><button id="p-rec">🏆 RÉCORDS</button>
+ <a class="vuelve pv" href="/">← VOLVER A LA WEB</a><button id="p-rec">🏆 RÉCORDS</button><button id="p-como">❓ CÓMO SE JUEGA</button>
  <script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){var _v=document.querySelector('.vuelve.pv');_v.textContent='← VOLVER A LA APP';_v.href='/?app=1'}}catch(_){}</script>
  <div id="pcomo" hidden><div class="caja"><div class="cab">Cómo se juega</div>
   <p><b>Joystick</b>: mueves a tu jugador (el del «1P»). Al tope, esprinta.</p>
