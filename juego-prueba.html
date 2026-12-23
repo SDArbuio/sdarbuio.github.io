@@ -217,10 +217,10 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 @keyframes rParpa{0%{opacity:0}100%{opacity:1}}
 body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
 #fin .fin-est{margin:2px 0 4px;font:700 12px/1.2 Barlow,system-ui,sans-serif;color:#cfe0d3;opacity:.85}
-#records{z-index:9;background:rgba(5,9,6,.97)!important}
+#records{z-index:9;background:#060a07!important}
 #records{--ph:var(--VH,100vh)}body.rot #records{--ph:var(--VW,100vw)}
 #records .tabla{margin:4px auto;width:min(420px,90%);border-collapse:collapse;font:900 clamp(12px,calc(var(--ph)*.036),19px)/1.2 BS,Impact,sans-serif;letter-spacing:.06em}
-#records .sub{margin:2px 0}#records .rec-tabs{display:flex;gap:6px;justify-content:center;margin:2px 0}#records .tabla td.n small{font:700 .55em/1 Barlow,system-ui,sans-serif;color:#9a8a70;letter-spacing:0}#records .rec-tabs button{font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:2px solid #d9b45a;background:transparent;color:#d9b45a;cursor:pointer}#records .rec-tabs button.on{background:#d9b45a;color:#1a120a}#records .go{margin-top:4px}
+#records .sub{margin:2px 0}#records .rec-tabs{display:flex;gap:6px;justify-content:center;margin:2px 0}#records .tabla td.s small{font:900 .64em/1 BS,Impact,sans-serif;letter-spacing:.08em;opacity:.75}#records .tabla td.n small{font:700 .55em/1 Barlow,system-ui,sans-serif;color:#9a8a70;letter-spacing:0}#records .rec-tabs button{font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:2px solid #d9b45a;background:transparent;color:#d9b45a;cursor:pointer}#records .rec-tabs button.on{background:#d9b45a;color:#1a120a}#records .go{margin-top:4px}
 #records .tabla td{padding:1px 8px;color:#fff}
 #records .tabla td.p{color:#d9b45a;text-align:right;width:3em}
 #records .tabla td.n{text-align:left;text-transform:uppercase}
@@ -1533,7 +1533,7 @@ async function apuntaPuntos(gana,pen){const el=document.getElementById('fin-pts'
  const det=(AZAR?'Al azar':['Cuartos','Semifinal','Final'][PI])+' '+marc[0]+'-'+marc[1]+(pen?' (pen. '+pen[0]+'-'+pen[1]+')':'')+(MODO==='capaz'&&CAP.era?' · '+CAP.era:'');
  try{const r=await ARC.rpc('arcade_guardar',{p_codigo:cod,p_puntos:P0.tot,p_modo:AZAR?'azar':MODO,p_detalle:det});
   if(r&&r.ok){est.innerHTML=(r.record?'<b>¡Nuevo récord!</b> ':'Tu récord: '+fmt(r.mejor)+'. ')+'Vas <b>'+r.puesto+'.º</b> en la clasificación, «'+r.apodo+'».';
-   try{const S=await sumas(true);if(S&&S.semana&&S.semana.yo)est.innerHTML+=`<br>Esta semana llevas <b>${fmt(S.semana.yo.puntos)}</b> (vas <b>${S.semana.yo.pos}.º</b>)`+(S.mes&&S.mes.yo?` · este mes <b>${fmt(S.mes.yo.puntos)}</b> (vas <b>${S.mes.yo.pos}.º</b>)`:'')+'.'}catch(_){}}
+   try{const S=await sumas(true);if(S&&S.semana&&S.semana.yo)est.innerHTML+=`<br>Esta semana llevas <b>${fmt(S.semana.yo.puntos)} pts</b> (vas <b>${S.semana.yo.pos}.º</b>)`+(S.mes&&S.mes.yo?` · este mes <b>${fmt(S.mes.yo.puntos)} pts</b> (vas <b>${S.mes.yo.pos}.º</b>)`:'')+'.'}catch(_){}}
   else if(r&&r.motivo==='sin_apodo')est.innerHTML='Aún no tienes apodo. <a href="/#cromos-ranking">Ponte uno en la web</a> y tus próximos partidos saldrán en la clasificación.';
   else if(r&&r.motivo==='espera')est.textContent='Muy seguido: este partido no se ha guardado.';
   else est.textContent=''}catch(_){est.textContent=''}}
@@ -1553,8 +1553,8 @@ async function verRecords(){const c=document.getElementById('records'),t=documen
  if(REC==='record'){try{r=ARC.prueba?{top:[{pos:1,apodo:'Txapeldun',puntos:18400},{pos:2,apodo:'Pajarito',puntos:15250},{pos:3,apodo:'Tú',puntos:12100,yo:true},{pos:4,apodo:'Bombo',puntos:9800},{pos:5,apodo:'Lasesarre',puntos:7600}],yo:{pos:3,puntos:12100},total:5}:await ARC.rpc('arcade_ranking',{p_codigo:miCodigo()||''})}catch(_){r=null}}
  else{const S=await sumas();r=S&&S[REC];if(S&&!r.apodo)r.apodo=S.apodo}
  if(!r){t.innerHTML='<tr><td colspan="3">'+(REC==='record'?'La clasificación no se puede ver ahora.':'Esta clasificación aún no está activada.')+'</td></tr>';return}
- const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}${x.partidos?`<small> ${x.partidos} part.</small>`:''}</td><td class="s">${fmt(x.puntos)}</td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0</td></tr>`)}
- t.innerHTML=filas.join('');yo.innerHTML=r.yo?`${RECX[REC].yo}: <b>${fmt(r.yo.puntos)}</b>${r.yo.partidos?' en '+r.yo.partidos+' partido'+(r.yo.partidos>1?'s':''):''} · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo||(SUMAS&&SUMAS.apodo)?(REC==='record'?'Juega un partido y saldrás aquí.':'Aún no has jugado en este tiempo. ¡Juega un partido y empieza a sumar!'):'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
+ const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}${x.partidos?`<small> ${x.partidos} part.</small>`:''}</td><td class="s">${fmt(x.puntos)}<small> PTS</small></td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0<small> PTS</small></td></tr>`)}
+ t.innerHTML=filas.join('');yo.innerHTML=r.yo?`${RECX[REC].yo}: <b>${fmt(r.yo.puntos)} pts</b>${r.yo.partidos?' en '+r.yo.partidos+' partido'+(r.yo.partidos>1?'s':''):''} · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo||(SUMAS&&SUMAS.apodo)?(REC==='record'?'Juega un partido y saldrás aquí.':'Aún no has jugado en este tiempo. ¡Juega un partido y empieza a sumar!'):'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
 document.getElementById('p-rec').onclick=()=>{ac();verRecords()};
 document.getElementById('f-rec').onclick=()=>verRecords();
 ['semana','mes','record'].forEach(k=>document.getElementById('rec-'+k).onclick=()=>{REC=k;verRecords()});
