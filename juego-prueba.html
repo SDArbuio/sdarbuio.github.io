@@ -1503,10 +1503,10 @@ function grano(cv,camp){const g=cv.getContext('2d');cv.width=160;cv.height=90;co
   requestAnimationFrame(paso)};paso()}
 /* (23/12, el usuario) al ganar el torneo (o acabar la historia): botones para jugar otro torneo o volver al menú */
 let FIN_T=false;
-function otroTorneo(){const m=MODO;if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=true;
+function otroTorneo(){pianoPara(.4);const m=MODO;if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=true;
  if(m==='historia'){try{localStorage.setItem('arcadeTorneo','0')}catch(_){}}muestraPortada();ponModo(m,m!=='historia');abre(m)}
-function alMenu(){if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';muestraPortada()}
-function cineFin(){if(!CINE)return;clearTimeout(CINE.to);CINE=null;const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=false}
+function alMenu(){pianoPara(.4);if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';muestraPortada()}
+function cineFin(){pianoPara(1.2);if(!CINE)return;clearTimeout(CINE.to);CINE=null;const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=false}
 function cineEsc(i){const c=document.getElementById('cine');if(!CINE)return;if(i>=HIST_FIN.length){cineFin();return}CINE.i=i;const S=HIST_FIN[i];
  const prev=c.querySelector('.c-esc.on');if(prev){prev.classList.remove('on');setTimeout(()=>prev.remove(),900)}
  const e=document.createElement('div');e.className='c-esc';
@@ -1517,7 +1517,32 @@ function cineEsc(i){const c=document.getElementById('cine');if(!CINE)return;if(i
  if(S.t){const el=e.querySelector('.c-txt');let n=0;CINE.escribe=1;const esc=()=>{if(!CINE||CINE.i!==i||!CINE.escribe)return;n+=2;el.textContent=S.t.slice(0,n);if(n<S.t.length)setTimeout(esc,45);else CINE.escribe=0};setTimeout(esc,700);CINE.lleno=()=>{CINE.escribe=0;el.textContent=S.t}}else CINE.escribe=0;
  if(S.fin){dur+=2500;setTimeout(()=>{if(CINE&&CINE.i===i){const el=e.querySelector('.c-txt');el.innerHTML=S.t+'<br><span style="font-style:normal;letter-spacing:.4em;font-size:1.3em">FIN</span>'}},3200)}
  clearTimeout(CINE.to);CINE.to=setTimeout(()=>cineEsc(i+1),dur)}
-function cineHistoria(){const c=document.getElementById('cine');c.className='';c.innerHTML='<canvas class="c-grano"></canvas><div class="c-vin"></div><button class="c-salta">Saltar ›</button><div class="c-pie">Toca la pantalla para pasar</div>';c.hidden=false;
+/* (23/12, el usuario) MÚSICA DE PIANO para la película del final de la historia.
+   Pieza original y sencilla en La menor, a 66 por minuto: la mano izquierda hace arpegios y la derecha una melodía tranquila.
+   El piano se hace con el propio juego (varias notas puras que se apagan poco a poco, como una cuerda), con un poco de eco de sala. */
+const PIANO=(()=>{const AC_=[[57,'m'],[53,''],[48,''],[55,''],[57,'m'],[53,''],[50,'m'],[52,'E']],BC=[[53,''],[55,''],[52,'m'],[57,'m'],[50,'m'],[55,''],[48,''],[52,'E']];
+ const MA=[[[76,2],[72,1],[74,1]],[[72,2],[69,2]],[[67,1],[69,1],[72,2]],[[71,3],[74,1]],[[76,2],[81,1],[79,1]],[[77,2],[76,1],[72,1]],[[74,2],[77,1],[76,1]],[[76,2],[74,1],[71,1]]];
+ const MB=[[[69,1],[72,1],[77,2]],[[74,1],[79,1],[77,1],[76,1]],[[76,2],[71,2]],[[72,1],[76,1],[81,2]],[[77,2],[76,1],[74,1]],[[74,1],[71,1],[67,2]],[[72,2],[76,1],[79,1]],[[68,2],[71,2]]];
+ const MA2=[[[76,2],[72,1],[74,1]],[[72,2],[69,2]],[[67,1],[69,1],[72,2]],[[71,3],[74,1]],[[76,1],[79,1],[81,2]],[[77,2],[76,1],[72,1]],[[74,2],[71,1],[68,1]],[[69,4]]];
+ const ev=[];let b0=0;
+ const compas=(ch,mel,v)=>{const [r,t]=ch,ter=t==='m'?3:4,q=[0,7,12,12+ter,12+7,12+ter,12,7];// arpegio en corcheas
+  q.forEach((d,i)=>ev.push([b0+i*.5,r-12+d+(i===0?0:12),i===0?2:.9,i===0?.36:.22]));
+  let x=0;mel.forEach(([m,du])=>{ev.push([b0+x,m,du*.95,.62]);x+=du});b0+=4};
+ AC_.forEach((c,i)=>compas(c,MA[i]));BC.forEach((c,i)=>compas(c,MB[i]));AC_.forEach((c,i)=>compas(c,MA2[i]));
+ ev.push([b0,45,8,.55],[b0,57,8,.4],[b0,64,8,.4],[b0,69,8,.5],[b0+.02,72,8,.42],[b0+.04,76,8,.45]);// acorde final de La menor
+ return {ev,beats:b0+8,bpm:66}})();
+let PIA=null;
+function pianoNota(a,out,t,m,dur,vel){const f=440*Math.pow(2,(m-69)/12),amp=[1,.45,.26,.14,.08,.05],tau0=Math.max(.5,2.4-(m-45)*.035);
+ for(let k=1;k<=6;k++){const fk=f*k*Math.sqrt(1+.00035*k*k);if(fk>9000)break;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fk;
+  const A=vel*amp[k-1]*.18,tau=tau0/Math.pow(k,.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(A,t+.005);g.gain.setTargetAtTime(0,t+.005,tau);g.gain.setTargetAtTime(0,t+dur,.18);
+  o.connect(g).connect(out);o.start(t);o.stop(t+dur+1.2)}}
+function pianoEmpieza(){const a=ac();if(!a||PIA)return;const out=a.createGain();out.gain.value=mudo?0:.55;const rv=a.createConvolver();rv.buffer=eco(a,2.4);const w=a.createGain();w.gain.value=.32;
+ const lim=a.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;lim.attack.value=.003;lim.release.value=.25;lim.connect(a.destination);out.connect(lim);out.connect(rv).connect(w).connect(lim);const sb=60/PIANO.bpm,t0=a.currentTime+.4;PIA={out,t0,i:0,sb};
+ PIA.iv=setInterval(()=>{if(!PIA)return;out.gain.setTargetAtTime(mudo?0:.55,a.currentTime,.1);const hasta=a.currentTime+.6;
+  while(PIA.i<PIANO.ev.length&&t0+PIANO.ev[PIA.i][0]*sb<hasta){const [b,m,du,v]=PIANO.ev[PIA.i++];pianoNota(a,out,t0+b*sb,m,du*sb,v)}
+  if(PIA.i>=PIANO.ev.length&&a.currentTime>t0+PIANO.beats*sb)pianoPara(0)},100)}
+function pianoPara(fade){if(!PIA)return;const a=AC,p=PIA;PIA=null;clearInterval(p.iv);try{p.out.gain.setTargetAtTime(0,a.currentTime,fade||.05)}catch(_){}setTimeout(()=>{try{p.out.disconnect()}catch(_){}},(fade||.05)*6000+500)}
+function cineHistoria(){pianoEmpieza();const c=document.getElementById('cine');c.className='';c.innerHTML='<canvas class="c-grano"></canvas><div class="c-vin"></div><button class="c-salta">Saltar ›</button><div class="c-pie">Toca la pantalla para pasar</div>';c.hidden=false;
  CINE={i:-1,cv:c.querySelector('canvas')};grano(CINE.cv,false);
  c.querySelector('.c-salta').onclick=e=>{e.stopPropagation();cineFin()};
  c.onclick=()=>{if(!CINE||CINE.camp)return;if(CINE.escribe&&CINE.lleno){CINE.lleno();return}cineEsc(CINE.i+1)};cineEsc(0)}
@@ -1710,7 +1735,7 @@ document.getElementById('f-menu').onclick=()=>muestraPortada();
 document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test(location.search)){empieza();return}document.getElementById('intro').hidden=true;ronda('vs',()=>empieza())};document.getElementById('otra').onclick=()=>{ac();if(FIN_T)otroTorneo();else empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);document.getElementById('fin').hidden=true;ronda('vs',()=>empieza())};
 document.getElementById('ronda').onclick=()=>rondaSigue();
 ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
-window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},get tiempo(){return tiempo},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
+window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},pruebaCine(){ac();document.getElementById("intro").hidden=true;cineHistoria()},get tiempo(){return tiempo},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
 </script>
 </body>
