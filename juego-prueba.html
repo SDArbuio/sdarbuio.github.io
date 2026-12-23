@@ -551,8 +551,8 @@ function nocheFondo(){const g=cx,y0=SYp(-30,0);if(y0>0){g.fillStyle='rgba(6,10,2
  NOCHE_L=FOCOS.map(([x,y])=>PP(x,y,0));
  // las dos torres del fondo, con los focos encendidos
  if(!nocheFondo.br){const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,250,225,1)');gr.addColorStop(.18,'rgba(255,240,200,.75)');gr.addColorStop(1,'rgba(255,230,170,0)');q.fillStyle=gr;q.fillRect(0,0,64,64);nocheFondo.br=c}
- FOCOS.forEach(([x,y],i)=>{if(i>1)return;const [px,py]=PP(x,y,0),[tx,ty0]=PP(x,y,92),ty=Math.max(ty0,22);// si la torre no cabe, el foco asoma por arriba
- if(px<-80||px>W+80)return;g.strokeStyle='#59617a';g.lineWidth=2.2;g.beginPath();g.moveTo(px,py);g.lineTo(tx,ty);g.stroke();
+ FOCOS.forEach(([x,y],i)=>{if(i>1)return;const [px,py]=PP(x,y,0),[tx,ty]=PP(x,y,64);if(py<0)return;// (23/12) la torre está quieta en su sitio: si no se ve, no se ve
+ if(px<-80||px>W+80)return;g.strokeStyle='#7a8399';g.lineWidth=2.4;g.beginPath();g.moveTo(px,py);g.lineTo(tx,ty);g.stroke();
   g.fillStyle='#2a3040';g.fillRect(tx-9,ty-6,18,7);g.fillStyle='#fff6d8';for(let k=0;k<4;k++)g.fillRect(tx-8+k*4.4,ty-5,3.4,2.6);g.drawImage(nocheFondo.br,tx-34,ty-36,68,68)})}
 function textoEst(){const p=EST.pos[0]+EST.pos[1],pa=p?Math.round(EST.pos[0]/p*100):50;return {pa,pb:100-pa}}
 function pintaDescanso(){const g=cx,w=Math.min(W-20,250),h=132,x=Math.round(W/2-w/2),y=Math.round(H/2-h/2)-6,{pa,pb}=textoEst();
