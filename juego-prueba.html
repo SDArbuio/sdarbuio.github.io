@@ -217,6 +217,7 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 @keyframes rSube{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes rParpa{0%{opacity:0}100%{opacity:1}}
 body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
+#cine .c-bots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}#cine .c-bots .go{margin:0;padding:8px 14px;font-size:clamp(14px,calc(var(--ph,100vh)*.045),20px)}
 #fin .fin-est{margin:2px 0 4px;font:700 12px/1.2 Barlow,system-ui,sans-serif;color:#cfe0d3;opacity:.85}
 #records{z-index:9;background:#060a07!important}
 #records{--ph:var(--VH,100vh)}body.rot #records{--ph:var(--VW,100vw)}
@@ -1495,6 +1496,11 @@ function grano(cv,camp){const g=cv.getContext('2d');cv.width=160;cv.height=90;co
    if(Math.random()<.08){g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.arc(Math.random()*160,Math.random()*90,Math.random()*2,0,7);g.fill()}
    cv.style.opacity=(.42+Math.random()*.16).toFixed(2)}
   requestAnimationFrame(paso)};paso()}
+/* (23/12, el usuario) al ganar el torneo (o acabar la historia): botones para jugar otro torneo o volver al menú */
+let FIN_T=false;
+function otroTorneo(){const m=MODO;if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=true;
+ if(m==='historia'){try{localStorage.setItem('arcadeTorneo','0')}catch(_){}}muestraPortada();ponModo(m,m!=='historia');abre(m)}
+function alMenu(){if(CINE){clearTimeout(CINE.to);CINE=null}const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';muestraPortada()}
 function cineFin(){if(!CINE)return;clearTimeout(CINE.to);CINE=null;const c=document.getElementById('cine');c.hidden=true;c.className='';c.innerHTML='';document.getElementById('fin').hidden=false}
 function cineEsc(i){const c=document.getElementById('cine');if(!CINE)return;if(i>=HIST_FIN.length){cineFin();return}CINE.i=i;const S=HIST_FIN[i];
  const prev=c.querySelector('.c-esc.on');if(prev){prev.classList.remove('on');setTimeout(()=>prev.remove(),900)}
@@ -1514,9 +1520,9 @@ function cineHistoria(){const c=document.getElementById('cine');c.className='';c
 function cineCampeon(){const c=document.getElementById('cine');c.className='camp';c.onclick=null;
  const ST=MODO==='capaz'?CAP:LIB;const fila=(t,i)=>{const r=ST.res&&ST.res[i];return `<li>${t.corto}: Arbuyo <b>${r?r.m:'—'}</b> ${t.riv.nom.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase())}${r&&r.p?` <small>(penaltis ${r.p})</small>`:''}</li>`};
  c.innerHTML=`<canvas class="c-grano"></canvas><div class="c-esc"><div class="c-cart"><img src="fotos/cromos/1968-69/trofeo-pachuco-prats-cartel.jpg" alt="El cartel del I Trofeo Pachuco Prats con la copa y los escudos del Arbuyo y del Barakaldo"></div>
-  <div class="c-lado"><div class="k">${MODO==='capaz'?'¡HAS SIDO CAPAZ! · ARBUYO '+CAP.era:'I TROFEO PACHUCO PRATS'}</div><h2>¡CAMPEONES!</h2><div class="s">${MODO==='capaz'?'El Arbuyo de '+CAP.era+' también gana el I Trofeo Pachuco Prats.':'El trofeo se queda en Arbuio.'}</div><ul>${TORNEO.map(fila).join('')}</ul><button class="go" id="c-sigue">CONTINUAR</button></div></div>`;
+  <div class="c-lado"><div class="k">${MODO==='capaz'?'¡HAS SIDO CAPAZ! · ARBUYO '+CAP.era:'I TROFEO PACHUCO PRATS'}</div><h2>¡CAMPEONES!</h2><div class="s">${MODO==='capaz'?'El Arbuyo de '+CAP.era+' también gana el I Trofeo Pachuco Prats.':'El trofeo se queda en Arbuio.'}</div><ul>${TORNEO.map(fila).join('')}</ul><div class="c-bots"><button class="go" id="c-otro">🏆 OTRO TORNEO</button><button class="go gris" id="c-sigue">PUNTOS</button><button class="go gris" id="c-menu">MENÚ</button></div></div></div>`;
  c.hidden=false;CINE={camp:1,cv:c.querySelector('canvas')};grano(CINE.cv,true);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelector('.c-esc').classList.add('on')));
- c.querySelector('#c-sigue').onclick=()=>cineFin()}
+ c.querySelector('#c-sigue').onclick=()=>cineFin();c.querySelector('#c-otro').onclick=()=>{ac();otroTorneo()};c.querySelector('#c-menu').onclick=()=>alMenu()}
 
 /* ===== Clasificación por puntos, como en las recreativas (22/12/2026, idea del usuario) =====
    Cada partido da puntos. Se guardan con el código de coleccionista de la web; en la clasificación sale el apodo (nunca el código). */
@@ -1592,7 +1598,8 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  const final=!AZAR&&gana&&PI===2;
  document.getElementById('fin-t').textContent=AZAR?(gana?'¡Victoria!':(marc[0]===marc[1]&&!pen?'Empate':'Derrota')):gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
  document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?(PI<2?'Ahora, el '+TORNEO[PI+1].riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(PI===1?' en Lasesarre.':'.'):'¡El trofeo se queda en Arbuio!'):(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
- document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);document.getElementById('sig').textContent=PI===0?'¡A LA SEMIFINAL! ▶':'¡A LA FINAL! ▶';if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
+ document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;FIN_T=!AZAR&&gana&&PI===2;document.getElementById('otra').textContent=FIN_T?'🏆 OTRO TORNEO':'JUGAR OTRA VEZ';document.getElementById('f-menu').textContent=FIN_T?'MENÚ PRINCIPAL':'MENÚ';
+ document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);document.getElementById('sig').textContent=PI===0?'¡A LA SEMIFINAL! ▶':'¡A LA FINAL! ▶';if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
  apuntaPuntos(gana,pen);
  setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else if(!AZAR&&gana&&PI<2)ronda('pasa',()=>{document.getElementById('fin').hidden=false});else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
 const DIFS={facil:{vel:.92,robo:.75,porto:-.12,pres:0},normal:{vel:1.04,robo:1.6,porto:.03,pres:.5},dificil:{vel:1.1,robo:2.2,porto:.08,pres:1}};// (22/12) normal más difícil que antes
@@ -1695,7 +1702,7 @@ document.getElementById('p-como').onclick=()=>{document.getElementById('pcomo').
 document.getElementById('p-cierra').onclick=()=>{document.getElementById('pcomo').hidden=true};
 document.getElementById('a-menu').onclick=e=>{e.preventDefault();muestraPortada()};
 document.getElementById('f-menu').onclick=()=>muestraPortada();
-document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test(location.search)){empieza();return}document.getElementById('intro').hidden=true;ronda('vs',()=>empieza())};document.getElementById('otra').onclick=()=>{ac();empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);document.getElementById('fin').hidden=true;ronda('vs',()=>empieza())};
+document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test(location.search)){empieza();return}document.getElementById('intro').hidden=true;ronda('vs',()=>empieza())};document.getElementById('otra').onclick=()=>{ac();if(FIN_T)otroTorneo();else empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);document.getElementById('fin').hidden=true;ronda('vs',()=>empieza())};
 document.getElementById('ronda').onclick=()=>rondaSigue();
 ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
 window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},get tiempo(){return tiempo},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
