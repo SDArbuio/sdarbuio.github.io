@@ -184,6 +184,11 @@ body.rot.jugando #gira{display:flex;position:fixed;inset:auto 0 0 0;height:auto;
 #mute{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:15px;display:none}
 body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body.pen #mute{display:none}
 /* clasificación por puntos (22/12/2026) */
+/* (23/12) pantalla baja (móvil en horizontal o en vertical girado): dos columnas para que los botones se vean sin deslizar */
+body.bajo #fin .caja{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:12px;align-items:start;max-width:880px}
+body.bajo #fin .caja>*{grid-column:1}body.bajo #fin .fin-pts{grid-column:2;grid-row:1 / span 5;margin:4px 0 0;font-size:11.5px;line-height:1.32}
+body.bajo #fin .fin-bots,body.bajo #fin .vuelve{grid-column:1 / -1}body.bajo #fin .fin-bots .go{margin:4px 4px 2px;padding:9px 18px;font-size:19px}
+body.bajo #fin .verdad{font-size:12px;line-height:1.3;padding:5px 9px;margin:3px 0}body.bajo #fin .fin-marc{font-size:30px}body.bajo #fin .cab{font-size:16px}
 .fin-pts{margin:6px auto 4px;max-width:360px;border:2px solid #d9b45a;border-radius:10px;background:rgba(0,0,0,.45);padding:6px 12px;text-align:left;font:600 12.5px/1.45 Barlow,system-ui,sans-serif;color:#e9dcc3}
 .fin-pts .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #6a5a48;margin-top:3px;padding-top:3px;font:900 22px/1.1 BS,Impact,sans-serif;color:#ffd23f;letter-spacing:.04em}
 .fin-pts .li{display:flex;justify-content:space-between}
@@ -338,7 +343,7 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <p class="sub" id="fin-s"></p>
   <div class="verdad"><b>Así fue de verdad:</b> <span id="fin-v"></span></div>
   <div class="fin-pts" id="fin-pts" hidden></div>
-  <button class="go" id="sig" hidden>SIGUIENTE PARTIDO</button><button class="go" id="otra">JUGAR OTRA VEZ</button><button class="go gris" id="f-menu">MENÚ</button><button class="go gris" id="f-rec">🏆 CLASIFICACIÓN</button><br>
+  <div class="fin-bots"><button class="go" id="sig" hidden>SIGUIENTE PARTIDO</button><button class="go" id="otra">JUGAR OTRA VEZ</button><button class="go gris" id="f-menu">MENÚ</button><button class="go gris" id="f-rec">🏆 CLASIFICACIÓN</button></div>
   <a class="vuelve" href="/#pachuco-prats">Leer la historia de la final →</a>
  </div>
 </div>
