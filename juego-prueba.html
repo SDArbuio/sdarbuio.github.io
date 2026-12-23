@@ -534,6 +534,10 @@ let LLUVIA=false,NOCHE=false,NOCHE_L=null,GOTAS=null,sueloLL=null,sueloLLk='';
 const FOCOS=[[L*.2,-95],[L*.8,-95],[L*.2,D+95],[L*.8,D+95]];
 const CHARCOS_LL=(()=>{let z=7;const r=()=>(z=(z*16807)%2147483647)/2147483647;const o=[];for(let i=0;i<14;i++)o.push([60+r()*(L-120),40+r()*(D-80),10+r()*20]);return o})();
 const charcos=()=>LLUVIA?CHARCOS.concat(CHARCOS_LL):CHARCOS;
+/* (23/12) «bolsa»: de cada n partidos, uno exactamente (en un sitio al azar). Así no pasan 8 partidos seguidos sin lluvia
+   o sin noche por mala suerte. Se recuerda en el móvil. */
+function bolsa(k,n){let b;try{b=JSON.parse(localStorage.getItem('arcadeBolsa_'+k)||'[]')}catch(_){b=[]}
+ if(!Array.isArray(b)||!b.length){b=Array(n).fill(0);b[R()*n|0]=1}const v=b.shift();try{localStorage.setItem('arcadeBolsa_'+k,JSON.stringify(b))}catch(_){}return !!v}
 function mojado(base){const k=CAMPO+'|'+cespOn+'|'+LLUVIA+'|'+NOCHE;if(sueloLL&&sueloLLk===k)return sueloLL;if(!sueloLL)sueloLL=nuevoSuelo();const g=sueloLL.getContext('2d'),hb=CAMPO==='lasesarre';
  g.drawImage(base,0,0);
  if(LLUVIA){g.fillStyle=hb?'rgba(18,38,28,.24)':'rgba(70,50,36,.3)';g.fillRect(0,0,TW,TH);g.save();g.scale(TS,TS);CHARCOS_LL.forEach(([x,y,r])=>charcoEn(g,x,y,r,hb));g.restore()}
@@ -1413,7 +1417,7 @@ function salidaPaso(dt){SAL.t+=dt;mueveOfiSal(dt);
  if(SAL.t>.4&&(IN.paseP||IN.tiroSol)||SAL.t>8.6){P.forEach(p=>{p.vistaF=null;p.sal=null});SAL=null;est='juego';colocar(0);cam.x=L/2;cam.y=D/2;sPito(1)}}
 function mueveOfiSal(dt){OFI.forEach(o=>{const dx=o.sal.x-o.x,dy=o.sal.y-o.y,d=hyp(dx,dy);if(d>3){const v=Math.min(112,d*3);o.vx=dx/d*v;o.vy=dy/d*v;o.x+=o.vx*dt;o.y+=o.vy*dt;o.an+=dt*v/70;o.vistaF=null}else{o.vx=o.vy=0;o.vistaF='frente'}})}
 function fondoFotos(on){const p=document.getElementById('portada');p.classList.toggle('fondo',on);document.body.classList.toggle('fondo-fotos',on);if(on){p.hidden=false;portadaIni()}}
-function empieza(){GOLX={sup:0,cab:0};EST={pos:[0,0],tiros:[0,0],puerta:[0,0]};nivel();LLUVIA=/[?&]lluvia/.test(location.search)||(MODO!=='historia'&&R()<1/3);NOCHE=/[?&]noche/.test(location.search)||(MODO!=='historia'&&R()<1/4);{const base=CAMPO==='lasesarre'?sueloH:sueloT;suelo=LLUVIA||NOCHE?mojado(base):base}document.getElementById('fin-pts').hidden=true;fondoFotos(false);document.getElementById('portada').hidden=true;DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
+function empieza(){GOLX={sup:0,cab:0};EST={pos:[0,0],tiros:[0,0],puerta:[0,0]};nivel();LLUVIA=/[?&]lluvia/.test(location.search)||(MODO!=='historia'&&bolsa('lluvia',3));NOCHE=/[?&]noche/.test(location.search)||(MODO!=='historia'&&bolsa('noche',4));{const base=CAMPO==='lasesarre'?sueloH:sueloT;suelo=LLUVIA||NOCHE?mojado(base):base}document.getElementById('fin-pts').hidden=true;fondoFotos(false);document.getElementById('portada').hidden=true;DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
  publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
 
