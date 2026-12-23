@@ -189,6 +189,33 @@ body.jugando #mute{display:block;left:auto;right:8px;top:22%;transform:none}body
 .fin-pts .est{display:block;margin-top:3px;font-size:12px;color:#9fd8ff}
 .fin-pts .est a{color:#ffd23f}
 #pcomo .creditos{font-size:.82em;opacity:.75;border-top:1px solid rgba(255,255,255,.18);padding-top:6px;margin-top:8px}
+/* (23/12) pantalla de pasar de ronda y presentación del siguiente partido, estilo recreativa */
+#ronda{z-index:8;background:radial-gradient(ellipse at 50% 40%,rgba(40,20,4,.96),rgba(4,6,4,.98))!important;cursor:pointer;--ph:var(--VH,100vh)}body.rot #ronda{--ph:var(--VW,100vw)}
+#ronda .caja{text-align:center}
+#ronda .r-top{font:900 clamp(30px,calc(var(--ph)*.15),72px)/1 BS,Impact,sans-serif;color:#ffd23f;letter-spacing:.04em;text-shadow:4px 4px 0 #d7262e,7px 7px 0 #000;animation:rSlam .5s cubic-bezier(.2,1.6,.4,1) both}
+#ronda .r-llave{display:flex;align-items:center;justify-content:center;gap:0;margin:calc(var(--ph)*.04) 0 calc(var(--ph)*.03)}
+#ronda .r-n{position:relative;min-width:clamp(70px,calc(var(--ph)*.26),130px);padding:6px 8px;border:3px solid #5a4a38;border-radius:10px;font:900 clamp(12px,calc(var(--ph)*.045),20px)/1.1 BS,Impact,sans-serif;letter-spacing:.06em;color:#7d6a52;background:#140e08}
+#ronda .r-n small{display:block;font:700 clamp(9px,calc(var(--ph)*.03),13px)/1.2 Barlow,system-ui,sans-serif;letter-spacing:0;color:inherit;opacity:.85}
+#ronda .r-n.hecho{border-color:#3ad06a;color:#3ad06a}
+#ronda .r-n.hecho::after{content:"✓";position:absolute;right:-10px;top:-12px;width:24px;height:24px;border-radius:50%;background:#3ad06a;color:#062;font:900 17px/24px system-ui;animation:rSello .4s .5s cubic-bezier(.2,1.8,.4,1) both}
+#ronda .r-n.ya{border-color:#ffd23f;color:#ffd23f;background:#2a1c06;animation:rLate .8s .7s ease-in-out infinite alternate both}
+#ronda .r-c{width:clamp(14px,calc(var(--ph)*.06),34px);height:4px;background:#5a4a38}#ronda .r-c.lleno{background:linear-gradient(90deg,#3ad06a,#ffd23f);animation:rLlena .5s .35s ease-out both;transform-origin:left}
+#ronda .r-vs{display:flex;align-items:center;justify-content:center;gap:clamp(12px,calc(var(--ph)*.06),40px);margin:4px 0}
+#ronda .r-vs img{height:clamp(60px,calc(var(--ph)*.3),150px);filter:drop-shadow(4px 4px 0 rgba(0,0,0,.6))}
+#ronda .r-vs #r-a{animation:rIzq .55s .15s cubic-bezier(.2,1.3,.4,1) both}#ronda .r-vs #r-b{animation:rDer .55s .15s cubic-bezier(.2,1.3,.4,1) both}
+#ronda .r-vs b{font:900 clamp(28px,calc(var(--ph)*.13),64px)/1 BS,Impact,sans-serif;color:#fff;text-shadow:3px 3px 0 #d7262e,6px 6px 0 #000;animation:rSlam .45s .6s cubic-bezier(.2,1.6,.4,1) both,rLate .5s 1.1s ease-in-out infinite alternate}
+#ronda .r-riv{font:900 clamp(18px,calc(var(--ph)*.07),34px)/1.1 BS,Impact,sans-serif;color:#fff;letter-spacing:.06em;animation:rSube .4s .8s ease-out both}
+#ronda .r-sub{font:700 clamp(11px,calc(var(--ph)*.038),16px)/1.3 Barlow,system-ui,sans-serif;color:#d9b45a;animation:rSube .4s .95s ease-out both}
+#ronda .r-toca{margin-top:6px;font:700 11px/1 Barlow,system-ui,sans-serif;color:#9fb0a4;letter-spacing:.12em;animation:rParpa 1s 1.4s steps(2) infinite both}
+@keyframes rSlam{0%{transform:scale(3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rSello{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes rLate{0%{transform:scale(1)}100%{transform:scale(1.07)}}
+@keyframes rLlena{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes rIzq{0%{transform:translateX(-120vw) rotate(-20deg)}100%{transform:none}}
+@keyframes rDer{0%{transform:translateX(120vw) rotate(20deg)}100%{transform:none}}
+@keyframes rSube{0%{transform:translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rParpa{0%{opacity:0}100%{opacity:1}}
+body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
 #fin .fin-est{margin:2px 0 4px;font:700 12px/1.2 Barlow,system-ui,sans-serif;color:#cfe0d3;opacity:.85}
 #records{z-index:9;background:rgba(5,9,6,.97)!important}
 #records{--ph:var(--VH,100vh)}body.rot #records{--ph:var(--VW,100vw)}
@@ -293,6 +320,13 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
   <a class="vuelve" href="#" id="a-menu">← Menú principal</a>
  </div>
 </div>
+<div class="capa" id="ronda" hidden><div class="caja">
+ <div class="r-top" id="r-top"></div>
+ <div class="r-llave" id="r-llave"></div>
+ <div class="r-vs" id="r-vs"><img id="r-a" src="escudo.png" alt="Arbuyo"><b>VS</b><img id="r-b" alt=""></div>
+ <div class="r-riv" id="r-riv"></div><div class="r-sub" id="r-sub"></div>
+ <div class="r-toca">TOCA PARA SEGUIR</div>
+</div></div>
 <div class="capa" id="fin" hidden>
  <div class="caja">
   <div class="cab" id="fin-t">Final del partido</div>
@@ -1515,6 +1549,21 @@ document.getElementById('p-rec').onclick=()=>{ac();verRecords()};
 document.getElementById('f-rec').onclick=()=>verRecords();
 document.getElementById('rec-sem').onclick=()=>{REC_SEM=true;verRecords()};document.getElementById('rec-siem').onclick=()=>{REC_SEM=false;verRecords()};
 document.getElementById('rec-vuelve').onclick=()=>{document.getElementById('records').hidden=true};
+/* (23/12) PASAR DE RONDA: «¡CLASIFICADOS!» con la llave del torneo; y antes del siguiente partido, la presentación VS */
+let RONDA_T=0,RONDA_F=null;
+function llaveHTML(hechos,ya){return TORNEO.map((t,i)=>(i?`<span class="r-c${i<=hechos?' lleno':''}"></span>`:'')+`<span class="r-n${i<hechos?' hecho':''}${i===ya?' ya':''}">${t.corto.toUpperCase()}<small>${i===2?'Lasesarre':'Arbuio'}</small></span>`).join('')}
+function ronda(modo,fin){const c=document.getElementById('ronda');clearTimeout(RONDA_T);
+ // reinicia las animaciones
+ c.hidden=true;void c.offsetWidth;
+ if(modo==='pasa'){document.getElementById('r-top').textContent=PI===0?'¡A LA SEMIFINAL!':'¡A LA FINAL!';document.getElementById('r-llave').innerHTML=llaveHTML(PI+1,PI+1);
+  document.getElementById('r-vs').hidden=true;document.getElementById('r-riv').textContent='¡CLASIFICADOS!';document.getElementById('r-sub').textContent='Ganado '+TORNEO[PI].corto.toLowerCase()+': '+marc[0]+'-'+marc[1]+(marc.pen?' (pen. '+marc.pen[0]+'-'+marc.pen[1]+')':'');
+  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tono(f,.16,'square',.06),i*110));setTimeout(()=>tono(1046,.4,'square',.05,1568),460)}
+ else{const T=TORNEO[PI],r=T.riv;document.getElementById('r-top').textContent=T.ronda;document.getElementById('r-llave').innerHTML=llaveHTML(PI,PI);
+  document.getElementById('r-vs').hidden=false;try{document.getElementById('r-b').src=escudoRival(r).toDataURL()}catch(_){}
+  document.getElementById('r-riv').textContent='ARBUYO  ·  '+r.nom;document.getElementById('r-sub').textContent=(PI===2?'La final, en Lasesarre':'En el Campo de Arbuio')+' · partido '+(PI+1)+' de 3';
+  for(let i=0;i<10;i++)setTimeout(()=>tono(70+i*4,.07,'triangle',.09),i*55);setTimeout(()=>{tono(98,.5,'sawtooth',.07,49);tono(392,.35,'square',.05)},620)}
+ c.hidden=false;RONDA_F=fin;RONDA_T=setTimeout(()=>rondaSigue(),modo==='pasa'?3200:3400)}
+function rondaSigue(){const c=document.getElementById('ronda');if(c.hidden)return;clearTimeout(RONDA_T);c.hidden=true;const f=RONDA_F;RONDA_F=null;f&&f()}
 function acaba(){est='fin';document.body.classList.remove('pen','jugando');document.body.classList.add('fuera');const pen=marc.pen;
  document.getElementById('fin-m').innerHTML=`ARBUYO <span>${marc[0]} - ${marc[1]}</span> ${EQ[1].nom}`;{const {pa,pb}=textoEst();document.getElementById('fin-stat').textContent=`Posesión ${pa}%-${pb}% · Tiros ${EST.tiros[0]}-${EST.tiros[1]} · A puerta ${EST.puerta[0]}-${EST.puerta[1]}`}const gana=pen?pen[0]>pen[1]:marc[0]>marc[1];
  if(!AZAR&&MODO!=='historia'&&gana){const ST=MODO==='capaz'?CAP:LIB;ST.res=ST.res||[];ST.res[PI]={m:marc[0]+'-'+marc[1],p:pen?pen[0]+'-'+pen[1]:''};if(MODO==='capaz'&&PI===2){CAP.hechos=CAP.hechos||{};CAP.hechos[CAP.era]=1}guarda()}
@@ -1522,9 +1571,9 @@ function acaba(){est='fin';document.body.classList.remove('pen','jugando');docum
  const final=!AZAR&&gana&&PI===2;
  document.getElementById('fin-t').textContent=AZAR?(gana?'¡Victoria!':(marc[0]===marc[1]&&!pen?'Empate':'Derrota')):gana?['¡A la semifinal!','¡A la final de Lasesarre!','¡Campeones del Pachuco Prats!'][PI]:(PI===2?'Final del partido':'¡Eliminados!');
  document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+(gana?(PI<2?'Ahora, el '+TORNEO[PI+1].riv.nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(PI===1?' en Lasesarre.':'.'):'¡El trofeo se queda en Arbuio!'):(PI===2?'Esta vez se lo lleva el Barakaldo. ¿La revancha?':'Esta vez pasa el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+'. ¿Lo intentas otra vez?'));
- document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
+ document.getElementById('fin-v').textContent=TORNEO[PI].verdad||'';document.querySelector('#fin .verdad').hidden=AZAR||!TORNEO[PI].verdad;document.getElementById('sig').hidden=AZAR||!(gana&&PI<2);document.getElementById('sig').textContent=PI===0?'¡A LA SEMIFINAL! ▶':'¡A LA FINAL! ▶';if(AZAR)document.getElementById('fin-s').textContent=(pen?`Penaltis: ${pen[0]} - ${pen[1]}. `:'')+'Partido al azar contra el '+EQ[1].nom.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())+(CAMPO==='arbuio'?', en el campo de Arbuio.':', en Lasesarre.');pintaTorneo();
  apuntaPuntos(gana,pen);
- setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
+ setTimeout(()=>{if(final&&MODO==='historia')cineHistoria();else if(final)cineCampeon();else if(!AZAR&&gana&&PI<2)ronda('pasa',()=>{document.getElementById('fin').hidden=false});else document.getElementById('fin').hidden=false},final?1400:600);if(gana)sGol()}
 const DIFS={facil:{vel:.92,robo:.75,porto:-.12,pres:0},normal:{vel:1.04,robo:1.6,porto:.03,pres:.5},dificil:{vel:1.1,robo:2.2,porto:.08,pres:1}};// (22/12) normal más difícil que antes
 // cada ronda del torneo (cuartos, semifinal, final) el rival aprieta un poco más
 function nivel(){const b=DIFS[difN]||DIFS.normal,r=AZAR?0:PI;DIF={vel:b.vel+r*.03,robo:b.robo*(1+r*.18),porto:b.porto+r*.03,pres:b.pres+r*.25}}
@@ -1625,7 +1674,8 @@ document.getElementById('p-como').onclick=()=>{document.getElementById('pcomo').
 document.getElementById('p-cierra').onclick=()=>{document.getElementById('pcomo').hidden=true};
 document.getElementById('a-menu').onclick=e=>{e.preventDefault();muestraPortada()};
 document.getElementById('f-menu').onclick=()=>muestraPortada();
-document.getElementById('jugar').onclick=()=>{ac();AZAR=false;empieza()};document.getElementById('otra').onclick=()=>{ac();empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);empieza()};
+document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test(location.search)){empieza();return}document.getElementById('intro').hidden=true;ronda('vs',()=>empieza())};document.getElementById('otra').onclick=()=>{ac();empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);document.getElementById('fin').hidden=true;ronda('vs',()=>empieza())};
+document.getElementById('ronda').onclick=()=>rondaSigue();
 ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
 window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
