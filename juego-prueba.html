@@ -695,6 +695,7 @@ function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');i
  const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;const claro=/^#f/i.test(T.riv.c1)&&T.riv.c1===T.riv.c2;bb.style.color='#fff';const hn=document.getElementById('ali-bn');hn.style.color=claro?'#1a120a':'';hn.style.textShadow=claro?'none':''}
 // 1-4-3-3: [avance 0 = su portería .. 1 = contraria, profundidad 0..1]
 const FORM=[[0,.5],[.2,.14],[.16,.38],[.16,.62],[.2,.86],[.42,.24],[.38,.5],[.42,.76],[.66,.16],[.72,.5],[.66,.84]];
+let ONDAS=[];// (23/12) onda en el suelo al pegar el supertiro
 let POLVO=[],EST={pos:[0,0],tiros:[0,0],puerta:[0,0]};// (23/12) estadísticas del partido
 let P=[],B,est='intro',marc,tiempo,parte,ctrl=null,flash=0,shake=0,banner=null,pausa=0,superT=null,rastro=[],lado=[0,1];
 const DUR=90;
@@ -771,9 +772,12 @@ function pase(p,dx,dy,soloSiHay){const dm=hyp(dx,dy);if(dm<.1){dx=dirAt(p.t);dy=
 function tira(p,carga,ay){const gx=metaAt(p.t);const sup=carga>=.9;const lado_=Math.abs(ay||0)>.2?Math.sign(ay):(R()<.5?-1:1);const ty=sup?D/2+lado_*GW*.36+(R()-.5)*8:D/2+(ay||0)*36+(R()-.5)*30;
  EST.tiros[p.t]++;if(Math.abs(ty-D/2)<GW/2-3)EST.puerta[p.t]++;
  const vel=sup?680:cl(380+carga*320,380,640);chuta(p,Math.atan2(ty-p.y,gx-p.x),vel,sup?40:cl(30+carga*70,25,110),sup);
+ if(sup){// (23/12) el supertiro sube como un misil y baja a la portería: llega a puerta a media altura (por debajo del larguero)
+  const d=hyp(gx-p.x,ty-p.y),T=Math.max(.18,d/vel*1.07),zE=12+R()*14,a=.72,gr=cl(zE/(T*T*(a-.5)),100,1400);B.g=gr;B.vz=gr*a*T;
+  ONDAS.push({x:p.x,y:p.y,t:0})}
  if(sup){estampa('¡SUPERTIRO!',1.1);sSuper();flash=.12;shake=.35;vibra([40,30,120])}}
 function fisicaBalon(dt){if(B.dest&&B.z<=0&&B.vz<=0)B.dest=null;B.x+=B.vx*dt;B.y+=B.vy*dt;B.vz-=(B.g||420)*dt;if(B.z<=0)B.g=420;B.z+=B.vz*dt;if(B.z<=0){B.z=0;if(B.vz<-60)B.vz=-B.vz*.42;else B.vz=0}
- const fr=B.z>0?.994:Math.pow(B.super?.72:.36,dt);B.vx*=fr;B.vy*=fr;if(B.super){rastro.push({x:B.x,y:B.y,z:B.z,t:.25});if(hyp(B.vx,B.vy)<260)B.super=0}}
+ const fr=B.z>0?.994:Math.pow(B.super?.72:.36,dt);B.vx*=fr;B.vy*=fr;if(B.super){for(let k=2;k>=0;k--)rastro.push({x:B.x-B.vx*dt*k/3,y:B.y-B.vy*dt*k/3,z:B.z-B.vz*dt*k/3,t:.32-k*.004});/* (23/12) estela continua */if(CALIDAD&&POLVO.length<40&&R()<.6)POLVO.push({fu:1,x:B.x,y:B.y,z:B.z+2,vx:(R()-.5)*60-B.vx*.08,vy:(R()-.5)*30,vz:(R()-.2)*60,t:0,v:.35+R()*.25,r:1+R()*1.2});if(hyp(B.vx,B.vy)<260)B.super=0}}
 
 /* ---------- IA ---------- */
 function asigna(){// marcas: cada defensor/medio sin balón vigila a un atacante, del lado de su portería
@@ -1346,12 +1350,13 @@ function dibuja(){const g=cx;
  if(CALIDAD){const tt=performance.now()/1000;g.fillStyle='#ebf2f8';g.strokeStyle='#ebf2f8';g.lineWidth=.6;charcos().forEach(([wx,wy,r],i)=>{const [x,y]=PP(wx,wy,0),s=SC(wy);if(x<-60||x>W+60||y<-20||y>H+20)return;// brillo del agua que se mueve
   if(LLUVIA)for(let j=0;j<3;j++){const ph=(tt*1.3+i*.37+j*.33)%1,ox=Math.sin(i*7+j*3+Math.floor(tt*1.3+i*.37+j*.33)*5)*r*.5,oy=Math.cos(i*5+j*2)*r*.25;g.globalAlpha=(1-ph)*.55;g.beginPath();g.ellipse(x+ox*s,y+oy*s,(1+ph*6)*s,(1+ph*6)*.45*s,0,0,7);g.stroke()}// gotas cayendo en el agua
   g.globalAlpha=.16+.12*Math.sin(tt*1.7+i);g.beginPath();g.ellipse(x+Math.sin(tt*.8+i*2)*r*.25*s,y-r*.12*s,r*.32*s,r*.05*s+.4,0,0,7);g.fill()});g.globalAlpha=1}
- if(POLVO.length){const hb=CAMPO==='lasesarre';POLVO.forEach(q=>{const s=SC(q.y),[x,y]=PP(q.x,q.y,q.z),a=1-q.t/q.v;g.globalAlpha=a*(hb&&q.r<=2.2?.8:.55);g.fillStyle=q.ag?'#c9d6e2':hb?(q.r>2.2?'#69502f':'#6eaa50'):LLUVIA?'#7a5c3e':'#dec496';g.beginPath();g.arc(x,y,q.r*s*(hb?.7:1+q.t*1.6),0,7);g.fill()});g.globalAlpha=1}
- rastro=rastro.filter(r=>(r.t-=1/60)>0);rastro.forEach(r=>{const s=SC(r.y),[x,y]=PP(r.x,r.y,r.z+2.6);g.fillStyle=`rgba(255,${(120+r.t*500)|0},40,${Math.min(1,r.t*3)})`;g.beginPath();g.arc(x,y,3.4*s,0,7);g.fill()});
+ if(POLVO.length){const hb=CAMPO==='lasesarre';POLVO.forEach(q=>{const s=SC(q.y),[x,y]=PP(q.x,q.y,q.z),a=1-q.t/q.v;g.globalAlpha=a*(hb&&q.r<=2.2?.8:.55);g.fillStyle=q.fu?(q.t<q.v*.4?'#fff2a0':'#ff7a1a'):q.ag?'#c9d6e2':hb?(q.r>2.2?'#69502f':'#6eaa50'):LLUVIA?'#7a5c3e':'#dec496';g.beginPath();g.arc(x,y,q.r*s*(hb?.7:1+q.t*1.6),0,7);g.fill()});g.globalAlpha=1}
+ ONDAS=ONDAS.filter(o=>(o.t+=1/60)<.5);ONDAS.forEach(o=>{const s=SC(o.y),[x,y]=PP(o.x,o.y,0),k=o.t/.5;g.strokeStyle=`rgba(255,210,90,${(1-k)*.8})`;g.lineWidth=2*s*(1-k)+.5;g.beginPath();g.ellipse(x,y,(6+k*46)*s,(2+k*15)*s,0,0,7);g.stroke()});
+ rastro=rastro.filter(r=>(r.t-=1/60)>0);rastro.forEach(r=>{const s=SC(r.y),[x,y]=PP(r.x,r.y,r.z+2.6),k=r.t/.32;g.fillStyle=`rgba(255,${(90+k*160)|0},30,${Math.min(1,k*1.6)*.85})`;g.beginPath();g.arc(x,y,(1.6+k*3.6)*s,0,7);g.fill()});
  // todo lo que está de pie, de atrás hacia delante
  const lista=P.map(p=>({y:p.y,f:()=>{const s=SC(p.y);const sx=SX(p.x,p.y),sy=SYp(p.y,0);if(sx<-40||sx>W+40||sy<-10||sy>H+80)return;dibJug(p,sx,sy,ALT*s)}}));
  lista.push({y:B.y+.5,f:()=>{const s=SC(B.y);{const v=hyp(B.vx,B.vy);if(!B.o&&v>330&&!B.super){for(let k=4;k>=1;k--){const [ex,ey]=PP(B.x-B.vx*k*.011,B.y-B.vy*k*.011,B.z+2.7);g.fillStyle=`rgba(255,255,255,${.22-k*.045})`;g.beginPath();g.arc(ex,ey,2.6*s*(1-k*.08),0,7);g.fill()}}}// (23/12) estela en los chutes fuertes
-  const [x,y]=PP(B.x,B.y,0);g.fillStyle='rgba(45,24,8,.42)';g.beginPath();g.ellipse(x+B.z*.08*s,y,3.4*s,1.3*s,0,0,7);g.fill();const [bx,by]=PP(B.x,B.y,B.z+2.7);dibBalon(bx,by,2.75*s,B.giro)}});
+  const [x,y]=PP(B.x,B.y,0);g.fillStyle='rgba(45,24,8,.42)';g.beginPath();g.ellipse(x+B.z*.08*s,y,3.4*s,1.3*s,0,0,7);g.fill();const [bx,by]=PP(B.x,B.y,B.z+2.7);if(B.super){const gl=g.createRadialGradient(bx,by,0,bx,by,9*s);gl.addColorStop(0,'rgba(255,240,150,.9)');gl.addColorStop(1,'rgba(255,120,20,0)');g.fillStyle=gl;g.beginPath();g.arc(bx,by,9*s,0,7);g.fill()}dibBalon(bx,by,2.75*s*(B.super?1.12:1),B.giro)}});
  OFI.forEach(o=>lista.push({y:o.y,f:()=>{const s=SC(o.y),sx=SX(o.x,o.y),sy=SYp(o.y,0);if(sx<-40||sx>W+40)return;dibJug(o,sx,sy,ALT*s*.97);
   if(o.ofi){const k=ALT*s/FIG,hx=sx+o.mir*7*k,hy=sy-30*k;g.strokeStyle='#222';g.lineWidth=Math.max(.8,k);g.beginPath();g.moveTo(hx,hy);g.lineTo(hx,hy-12*k);g.stroke();g.fillStyle=o.ofi===1?'#ffd23f':'#e0362e';g.fillRect(hx+(o.mir>0?0:-7*k),hy-12*k,7*k,5*k)}}}));
  lista.push({y:GY1,f:()=>porteriaDelante(0)},{y:GY1+.01,f:()=>porteriaDelante(L)});
