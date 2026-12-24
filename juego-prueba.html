@@ -8,6 +8,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Arbuyo Arcade · Edición Trofeo Pachuco Prats</title>
 <style>
+/* (24/12) pantalla de carga, como en las máquinas de antes: sale ya girada desde el primer momento y se quita cuando todo está listo */
+#carga{position:fixed;inset:0;z-index:99;background:#000;overflow:hidden;transition:opacity .35s}
+#carga.fuera{opacity:0;pointer-events:none}
+#carga .cg-caja{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);
+ background:repeating-linear-gradient(0deg,#d7262e 0 9px,#000 9px 14px,#178a3e 14px 25px,#ffd23f 25px 30px,#000 30px 37px);background-size:100% 37px;animation:cgfr .18s steps(3) infinite}
+@media(orientation:portrait){#carga .cg-caja{width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}}
+@keyframes cgfr{to{background-position:0 37px}}
+#carga .cg-in{position:absolute;inset:7% 6%;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vmin;text-align:center;box-shadow:0 0 0 3px #000}
+#carga .cg-pre{font:900 4.2vmin/1 BS,Impact,sans-serif;color:#ffd23f;letter-spacing:.3em}
+#carga .cg-esc{width:15vmin;height:auto;image-rendering:auto;filter:drop-shadow(0 .6vmin 0 #7a0d14)}
+#carga .cg-logo{font:900 15vmin/.82 BS,Impact,sans-serif;font-style:italic;color:#ffd23f;text-shadow:.5vmin .5vmin 0 #d7262e,1vmin 1vmin 0 #000;letter-spacing:.01em}
+#carga .cg-logo small{display:block;font-size:7vmin;color:#fff;letter-spacing:.35em;font-style:normal;text-shadow:.45vmin .45vmin 0 #178a3e;margin-top:.8vmin}
+#carga .cg-txt{font:900 5vmin/1 BS,Impact,sans-serif;color:#fff;letter-spacing:.2em;margin-top:1.4vmin}
+#carga .cg-txt b{animation:cgpa .9s steps(1) infinite;font-weight:900}@keyframes cgpa{50%{opacity:0}}
+#carga .cg-barra{width:min(62vmax,560px);max-width:80%;height:3.6vmin;border:.5vmin solid #ffd23f;padding:.5vmin;background:#000}
+#carga .cg-barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#178a3e 0 2.4vmin,#000 2.4vmin 3vmin);transition:width .25s steps(4)}
+#carga .cg-pie{font:600 2.8vmin/1.2 Barlow,system-ui,sans-serif;color:#9fb0a4;margin-top:1vmin}
 @font-face{font-family:BS;src:url(fuentes/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900}
 @font-face{font-family:Barlow;src:url(fuentes/barlow-latin-600-normal.woff2) format("woff2");font-weight:600}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -250,6 +267,19 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
 </style>
 </head>
 <body class="fuera">
+<div id="carga" aria-label="Cargando el juego"><div class="cg-caja"><div class="cg-in">
+ <div class="cg-pre">S.D. ARBUIO PRESENTA</div>
+ <img class="cg-esc" src="escudo.png" alt="">
+ <div class="cg-logo">ARBUYO<small>ARCADE</small></div>
+ <div class="cg-txt">CARGANDO<b>...</b></div>
+ <div class="cg-barra"><i id="cg-i"></i></div>
+ <div class="cg-pie">Edición Trofeo Pachuco Prats · © 2026 S.D. Arbuio</div>
+</div></div></div>
+<script>/* (24/12) la barra avanza sola mientras se carga; el juego la completa al terminar. Si algo fallase, a los 12 s se quita igualmente */
+(function(){var i=document.getElementById('cg-i'),p=0,T0=Date.now();window.__CG={p:function(v){p=Math.max(p,v);i.style.width=p+'%'},t0:T0};
+if(/[?&]test/.test(location.search)){document.getElementById('carga').remove();window.__CG.fuera=1;return}
+var iv=setInterval(function(){if(window.__CG.fuera){clearInterval(iv);return}window.__CG.p(Math.min(85,p+(85-p)*.08))},120);
+setTimeout(function(){var c=document.getElementById('carga');if(c&&!window.__CG.fuera){window.__CG.fuera=1;c.classList.add('fuera');setTimeout(function(){c.remove()},400)}},12000)})();</script>
 <div id="rot">
 <div id="pant"><canvas id="cv" width="360" height="190"></canvas></div>
 <div id="mandos">
@@ -1446,10 +1476,10 @@ function precarga(){const yo=++PRE;PRE_OK=false;SIL_OK=false;const tareas=[];P.c
  // primero lo que se ve en la salida al campo: andando de espaldas y quietos de frente
  tareas.sort((a,b)=>((b[1]==='espalda'&&b[2]==='corre')||(b[1]==='frente'&&b[2]==='quieto'))-((a[1]==='espalda'&&a[2]==='corre')||(a[1]==='frente'&&a[2]==='quieto')));
  // (23/12) un poco en cada imagen (4 ms), no seguido: antes acaparaba el móvil y la salida de los jugadores iba a tirones
- let i=0;const paso=()=>{if(yo!==PRE)return;const t0=performance.now(),lim=RONDA_V()?28:est==='salida'||est==='juego'?4:10;const n=tareas.length;while(i<2*n&&performance.now()-t0<lim){const t=tareas[i%n];if(i<n)sprite(t[0],t[1],t[2],t[3]);else silueta(sprite(t[0],t[1],t[2],t[3]));i++;if(i===n)PRE_OK=true}if(i<2*n)requestAnimationFrame(paso);else SIL_OK=true};paso()}/* (24/12) primero todos los dibujos y después las sombras: así los muñecos están listos antes */
+ let i=0;const paso=()=>{if(yo!==PRE)return;const t0=performance.now(),lim=CARGA||RONDA_V()?28:est==='salida'||est==='juego'?4:10;const n=tareas.length;while(i<2*n&&performance.now()-t0<lim){const t=tareas[i%n];if(i<n)sprite(t[0],t[1],t[2],t[3]);else silueta(sprite(t[0],t[1],t[2],t[3]));i++;if(i===n)PRE_OK=true}if(i<2*n)requestAnimationFrame(paso);else SIL_OK=true};paso()}/* (24/12) primero todos los dibujos y después las sombras: así los muñecos están listos antes */
 
 /* ---------- bucle ---------- */
-let ult=0,RONDA_EL=null;const RONDA_V=()=>{RONDA_EL=RONDA_EL||document.getElementById('ronda');return !!RONDA_EL&&!RONDA_EL.hidden};
+let ult=0,RONDA_EL=null,CARGA=false;const RONDA_V=()=>{RONDA_EL=RONDA_EL||document.getElementById('ronda');return !!RONDA_EL&&!RONDA_EL.hidden};
 /* ---------- repetición del gol ---------- */
 const CAMPOS=['x','y','vx','vy','mir','an','kick','salto','dive','pose','vistaF','lanza','ult'];let GRAB=[],REP=null;
 function graba(){GRAB.push({p:P.concat(OFI).map(q=>CAMPOS.map(k=>q[k])),b:[B.x,B.y,B.z,B.giro,B.vx,B.vy]});if(GRAB.length>230)GRAB.shift()}
@@ -1460,7 +1490,7 @@ function repPaso(dt){REP.t+=dt;REP.i+=dt*30;// a mitad de velocidad
 /* (23/12) CALIDAD automática: si el móvil no llega (muchos jugadores juntos en pantalla), se quitan los adornos
    (sombras proyectadas, polvo, brillos) hasta que vuelva a ir suelto. 1 = todo, 0 = ahorro. */
 let CALIDAD=1,FT=16.7,lentoT=0,rapT=0,FMS=16.7,DEUDA=0;
-function bucle(t){requestAnimationFrame(bucle);const ms=t-ult,dt=Math.min(.05,ms/1000||0);ult=t;FMS=ms>0?Math.min(100,ms):16.7;if(document.hidden)return;if(RONDA_V())return;/* (24/12) con la presentación VS delante no se dibuja el campo: el móvil se dedica a preparar los muñecos */
+function bucle(t){requestAnimationFrame(bucle);const ms=t-ult,dt=Math.min(.05,ms/1000||0);ult=t;FMS=ms>0?Math.min(100,ms):16.7;if(document.hidden)return;if(CARGA||RONDA_V())return;/* (24/12) con la presentación VS delante no se dibuja el campo: el móvil se dedica a preparar los muñecos */
  if(ms>0&&ms<200&&(est==='juego'||est==='pen'||est==='salida')){FT+=(ms-FT)*.08;if(FT>21){lentoT+=dt;rapT=0;if(lentoT>1.2&&CALIDAD){CALIDAD=0;rapT=0}}else if(FT<17.5){rapT+=dt;lentoT=0;if(rapT>8&&!CALIDAD)CALIDAD=1}else{lentoT=Math.max(0,lentoT-dt)}}
  if(PAUSADO){publicoNivel(0);if(est!=='intro')dibuja();return}
  leeEntrada(dt);if(flash>0)flash-=dt;if(shake>0)shake-=dt;
@@ -1739,7 +1769,13 @@ document.getElementById('a-menu').onclick=e=>{e.preventDefault();muestraPortada(
 document.getElementById('f-menu').onclick=()=>muestraPortada();
 document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test(location.search)){empieza();return}document.getElementById('intro').hidden=true;ronda('vs',()=>empieza())};document.getElementById('otra').onclick=()=>{ac();if(FIN_T||ELIM)otroTorneo();else empieza()};document.getElementById('sig').onclick=()=>{ac();ponPartido(PI+1);document.getElementById('fin').hidden=true;ronda('vs',()=>empieza())};
 document.getElementById('ronda').onclick=()=>rondaSigue();
-ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
+ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);
+/* (24/12) se quita la pantalla de carga cuando están las letras, las imágenes y la pantalla ya colocada (girada si hace falta). Mientras tanto el móvil prepara los muñecos de la portada */
+{const CG=window.__CG;if(CG&&!CG.fuera){CARGA=true;const lis=[];try{lis.push(document.fonts.ready)}catch(_){}lis.push(new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r,{once:true})}));CG.p(60);
+ Promise.all(lis).then(()=>{CG.p(80);ajusta();const t1=performance.now();
+  const mira=()=>{const t=performance.now();if(CG.fuera)return;if(!(PRE_OK||t-t1>2600||Date.now()-CG.t0>9000)||Date.now()-CG.t0<1400){CG.p(Math.min(97,80+(t-t1)/2600*17));requestAnimationFrame(mira);return}
+   CG.p(100);CG.fuera=1;ajusta();requestAnimationFrame(()=>requestAnimationFrame(()=>{CARGA=false;const c=document.getElementById('carga');if(!c)return;c.classList.add('fuera');setTimeout(()=>c.remove(),400)}))};
+  requestAnimationFrame(mira)})}}if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
 window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},spr(t,i,v,pose,f,M){const p=P.find(q=>q.t===t&&q.i===i);return sprite(p.kit,v,pose,f,M).toDataURL()},pruebaCine(){ac();document.getElementById("intro").hidden=true;cineHistoria()},get tiempo(){return tiempo},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
 </script>
