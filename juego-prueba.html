@@ -1474,16 +1474,16 @@ function dibuja(){const g=cx;
  if(pausa>0&&!banner&&tiempo===0&&!SAL)txtC(parte===1?'¡A JUGAR!':'SEGUNDA PARTE',W/2,H/2-30,3,'#fff','#000')}
 // precarga de figuras para que no dé tirones al empezar
 let PRE=0;
-function precarga(){const yo=++PRE;PRE_OK=false;SIL_OK=false;const tareas=[];P.concat(OFI).forEach(p=>{for(const v of ['lado','fl','frente','el','espalda']){for(let f=0;f<8;f++)tareas.push([p.kit,v,'corre',f]);tareas.push([p.kit,v,'quieto',0])}});
+function precarga(ss){const yo=++PRE;PRE_OK=false;SIL_OK=false;const tareas=[];P.concat(OFI).forEach(p=>{for(const v of ['lado','fl','frente','el','espalda']){for(let f=0;f<8;f++)tareas.push([p.kit,v,'corre',f]);tareas.push([p.kit,v,'quieto',0])}});
  // (23/12) después, las poses de las jugadas (chute, cabezazo, entrada): antes se dibujaban en el momento y daban un tirón
  P.forEach(p=>{for(const v of ['lado','fl','el','frente','espalda'])for(const ps of ['chuta','cabeza','plancha'])tareas.push([p.kit,v,ps,0])});
  // primero lo que se ve en la salida al campo: andando de espaldas y quietos de frente
  tareas.sort((a,b)=>((b[1]==='espalda'&&b[2]==='corre')||(b[1]==='frente'&&b[2]==='quieto'))-((a[1]==='espalda'&&a[2]==='corre')||(a[1]==='frente'&&a[2]==='quieto')));
  // (23/12) un poco en cada imagen (4 ms), no seguido: antes acaparaba el móvil y la salida de los jugadores iba a tirones
- let i=0;const paso=()=>{if(yo!==PRE)return;const t0=performance.now(),lim=CARGA||RONDA_V()?28:est==='salida'||est==='juego'?4:10;const n=tareas.length;while(i<2*n&&performance.now()-t0<lim){const t=tareas[i%n];if(i<n)sprite(t[0],t[1],t[2],t[3]);else silueta(sprite(t[0],t[1],t[2],t[3]));i++;if(i===n)PRE_OK=true}if(i<2*n)requestAnimationFrame(paso);else SIL_OK=true};paso()}/* (24/12) primero todos los dibujos y después las sombras: así los muñecos están listos antes */
+ let i=0;const paso=()=>{if(yo!==PRE)return;const t0=performance.now(),lim=CARGA||RONDA_V()?28:PORT_V()?18:est==='salida'||est==='juego'?4:10;const n=tareas.length,tot=ss?n:2*n;/* (24/12) con lluvia las sombras casi no se ven (0,1): no se preparan y el partido va más ligero */while(i<tot&&performance.now()-t0<lim){const t=tareas[i%n];if(i<n)sprite(t[0],t[1],t[2],t[3]);else silueta(sprite(t[0],t[1],t[2],t[3]));i++;if(i===n)PRE_OK=true}if(i<tot)requestAnimationFrame(paso);else if(tot>n)SIL_OK=true};paso()}/* (24/12) primero todos los dibujos y después las sombras: así los muñecos están listos antes */
 
 /* ---------- bucle ---------- */
-let ult=0,RONDA_EL=null,CARGA=false;const RONDA_V=()=>{RONDA_EL=RONDA_EL||document.getElementById('ronda');return !!RONDA_EL&&!RONDA_EL.hidden};
+let ult=0,RONDA_EL=null,CARGA=false,PORT_EL=null,PSK=0;const PORT_V=()=>{PORT_EL=PORT_EL||document.getElementById('portada');return !!PORT_EL&&!PORT_EL.hidden};const RONDA_V=()=>{RONDA_EL=RONDA_EL||document.getElementById('ronda');return !!RONDA_EL&&!RONDA_EL.hidden};
 /* ---------- repetición del gol ---------- */
 const CAMPOS=['x','y','vx','vy','mir','an','kick','salto','dive','pose','vistaF','lanza','ult'];let GRAB=[],REP=null;
 function graba(){GRAB.push({p:P.concat(OFI).map(q=>CAMPOS.map(k=>q[k])),b:[B.x,B.y,B.z,B.giro,B.vx,B.vy]});if(GRAB.length>230)GRAB.shift()}
@@ -1494,7 +1494,7 @@ function repPaso(dt){REP.t+=dt;REP.i+=dt*30;// a mitad de velocidad
 /* (23/12) CALIDAD automática: si el móvil no llega (muchos jugadores juntos en pantalla), se quitan los adornos
    (sombras proyectadas, polvo, brillos) hasta que vuelva a ir suelto. 1 = todo, 0 = ahorro. */
 let CALIDAD=1,FT=16.7,lentoT=0,rapT=0,FMS=16.7,DEUDA=0;
-function bucle(t){requestAnimationFrame(bucle);const ms=t-ult,dt=Math.min(.05,ms/1000||0);ult=t;FMS=ms>0?Math.min(100,ms):16.7;if(document.hidden)return;if(CARGA||RONDA_V())return;/* (24/12) con la presentación VS delante no se dibuja el campo: el móvil se dedica a preparar los muñecos */
+function bucle(t){requestAnimationFrame(bucle);const ms=t-ult,dt=Math.min(.05,ms/1000||0);ult=t;FMS=ms>0?Math.min(100,ms):16.7;if(document.hidden)return;if(CARGA||RONDA_V()||PORT_V())return;/* (24/12) con la portada o las pantallas de elegir delante, el partido de detrás no se ve: no se mueve ni se dibuja, y el móvil prepara los muñecos del partido *//* (24/12) con la presentación VS delante no se dibuja el campo: el móvil se dedica a preparar los muñecos */
  if(ms>0&&ms<200&&(est==='juego'||est==='pen'||est==='salida')){FT+=(ms-FT)*.08;if(FT>21){lentoT+=dt;rapT=0;if(lentoT>1.2&&CALIDAD){CALIDAD=0;rapT=0}}else if(FT<17.5){rapT+=dt;lentoT=0;if(rapT>8&&!CALIDAD)CALIDAD=1}else{lentoT=Math.max(0,lentoT-dt)}}
  if(PAUSADO){publicoNivel(0);if(est!=='intro')dibuja();return}
  leeEntrada(dt);if(flash>0)flash-=dt;if(shake>0)shake-=dt;
@@ -1515,7 +1515,7 @@ function mueveOfiSal(dt){OFI.forEach(o=>{const dx=o.sal.x-o.x,dy=o.sal.y-o.y,d=h
 function fondoFotos(on){const p=document.getElementById('portada');p.classList.toggle('fondo',on);document.body.classList.toggle('fondo-fotos',on);if(on){p.hidden=false;portadaIni()}}
 function empieza(){musicaPara(.3);GOLX={sup:0,cab:0};EST={pos:[0,0],tiros:[0,0],puerta:[0,0]};nivel();if(PREP)PREP=false;else{LLUVIA=/[?&]lluvia/.test(location.search)||((MODO!=='historia'||AZAR)&&bolsa('lluvia',3));NOCHE=/[?&]noche/.test(location.search)||((MODO!=='historia'||AZAR)&&bolsa('noche',4));const base=CAMPO==='lasesarre'?sueloH:sueloT;suelo=LLUVIA||NOCHE?mojado(base):base}document.getElementById('fin-pts').hidden=true;fondoFotos(false);document.getElementById('portada').hidden=true;DEMO=false;document.getElementById('intro').hidden=true;document.getElementById('fin').hidden=true;document.body.classList.remove('pen','fuera');document.body.classList.add('jugando');
  try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(_){}
- publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga();if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
+ publico();energia=1;GRAB=[];REP=null;banner=null;cartel=null;crea();marc=[0,0];marc.pen=null;tiempo=0;parte=1;lado=[0,1];colocar(0);precarga(LLUVIA);if(/[?&]test/.test(location.search)){est='juego';sPito(1)}else salidaIni()}
 
 /* ===== Epílogo del modo historia: como en las películas antiguas, texto y fotos de lo que pasó de verdad ===== */
 const HIST_FIN=[
@@ -1757,7 +1757,7 @@ function portadaIni(){const cv=document.getElementById('pcv'),g=cv.getContext('2
   if(nom){g.fillStyle='#1f8a4c';g.fillRect(-cw/2+p,ch/2-ib+p*.5,cw-2*p,ib*.5);g.fillStyle='#fff';g.font=`900 ${Math.round(ib*.38)}px BS, Impact, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(nom,0,ch/2-ib*.75+p*.5);
    g.fillStyle='#3a2a1a';g.font=`700 ${Math.round(ib*.2)}px Barlow, system-ui, sans-serif`;g.fillText(txt,0,ch/2-ib*.28+p*.3)}
   if(oro){g.strokeStyle='#8a6a2a';g.lineWidth=2;g.strokeRect(-cw/2+2,-ch/2+2,cw-4,ch-4)}g.restore()};
- const paso=()=>{if(!vivo()){PORT=null;return}PORT=requestAnimationFrame(paso);const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+ const paso=()=>{if(!vivo()){PORT=null;return}PORT=requestAnimationFrame(paso);if(!(PRE_OK&&SIL_OK)&&cv.width&&(PSK=(PSK+1)%2))return;/* (24/12) mientras se preparan los muñecos, la portada se dibuja a la mitad de imágenes: así le queda tiempo al móvil */const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}g.setTransform(dpr,0,0,dpr,0,0);const t=(performance.now()-t0)/1000;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
   g.fillStyle='#061a2e';g.fillRect(0,0,w,h);
   // detrás, fotos del Trofeo Pachuco Prats en paneles, que se mueven despacio
