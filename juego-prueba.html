@@ -800,7 +800,7 @@ function huella(o){const s=JSON.stringify(o);let h=0;for(let i=0;i<s.length;i++)
 /* (24/12) se borran solo los dibujos de muñecos que ya no juegan; los del Arbuyo y el árbitro se quedan */
 function limpiaSPR(){let of=[];try{of=OFI}catch(_){}const v=new Set(P.concat(of).map(p=>p.kit.id));for(let i=0;i<3;i++)v.add('ofi'+i);for(const k in SPR){const id=k.slice(0,k.indexOf('|'));if(!v.has(id))delete SPR[k]}}
 function crea(){P=[];for(let t=0;t<2;t++)for(let i=0;i<11;i++){const e=EQ[t];const kit=i===0?{...e.ar}:{c1:e.c1,c2:e.c2,pt:e.pt,me:e.me,panel:e.panel};kit.piel=PIEL[(i*3+t)%5];kit.pelo=PELO[(i*5+t*2)%6];kit.gk=i===0;kit.melena=(i+t)%3===0;kit.num=i+1;kit.estilo=(i*7+t*3)%4;kit.bigote=i>0&&(i*5+t)%4===0;kit.barba=0;{const ra=rasgosDe(t,i);if(ra){kit.pelo=ra[0];kit.estilo=ra[1];kit.barba=ra[2];kit.bigote=!!ra[3];kit.piel=ra[4]}}kit.id=t+'-'+i+'-'+huella(kit);/* (24/12) el id sale de todos los datos del muñeco: si el jugador es el mismo, se aprovecha su dibujo del partido anterior */
- P.push({t,i,nom:e.jug[i],gk:i===0,kit,x:0,y:0,vx:0,vy:0,mir:1,an:0,cd:0,kick:0,dive:0,vel:i===0?120:(128+((i*7+t*3)%5)*4),prot:0})}}limpiaSPR();
+ P.push({t,i,nom:e.jug[i],gk:i===0,kit,x:0,y:0,vx:0,vy:0,mir:1,an:0,cd:0,kick:0,dive:0,vel:i===0?120:(128+((i*7+t*3)%5)*4),prot:0})}limpiaSPR()}/* (24/12) limpiaSPR va dentro de crea: antes se quedaba fuera y los dibujos de los rivales anteriores se acumulaban en memoria */
 function casa(p,fase){const f=FORM[p.i],d=dirAt(p.t),own=metaPr(p.t);
  if(p.gk)return{x:own+d*14,y:D/2};
  // progreso del balón hacia la portería contraria (0..1)
@@ -1623,6 +1623,8 @@ function musicaEmpieza(){const a=ac();if(!a||MUSI||!musVa())return;
 function musicaPara(fade){if(!MUSI)return;const a=AC,m=MUSI;MUSI=null;clearInterval(m.iv);try{m.out.gain.cancelScheduledValues(a.currentTime);m.out.gain.setTargetAtTime(0,a.currentTime,fade||.05)}catch(_){}setTimeout(()=>{try{m.out.disconnect();m.eco.disconnect()}catch(_){}},(fade||.05)*6000+600)}
 document.addEventListener('pointerdown',()=>{if(musVa())setTimeout(musicaEmpieza,30)},true);
 document.addEventListener('keydown',()=>{if(musVa())setTimeout(musicaEmpieza,30)},true);
+/* (24/12) en iPhone el sonido solo se desbloquea al levantar el dedo (touchend) o con un clic: se intenta también ahí */
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{const a=ac();if(a&&musVa()&&!MUSI)setTimeout(musicaEmpieza,30)},true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musicaPara(.1)});
 function cineHistoria(){pianoEmpieza();const c=document.getElementById('cine');c.className='';c.innerHTML='<canvas class="c-grano"></canvas><div class="c-vin"></div><button class="c-salta">Saltar ›</button><div class="c-pie">Toca la pantalla para pasar</div>';c.hidden=false;
  CINE={i:-1,cv:c.querySelector('canvas')};grano(CINE.cv,false);
@@ -1689,7 +1691,7 @@ let RONDA_T=0,RONDA_F=null,PREP=false;
 /* (23/12) mientras sale la presentación VS se prepara el partido (jugadores, sus dibujos, el tiempo y el suelo),
    así la salida al campo no va a tirones */
 function preparaPartido(){const ok=MODO!=='historia'||AZAR;LLUVIA=/[?&]lluvia/.test(location.search)||(ok&&bolsa('lluvia',3));NOCHE=/[?&]noche/.test(location.search)||(ok&&bolsa('noche',4));
- const base=CAMPO==='lasesarre'?sueloH:sueloT;suelo=LLUVIA||NOCHE?mojado(base):base;crea();precarga();PREP=true}
+ const base=CAMPO==='lasesarre'?sueloH:sueloT;suelo=LLUVIA||NOCHE?mojado(base):base;crea();precarga(LLUVIA);PREP=true}
 function llaveHTML(hechos,ya){return TORNEO.map((t,i)=>(i?`<span class="r-c${i<=hechos?' lleno':''}"></span>`:'')+`<span class="r-n${i<hechos?' hecho':''}${i===ya?' ya':''}">${t.corto.toUpperCase()}<small>${i===2?'Lasesarre':'Arbuio'}</small></span>`).join('')}
 function ronda(modo,fin){const c=document.getElementById('ronda');clearTimeout(RONDA_T);
  // reinicia las animaciones
