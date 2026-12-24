@@ -259,6 +259,10 @@ body.rot.bajo #ronda .r-vs img{height:calc(var(--VW,100vw)*.22)}
 #p-mus{position:absolute;left:8px;top:40px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #d9b45a;color:#e9dcc3;font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
 #p-como{position:absolute;right:8px;top:40px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.72);border:2px solid #d9b45a;color:#e9dcc3;font:900 13px/1 BS,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}/* (23/12) arriba a la derecha, bajo los récords: abajo va la dificultad */
 /* pausa y salir del partido (22/12/2026) */
+/* (24/12) tamaños: en móviles muy pequeños (lado corto ≤340) se reduce; en ordenadores grandes se amplía */
+body.mini .capa>.caja{zoom:.84}body.mini #portada .pmenu{zoom:.84}body.mini #p-rec,body.mini #p-como,body.mini #p-mus,body.mini .vuelve.pv{zoom:.85}
+body.grande .capa>.caja{zoom:1.32}body.grande #portada .pmenu{zoom:1.3}body.grande #p-rec,body.grande #p-como,body.grande #p-mus,body.grande .vuelve.pv{zoom:1.25}
+
 #bpausa{position:absolute;right:8px;top:calc(22% + 42px);z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font:900 14px/1 Barlow,system-ui,sans-serif;display:none;cursor:pointer}
 body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
 #capausa{position:absolute;inset:0;z-index:5;background:rgba(8,5,2,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -392,7 +396,7 @@ const cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.imageSmoothingE
 const RS=2,MSP=1.5;
 const pant=document.getElementById('pant');
 let MED='';const ajusta=()=>{const de=document.documentElement,vw0=de.clientWidth||innerWidth,vh0=de.clientHeight||innerHeight;MED=vw0+'x'+vh0+'/'+innerWidth+'x'+innerHeight;de.style.setProperty('--VW',vw0+'px');de.style.setProperty('--VH',vh0+'px');// (22/12) medidas reales: en algunos móviles 100vh/100vw no coinciden con la pantalla y la portada girada se cortaba
- const rot=innerHeight>innerWidth;document.body.classList.toggle('rot',rot);document.body.classList.toggle('bajo',(rot?vw0:vh0)<=460);const vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;const nw=window.__PANO||Math.round(cl(H*vw/vh,300,440));if(nw!==W||cv.height!==H*RS){W=nw;cv.width=W*RS;cv.height=H*RS;cx.setTransform(RS,0,0,RS,0,0);cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
+ const rot=innerHeight>innerWidth;document.body.classList.toggle('rot',rot);document.body.classList.toggle('bajo',(rot?vw0:vh0)<=460);document.body.classList.toggle('mini',(rot?vw0:vh0)<=340);document.body.classList.toggle('grande',!rot&&vh0>=860&&vw0>=1300);/* (24/12) móviles muy pequeños: todo un poco más pequeño para que quepa; pantallas grandes de ordenador: un poco más grande */const vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;const nw=window.__PANO||Math.round(cl(H*vw/vh,300,440));if(nw!==W||cv.height!==H*RS){W=nw;cv.width=W*RS;cv.height=H*RS;cx.setTransform(RS,0,0,RS,0,0);cx.imageSmoothingEnabled=false}let s=Math.min(vw/W,vh/H);pant.style.width=Math.floor(W*s)+'px';pant.style.height=Math.floor(H*s)+'px'};
 addEventListener('resize',ajusta);addEventListener('orientationchange',()=>{setTimeout(ajusta,250);setTimeout(ajusta,800)});if(window.visualViewport)visualViewport.addEventListener('resize',ajusta);ajusta();
 // (22/12) algunos móviles (dentro de apps) no avisan cuando cambia el tamaño: se mira cada medio segundo
 setInterval(()=>{const de=document.documentElement;if((de.clientWidth||innerWidth)+'x'+(de.clientHeight||innerHeight)+'/'+innerWidth+'x'+innerHeight!==MED)ajusta()},500);
@@ -1679,7 +1683,7 @@ async function verRecords(){const c=document.getElementById('records'),t=documen
  let r=null;
  if(REC==='record'){try{r=ARC.prueba?{top:[{pos:1,apodo:'Txapeldun',puntos:18400},{pos:2,apodo:'Pajarito',puntos:15250},{pos:3,apodo:'Tú',puntos:12100,yo:true},{pos:4,apodo:'Bombo',puntos:9800},{pos:5,apodo:'Lasesarre',puntos:7600}],yo:{pos:3,puntos:12100},total:5}:await ARC.rpc('arcade_ranking',{p_codigo:miCodigo()||''})}catch(_){r=null}}
  else{const S=await sumas();r=S&&S[REC];if(S&&!r.apodo)r.apodo=S.apodo}
- if(!r){t.innerHTML='<tr><td colspan="3">'+(REC==='record'?'La clasificación no se puede ver ahora.':'Esta clasificación aún no está activada.')+'</td></tr>';return}
+ if(!r){t.innerHTML='<tr><td colspan="3">'+'No se ha podido cargar la clasificación. Prueba otra vez en un rato.'+'</td></tr>';return}
  const top=r.top||[];const filas=[];for(let i=0;i<10;i++){const x=top[i];filas.push(x?`<tr${x.yo?' class="yo"':''}><td class="p">${x.pos}.º</td><td class="n">${String(x.apodo).replace(/[<>&"]/g,'')}${x.partidos?`<small> ${x.partidos} part.</small>`:''}</td><td class="s">${fmt(x.puntos)}<small> PTS</small></td></tr>`:`<tr><td class="p">${i+1}.º</td><td class="n" style="color:#5a4a38">— — —</td><td class="s" style="color:#5a4a38">0<small> PTS</small></td></tr>`)}
  t.innerHTML=filas.join('');yo.innerHTML=r.yo?`${RECX[REC].yo}: <b>${fmt(r.yo.puntos)} pts</b>${r.yo.partidos?' en '+r.yo.partidos+' partido'+(r.yo.partidos>1?'s':''):''} · vas <b>${r.yo.pos}.º</b> de ${r.total}.`:miCodigo()?(r.apodo||(SUMAS&&SUMAS.apodo)?(REC==='record'?'Juega un partido y saldrás aquí.':'Aún no has jugado en este tiempo. ¡Juega un partido y empieza a sumar!'):'Para salir aquí necesitas un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">ponte uno en la web</a>.'):'Para salir aquí necesitas el álbum de la web y un apodo: <a href="/#cromos-ranking" style="color:#ffd23f">entra en la web</a>.'}
 document.getElementById('p-rec').onclick=()=>{ac();verRecords()};
