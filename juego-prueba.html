@@ -24,6 +24,7 @@
 #carga .cg-txt b{animation:cgpa .9s steps(1) infinite;font-weight:900}@keyframes cgpa{50%{opacity:0}}
 #carga .cg-barra{width:min(62vmax,560px);max-width:80%;height:3.6vmin;border:.5vmin solid #ffd23f;padding:.5vmin;background:#000}
 #carga .cg-barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#178a3e 0 2.4vmin,#000 2.4vmin 3vmin);transition:width .25s steps(4)}
+#carga .cg-toca{font:900 3.4vmin/1 BS,Impact,sans-serif;color:#ffd23f;letter-spacing:.08em;margin-top:.6vmin;animation:cgpa 1.2s steps(1) infinite}#carga .cg-toca[hidden]{display:none}
 #carga .cg-pie{font:600 2.8vmin/1.2 Barlow,system-ui,sans-serif;color:#9fb0a4;margin-top:1vmin}
 @font-face{font-family:BS;src:url(fuentes/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-weight:900}
 @font-face{font-family:Barlow;src:url(fuentes/barlow-latin-600-normal.woff2) format("woff2");font-weight:600}
@@ -275,6 +276,7 @@ body.jugando #bpausa{display:block}body.pen #bpausa{top:40%}
  <div class="cg-txt">CARGANDO<b>...</b></div>
  <div class="cg-barra"><i id="cg-i"></i></div>
  <div class="cg-pie">Edición Trofeo Pachuco Prats · © 2026 S.D. Arbuio</div>
+ <div class="cg-toca" id="cg-toca" hidden>🔊 Toca la pantalla para oír la música</div>
 </div></div></div>
 <script>/* (24/12) la barra avanza sola mientras se carga; el juego la completa al terminar. Si algo fallase, a los 12 s se quita igualmente */
 (function(){var i=document.getElementById('cg-i'),p=0,T0=Date.now();window.__CG={p:function(v){p=Math.max(p,v);i.style.width=p+'%'},t0:T0};
@@ -409,7 +411,7 @@ let DEMO=false,SAL=null;let DIF={vel:1,robo:1,porto:0,pres:0};let AC=null,mudo=f
 const muteB=document.getElementById('mute');muteB.textContent=mudo?'🔇':'🔊';
 muteB.onclick=()=>{mudo=!mudo;muteB.textContent=mudo?'🔇':'🔊';pMus();try{localStorage.setItem('arcadeMudo',mudo?'1':'0')}catch(_){}};
 const pMus=()=>{const b=document.getElementById('p-mus');if(b)b.textContent=(mudo?'🔇':'🔊')+' SONIDO'};pMus();document.getElementById('p-mus').onclick=e=>{e.stopPropagation();mudo=!mudo;muteB.textContent=mudo?'🔇':'🔊';pMus();try{localStorage.setItem('arcadeMudo',mudo?'1':'0')}catch(_){}if(!mudo)setTimeout(musicaEmpieza,30)};
-const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended'){try{const pr=AC.resume();pr&&pr.catch&&pr.catch(()=>{})}catch(_){}}return AC};
 function tono(f,d,tipo,v,f2){const a=ac();if(!a||mudo||DEMO)return;const o=a.createOscillator(),g=a.createGain();o.type=tipo||'square';o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v||.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
 function ruido(d,v,fc){const a=ac();if(!a||mudo||DEMO)return;const n=a.createBuffer(1,a.sampleRate*d,a.sampleRate),b=n.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=(R()*2-1)*(1-i/b.length);const s=a.createBufferSource(),g=a.createGain(),fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=fc||900;s.buffer=n;g.gain.value=v||.2;s.connect(fl).connect(g).connect(a.destination);s.start()}
 const sPito=n=>{for(let i=0;i<(n||1);i++)setTimeout(()=>{tono(2900,.18,'sine',.06,2700);setTimeout(()=>tono(3100,.12,'sine',.05),60)},i*260)};
@@ -1593,7 +1595,7 @@ const MUS=(()=>{
 let MUSI=null;
 function onda(a,d){a.__ondas=a.__ondas||{};if(a.__ondas[d])return a.__ondas[d];const n=40,re=new Float32Array(n),im=new Float32Array(n);for(let k=1;k<n;k++)im[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*d);return a.__ondas[d]=a.createPeriodicWave(re,im)}
 function ruidoB(a){if(a.__ruido)return a.__ruido;const b=a.createBuffer(1,a.sampleRate*.4|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;return a.__ruido=b}
-const musVa=()=>{const p=document.getElementById('portada');return !p.hidden&&!CARGA&&!RONDA_V()&&!CINE&&document.getElementById('fin').hidden&&!document.hidden&&!/[?&]test/.test(location.search)};
+const musVa=()=>{const p=document.getElementById('portada');return !p.hidden&&!RONDA_V()&&!CINE&&document.getElementById('fin').hidden&&!document.hidden&&!/[?&]test/.test(location.search)};
 function musicaEmpieza(){const a=ac();if(!a||MUSI||!musVa())return;
  const out=a.createGain();out.gain.value=0;out.gain.setTargetAtTime(mudo?0:.5,a.currentTime,.3);
  const lim=a.createDynamicsCompressor();lim.threshold.value=-12;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.2;out.connect(lim).connect(a.destination);
@@ -1818,12 +1820,12 @@ document.getElementById('jugar').onclick=()=>{ac();AZAR=false;if(/[?&]test/.test
 document.getElementById('ronda').onclick=()=>rondaSigue();
 ponModo('historia');demoIni();precarga();requestAnimationFrame(bucle);
 /* (24/12) se quita la pantalla de carga cuando están las letras, las imágenes y la pantalla ya colocada (girada si hace falta). Mientras tanto el móvil prepara los muñecos de la portada */
-{const CG=window.__CG;if(CG&&!CG.fuera){CARGA=true;const lis=[];try{lis.push(document.fonts.ready)}catch(_){}lis.push(new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r,{once:true})}));CG.p(60);
+{const CG=window.__CG;if(CG&&!CG.fuera){CARGA=true;musicaEmpieza();setTimeout(()=>{const h=document.getElementById('cg-toca');if(h&&!mudo&&AC&&AC.state!=='running'&&!CG.fuera){h.hidden=false;const q=()=>{h.hidden=true;removeEventListener('pointerdown',q,true)};addEventListener('pointerdown',q,true)}},500);/* (24/12) la música empieza ya en la pantalla de carga si el navegador lo deja (si vienes de la web del club, Chrome suele dejarlo); si no, con el primer toque */const lis=[];try{lis.push(document.fonts.ready)}catch(_){}lis.push(new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r,{once:true})}));CG.p(60);
  Promise.all(lis).then(()=>{CG.p(80);ajusta();const t1=performance.now();
   const mira=()=>{const t=performance.now();if(CG.fuera)return;if(!(PRE_OK||t-t1>2600||Date.now()-CG.t0>9000)||Date.now()-CG.t0<1400){CG.p(Math.min(97,80+(t-t1)/2600*17));requestAnimationFrame(mira);return}
    CG.p(100);CG.fuera=1;ajusta();requestAnimationFrame(()=>requestAnimationFrame(()=>{CARGA=false;const c=document.getElementById('carga');if(!c)return;c.classList.add('fuera');setTimeout(()=>c.remove(),400)}))};
   requestAnimationFrame(mira)})}}if(/[?&]test/.test(location.search)){document.getElementById('portada').hidden=true;document.getElementById('intro').hidden=false}else portadaIni();
-window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},spr(t,i,v,pose,f,M){const p=P.find(q=>q.t===t&&q.i===i);return sprite(p.kit,v,pose,f,M).toDataURL()},pruebaCine(){ac();document.getElementById("intro").hidden=true;cineHistoria()},get tiempo(){return tiempo},get musica(){return !!MUSI},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
+window.__spr=sprite;window.__ERAJ=era=>era==='1969'?Object.keys(RASGOS['1969']):ERAS[era].jug;window.__KITS=era=>{const R0=RASGOS[era],E=era==='1969'?ARB0:{...ARB0,...ERAS[era].kit};return __ERAJ(era).map((n,i)=>{const ra=R0[n]||[NG,0,0,0,'#e0aa80'];return {c1:E.c1,c2:E.c2,pt:E.pt,me:E.me,panel:E.panel,pelo:ra[0],estilo:ra[1],barba:ra[2],bigote:!!ra[3],piel:ra[4],num:i+1,id:'prev-'+era+'-'+i,nom:n}})};window.__FIG=[SW,SH,FX,FY,FIG];window.__arcade={get est(){return est},spr(t,i,v,pose,f,M){const p=P.find(q=>q.t===t&&q.i===i);return sprite(p.kit,v,pose,f,M).toDataURL()},pruebaCine(){ac();document.getElementById("intro").hidden=true;cineHistoria()},get tiempo(){return tiempo},get musica(){return !!MUSI},get audio(){return AC&&AC.state},get calidad(){return [CALIDAD,Math.round(FT)]},get meta(){return metaAt(0)},get marc(){return marc},get B(){return B},get P(){return P},get PEN(){return PEN},get ctrl(){return ctrl},empieza,setT:v=>tiempo=v,setPausa:v=>pausa=v,cam,OFI,falta};
 })();
 </script>
 </body>
