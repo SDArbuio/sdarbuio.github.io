@@ -56,10 +56,10 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Barlow,sys
 .sub{margin:2px 0 8px;color:#e9dcc3;font-size:15px}
 .alis{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:6px 0}
 .ali{border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.3}
-.ali h3{margin:0 0 4px;font:900 19px/1 BS,Impact,sans-serif;letter-spacing:.04em;text-shadow:1px 1px 0 #000}
+.ali h3{display:inline-block;margin:0 0 5px;padding:4px 11px 3px;border-radius:7px;background:#0a0a0a;color:#fff;font:900 19px/1 BS,Impact,sans-serif;letter-spacing:.05em;text-shadow:none;box-shadow:0 2px 0 rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.18)}/* (24/12) el nombre del equipo, en una etiqueta negra: se lee igual sobre cualquier camiseta (el Luchana, rojiblanco, no se leía) */
 .ali.a{background:repeating-linear-gradient(90deg,#1f8a4c 0 14px,#b8222a 14px 28px)}
 .ali.b{background:repeating-linear-gradient(90deg,#e8c21c 0 14px,#1a1a1a 14px 28px)}
-.ali p{margin:0;background:rgba(0,0,0,.6);border-radius:8px;padding:6px 8px}
+.ali p{margin:0;background:rgba(0,0,0,.74);border-radius:8px;padding:6px 8px}
 .go{display:inline-block;margin:8px 6px 4px;padding:12px 30px;border:0;border-radius:14px;background:#d7262e;color:#fff;font:900 26px/1 BS,Impact,sans-serif;letter-spacing:.06em;box-shadow:0 6px 0 #6b0f13;cursor:pointer}
 .como{font-size:13px;color:#cdbb9a;margin:6px 0 4px;line-height:1.45}.como b{color:#fff}
 .sorteo{display:block;margin:6px auto 0;padding:6px 14px;border-radius:999px;border:2px solid #d9b45a;background:#2a1d10;color:#ffd23f;font:800 14px/1 Barlow,system-ui,sans-serif;cursor:pointer}
@@ -770,7 +770,7 @@ function pintaTorneo(){const T=TORNEO[PI],el=document.getElementById('torneo');i
  const lista=a=>a[0]+'; '+a.slice(1,-1).join(', ')+' y '+a[a.length-1]+'.';
  document.getElementById('ali-a').innerHTML=lista(T.arbL||T.arb)+' <small>Entrenador: '+(MODO==='capaz'?ERAS[CAP.era].ent:'Raúl Ruiz')+'.'+(PI===1&&MODO==='historia'?' (La alineación de la semifinal no la tenemos: va la de la final.)':'')+'</small>';
  document.getElementById('ali-bn').textContent=T.riv.nom;document.getElementById('ali-b').innerHTML=T.riv.sinAli?'<small>Alineación por confirmar.</small>':lista(T.riv.jug)+(T.riv.aliNota?' <small>'+T.riv.aliNota+'</small>':'');
- const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;const claro=/^#f/i.test(T.riv.c1)&&T.riv.c1===T.riv.c2;bb.style.color='#fff';const hn=document.getElementById('ali-bn');hn.style.color=claro?'#1a120a':'';hn.style.textShadow=claro?'none':''}
+ const bb=document.getElementById('ali-bb');bb.style.background=T.riv.c1===T.riv.c2?T.riv.c1:`repeating-linear-gradient(90deg,${T.riv.c1} 0 14px,${T.riv.c2} 14px 28px)`;const claro=/^#f/i.test(T.riv.c1)&&T.riv.c1===T.riv.c2;bb.style.color='#fff';}
 // 1-4-3-3: [avance 0 = su portería .. 1 = contraria, profundidad 0..1]
 const FORM=[[0,.5],[.2,.14],[.16,.38],[.16,.62],[.2,.86],[.42,.24],[.38,.5],[.42,.76],[.66,.16],[.72,.5],[.66,.84]];
 let ONDAS=[];// (23/12) onda en el suelo al pegar el supertiro
