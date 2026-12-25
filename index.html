@@ -2245,7 +2245,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   <a class="brand" href="#inicio"><img src="escudo.png" alt="" width="34" height="37">S.D. Arbuio</a>
   <div class="links">
    <a href="#inicio" data-n="inicio">Inicio</a><a href="#equipo" data-n="equipo">Equipo</a><a href="#historia-completa" data-n="historia">Historia</a><a href="#cromos" data-n="cromos">Cromos</a><a href="#club" data-n="club">Club</a><a href="#tienda" data-n="tienda">Tienda</a></div>
-  <div class="nav-der"><a class="nav-jugar" href="juego-prueba.html" data-jugar hidden>🎮 JUGAR</a><a class="nav-adm" href="#" data-adm="1" hidden>⚙️<span class="adm-txt"> Admin</span></a></div>
+  <div class="nav-der"><a class="nav-jugar" href="juego.html" data-jugar>🎮 JUGAR</a><a class="nav-adm" href="#" data-adm="1" hidden>⚙️<span class="adm-txt"> Admin</span></a></div>
   <button type="button" class="links-mas" aria-label="Ver más opciones del menú" hidden><span aria-hidden="true">›</span></button>
  </div>
 </nav>
@@ -9765,7 +9765,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261223-224013';
+ const V='20261225-090950';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
