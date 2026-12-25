@@ -9188,7 +9188,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const ENAPP=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}};
   const visita=()=>{if(VT||PRUEBA)return;try{const hoy=new Date().toLocaleDateString('sv');const ant=localStorage.getItem('arbuioVis')||localStorage.getItem('arbuioVisPrim');let o=JSON.parse(ant&&localStorage.getItem('arbuioVis')||'{}');if(o.d!==hoy||!Array.isArray(o.s))o={d:hoy,s:[]};const app=ENAPP();const env=['_web',...(o.s.includes('_web')?[]:[ant?'_vuelve':'_nuevo']),visSec(),...(app?['_app']:[])].filter((x,i,a)=>a.indexOf(x)===i&&!o.s.includes(x));if(!env.length)return;o.s.push(...env);localStorage.setItem('arbuioVis',JSON.stringify(o));localStorage.setItem('arbuioVisPrim',o.d);NUBE.rpc('registrar_visita',{p_secciones:env,p_app:app}).catch(()=>NUBE.rpc('registrar_visita',{p_secciones:env}).catch(()=>{}))}catch(_){}};
   addEventListener('hashchange',visita);setTimeout(visita,800);
-  const secNom=k=>({_app:'Abierta desde la app',portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking','cromos-ambigu':'Álbum · Ambigú',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
+  const secNom=k=>({juego:'🎮 Arbuyo Arcade · personas','juego-partido':'🎮 Arbuyo Arcade · partidos',_app:'Abierta desde la app',portada:'Portada',cromos:'Álbum de cromos','cromos-pachuco':'Álbum · Pachuco Prats','cromos-inaug-1929':'Álbum · Inauguración 1929','cromos-inaug-1960':'Álbum · La vuelta 1960','cromos-joyas':'Álbum · Joyas','cromos-ranking':'Álbum · Ranking','cromos-ambigu':'Álbum · Ambigú',otra:'Otras'})[k]||((document.getElementById(k)||{}).querySelector?.('h3.ct,h2,h3')?.textContent.trim())||k;
   window.secNom=secNom;
   const pintaStats=()=>{const e=$('col-stats');if(e)e.innerHTML=STATS;window.admStats&&admStats()};window.arbuioStats=()=>STATS;
   let ST1='',ST2='';
@@ -9765,7 +9765,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261225-092548';
+ const V='20261225-095137';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
