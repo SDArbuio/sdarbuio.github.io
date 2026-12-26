@@ -9809,7 +9809,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261226-123650';
+ const V='20261227-000128';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10179,10 +10179,10 @@ window.HD_VOTO=true;
  const cv=document.createElement('canvas');cv.className='nieve-c';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);const g=cv.getContext('2d');
  const enInicio=()=>!/(^|\s)v[a-z](\s|$)/.test(document.body.className);/* solo en la pantalla de Inicio (sin clase de vista ve, vh, vc…) */
  let W=0,H=0,dpr=1,F=[],vis=true,ult=0,raf=0;
- const nuevo=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:1.2+Math.random()*2,v:13+Math.random()*20,a:5+Math.random()*12,f:Math.random()*6.28,w:.4+Math.random()*.7,o:.55+Math.random()*.4});
- const mide=()=>{W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const n=Math.max(12,Math.min(46,Math.round(W*H/21000)));while(F.length<n)F.push(nuevo());F.length=n};
+ const nuevo=(y)=>({x:Math.random()*W,y:y??Math.random()*H,r:1.8+Math.random()*2.6,v:14+Math.random()*22,a:5+Math.random()*12,f:Math.random()*6.28,w:.4+Math.random()*.7,o:.8+Math.random()*.2});
+ const mide=()=>{W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const n=Math.max(22,Math.min(80,Math.round(W*H/13000)));while(F.length<n)F.push(nuevo());F.length=n};
  const paso=t=>{raf=0;if(document.hidden)return;if(!enInicio()){cv.style.display='none';setTimeout(arranca,800);return}cv.style.display='';const dt=Math.min(.05,(t-ult)/1000||0);ult=t;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.fillStyle='#fff';
-  for(const p of F){p.y+=p.v*dt;p.f+=p.w*dt;const x=p.x+Math.sin(p.f)*p.a;if(p.y>H+4){Object.assign(p,nuevo(-4))}g.globalAlpha=p.o;g.beginPath();g.arc(x,p.y,p.r,0,6.283);g.fill()}
+  for(const p of F){p.y+=p.v*dt;p.f+=p.w*dt;const x=p.x+Math.sin(p.f)*p.a;if(p.y>H+4){Object.assign(p,nuevo(-4))}g.globalAlpha=p.o*.45;g.fillStyle='#7f9db1';g.beginPath();g.arc(x+.4,p.y+.6,p.r+.9,0,6.283);g.fill();g.globalAlpha=p.o;g.fillStyle='#fff';g.beginPath();g.arc(x,p.y,p.r,0,6.283);g.fill()}
   raf=requestAnimationFrame(paso)};
  const arranca=()=>{if(!raf&&!document.hidden){ult=performance.now();raf=requestAnimationFrame(paso)}};
  mide();addEventListener('resize',()=>{mide()});document.addEventListener('visibilitychange',arranca);
