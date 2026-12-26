@@ -1615,7 +1615,7 @@ a.sp .sp-n:after{content:" ↗";color:#d7262e}
 .adm-c input,.adm-c textarea{font:16px Barlow,sans-serif;padding:9px 10px;border:1px solid #c9c2b2;border-radius:10px;background:#fff;color:#0b1a12;box-sizing:border-box}
 .adm-c textarea,.adm-c>input,.adm-c input[type=date]{width:100%}
 .adm-fila{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.adm-jg-n{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.adm-jg-n span{flex:1;min-width:110px;background:#e3f1e7;border-radius:12px;padding:10px 12px;font:600 13px/1.2 Barlow,sans-serif;color:#13251a}.adm-jg-n b{display:block;font:900 30px/1 'Big Shoulders Display',Impact,sans-serif;color:#0d5c34;margin-bottom:3px}.adm-jg-nota{font-size:12px;color:#5a6b60}
+.adm-jg-n{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.adm-jg-n span{flex:1;min-width:110px;background:#e3f1e7;border-radius:12px;padding:10px 12px;font:600 13px/1.2 Barlow,sans-serif;color:#13251a}.adm-jg-n b{display:block;font:900 30px/1 'Big Shoulders Display',Impact,sans-serif;color:#0d5c34;margin-bottom:3px}.adm-jg-nota{font-size:12px;color:#5a6b60}.adm-jg-h{margin:12px 0 4px;font:900 17px 'Big Shoulders Display',Impact,sans-serif;color:#0d5c34}.adm-jg-d{list-style:none;margin:0;padding:0}.adm-jg-d li{display:grid;grid-template-columns:62px 1fr 38px 78px;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #e8efe9;font:600 13px Barlow,sans-serif}.adm-jg-d li.jg-hoy{font-weight:700}.adm-jg-d li i{height:12px;background:#edf3ee;border-radius:6px;overflow:hidden}.adm-jg-d li i u{display:block;height:100%;background:#0d5c34;border-radius:6px}.adm-jg-d li b{text-align:right;color:#0d5c34;font-size:15px}.adm-jg-d li small{color:#5a6b60;font-size:12px}
 .adm-fila input{flex:1;min-width:160px}
 .adm-c button{padding:10px 14px;border:0;border-radius:10px;background:#0d5c34;color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
 .adm-c button:hover{background:#0a4a2a}
@@ -9701,10 +9701,17 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  $('dd-f').addEventListener('change',e=>ddVer(e.target.value));
  $('adm-dd').addEventListener('click',e=>{const b=e.target.closest('[data-dd],[data-ddd]');if(!b)return;if(b.dataset.ddd)return ddVer(b.dataset.ddd);const v=b.dataset.dd;ddVer(v==='hoy'?hoyM():ddMas(DDsel||hoyM(),+v))});
  /* (25/12) cuánta gente juega al Arbuyo Arcade: personas (un móvil al día) y partidos, del contador de visitas; y la clasificación del mes */
- const juegoSt=()=>{const el=$('adm-jg');el.innerHTML='<p>Cargando…</p>';Promise.all([rpc('resumen_visitas',{}).catch(()=>null),rpc('arcade_sumas',{p_codigo:''}).catch(()=>null)]).then(([v,a])=>{
-  const sec=(v&&v.secciones)||[],n=k=>{const x=sec.find(y=>y.s===k);return x?x.n:0};const m=a&&a.mes,w=a&&a.semana,lid=w&&w.top&&w.top[0];
-  if(!v&&!a){el.innerHTML='<p>No se han podido cargar los datos. Prueba con ↻ Actualizar.</p>';return}
-  el.innerHTML=`<div class="adm-jg-n"><span><b>${n('juego')}</b>personas han entrado</span><span><b>${n('juego-partido')}</b>partidos jugados</span><span><b>${m?m.total:'–'}</b>en la clasificación del mes</span></div>`+(lid?`<p>Primero esta semana: <b>${esc(lid.apodo)}</b> con ${Number(lid.puntos).toLocaleString('es-ES')} pts.</p>`:'')+`<p class="adm-jg-nota">Personas y partidos: últimos 30 días (se cuenta desde el 25/12 a las 09:52). Una persona = un móvil u ordenador en un día. En la clasificación solo salen quienes tienen apodo. Tus partidas en modo club no cuentan.</p>`})};
+ const juegoSt=()=>{const el=$('adm-jg');el.innerHTML='<p>Cargando…</p>';const hoy=hoyM(),D0='2026-12-25',dias=[];for(let d=hoy;d>=D0&&dias.length<14;d=ddMas(d,-1))dias.push(d);
+  Promise.all([rpc('resumen_visitas',{}).catch(()=>null),rpc('arcade_sumas',{p_codigo:''}).catch(()=>null),Promise.all(dias.map(d=>rpc('club_dia',{p_dia:d}).catch(()=>null)))]).then(([v,a,L])=>{
+  const nS=(sec,k)=>{const x=(sec||[]).find(y=>y.s===k);return x?x.n:0};const sec=(v&&v.secciones)||[];const m=a&&a.mes,w=a&&a.semana,lid=w&&w.top&&w.top[0];
+  if(!v&&!a&&!L.some(Boolean)){el.innerHTML='<p>No se han podido cargar los datos. Prueba con ↻ Actualizar.</p>';return}
+  const F=dias.map((d,i)=>{const V=L[i]&&L[i].visitas||{};return {d,p:nS(V.secciones,'juego'),j:nS(V.secciones,'juego-partido'),ok:!!L[i]}});const h=F[0]||{p:0,j:0},mp=Math.max(1,...F.map(x=>x.p));
+  const corto=d=>{const x=new Date(d+'T12:00:00Z');return ['dom','lun','mar','mié','jue','vie','sáb'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)};
+  el.innerHTML=`<div class="adm-jg-n"><span><b>${N0(h.p)}</b>personas hoy</span><span><b>${N0(h.j)}</b>partidos hoy</span><span><b>${m?N0(m.total):'–'}</b>en la clasificación del mes</span></div>`
+   +`<h4 class="adm-jg-h">📅 Día a día</h4><ul class="adm-jg-d">${F.map(x=>`<li class="${x.d===hoy?'jg-hoy':''}"><span>${x.d===hoy?'Hoy':corto(x.d)}</span><i><u style="width:${x.p/mp*100}%"></u></i><b>${x.ok?N0(x.p):'–'}</b><small>${x.ok?N0(x.j)+' partido'+(x.j===1?'':'s'):''}</small></li>`).join('')}</ul>`
+   +`<p>Desde el estreno: <b>${N0(nS(sec,'juego'))}</b> visitas de personas y <b>${N0(nS(sec,'juego-partido'))}</b> partidos.</p>`
+   +(lid?`<p>Primero esta semana: <b>${esc(lid.apodo)}</b> con ${Number(lid.puntos).toLocaleString('es-ES')} pts.</p>`:'')
+   +`<p class="adm-jg-nota">Una persona = un móvil u ordenador en un día (si entra varias veces, cuenta una). Se cuenta desde el 25/12 a las 09:52. En la clasificación solo salen quienes tienen apodo. Tus partidas en modo club no cuentan.</p>`})};
  const abrir=()=>{ov.hidden=false;document.body.style.overflow='hidden';ov.scrollTop=0;window.avPinta&&avPinta();est();stats();dd();resumen();juegoSt();if(clave)carga()};
  const cerrar=()=>{ov.hidden=true;document.body.style.overflow=''};
  const stats=()=>{const s=window.arbuioStats&&arbuioStats();$('adm-stats').innerHTML=s||'<p>Cargando… (si no sale, abre el álbum de cromos un momento)</p>'};
@@ -9773,7 +9780,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261225-095601';
+ const V='20261226-115541';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
