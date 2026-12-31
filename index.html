@@ -8649,6 +8649,8 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const hist=h==='historia-completa'||isCap(h);
   const soc=h==='hazte-socio',pat=h==='patrocinar',cro=h==='cromos'||h.startsWith('cromos-'),leg=h==='aviso-legal',bal=h==='dona-balon',ins=h==='instalaciones',tie=h==='tienda',equ=h==='equipo'||h==='temporada',clu=h==='club';
   document.body.classList.toggle('ve',equ);
+  /* página Equipo: la foto del equipo arriba y luego la temporada; en la portada, al revés (31/12/2026) */
+  {const E=document.getElementById('equipo'),T=document.getElementById('temporada');if(E&&T){if(equ){if(E.nextElementSibling!==T)T.before(E)}else if(T.nextElementSibling!==E)T.after(E)}}
   document.body.classList.toggle('vk',clu);
   {const n=hist?'historia':cro?'cromos':tie?'tienda':(soc||pat||bal||ins||clu)?'club':equ?'equipo':'inicio';document.querySelectorAll('nav [data-n]').forEach(a=>{if(a.dataset.n===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   document.body.classList.toggle('vh',hist);
@@ -10000,7 +10002,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-190218';
+ const V='20261231-190432';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
