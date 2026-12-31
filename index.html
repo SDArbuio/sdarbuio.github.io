@@ -2335,6 +2335,51 @@ body.ve .hero,body.ve .centb,body.ve section:not(#temporada):not(#equipo):not(#t
 .cmv.oro .cm-r:not(.ley) .cv-bn{background-image:linear-gradient(90deg,#8a1a20 50%,#0b4a2a 50%)}
 .cmv.oro .cm-r:not(.ley) .k{color:#7a1319}.cmv.oro .cm-r:not(.ley) b{color:#2a1c04}
 .cmv.oro .cm-r:not(.ley) .pie{background:linear-gradient(90deg,#3a2606,#6b4a10);color:#ffe3a0}
+/* PARTIDO EN DIRECTO, PREVIA Y GOLEADORES (31/12/2026) */
+.dir-card{margin:0 0 22px;border-radius:14px;background:#0d5c34;color:#fff;padding:16px 16px 18px;scroll-margin-top:90px}
+.dir-card[hidden],.prv[hidden],.gls[hidden]{display:none}
+.dir-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.dir-vivo{display:inline-flex;align-items:center;gap:7px;background:#d7262e;border-radius:999px;padding:4px 12px}
+.dir-vivo::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:dirL 1.2s infinite}
+@keyframes dirL{50%{opacity:.25}}
+.dir-vivo.fin{background:#0a3f25}.dir-vivo.fin::before{display:none}
+.dir-m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:14px 0 4px;text-align:center}
+.dir-eq{font:800 19px/1.1 "Big Shoulders Display",Impact,sans-serif;overflow-wrap:anywhere}
+.dir-eq img{display:block;margin:0 auto 7px;width:52px;height:52px;object-fit:contain}
+.dir-num{font:900 62px/1 "Big Shoulders Display",Impact,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dir-num.gol{animation:dirG .7s 2}
+@keyframes dirG{40%{transform:scale(1.22);color:#ffd84d}}
+.dir-gs{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.28);display:grid;gap:6px;font-size:16px}
+.dir-gs li{display:flex;gap:9px;align-items:baseline}.dir-gs li.r{opacity:.82}
+.dir-gs span{flex:none;min-width:36px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.dir-n{margin:12px 0 0;font-size:14px;opacity:.9}
+@media (max-width:480px){.dir-num{font-size:50px}.dir-eq{font-size:18px}.dir-m{gap:6px}}
+@media (prefers-reduced-motion:reduce){.dir-vivo::before,.dir-num.gol{animation:none}}
+.prv{margin:18px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.prv h3{margin:0 0 14px}
+.prv p{margin:0 0 8px}
+.prv-t{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);text-align:center;max-width:720px}
+.prv-t>*{display:flex;align-items:center;justify-content:center;padding:7px 0;border-top:1px solid var(--line);white-space:nowrap}
+.prv-t>.prv-e{display:block;white-space:normal;border:0;font:800 19px/1.1 "Big Shoulders Display",Impact,sans-serif;align-self:end;overflow-wrap:anywhere}
+.prv-e img{display:block;margin:0 auto 6px;width:44px;height:44px;object-fit:contain}
+.prv-t b{font-size:19px;font-variant-numeric:tabular-nums}.prv-t .k{color:var(--soft);font-size:14px;padding-inline:6px}
+.prv-t .fm{margin:0 1px}@media (max-width:480px){.prv{padding:18px 14px}.prv-t .fm{width:18px;height:18px;font-size:11px}}
+.prv-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:720px}
+.gls{margin-top:28px;max-width:560px}
+.gls ol{list-style:none;margin:0;padding:0}
+.gls li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gls li i{font-style:normal;color:var(--soft);text-align:right}.gls li b{font-size:20px;font-variant-numeric:tabular-nums}
+.dirA-m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;font-weight:700;background:#0d5c34;color:#fff;border-radius:12px;padding:12px 8px;margin:0 0 10px}
+.dirA-m strong{font:900 46px/1 "Big Shoulders Display",Impact,sans-serif}.dirA-m small{grid-column:1/-1;font-weight:600}
+.dirA-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.adm-c .dirA-g button{min-height:84px;font-size:18px;line-height:1.2}.adm-c .dirA-g button.r{background:#5b665f}
+.dirA-j{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.adm-c .dirA-j button{min-height:50px;text-align:left;background:#e7f2ec;color:#0b1a12}
+.dirA-l{list-style:none;margin:10px 0;padding:0}.dirA-l li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #ddd6c6}.dirA-l li span{flex:1 1 150px}
+.adm-c .dirA-l button{padding:8px 10px;font-size:14px}
+.adm-c label.dirA-c{display:flex;gap:9px;align-items:center;font-weight:600}.adm-c label.dirA-c input{width:20px;height:20px;flex:none;min-width:0}
+.dirA-p{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px 10px;align-items:center;margin:8px 0}.dirA-p input{width:70px;min-width:0}
+.adm-c button.adm-arm{background:#d7262e!important;color:#fff!important}
 /* NAVIDAD (26/12/2026): portada nevada con el Olentzero y nieve suave. Se quita sola el 7 de enero. Todo va con .hero.navidad */
 .hero.navidad{background:#dfe8ee}
 .hero.navidad #sky stop:first-child{stop-color:#d3e1ea}.hero.navidad #sky stop:last-child{stop-color:#f1f3f2}
@@ -4750,7 +4795,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    <p>En primavera jugó la Copa Vizcaya juvenil, en un grupo con el Luchana, el Zorroza, el Baracaldo, el Muñatones y la Academia Zorroza. Perdió 4-3 con el Baracaldo, le metió 7-0 al Muñatones y se cobró la revancha con un 3-2 al Baracaldo, pero cayó 4-1 en el campo del Luchana, que se clasificó.</p>
    <details class="todos">
     <summary>Ver los resultados de los juveniles que publicó el Hierro</summary>
-    <ol class="res-lista"><li><span class="rj">Liga</span><span class="rf">03/10</span><span>Zalla 3-3 Arbuyo</span></li><li><span class="rj">Liga</span><span class="rf">17/10</span><span>La Arboleda 3-1 Arbuyo</span></li><li><span class="rj">Liga</span><span class="rf">24/10</span><span>Arbuyo 3-1 Sopuerta</span></li><li><span class="rj">Liga</span><span class="rf">07/11</span><span>Arbuyo 4-1 Aranguren</span></li><li><span class="rj">Liga</span><span class="rf">02/01</span><span>Arbuyo 7-1 La Arboleda</span></li><li><span class="rj">Liga</span><span class="rf">16/01</span><span>Arbuyo 1-1 Ortuella</span></li><li><span class="rj">Liga</span><span class="rf">20/02</span><span>Arbuyo 5-1 Abanto</span></li><li><span class="rj">Copa</span><span class="rf">13/03</span><span>Baracaldo 4-3 Arbuyo</span></li><li><span class="rj">Copa</span><span class="rf">10/04</span><span>Arbuyo 7-0 Muñatones</span></li><li><span class="rj">Copa</span><span class="rf">01/05</span><span>Arbuyo 3-2 Baracaldo</span></li><li><span class="rj">Copa</span><span class="rf">08/05</span><span>Luchana 4-1 Arbuyo</span></li></ol>
+    <ol class="res-lista" data-juv="1"><li><span class="rj">Liga</span><span class="rf">03/10</span><span>Zalla 3-3 Arbuyo</span></li><li><span class="rj">Liga</span><span class="rf">17/10</span><span>La Arboleda 3-1 Arbuyo</span></li><li><span class="rj">Liga</span><span class="rf">24/10</span><span>Arbuyo 3-1 Sopuerta</span></li><li><span class="rj">Liga</span><span class="rf">07/11</span><span>Arbuyo 4-1 Aranguren</span></li><li><span class="rj">Liga</span><span class="rf">02/01</span><span>Arbuyo 7-1 La Arboleda</span></li><li><span class="rj">Liga</span><span class="rf">16/01</span><span>Arbuyo 1-1 Ortuella</span></li><li><span class="rj">Liga</span><span class="rf">20/02</span><span>Arbuyo 5-1 Abanto</span></li><li><span class="rj">Copa</span><span class="rf">13/03</span><span>Baracaldo 4-3 Arbuyo</span></li><li><span class="rj">Copa</span><span class="rf">10/04</span><span>Arbuyo 7-0 Muñatones</span></li><li><span class="rj">Copa</span><span class="rf">01/05</span><span>Arbuyo 3-2 Baracaldo</span></li><li><span class="rj">Copa</span><span class="rf">08/05</span><span>Luchana 4-1 Arbuyo</span></li></ol>
     <p class="src">Las fechas son las del periódico (los viernes), no las de los partidos, que se jugaban el fin de semana anterior. El Hierro no publicó todos los resultados de los juveniles.</p>
    </details>
    <div class="recortes-par">
@@ -8464,6 +8509,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
  window.ARB_CAL=cal;
  const esA=n=>n==="Arbuio";
  const ESC={"Gallarta B":"gallarta-b","Begoñako Arteagabe":"begonako-arteagabe","Arbuio":"arbuio","Peña Ath. Santurtzi":"pena-ath-santurtzi","San Pedro B":"san-pedro-b","Inter Trapa Minero":"inter-trapa-minero","Larramendi B":"larramendi-b","La Arboleda":"la-arboleda","Somorrostro B":"somorrostro-b","Menes":"menes","Ortuella B":"ortuella-b","Sodupe B":"sodupe-b","Kastretxetxua":"kastretxetxua","Aranguren B":"aranguren-b"};
+ window.ARB_ESC=n=>ESC[n]?`<img src="fotos/escudos/${ESC[n]}.webp" alt="" width="52" height="52">`:'';window.ARB_CLAS=clasif;
  const esc=n=>ESC[n]?`<img class="esc" src="fotos/escudos/${ESC[n]}.webp" alt="" width="24" height="24" loading="lazy">`:'';
  const fmt=(f,o)=>new Date(f+"T12:00:00").toLocaleDateString('es-ES',o);
  const jugado=p=>p[6]!=null;
@@ -9942,7 +9988,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-181842';
+ const V='20261231-184524';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10014,7 +10060,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const r=t.match(/^(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+)$/);if(!r)return;
    const L=r[1].trim(),gl=+r[2],gv=+r[3],V=r[4].trim(),casa=/Arbu[yi]o/i.test(L);if(!casa&&!/Arbu[yi]o/i.test(V))return;
    const ga=casa?gl:gv,gr=casa?gv:gl,res=ga>gr?'Victoria':ga<gr?'Derrota':'Empate';
-   EV.push({y:m>=8?y0:y0+1,m,d,temp,L,gl,gv,V,tit:res,txt:`${res} del Arbuyo ${casa?'en casa':'fuera de casa'}.`,href:'#historia-'+temp})})});
+   EV.push({y:m>=8?y0:y0+1,m,d,temp,L,gl,gv,V,juv:!!ol.dataset.juv,tit:res,txt:`${res} del ${ol.dataset.juv?'juvenil del ':''}Arbuyo ${casa?'en casa':'fuera de casa'}.`,href:'#historia-'+temp})})});
  if(!EV.length)return;
  const hoy=new Date(),hm=hoy.getMonth()+1,hd=hoy.getDate();
  const doy=(m,d)=>Math.round((Date.UTC(2001,m-1,d)-Date.UTC(2001,0,1))/864e5);const dh=doy(hm,hd);
@@ -10266,7 +10312,7 @@ window.HD_VOTO=true;
   const ultConv=(P.find(p=>p.convocados)||{}).convocados;
   let h='';
   sinRes.forEach(p=>{const lista=[...new Set([...(PL),...(ultConv||[])])],marc=new Set(CONV&&CONV.id===p.id?CONV.sel:(ultConv||PL));CONV={id:p.id,sel:[...marc]};
-   h+=`<div class="hd-res"><h4>🏁 Resultado · J${p.jornada} · ${cuando(p.inicio)}</h4><div class="adm-marc"><label>${esc(p.local)} <input type="number" id="hd-gl" min="0" max="30" value="0" inputmode="numeric"></label><b aria-hidden="true">–</b><label><input type="number" id="hd-gv" min="0" max="30" value="0" inputmode="numeric"> ${esc(p.visitante)}</label></div>
+   h+=`<div class="hd-res"><h4>🏁 Resultado · J${p.jornada} · ${cuando(p.inicio)}</h4><div class="adm-marc"><label>${esc(p.local)} <input type="number" id="hd-gl" min="0" max="30" value="${window.dirRes?dirRes(p)[0]:0}" inputmode="numeric"></label><b aria-hidden="true">–</b><label><input type="number" id="hd-gv" min="0" max="30" value="${window.dirRes?dirRes(p)[1]:0}" inputmode="numeric"> ${esc(p.visitante)}</label></div>
     ${window.HD_VOTO?'':'<div hidden>'}<p style="margin:10px 0 4px"><b>Convocados</b> (salen en la votación). Vienen marcados los de la última vez.</p><div class="hd-conv">${lista.map(n=>`<label><input type="checkbox" value="${esc(n)}"${marc.has(n)?' checked':''}> ${esc(n)}</label>`).join('')}</div>
     <div class="adm-fila"><input id="hd-otro" placeholder="Otro jugador (por ejemplo: 19 · Nombre)"><button type="button" data-hx="otro">Añadir</button></div>${window.HD_VOTO?'':'</div>'}
     <div class="adm-fila"><button type="button" data-hx="res" data-id="${p.id}">Guardar resultado y repartir puntos</button>${p.porras?'':`<button type="button" data-hx="quitar" data-id="${p.id}">Se ha aplazado: quitarlo</button>`}</div><p class="adm-nota">${p.porras} porras · ${p.animos} ánimos en el Txoko.</p></div>`});
@@ -10373,6 +10419,122 @@ window.HD_VOTO=true;
  mide();addEventListener('resize',()=>{mide()});document.addEventListener('visibilitychange',arranca);
  arranca()})();</script>
 <script src="bombo-aviso.js" defer></script>
+<script>
+/* PARTIDO EN DIRECTO, PREVIA Y GOLEADORES (31/12/2026) */
+(()=>{
+ const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const $=id=>document.getElementById(id),C=window.ARB_CAL||[],T=window.ARB_CLAS||[];
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const A=n=>/^arbu[iy]o$/i.test(n),nom=n=>A(n)?'S.D. Arbuio':String(n).replace(/ B$/,'\u00a0B'),img=n=>window.ARB_ESC&&ARB_ESC(n)||'';
+ const hoyM=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Madrid'});
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.ok?r.json():Promise.reject(new Error(r.status)));
+ const jor=$('jornada'),prox=C.find(p=>p[6]==null&&p[1]&&p[1]>=hoyM());
+
+ /* ---- Cómo llegan los equipos: sale solo del calendario y la clasificación de esta temporada (sin historia: aún no está completa) ---- */
+ const pv=document.createElement('aside');pv.className='prv';pv.id='previa';pv.hidden=true;pv.setAttribute('aria-labelledby','prv-t');if(jor)jor.after(pv);
+ const ics=p=>{const [y,m,d]=p[1].split('-').map(Number),[h,mi]=p[2].split(':').map(Number);
+  /* la hora de Madrid pasada a UTC */
+  let u=Date.UTC(y,m-1,d,h,mi);const M=new Date(u).toLocaleString('sv',{timeZone:'Europe/Madrid'});u-=Date.parse(M.replace(' ','T')+'Z')-u;
+  const f=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),tit=`${nom(p[3])} – ${nom(p[4])}`,campo='Campo de '+p[5],a=f(u),b=f(u+105*6e4);
+  if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)){
+   const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//S.D. Arbuio//ES','BEGIN:VEVENT','UID:arbuio-'+p[1]+'@sdarbuio.com','DTSTAMP:'+f(Date.now()),'DTSTART:'+a,'DTEND:'+b,'SUMMARY:'+tit,'LOCATION:'+campo.replace(/,/g,'\\,'),'URL:https://sdarbuio.com','END:VEVENT','END:VCALENDAR'].join('\r\n');
+   return `<a class="btn" download="partido-arbuio.ics" href="${esc(URL.createObjectURL(new Blob([s],{type:'text/calendar'})))}">📅 Apuntar en el calendario</a>`}
+  return `<a class="btn" target="_blank" rel="noopener" href="${esc('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&dates='+a+'/'+b+'&location='+encodeURIComponent(campo)+'&details='+encodeURIComponent('https://sdarbuio.com'))}">📅 Apuntar en el calendario</a>`};
+ /* la racha va del más antiguo al más reciente */
+ const racha=s=>{const L=[...s].reverse(),n=f=>{const i=L.findIndex(c=>!f(c));return i<0?L.length:i},g=n(c=>c==='G'),d=n(c=>c==='P'),sp=n(c=>c!=='P'),sg=n(c=>c!=='G');
+  return g>1?`ha ganado los últimos ${g} partidos`:d>1?`ha perdido los últimos ${d} partidos`:sp>2?`no ha perdido en los últimos ${sp} partidos`:sg>2?`no ha ganado en los últimos ${sg} partidos`:`viene de ${({G:'ganar',E:'empatar',P:'perder'})[L[0]]}`};
+ const previa=()=>{if(!prox||!jor)return;const casa=A(prox[3]),r=casa?prox[4]:prox[3],tn=T.find(x=>A(x[1])),tr=T.find(x=>x[1]===r);if(!tn||!tr||!tn[5]||!tr[5])return;
+  const fo=s=>[...s].map(c=>`<i class="fm ${c}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[c]}">${c}</i>`).join(''),f=(k,a,b)=>`<div>${a}</div><div class="k">${k}</div><div>${b}</div>`,B=x=>`<b>${x}</b>`;
+  let h=`<h3 id="prv-t">Cómo llegan los equipos</h3><div class="prv-t"><div class="prv-e">${img(tn[1])}S.D. Arbuio</div><div class="prv-e"></div><div class="prv-e">${img(r)}${esc(nom(r))}</div>`
+   +[['Puesto',x=>x[0]+'.º'],['Puntos',x=>x[2]],['Ganados',x=>x[7]],['Empatados',x=>x[8]],['Perdidos',x=>x[9]],['Goles a favor',x=>x[3]],['Goles en contra',x=>x[4]]].map(([k,v])=>v(tn)==null||v(tr)==null?'':f(k,B(v(tn)),B(v(tr)))).join('')+f('Últimos 5',fo(tn[5]),fo(tr[5]))+'</div>';
+  const J=C.filter(p=>p[6]!=null&&A(casa?p[3]:p[4])),q={G:0,E:0,P:0};J.forEach(p=>{const a=casa?p[6]:p[7],b=casa?p[7]:p[6];q[a>b?'G':a<b?'P':'E']++});
+  const pl=(n,a)=>n?`${n} ${a}${n===1?'':'s'}`:(a==='empate'?'ningún ':'ninguna ')+a,ida=C.find(p=>p!==prox&&p[6]!=null&&(p[3]===r||p[4]===r));
+  h+=`<ul class="prv-l"><li><span>El <b>Arbuio</b> ${racha(tn[5])}.${J.length?` Esta temporada, ${casa?'en casa':'fuera'}, lleva ${pl(q.G,'victoria')}, ${pl(q.E,'empate')} y ${pl(q.P,'derrota')}.`:''}</span></li><li><span>${/^La /.test(r)?'':'El '}<b>${esc(nom(r))}</b> ${racha(tr[5])}.</span></li>${ida?`<li><span>En la primera vuelta: <b>${esc(ida[3])} ${ida[6]}-${ida[7]} ${esc(ida[4])}</b>.</span></li>`:''}</ul>`;
+  if(prox[2])h+=`<p style="margin:18px 0 0">${ics(prox)}</p>`;
+  pv.innerHTML=h;pv.hidden=false};
+ try{previa()}catch(_){}
+
+ /* ---- El marcador en directo y la tabla de goleadores ---- */
+ const dc=document.createElement('article');dc.className='dir-card';dc.id='directo';dc.hidden=true;dc.setAttribute('aria-label','Partido en directo');const ref=$('hoy')||jor;if(ref)ref.before(dc);
+ const gl=document.createElement('div');gl.className='gls';gl.id='goleadores';gl.hidden=true;const te=document.querySelector('#temporada .wrap');if(te)te.appendChild(gl);
+ let D=null,t0=0,antes='',salto=false;
+ const min=()=>{const m=Math.floor((D.seg+(Date.now()-t0)/1000)/60)+1;return D.estado==='desc'?'Descanso':D.estado==='2'?(m>45?'90+':(45+m)+"'"):(m>45?'45+':m+"'")};
+ const lin=g=>`<li class="${g.n?'':'r'}"><span>${g.m}'</span>${g.n?`⚽ ${g.j==='En propia puerta'?'En propia puerta':g.j?esc(g.j):'Gol del Arbuio'}`:`Gol del ${esc(D.casa?D.visit:D.local)}`}</li>`;
+ const pinta=()=>{const v=!!D;dc.hidden=!v;if(jor)jor.hidden=v;if(v||!prox)pv.hidden=true;else if(pv.innerHTML)pv.hidden=false;if(!v){antes='';return}
+  const fin=D.estado==='final',m=`${D.gl} – ${D.gv}`,gol=antes&&antes!==m;antes=m;
+  dc.innerHTML=`<div class="dir-cab"><span class="dir-vivo${fin?' fin':''}">${fin?'Final del partido':'En directo'}</span>${fin?'':`<span id="dir-min">${min()}</span>`}</div>
+   <div class="dir-m"><div class="dir-eq">${img(D.local)}${esc(nom(D.local))}</div><div class="dir-num${gol?' gol':''}" aria-live="polite">${m}</div><div class="dir-eq">${img(D.visit)}${esc(nom(D.visit))}</div></div>
+   ${D.goles.length?`<ul class="dir-gs">${D.goles.map(lin).join('')}</ul>`:''}${fin?'':'<p class="dir-n">Se actualiza solo. Lo cuenta la gente del club desde el campo.</p>'}`;
+  if(!salto&&location.hash==='#directo'){salto=true;dc.scrollIntoView()}};
+ const tabla=e=>{const L=e.tabla||[];gl.hidden=!L.length;if(!L.length)return;let pos=0,ant=null;
+  gl.innerHTML=`<h3>Goleadores</h3><ol>${L.map((x,i)=>{if(x.n!==ant){pos=i+1;ant=x.n}return `<li><i>${pos}</i><span>${esc(x.j)}</span><b>${x.n}</b></li>`}).join('')}</ol>`
+   +(e.previos||!e.desde?'':`<p class="sample">Contando los goles desde el ${new Date(e.desde+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}.</p>`)};
+ let prue=0;
+ const mira=()=>rpc('directo_estado').then(e=>{if(!e)return;D=e.partido;t0=Date.now();pinta();tabla(e)}).catch(()=>{});
+ window.dirRes=p=>D&&D.fecha===new Date(p.inicio).toLocaleDateString('sv',{timeZone:'Europe/Madrid'})?[D.gl,D.gv]:[0,0];
+ window.dirMira=mira;mira();
+ setInterval(()=>{if(document.hidden)return;prue++;const vivo=D&&D.estado!=='final',dia=C.some(p=>p[1]===hoyM());if(vivo||(dia&&prue%4===0))mira();else if(D&&prue%20===0)mira()},15000);
+ setInterval(()=>{const x=$('dir-min');if(x&&D)x.textContent=min()},5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(D||C.some(p=>p[1]===hoyM())))mira()});
+ addEventListener('hashchange',()=>{if(location.hash==='#directo'&&dc.hidden)mira()});
+
+ /* ---- El panel del club ---- */
+ const ov=$('adm-ov');if(!ov)return;
+ const FN='https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos';
+ const clave=()=>{try{return sessionStorage.getItem('arbuioClave')||''}catch(_){return ''}};
+ const PL=(window.ARB_PLANT||[]).filter(p=>p.dorsal!=null&&p.grupo!=='Cuerpo técnico');
+ const s=document.createElement('section');s.className='adm-c';s.id='adm-dir';s.innerHTML='<h3>⚽ Partido en directo</h3><div id="dirA"><p>Pon la clave del club para verlo.</p></div><p class="adm-msg" id="dirA-m" role="status"></p><details id="dirA-prev" hidden><summary>Goles de los partidos anteriores</summary><div id="dirA-pv"></div></details>';
+ const viejo=[...ov.querySelectorAll('.adm-c')].find(x=>x.querySelector('#adm-partido'));$('adm-cl').after(s);
+ if(viejo){const d=document.createElement('details');d.innerHTML='<summary>Mandar el descanso o el final a mano (si falla lo de arriba)</summary>';[...viejo.childNodes].forEach(n=>{if(n.nodeName!=='H3')d.appendChild(n)});s.appendChild(d);viejo.remove()}
+ const P=$('dirA'),M=$('dirA-m');let E=null,modo='',arm='',tA=0,oc=false,pru=false,kA='',pend=null;
+ const bt=(x,t,c,id)=>{const k=x+(id||'');return `<button type="button" data-dx="${x}"${id?` data-id="${id}"`:''} class="${c||''}${arm===k?' adm-arm':''}">${arm===k?'¿Seguro? Pulsa otra vez':t}</button>`};
+ const mA=p=>{const m=Math.floor((p.seg+(Date.now()-tA)/1000)/60)+1;return p.estado==='desc'?'Descanso':p.estado==='final'?'Final':p.estado==='2'?'2.ª parte · min. '+(m>45?'90+':45+m):'1.ª parte · min. '+(m>45?'45+':m)};
+ const elige=id=>`<h4>${id?'¿Quién lo metió?':'⚽ ¡Gol! ¿Quién ha sido?'}</h4><div class="dirA-j">${PL.map(p=>`<button type="button" data-dx="de" data-j="${esc(p.nombre)}">${p.dorsal} · ${esc(p.nombre)}</button>`).join('')}<button type="button" data-dx="de" data-j="En propia puerta">En propia puerta</button><button type="button" data-dx="de" data-j="">No lo sé todavía</button></div><div class="adm-fila"><input id="dirA-o" placeholder="Otro jugador" aria-label="Otro jugador"><button type="button" data-dx="otro">Poner</button></div><div class="adm-fila"><button type="button" data-dx="volver" class="adm-borra">Cancelar</button></div>`;
+ const pA=()=>{const p=E&&E.partido;if(!E)return;$('dirA-prev').hidden=false;
+  if(modo)return void(P.innerHTML=elige(modo==='nuevo'?0:modo));
+  if(!p){const h=hoyM(),c=C.find(x=>x[1]===h)||prox;
+   P.innerHTML=c?`<p>${c[1]===h?'Hoy':'Próximo partido'}: <b>${esc(c[3])} – ${esc(c[4])}</b>${c[2]?' · '+c[2]+' h':''}</p>${c[1]===h?'':'<p class="adm-nota">Hoy no hay partido: solo se puede hacer una prueba.</p>'}<label class="dirA-c"><input type="checkbox" id="dirA-pr"${pru||c[1]!==h?' checked':''}${c[1]===h?'':' disabled'}> Es una prueba: no manda avisos ni sale en la web</label><div class="adm-fila">${bt('empezar','▶️ Empieza el partido')}</div>`:'<p>No hay partidos en el calendario.</p>';return}
+  const vivo=p.estado!=='final',riv=p.casa?p.visit:p.local;
+  P.innerHTML=(p.prueba?'<p class="adm-aviso">🧪 Es una prueba: no manda avisos ni sale en la web.</p>':'')
+   +`<div class="dirA-m"><span>${esc(p.local)}</span><strong>${p.gl} – ${p.gv}</strong><span>${esc(p.visit)}</span><small id="dirA-t">${mA(p)}</small></div>`
+   +(vivo?`<div class="dirA-g">${bt('nuestro','⚽ Gol del Arbuio')}${bt('rival','Gol del '+esc(riv),'r')}</div><div class="adm-fila">${p.estado==='1'?bt('descanso','⏸️ Descanso'):p.estado==='desc'?bt('segunda','▶️ Empieza la 2.ª parte'):''}${p.estado==='2'?bt('final','🏁 Final'):''}</div>`:`<p>El partido ha terminado. Acuérdate de guardar el resultado también en «Porra y jugador del partido».</p><div class="adm-fila">${bt('reabrir','↩ No había terminado','adm-borra')}</div>`)
+   +(p.goles.length?`<ul class="dirA-l">${[...p.goles].reverse().map(g=>`<li><span>${g.m}' ${g.n?esc(g.j||'Arbuio (sin goleador)'):esc(riv)}</span>${g.n?`<button type="button" data-dx="cambia" data-id="${g.id}">Goleador</button>`:''}${bt('quitar','Quitar','adm-borra',g.id)}</li>`).join('')}</ul>`:'')
+   +(p.prueba||!p.goles.length?`<div class="adm-fila">${bt('borrar',p.prueba?'Terminar la prueba y borrarla':'Borrar este partido','adm-borra')}</div>`:'')};
+ const pvA=()=>{const V=E.previos||{},N=[...new Set([...PL.map(p=>p.nombre),...Object.keys(V)])];$('dirA-pv').innerHTML=`<p>Pon cuántos goles llevaba cada uno antes de empezar a usar el directo. Se suman a la tabla de goleadores de la página Equipo.</p><div class="dirA-p">${N.map((n,i)=>`<label for="gp${i}" style="margin:0">${esc(n)}</label><input type="number" id="gp${i}" data-gp="${esc(n)}" min="0" max="99" inputmode="numeric" value="${V[n]||''}" placeholder="0">`).join('')}</div><div class="adm-fila"><button type="button" data-dx="previos">Guardar los goles</button></div>`};
+ const pide=async(a,d)=>{const r=await rpc('club_directo',{p_clave:clave(),p_accion:a,p_datos:d||{}});if(r.ok){E=r;tA=Date.now()}return r};
+ const carga=async()=>{if(oc)return;if(!clave()){P.innerHTML='<p>Pon la clave del club arriba para verlo.</p>';E=null;return}
+  try{const n=!E;await pide('estado');if(!modo&&!arm)pA();if(n)pvA()}catch(_){if(!E)P.innerHTML='<p>No se ha podido cargar. Mira la clave y la conexión. Si es la primera vez, falta ejecutar en Supabase el SQL del partido en directo.</p>'}};
+ const avisa=async(ev,id,forzar)=>{if(E.partido&&E.partido.prueba){M.textContent='✓ Apuntado. Al ser una prueba, no se manda ningún aviso.';return}
+  M.textContent='✓ Apuntado. Mandando el aviso…';
+  try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'directo',clave:clave(),evento:ev,id,forzar:!!forzar})}).then(r=>r.json());
+   if(r.ya&&(ev==='descanso'||ev==='final'))M.innerHTML=`Ese aviso ya se mandó hoy. <button type="button" class="adm-mini" data-dx="otra" data-ev="${ev}">Mandarlo otra vez</button>`;
+   else M.textContent=r.ok?(r.ya?'✓ Apuntado. El aviso ya se había mandado.':`✓ Apuntado y avisado a ${r.enviados} móvil${r.enviados===1?'':'es'}.`):'✓ Apuntado en la web, pero el aviso a los móviles no ha salido.'}
+  catch(_){M.textContent='✓ Apuntado en la web, pero el aviso a los móviles no ha salido.'}};
+ const nuevoRef=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+ const gol=async(n,j)=>{pend=pend||{nuestro:n,jugador:j||'',ref:nuevoRef()};pend.jugador=j||'';
+  const r=await pide('gol',pend);if(!r.ok||!r.gol)throw 0;pend=null;modo='';pA();dirMira();await avisa('gol',r.gol)};
+ s.addEventListener('click',async e=>{const b=e.target.closest('[data-dx]');if(!b||oc)return;const x=b.dataset.dx,id=+b.dataset.id||0,k=x+(id||'');
+  if(x==='volver'){modo='';pend=null;pA();return}
+  if(x==='nuestro'){arm='';M.textContent='';pend=null;modo='nuevo';pA();return}
+  if(x==='cambia'){arm='';modo=id;pA();return}
+  if(['empezar','rival','descanso','segunda','final','quitar','borrar','reabrir'].includes(x)&&arm!==k){pru=!!($('dirA-pr')&&$('dirA-pr').checked);arm=k;pA();setTimeout(()=>{if(arm===k&&!oc){arm='';if(!modo)pA()}},5000);return}
+  arm='';oc=true;b.disabled=true;M.textContent='Guardando…';
+  try{
+   if(x==='de'||x==='otro'){const j=x==='otro'?$('dirA-o').value.trim():b.dataset.j;if(x==='otro'&&!j){M.textContent='Escribe el nombre.'}
+    else if(modo==='nuevo')await gol(true,j);else{await pide('goleador',{id:modo,jugador:j});modo='';pA();dirMira();M.textContent='✓ Goleador guardado.'}}
+   else if(x==='rival'){if(pend&&pend.nuestro)pend=null;await gol(false,'')}
+   else if(x==='otra')await avisa(b.dataset.ev,0,true);
+   else if(x==='previos'){const g={};s.querySelectorAll('[data-gp]').forEach(i=>{const n=parseInt(i.value,10);if(n>0)g[i.dataset.gp]=n});const r=await pide('previos',{goles:g});M.textContent=r.ok?'✓ Goles guardados. Ya salen en la página Equipo.':'No se han podido guardar.';dirMira()}
+   else if(x==='empezar'){const h=hoyM(),c=C.find(y=>y[1]===h)||prox;const r=await pide('empezar',{local:c[3],visit:c[4],casa:A(c[3]),prueba:c[1]!==h||pru});
+    if(!r.ok){M.textContent=r.motivo==='ya'?'Ese partido ya estaba empezado.':'No se ha podido empezar.';await pide('estado');pA()}else{pA();dirMira();await avisa('empieza')}}
+   else if(x==='quitar'){const r=await pide('quitar',{id});pA();dirMira();if(r.avisado)await avisa('corrige');else M.textContent='✓ Gol quitado.'}
+   else{const r=await pide(x);if(!r.ok)M.textContent='No se puede borrar: ya tiene goles apuntados.';else{pA();dirMira();if(x==='descanso'||x==='final')await avisa(x);else M.textContent=x==='borrar'?'✓ Borrado.':'✓ Apuntado.'}}
+  }catch(_){M.textContent='⚠️ No se ha guardado. Mira la cobertura y pulsa otra vez.';if(b.isConnected)b.disabled=false;if(!modo&&E)pA()}
+  oc=false});
+ new MutationObserver(()=>{if(!ov.hidden)carga()}).observe(ov,{attributes:true,attributeFilter:['hidden']});
+ let n=0;setInterval(()=>{if(ov.hidden)return;const k=clave();if(k!==kA){kA=k;E=null;carga();return}if(E&&E.partido){const t=$('dirA-t');if(t)t.textContent=mA(E.partido);if(++n%5===0&&!document.hidden&&!modo&&!arm)carga()}},2000);
+})();
+</script>
 </body>
 
 
