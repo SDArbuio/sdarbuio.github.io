@@ -9008,7 +9008,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('alb-nota').innerHTML='La foto se consigue por trozos, como las de los equipos. Toca un cromo para darle la vuelta.'};
   const verT=t=>{
    const sec=$('cromos'),T=HIST.find(x=>x.t===t),CPg=Object.hasOwn(CPD,t||''),RK=t==='ranking',AM=t==='ambigu',JG=t==='joyas'||RK,PPg=t==='pachuco'||CPg||JG||AM,VI=t==='victorias'&&VICTORIAS().length>0;
-   document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T||PPg||VI?t:'actual'))));
+   vicTab();document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T||PPg||VI?t:'actual'))));
    {const on=document.querySelector('#alb-tabs [aria-pressed="true"]');if(on){const c=$('alb-tabs');c.scrollLeft=on.offsetLeft-c.offsetLeft-c.clientWidth/2+on.offsetWidth/2}}
    sec.classList.toggle('vint',!!T||PPg);sec.classList.toggle('ppg',PPg);sec.classList.toggle('joy',JG);sec.classList.toggle('amb',AM);
    CUR=T||PPg||VI?t:'actual';const SEC=SECS.includes(CUR);sec.classList.toggle('seccion',SEC);if(!SEC)HOJA=CUR;barra();
@@ -9040,18 +9040,18 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const ESCS=HIST.map(T=>({...escH(T),T,esc:1}));
   /* EXCLUSIVOS (20/12/2026): cromos que solo salen en un sobre concreto; no entran en los sorteos ni cuentan para completar el álbum */
   const DESTS=[],EXCLS=[];HIST.forEach(T=>destH(T).forEach(d=>(d.ex?EXCLS:DESTS).push({id:d.id,t:T.t,T,d,dest:1})));
-  /* EL DERBI (31/12/2026): sobre de la victoria del Arbuio – Larramendi B del 03/01/2027. Dos cromos exclusivos: la foto del equipo con el resultado y el del derbi.
-     Con listo:false no se reparte NINGÚN sobre de ese partido aunque el club ya haya metido el resultado: se pone true cuando están subidas las dos imágenes. */
-  const DERBI={rival:/larramendi/i,ini:'2027-01-02T00:00:00+01:00',fin:'2027-01-05T00:00:00+01:00',listo:false};
+  /* EL DERBI (31/12/2026): sobre de la victoria del Arbuio – Larramendi B del 03/01/2027, con el cromo exclusivo del derbi. Sale solo cuando el club guarda en Admin un resultado con victoria.
+     Cada victoria tendrá su cromo vertical, sin foto del equipo (decisión del usuario). ganado:true enseña la página «Victorias» a todos; mientras es false, solo a quien ya tiene el sobre o el cromo. */
+  const DERBI={rival:/larramendi/i,ini:'2027-01-02T00:00:00+01:00',fin:'2027-01-05T00:00:00+01:00',ganado:false};
   const DERBI_X=[
-   {n:'La victoria',nl:'La victoria en el derbi',k:1,top:'La victoria del derbi',hz:1,ex:1,full:'fotos/cromos/2026-27/derbi-victoria.webp',txt:'El equipo que ganó el derbi al Larramendi B en Basteita, el domingo 3 de enero de 2027.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi-foto'},
-   {n:'El derbi',nl:'El derbi',k:2,top:'Arbuyo – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
+   {n:'El derbi',nl:'El derbi',k:1,top:'Arbuyo – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
   ].map(d=>({id:d.id,t:'2026-27',T:{t:'2026-27'},d,dest:1,go:'victorias'}));
   /* Página «Victorias» del álbum, a continuación de 2026-27 (idea del usuario, 31/12/2026). Al acabar la temporada, su contenido pasa debajo de la plantilla en 2026-27 y la página se quita. Cada victoria nueva se añade arriba. */
-  const VICTORIAS=()=>DERBI.listo?[{dia:'03-01-2027',x:DERBI_X}]:[];
+  const VICTORIAS=()=>(DERBI.ganado||COL.has('2026-27/derbi')||(COL.s.vic||[]).includes('derbi'))?[{dia:'03-01-2027',x:DERBI_X}]:[];
+  const vicTab=()=>{const t=$('alb-tabs');if(t&&t.children.length&&VICTORIAS().length&&!t.querySelector('[data-t="victorias"]'))t.insertAdjacentHTML('beforeend','<button type="button" data-t="victorias" aria-pressed="false">🏆 Victorias</button>')};
   const renderVict=()=>{const todo=MODO==='todo',V=VICTORIAS(),L=V.flatMap(v=>v.x),n=L.filter(x=>COL.has(x.id)).length;
    return {html:V.map(v=>`<div class="alb-vg">${v.x.map(x=>(todo||COL.has(x.id))?cardD(x.T,x.d):`<div class="cvh cvdh${x.d.hz?' hz':''}" aria-label="Te falta el cromo exclusivo ${esc(x.d.nl)}"><b>★</b><span>${esc(x.d.n)}</span><em>Exclusivo · ${esc(v.dia)}</em></div>`).join('')}</div>`).join(''),
-    cont:todo?`<b>${L.length}</b><span>cromos</span>`:`<b>${n}/${L.length}</b><span>pegados</span>`,nota:'Cada victoria del Arbuio tiene sus cromos. Solo salen en el sobre que regala el club cuando ganamos: entra después del partido para no perderlo.'}};
+    cont:todo?`<b>${L.length}</b><span>cromos</span>`:`<b>${n}/${L.length}</b><span>pegados</span>`,nota:'Cada victoria del Arbuio tiene su cromo. Solo sale en el sobre que regala el club cuando ganamos: entra después del partido para no perderlo.'}};
   const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
   const PPI=[];[PPD.prats].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
   TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);PLANTILLA.filter(p=>p.leyenda).forEach(p=>DESTS.push({id:ACTID(p),t:'2026-27',p}));
@@ -9129,12 +9129,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const vicPend=()=>(COL.s.pend||[]).includes('victoria');
   /* Edición Pirri: el sobre de la victoria del Gallarta B – Arbuio (20/12/2026) trae el cromo exclusivo de Pirri, hasta que se cierra la votación (lunes 21/12, 22:00) */
   /* ¿El sobre de la victoria que tiene pendiente es el del derbi? */
-  const ES_DERBI=()=>DERBI.listo&&(COL.s.vic||[]).includes('derbi')&&!COL.has('2026-27/derbi');
+  const ES_DERBI=()=>(COL.s.vic||[]).includes('derbi')&&!COL.has('2026-27/derbi');
   const PIRRI_ON=()=>Date.now()<Date.parse('2026-12-21T22:00:00+01:00');
   window.chkVic=()=>{try{const D=window.HD_D,v=D&&!D.prueba&&D.voto;if(!v||v.gl==null||v.gv==null||!v.id)return;
     const A=/arbu[iy]o/i,gana=(A.test(v.local||'')&&+v.gl>+v.gv)||(A.test(v.visitante||'')&&+v.gv>+v.gl);if(!gana)return;
     if(v.hasta&&Date.now()>Date.parse(v.hasta))return;const k='p'+v.id;if((COL.s.vic||[]).includes(k))return;
-    const ah=Date.now(),der=DERBI.rival.test((v.local||'')+' '+(v.visitante||''))&&ah>Date.parse(DERBI.ini)&&ah<Date.parse(DERBI.fin);if(der&&!DERBI.listo)return;
+    const ah=Date.now(),der=DERBI.rival.test((v.local||'')+' '+(v.visitante||''))&&ah>Date.parse(DERBI.ini)&&ah<Date.parse(DERBI.fin);
     COL.s.vic=[...(COL.s.vic||[]),k,...(der?['derbi']:[])].slice(-30);COL.s.pend=[...(COL.s.pend||[]),'victoria'];COL.save();csPend();barra()}catch(_){}};
   window.addEventListener('hd-estado',()=>window.chkVic());
   if(window.HD_D)setTimeout(()=>window.chkVic(),0);
@@ -9147,7 +9147,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
    const esp=EXTRA?0:EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
    $('sobre-t').textContent=EXTRA==='pirri'?'¡Regalo del club!':EXTRA==='victoria'?(ES_DERBI()?'¡El derbi es nuestro!':'¡Sobre de la victoria!'):EXTRA==='partido'?'¡Sobre especial de día de partido!':EXTRA?'¡Sobre de día de partido!':esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
-   $('sobre-sub').textContent=EXTRA==='pirri'?'Empate en Gallarta, en un campo difícil y bajo la lluvia. Los chavales lo dieron todo y el club te regala este sobre: el cromo exclusivo de Pirri y un jugador actual en oro. No gasta tu sobre de la semana.':EXTRA==='victoria'?(ES_DERBI()?'¡Ha ganado el Arbuio! 5 cromos: un jugador actual en oro, la foto del equipo con el resultado, el cromo del derbi y dos al azar. No gasta tu sobre de la semana.':PIRRI_ON()?'¡Ha ganado el Arbuio! Edición Pirri: 5 cromos, con el cromo exclusivo de Pirri, un jugador actual en oro, uno de 2003-04 y dos sorpresas. No gasta tu sobre de la semana.':'¡Ha ganado el Arbuio! El club te regala este sobre especial: 5 cromos, con un jugador actual en oro, uno de 2003-04 y tres sorpresas que pueden ser muy buenas. No gasta tu sobre de la semana.'):EXTRA==='partido'?'Trae 6 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y tres sorpresas que pueden ser muy buenas. Más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y dos más. No gasta tu sobre de la semana.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
+   $('sobre-sub').textContent=EXTRA==='pirri'?'Empate en Gallarta, en un campo difícil y bajo la lluvia. Los chavales lo dieron todo y el club te regala este sobre: el cromo exclusivo de Pirri y un jugador actual en oro. No gasta tu sobre de la semana.':EXTRA==='victoria'?(ES_DERBI()?'¡Ha ganado el Arbuio! 5 cromos: un jugador actual en oro, el cromo exclusivo del derbi y tres al azar. No gasta tu sobre de la semana.':PIRRI_ON()?'¡Ha ganado el Arbuio! Edición Pirri: 5 cromos, con el cromo exclusivo de Pirri, un jugador actual en oro, uno de 2003-04 y dos sorpresas. No gasta tu sobre de la semana.':'¡Ha ganado el Arbuio! El club te regala este sobre especial: 5 cromos, con un jugador actual en oro, uno de 2003-04 y tres sorpresas que pueden ser muy buenas. No gasta tu sobre de la semana.'):EXTRA==='partido'?'Trae 6 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y tres sorpresas que pueden ser muy buenas. Más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y dos más. No gasta tu sobre de la semana.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
    /* Tres ediciones del sobre de la semana (16/12/2026): van rotando, una cada sobre */
    /* La de la plantilla tiene 6 versiones con todos los jugadores de 2026-27: cada persona las ve en orden, una cada tres sobres */
    const nS=window.__ED!=null?window.__ED:COL.s.n,ED0=EXTRA==='pirri'?{k:'pirri',nom:'EDICIÓN PIRRI · REGALO DEL CLUB',src:'fotos/sobres/pirri.webp'}:(EXTRA==='victoria'&&PIRRI_ON())?{k:'pirri',nom:'EDICIÓN PIRRI · SOBRE DE LA VICTORIA',src:'fotos/sobres/pirri.webp'}:(!esp&&!EXTRA)?SOB_ED[nS%SOB_ED.length]:null,ED=ED0&&ED0.n?{...ED0,src:`fotos/sobres/plantilla-${Math.floor(nS/SOB_ED.length)%ED0.n+1}.webp`}:ED0;
@@ -9274,7 +9274,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="1">Especial: foto</button><button type="button" data-p="2">Especial: destacado</button>';document.body.appendChild(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='n'?0:+b.dataset.p)})}
   $('sobre-fab').hidden=!(PRUEBA||disp());
-  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>'+(VICTORIAS().length?'<button type="button" data-t="victorias" aria-pressed="false">🏆 Victorias</button>':'');
+  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';vicTab();
   {const b29=document.querySelector('#alb-tabs [data-t="1929-30"]');if(b29)b29.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1929" aria-pressed="false">'+CPD['inaug-1929'].tab+'</button>')}
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
@@ -9825,7 +9825,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-174152';
+ const V='20261231-174338';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
