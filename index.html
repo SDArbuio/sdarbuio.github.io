@@ -1260,7 +1260,6 @@ body.vc #cromos.vint{--papel:#e8dcbc;background:#e8dcbc url("data:image/svg+xml,
 .est-p84 .ec .fx-esc{position:static;width:66%}
 .est-p84 .cv-rol{bottom:4cqw;background:#c8202f}
 /* Cromos en horizontal (20/12/2026): ocupan dos columnas del álbum */
-#cromos .alb-vsub{margin:-6px 0 12px;font-weight:600;color:#fff}
 .cv.hz,.cvh.hz{aspect-ratio:7/5}.alb-vg>.hz{grid-column:span 2}
 /* 2006-07: cromo de mediados de los 2000, diseño propio: cartulina blanca, franja verde con estrellas y la temporada, foto con esquinas redondeadas, nombre grande abajo y escudo en la esquina */
 .est-m07 .fx{background:#fff;border-radius:2.4cqw;box-shadow:inset 0 0 0 .6cqw #e4e7e5,0 3px 8px rgba(0,0,0,.35)}
@@ -9049,9 +9048,9 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    {n:'El derbi',nl:'El derbi',k:2,top:'Arbuyo – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
   ].map(d=>({id:d.id,t:'2026-27',T:{t:'2026-27'},d,dest:1,go:'victorias'}));
   /* Página «Victorias» del álbum, a continuación de 2026-27 (idea del usuario, 31/12/2026). Al acabar la temporada, su contenido pasa debajo de la plantilla en 2026-27 y la página se quita. Cada victoria nueva se añade arriba. */
-  const VICTORIAS=()=>DERBI.listo?[{tit:'Arbuio – Larramendi B',sub:'Jornada 11 · 3 de enero de 2027',x:DERBI_X}]:[];
+  const VICTORIAS=()=>DERBI.listo?[{dia:'03-01-2027',x:DERBI_X}]:[];
   const renderVict=()=>{const todo=MODO==='todo',V=VICTORIAS(),L=V.flatMap(v=>v.x),n=L.filter(x=>COL.has(x.id)).length;
-   return {html:V.map(v=>`<h3 class="alb-g">${esc(v.tit)}</h3><p class="alb-vsub">${esc(v.sub)}</p><div class="alb-vg">${v.x.map(x=>(todo||COL.has(x.id))?cardD(x.T,x.d):`<div class="cvh cvdh${x.d.hz?' hz':''}" aria-label="Te falta el cromo exclusivo ${esc(x.d.nl)}"><b>★</b><span>${esc(x.d.n)}</span><em>Exclusivo</em></div>`).join('')}</div>`).join(''),
+   return {html:V.map(v=>`<div class="alb-vg">${v.x.map(x=>(todo||COL.has(x.id))?cardD(x.T,x.d):`<div class="cvh cvdh${x.d.hz?' hz':''}" aria-label="Te falta el cromo exclusivo ${esc(x.d.nl)}"><b>★</b><span>${esc(x.d.n)}</span><em>Exclusivo · ${esc(v.dia)}</em></div>`).join('')}</div>`).join(''),
     cont:todo?`<b>${L.length}</b><span>cromos</span>`:`<b>${n}/${L.length}</b><span>pegados</span>`,nota:'Cada victoria del Arbuio tiene sus cromos. Solo salen en el sobre que regala el club cuando ganamos: entra después del partido para no perderlo.'}};
   const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
   const PPI=[];[PPD.prats].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
@@ -9826,7 +9825,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-173842';
+ const V='20261231-174152';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
