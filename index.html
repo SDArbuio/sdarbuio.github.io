@@ -186,6 +186,7 @@ html{scroll-padding-top:calc(var(--navh,60px) + 8px)}
  .tl .dot{margin-left:5px}
 }
 @media(prefers-reduced-motion:no-preference){.ball{animation:roll 6s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:no-preference){.ball-s{animation:roll-s 6s ease-in-out infinite alternate}}@keyframes roll-s{to{transform:translateX(140px)}}
 @keyframes roll{from{transform:translateX(0) rotate(0)}to{transform:translateX(140px) rotate(360deg)}}
 
 :root{--gt:light-dark(#0d5c34,#6fd39d)}
@@ -2404,6 +2405,8 @@ body.ve .hero,body.ve .centb,body.ve section:not(#temporada):not(#equipo):not(#t
 .hero.navidad .sombras-d,.hero.navidad .sombras-m{fill:#7f97a7}
 .olentzero2{position:absolute;right:0;bottom:0;height:min(420px,64%);aspect-ratio:612/860;z-index:2;pointer-events:none;transform-origin:100% 100%;filter:drop-shadow(-6px 6px 10px rgba(40,60,75,.2))}
 .olentzero2 img{display:block;width:100%;height:100%}
+/* (31/12) con nieve, balón naranja */
+.hero.navidad .ball circle,.hero.navidad .bc-bola circle[fill="#fff"]{fill:#ff7a1a}
 .hero.navidad .balon-cta,.hero.navidad .carnet{z-index:3}
 .olentzero2{animation:oz-asoma 1.3s cubic-bezier(.2,.8,.25,1.12) .5s both,oz-hola 2.4s ease-in-out 2s 2}
 @keyframes oz-asoma{from{transform:translateX(100%)}to{transform:none}}
@@ -2782,7 +2785,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    <!-- foco delantero, a la izquierda -->
    <g transform="translate(168 238) scale(1.12)" class="foco2"><ellipse cx="0" cy="200" rx="16" ry="3.5" fill="#0b3d23" opacity=".28"/><rect x="-4" y="0" width="8" height="200" fill="#4b5a52"/><rect x="-30" y="-24" width="60" height="30" rx="3" fill="#4b5a52"/><g fill="#fff8d6"><circle cx="-16" cy="-9" r="7"/><circle cx="0" cy="-9" r="7"/><circle cx="16" cy="-9" r="7"/></g></g>
    <!-- balón -->
-   <g transform="translate(700 560)"><ellipse cx="0" cy="26" rx="26" ry="6" fill="#0b3d23" opacity=".3"/><g class="ball" style="transform-box:fill-box;transform-origin:center"><circle r="24" fill="#fff"/><path d="M0-9l9 6-3 10H-6l-3-10z" fill="#0b1a12"/><path d="M0-24v15M9-3l13-5M6 7l9 12M-6 7l-9 12M-9-3l-13-5" stroke="#0b1a12" stroke-width="2"/></g></g>
+   <g transform="translate(700 560)"><ellipse class="ball-s" cx="0" cy="26" rx="26" ry="6" fill="#0b3d23" opacity=".3"/><g class="ball" style="transform-box:fill-box;transform-origin:center"><circle r="24" fill="#fff"/><path d="M0-9l9 6-3 10H-6l-3-10z" fill="#0b1a12"/><path d="M0-24v15M9-3l13-5M6 7l9 12M-6 7l-9 12M-9-3l-13-5" stroke="#0b1a12" stroke-width="2"/></g></g>
    <!-- camiseta 1929 colgada -->
    <g class="camiseta"><g transform="translate(1040 430) rotate(-6)"><use href="#shirt" width="120" height="132"/></g></g>
   </svg>
@@ -10002,7 +10005,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-190432';
+ const V='20261231-191714';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
