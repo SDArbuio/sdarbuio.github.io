@@ -9307,13 +9307,19 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   csPend();
   /* SOBRE DE LA VICTORIA (20/12/2026, idea de un miembro del club): si el Arbuio gana, cuando el club mete el resultado en ⚙️ Admin («Porra y jugador del partido»), cada persona recibe un sobre especial de regalo (uno por partido), hasta que se cierra la votación del jugador del partido (lunes 22:00). */
   const vicPend=()=>(COL.s.pend||[]).includes('victoria');
+  /* (31/12/2026, decisión del usuario) el sobre de la victoria caduca: quien no lo abre antes de que cierre la votación (lunes 22:00) se queda sin él */
+  const vicFin=()=>{const L=Object.values(COL.s.vf||{}).filter(t=>t>Date.now());return L.length?Math.min(...L):0};
+  const vicHasta=()=>{const t=vicFin();return t?' Ábrelo antes del '+new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid',weekday:'long',hour:'2-digit',minute:'2-digit'}).replace(',',' a las')+': después se pierde.':''};
+  const caducaVic=()=>{const F=COL.s.vf;if(!F||!$('sobre-ov').hidden)return;let c=0;Object.keys(F).forEach(k=>{if(F[k]>Date.now())return;yaAbierto(k);delete F[k];c=1});if(c){COL.save();csPend();barra()}};
+  setTimeout(caducaVic,0);setInterval(caducaVic,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)caducaVic()});
   /* Edición Pirri: el sobre de la victoria del Gallarta B – Arbuio (20/12/2026) trae el cromo exclusivo de Pirri, hasta que se cierra la votación (lunes 21/12, 22:00) */
   /* ¿El sobre de la victoria que tiene pendiente es el del derbi? */
   const ES_DERBI=()=>(COL.s.vic||[]).includes('derbi')&&!COL.has('2026-27/derbi');
   const PIRRI_ON=()=>Date.now()<Date.parse('2026-12-21T22:00:00+01:00');
   window.chkVic=()=>{try{const D=window.HD_D,v=D&&!D.prueba&&D.voto;if(!v||v.gl==null||v.gv==null||!v.id)return;
     const A=/arbu[iy]o/i,gana=(A.test(v.local||'')&&+v.gl>+v.gv)||(A.test(v.visitante||'')&&+v.gv>+v.gl);if(!gana)return;
-    if(v.hasta&&Date.now()>Date.parse(v.hasta))return;const k='p'+v.id;if((COL.s.vic||[]).includes(k))return;
+    if(v.hasta&&Date.now()>Date.parse(v.hasta))return;const k='p'+v.id,fin=Date.parse(v.hasta)||Date.now()+288e5;if((COL.s.vic||[]).includes(k)){if(COL.s.vf&&COL.s.vf[k]&&COL.s.vf[k]!==fin){COL.s.vf[k]=fin;COL.save()}return}
+    COL.s.vf={...(COL.s.vf||{}),[k]:fin};
     const ah=Date.now(),der=DERBI.rival.test((v.local||'')+' '+(v.visitante||''))&&ah>Date.parse(DERBI.ini)&&ah<Date.parse(DERBI.fin);
     COL.s.vic=[...(COL.s.vic||[]),k,...(der?['derbi']:[])].slice(-30);COL.s.pend=[...(COL.s.pend||[]),'victoria'];COL.save();csPend();barra()}catch(_){}};
   window.addEventListener('hd-estado',()=>window.chkVic());
@@ -9322,12 +9328,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
      Todo el que entre en la web hasta el lunes 21/12 a las 22:00 recibe un sobre de 2 cromos: el exclusivo de Pirri y un jugador actual en oro al azar. Una sola vez por colección. */
   try{if(Date.now()<Date.parse('2026-12-21T22:00:00+01:00')&&!(COL.s.vic||[]).includes('reg-20-12')){COL.s.vic=[...(COL.s.vic||[]),'reg-20-12'].slice(-30);COL.s.pend=[...(COL.s.pend||[]),'pirri'];COL.save();setTimeout(()=>{try{csPend();barra()}catch(_){}},0)}}catch(_){}
   const SOB_ED=[{k:'ley',nom:'EDICIÓN LEYENDAS',src:'fotos/sobres/leyendas.webp'},{k:'pla',nom:'EDICIÓN PLANTILLA 2026-27',src:'fotos/sobres/plantilla-1.webp',n:6},{k:'cam',nom:'EDICIÓN CAMPEONES 1983-84',src:'fotos/sobres/campeones.webp'}];
-  const verSobre=(prueba,pesp,extra)=>{
+  const verSobre=(prueba,pesp,extra)=>{if(extra==='victoria'){caducaVic();if(!vicPend())return}
    EN_PRUEBA=!!prueba;PRUEBA_ESP=pesp|0;EXTRA=EN_PRUEBA?null:(extra==='partido'||extra==='normal'||extra==='victoria'||extra==='pirri'?extra:null);
    const ov=$('sobre-ov');ov.hidden=false;document.body.style.overflow='hidden';
    const esp=EXTRA?0:EN_PRUEBA?PRUEBA_ESP:(COL.s.n+1)%4===0?(((COL.s.n+1)/4)%2?1:2):0;
    $('sobre-t').textContent=EXTRA==='pirri'?'¡Regalo del club!':EXTRA==='victoria'?(ES_DERBI()?'¡El derbi es nuestro!':'¡Sobre de la victoria!'):EXTRA==='partido'?'¡Sobre especial de día de partido!':EXTRA?'¡Sobre de día de partido!':esp?'¡Sobre especial!':[0,4,5,6].includes(new Date().getDay())?'Tu sobre del jueves':'Tu sobre del lunes';
-   $('sobre-sub').textContent=EXTRA==='pirri'?'Empate en Gallarta, en un campo difícil y bajo la lluvia. Los chavales lo dieron todo y el club te regala este sobre: el cromo exclusivo de Pirri y un jugador actual en oro. No gasta tu sobre de la semana.':EXTRA==='victoria'?(ES_DERBI()?'¡Ha ganado el Arbuio! 5 cromos: un jugador actual en oro, el cromo exclusivo del derbi y tres al azar. No gasta tu sobre de la semana.':PIRRI_ON()?'¡Ha ganado el Arbuio! Edición Pirri: 5 cromos, con el cromo exclusivo de Pirri, un jugador actual en oro, uno de 2003-04 y dos sorpresas. No gasta tu sobre de la semana.':'¡Ha ganado el Arbuio! El club te regala este sobre especial: 5 cromos, con un jugador actual en oro, uno de 2003-04 y tres sorpresas que pueden ser muy buenas. No gasta tu sobre de la semana.'):EXTRA==='partido'?'Trae 6 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y tres sorpresas que pueden ser muy buenas. Más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y dos más. No gasta tu sobre de la semana.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
+   $('sobre-sub').textContent=EXTRA==='pirri'?'Empate en Gallarta, en un campo difícil y bajo la lluvia. Los chavales lo dieron todo y el club te regala este sobre: el cromo exclusivo de Pirri y un jugador actual en oro. No gasta tu sobre de la semana.':EXTRA==='victoria'?(ES_DERBI()?'¡Ha ganado el Arbuio! 5 cromos: un jugador actual en oro, el cromo exclusivo del derbi y tres al azar. No gasta tu sobre de la semana.'+vicHasta():PIRRI_ON()?'¡Ha ganado el Arbuio! Edición Pirri: 5 cromos, con el cromo exclusivo de Pirri, un jugador actual en oro, uno de 2003-04 y dos sorpresas. No gasta tu sobre de la semana.':'¡Ha ganado el Arbuio! El club te regala este sobre especial: 5 cromos, con un jugador actual en oro, uno de 2003-04 y tres sorpresas que pueden ser muy buenas. No gasta tu sobre de la semana.'+vicHasta()):EXTRA==='partido'?'Trae 6 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y tres sorpresas que pueden ser muy buenas. Más fácil que salga un dorado. No gasta tu sobre de la semana.':EXTRA?'Trae 5 cromos: un jugador de ahora, uno de 2003-04, uno de 1983-84 y dos más. No gasta tu sobre de la semana.':EN_PRUEBA?'Sobre de prueba: no cuenta para tu colección.':COL.s.n===0?'El primero es de bienvenida: trae 6 cromos.':esp===1?'Este trae, además, dos trozos de una foto: la de un equipo o la de una inauguración.':esp===2?'Este trae, además, un escudo y un cromo brillante de un destacado.':'Trae 5 cromos. Tócalo para abrirlo.';
    /* Tres ediciones del sobre de la semana (16/12/2026): van rotando, una cada sobre */
    /* La de la plantilla tiene 6 versiones con todos los jugadores de 2026-27: cada persona las ve en orden, una cada tres sobres */
    const nS=window.__ED!=null?window.__ED:COL.s.n,ED0=EXTRA==='pirri'?{k:'pirri',nom:'EDICIÓN PIRRI · REGALO DEL CLUB',src:'fotos/sobres/pirri.webp'}:(EXTRA==='victoria'&&PIRRI_ON())?{k:'pirri',nom:'EDICIÓN PIRRI · SOBRE DE LA VICTORIA',src:'fotos/sobres/pirri.webp'}:(!esp&&!EXTRA)?SOB_ED[nS%SOB_ED.length]:null,ED=ED0&&ED0.n?{...ED0,src:`fotos/sobres/plantilla-${Math.floor(nS/SOB_ED.length)%ED0.n+1}.webp`}:ED0;
@@ -10018,7 +10024,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-193555';
+ const V='20261231-193735';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
