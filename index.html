@@ -9425,9 +9425,18 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const nuevoCod=()=>{const a=new Uint32Array(2);crypto.getRandomValues(a);return 'ARBUIO-'+PAL[a[0]%PAL.length]+'-'+String(a[1]%10000).padStart(4,'0')};
   const codLibre=async()=>{for(let i=0;i<6;i++){const c=nuevoCod();try{const o=await NUBE.rpc('cargar_coleccion',{p_codigo:c});if(!o)return c}catch(_){return c}}return nuevoCod()};
   const CODRX=/^[A-Z]+-[A-Z]+-[0-9]{4}$/;
-  const datos=()=>({c:COL.s.c,sem:COL.s.sem,n:COL.s.n,app:COL.s.app?1:undefined,v:ENAPP()?'app':'web'});
-  const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem;if(o.app)COL.s.app=1};
-  let subT=0;const subir=()=>{if(!COL.s.cod||!COL.s.codOk)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
+  /* Sobres de regalo ya abiertos (31/12/2026): se guardan en la nube con la colección, para que no vuelvan a salir en otro aparato con el mismo código.
+     COL.s.vic = regalos ya entregados; si uno no sigue pendiente en COL.s.pend, es que está abierto. */
+  const esVic=k=>/^p\d+$/.test(k),nPend=t=>(COL.s.pend||[]).filter(x=>x===t).length;
+  const quitaPend=t=>{const P=COL.s.pend||[],i=P.indexOf(t);if(i>=0)P.splice(i,1)};
+  const abiertos=()=>{const V=COL.s.vic||[],L=V.filter(esVic),n=nPend('victoria');return [...(V.includes('reg-20-12')&&!nPend('pirri')?['reg-20-12']:[]),...L.slice(0,Math.max(0,L.length-n))]};
+  const yaAbierto=k=>{if(abiertos().includes(k))return;const V=COL.s.vic||[],tenia=V.includes(k);if(tenia)quitaPend(k==='reg-20-12'?'pirri':'victoria');COL.s.vic=[k,...V.filter(x=>x!==k)].slice(0,30)};
+  /* el cromo exclusivo de Pirri solo salía en su sobre: si lo tienes, ese sobre está abierto */
+  const repasaReg=()=>{if(nPend('pirri')&&COL.has('2003-04/dest-2'))quitaPend('pirri')};
+  const datos=()=>({ab:abiertos(),c:COL.s.c,sem:COL.s.sem,n:COL.s.n,app:COL.s.app?1:undefined,v:ENAPP()?'app':'web'});
+  const mezcla=o=>{if(!o||typeof o.c!=='object')return;Object.entries(o.c).forEach(([id,c])=>{c=Math.max(0,Math.min(99,c|0));if(c>(COL.s.c[id]||0))COL.s.c[id]=c});if((o.n|0)>COL.s.n)COL.s.n=o.n|0;if(typeof o.sem==='string'&&o.sem>COL.s.sem)COL.s.sem=o.sem;if(o.app)COL.s.app=1;(Array.isArray(o.ab)?o.ab:[]).slice(0,30).forEach(k=>{if(k==='reg-20-12'||(typeof k==='string'&&esVic(k)))yaAbierto(k)});repasaReg()};
+  /* hasta que no llega lo guardado en la nube no se sube nada: si no, un aparato atrasado pisaría lo del otro */
+  let subT=0,NUBE_YA=!(COL.s.cod&&COL.s.codOk);const subir=()=>{if(!COL.s.cod||!COL.s.codOk||!NUBE_YA)return;clearTimeout(subT);subT=setTimeout(()=>{NUBE.rpc('guardar_coleccion',{p_codigo:COL.s.cod,p_datos:datos()}).catch(()=>{})},400)};
   const _save=COL.save.bind(COL);COL.save=()=>{_save();subir()};
   /* ¿Tiene la app instalada? (07/12/2026): si abre la web desde la app, su colección queda marcada (solo un 1, nada personal) */
   {const enApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(enApp&&!COL.s.app&&!PRUEBA){COL.s.app=1;COL.save()}}
@@ -9450,7 +9459,11 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    catch(_){$('cc-msg').textContent='No se ha podido conectar. Inténtalo dentro de un rato.'}});
   pintaCod();
   if(COL.s.cod&&!COL.s.codOk){const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra()})}
-  else if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);migra();_save();albumVer(CUR)}subir()}).catch(()=>{});
+  else if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);migra();_save();albumVer(CUR);csPend();barra()}NUBE_YA=true;subir()}).catch(()=>{NUBE_YA=true});
+  if(nPend('pirri')){repasaReg();if(!nPend('pirri')){_save();csPend();barra()}}
+  /* al volver a la web, mira si has abierto algo en otro aparato */
+  let sincT=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-sincT<20000||!NUBE_YA||!COL.s.cod||!COL.s.codOk||!$('sobre-ov').hidden)return;sincT=Date.now();
+   NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(!o||!$('sobre-ov').hidden)return;const a=JSON.stringify(COL.s);mezcla(o);migra();if(JSON.stringify(COL.s)===a)return;_save();csPend();barra();if(document.body.classList.contains('vc'))albumVer(CUR)}).catch(()=>{})});
   if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="1">Especial: foto</button><button type="button" data-p="2">Especial: destacado</button>';document.body.appendChild(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='n'?0:+b.dataset.p)})}
   $('sobre-fab').hidden=!(PRUEBA||disp());
@@ -10005,7 +10018,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-191714';
+ const V='20261231-192156';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
