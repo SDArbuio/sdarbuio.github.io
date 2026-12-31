@@ -2218,6 +2218,123 @@ body.ve .hero,body.ve .centb,body.ve section:not(#temporada):not(#equipo):not(#t
  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  .sobre-fab,.ps-fab,.sobre-prueba{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
+/* REVERSOS A JUEGO CON SU CARA (31/12/2026): cada estilo lleva por detrás el papel, los colores, la letra y la placa del nombre de delante */
+.cv:where(:not(.cvd)) .cv-b,.cvd .cv-b.dks{isolation:isolate;padding:7cqw 7cqw 6cqw;gap:3cqw;font-size:max(11.5px,6.7cqw);line-height:1.4}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b::before,.cv:where([class*="est-"]:not(.cvd)) .cv-b::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b{border:0}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b b{font-size:12cqw;line-height:1}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b .k{font-size:5.4cqw;padding-right:20cqw;min-height:9cqw}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b .cv-bn{font-size:15cqw;right:8cqw;top:6cqw}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b .pie{font-size:5.6cqw}
+.cv:where([class*="est-"]:not(.cvd)) .cv-b .cv-agua{filter:none;opacity:.13;width:32cqw;right:8cqw;bottom:16cqw;z-index:-1}
+.cv.est-s72:not(.cvd) .cv-b,.cv.est-s75:not(.cvd) .cv-b,.cv.est-p84:not(.cvd) .cv-b,.cv.est-m04:not(.cvd) .cv-b,.cv.est-m07:not(.cvd) .cv-b,.cv.est-a70:not(.cvd) .cv-b,.cv.est-b80:not(.cvd) .cv-b,.cv.est-v80:not(.cvd) .cv-b{font-family:Barlow,system-ui,sans-serif;font-weight:500;line-height:1.32;color:#1d2722}
+.cv-b,.cm-r{text-align:left}
+/* 1929-30: papel de fotógrafo, tinta azul */
+.cv.est-a30 .cv-b{background:radial-gradient(120% 90% at 70% 20%,#f4ecd8 0,#ece1c6 60%,#e2d3b0 100%);box-shadow:inset 0 0 0 .5cqw #d8c8a2,inset 0 0 6cqw rgba(140,110,60,.18),0 3px 6px rgba(70,45,10,.32);border-radius:2px;color:#33291b}
+.cv.est-a30 .cv-b::before{inset:4cqw;border:.5cqw solid #2a241b}
+.cv.est-a30 .cv-b b{font:700 10cqw/1.1 Georgia,"Times New Roman",serif;color:#1f3d8f;letter-spacing:.02em}
+.cv.est-a30 .cv-b .k,.cv.est-a30 .cv-b .cv-bn{color:#1f3d8f}
+/* 1961-62: marco amarillo y cinta */
+.cv.est-yel .cv-b{background:#f3d24b;box-shadow:inset 0 0 0 3.5cqw #fbf3dc,0 3px 6px rgba(70,45,10,.32);color:#2a1c02}
+.cv.est-yel .cv-b b{margin:0 -5.5cqw;padding:3cqw 8cqw;background:#e8b52c;border-top:1cqw solid #b07d10;border-bottom:1cqw solid #b07d10;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);text-align:center;color:#2a1c02;font-size:10.5cqw}
+.cv.est-yel .cv-b .k,.cv.est-yel .cv-b .cv-bn{color:#14532c}.cv.est-yel .cv-b .pie{color:#5e4506}
+/* 1962-63: cielo, banda de esquina y etiqueta torcida */
+.cv.est-c62 .cv-b{overflow:hidden;background:linear-gradient(#c9d6dc,#e6e2d4);border-radius:2px;color:#1f2a30}
+.cv.est-c62 .cv-b::before{right:-16cqw;bottom:6cqw;width:64cqw;height:12cqw;transform:rotate(-45deg);background:linear-gradient(#c9272e 0 33%,#fff 33% 66%,#1e7a3e 66%)}
+.cv.est-c62 .cv-b .cv-agua{display:none}
+.cv.est-c62 .cv-b b{align-self:flex-start;max-width:96%;padding:2cqw 3.4cqw;background:#fffdf6;border:.5cqw solid #1d1d1d;box-shadow:0 1cqw 2cqw rgba(0,0,0,.3);transform:rotate(-2deg);font:700 8.6cqw/1.05 Barlow,Arial,sans-serif;color:#111;margin:1cqw 0 2cqw}
+/* 1963-64: azul claro y banderín */
+.cv.est-ban .cv-b{background:linear-gradient(#bfe3f2,#e9f5f8);color:#16303a}
+.cv.est-ban .cv-b b{margin:0 -4cqw 1cqw -7cqw;padding:4cqw 14cqw 4cqw 7cqw;background:linear-gradient(#1e7a3e 0 50%,#c9272e 50%);clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);color:#fff;text-shadow:0 1px 1px #000;font-size:10cqw}
+.cv.est-ban .cv-b .k,.cv.est-ban .cv-b .cv-bn{color:#176233}
+/* 1964-65: crema y banda roja inclinada */
+.cv.est-roja .cv-b{background:linear-gradient(200deg,#e8e15c,#c5d873);box-shadow:inset 0 0 0 3cqw #f6efdd,0 3px 6px rgba(70,45,10,.32);color:#23290c}
+.cv.est-roja .cv-b b{margin:0 -4cqw;padding:5.5cqw 5cqw 3cqw;background:#d0242b;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);color:#fff;font-size:11.5cqw}
+.cv.est-roja .cv-b .k,.cv.est-roja .cv-b .cv-bn{color:#a3151c}.cv.est-roja .cv-b .pie{color:#4a5312}
+/* 1965-66: lomo verde */
+.cv.est-caj .cv-b{background:#fdf8ea;padding-right:18cqw;color:#2b2b2b}
+.cv.est-caj .cv-b::before{right:0;top:0;bottom:0;width:13cqw;background:linear-gradient(#c9272e 0 4cqw,#1e6b3a 4cqw)}
+.cv.est-caj .cv-b .k{letter-spacing:.02em}.cv.est-caj .cv-b .cv-bn{right:17cqw;color:#1e6b3a}.cv.est-caj .cv-b .cv-agua{right:17cqw}
+/* 1966-67: diploma del ascenso */
+.cv.est-dip .cv-b{background:linear-gradient(225deg,#f7ecd0,#ead7a6);border:1.6cqw double #9c7a2c;color:#3b2d0c}
+.cv.est-dip .cv-b b{font:700 11cqw/1.05 Georgia,serif;letter-spacing:.05em;color:#2a1c02;text-align:center;border-bottom:.5cqw solid #9c7a2c;padding-bottom:3cqw}
+.cv.est-dip .cv-b .k{font:italic 700 6.4cqw/1.2 Georgia,serif;letter-spacing:0;text-transform:none;color:#6b4f12}
+.cv.est-dip .cv-b .cv-bn{width:17cqw;height:17cqw;right:5cqw;top:4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#e14b4b,#9b1c22);box-shadow:0 0 0 1cqw #b8282f,0 2px 3px rgba(0,0,0,.4);color:#ffe;font-size:9cqw}
+.cv.est-dip .cv-b .k{min-height:15cqw}
+/* 1967-68: blanco, tira verde y placa amarilla */
+.cv.est-a70 .cv-b{background:#fff}
+.cv.est-a70 .cv-b .k{margin:-3cqw -3cqw 0;padding:2.4cqw 20cqw 2.4cqw 3cqw;background:#1a6a37;color:#fff;min-height:0;font-size:5cqw;white-space:nowrap}
+.cv.est-a70 .cv-b .cv-bn{color:#fff;font:900 11cqw/1 "Big Shoulders Display",Impact,sans-serif;top:4cqw;right:7cqw}
+.cv.est-a70 .cv-b b{margin:-1cqw -3cqw 1cqw;padding:4cqw 3cqw;background:#f2d32c;border-top:1cqw solid #333;color:#111}
+/* 1968-69: doble marco rojo */
+.cv.est-b80 .cv-b{background:#fff;box-shadow:inset 0 0 0 3cqw #fff,inset 0 0 0 4.4cqw #c9272e,0 3px 6px rgba(70,45,10,.32);padding:9cqw 9cqw 17cqw}
+.cv.est-b80 .cv-b::before{left:8cqw;right:8cqw;bottom:8cqw;height:6cqw;background:repeating-linear-gradient(90deg,#c9272e 0 4cqw,#fff 4cqw 5cqw,#1e7a3e 5cqw 9cqw,#fff 9cqw 10cqw)}
+.cv.est-b80 .cv-b b{border:1cqw solid #c9272e;padding:3cqw 2cqw;text-align:center;color:#222;font-size:10.5cqw}
+.cv.est-b80 .cv-b .cv-bn{right:10cqw;top:8cqw}
+/* 1969-70: marco verde y placa amarilla */
+.cv.est-v80 .cv-b{background:#f7f1df;border-radius:2cqw;box-shadow:inset 0 0 0 3cqw #f7f1df,inset 0 0 0 8cqw #1f7a3c,0 3px 6px rgba(70,45,10,.32);padding:12cqw 12cqw 11cqw}
+.cv.est-v80 .cv-b b{background:#f6e23a;border:1cqw solid #111;color:#111;text-align:center;padding:2.4cqw;font-size:10.5cqw}
+.cv.est-v80 .cv-b .cv-bn{right:12cqw;top:11cqw;color:#1f7a3c}.cv.est-v80 .cv-b .cv-agua{right:12cqw;bottom:14cqw}
+/* 1971-72 y 1974-75: papel del color de su franja y placa del nombre */
+.cv.est-s72:not(.cvd) .cv-b{background:#f4e696}.cv.est-s75:not(.cvd) .cv-b{background:#c4e0ee}
+.cv.est-s72:not(.cvd) .cv-b,.cv.est-s75:not(.cvd) .cv-b{border-radius:1.2cqw;box-shadow:inset 0 0 0 3.6cqw #faf8f0,0 3px 6px rgba(70,45,10,.32);padding:8cqw 8cqw 7cqw}
+.cv.est-s72:not(.cvd) .cv-b b,.cv.est-s75:not(.cvd) .cv-b b{align-self:flex-start;background:#fff;border:.8cqw solid #141414;color:#111;padding:1.8cqw 3cqw;font:800 9cqw/1.05 Barlow,system-ui,sans-serif}
+.cv.est-s75:not(.cvd) .cv-b b{background:#c8232a;border-color:#c8232a;color:#fff}
+.cv.est-s72:not(.cvd) .cv-b .k,.cv.est-s72:not(.cvd) .cv-b .cv-bn,.cv.est-s75:not(.cvd) .cv-b .k,.cv.est-s75:not(.cvd) .cv-b .cv-bn{color:#b01c23}
+.cv.est-s72:not(.cvd) .cv-b .cv-bn,.cv.est-s75:not(.cvd) .cv-b .cv-bn,.cv.est-p84 .cv-b .cv-bn,.cv.est-m04:not(.cvd) .cv-b .cv-bn,.cv.est-m07 .cv-b .cv-bn{font:900 15cqw/1 "Big Shoulders Display",Impact,sans-serif}
+.cv.est-s72:not(.cvd) .cv-b .pie,.cv.est-s75:not(.cvd) .cv-b .pie{color:#444;font-style:normal}
+/* 1983-84: azul marino, rojo y turquesa */
+.cv.est-p84:not(.cvd) .cv-b{background:#fff;border-radius:2.5cqw;box-shadow:inset 0 0 0 1.4cqw #fff,inset 0 0 0 2.2cqw #1b2a4a,0 3px 6px rgba(70,45,10,.32);padding:6.5cqw 7cqw 13cqw}
+.cv.est-p84:not(.cvd) .cv-b::before{left:4.5cqw;right:4.5cqw;top:4.5cqw;height:14cqw;background:linear-gradient(115deg,#1b2a4a 0 66%,#c8202f 66% 72%,#1b2a4a 72% 75%,#14858c 75% 81%,#1b2a4a 81%);border-radius:1.4cqw 1.4cqw 0 0}
+.cv.est-p84:not(.cvd) .cv-b::after{left:4.5cqw;right:4.5cqw;bottom:4.5cqw;height:4cqw;background:repeating-linear-gradient(90deg,#c8202f 0 4cqw,#fff 4cqw 5cqw,#14858c 5cqw 9cqw,#fff 9cqw 10cqw);border-radius:0 0 1.4cqw 1.4cqw}
+.cv.est-p84:not(.cvd) .cv-b .k{color:#fff;min-height:14cqw;padding:2.6cqw 18cqw 0 1cqw;font-size:5cqw;white-space:nowrap}
+.cv.est-p84:not(.cvd) .cv-b .cv-bn{color:#fff;top:5.4cqw;right:8cqw;font-size:12cqw}
+.cv.est-p84:not(.cvd) .cv-b b{color:#1b2a4a;font-style:italic}.cv.est-p84 .cv-b .pie{color:#14707a}
+/* 2003-04: blanco, banda verde y roja, trama */
+.cv.est-m04:not(.cvd) .cv-b{background:linear-gradient(160deg,#fff,#ece6e1);border-radius:2cqw;box-shadow:inset 0 0 0 .6cqw #e4e4e4,inset 0 0 0 4.5cqw #fff,0 3px 8px rgba(0,0,0,.35);padding:9cqw 14cqw 8cqw 8cqw}
+.cv.est-m04:not(.cvd) .cv-b::before{right:4.5cqw;top:4.5cqw;bottom:4.5cqw;width:4.2cqw;background:#0f6a3c;box-shadow:inset .9cqw 0 0 #d7262e}
+.cv.est-m04:not(.cvd) .cv-b::after{left:4.5cqw;bottom:4.5cqw;width:44cqw;height:3.4cqw;background:#d7262e;clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+.cv.est-m04:not(.cvd) .cv-b b{color:#0f6a3c}.cv.est-m04:not(.cvd) .cv-b .k,.cv.est-m04:not(.cvd) .cv-b .cv-bn{color:#d7262e}
+.cv.est-m04:not(.cvd) .cv-b .cv-bn{right:12cqw;top:7cqw}.cv.est-m04:not(.cvd) .cv-b .cv-agua{right:12cqw}.cv.est-m04:not(.cvd) .cv-b .pie{color:#5b5550;padding-bottom:1cqw}
+/* 2006-07: blanco, lomo verde con filo rojo y estrellas */
+.cv.est-m07:not(.cvd) .cv-b{background:#fff;border-radius:2.4cqw;box-shadow:inset 0 0 0 .6cqw #e4e7e5,0 3px 8px rgba(0,0,0,.35);padding:7cqw 16.5cqw 7cqw 7cqw}
+.cv.est-m07:not(.cvd) .cv-b::before{content:"★ ★ ★ ★ ★";right:4.5cqw;top:4.5cqw;bottom:4.5cqw;width:8.6cqw;border-radius:1.6cqw;background:linear-gradient(180deg,#14804a,#0b4a2a);box-shadow:inset 1cqw 0 0 #d7262e;writing-mode:vertical-rl;display:flex;align-items:center;padding-top:3cqw;box-sizing:border-box;color:#f3c22e;font:900 5cqw/1 Barlow,system-ui,sans-serif}
+.cv.est-m07:not(.cvd) .cv-b b{color:#0b4a2a}.cv.est-m07 .cv-b .k,.cv.est-m07 .cv-b .cv-bn{color:#d7262e}
+.cv.est-m07:not(.cvd) .cv-b .cv-bn{right:16cqw;top:5cqw}.cv.est-m07:not(.cvd) .cv-b .cv-agua{right:16cqw}.cv.est-m07 .cv-b .pie{color:#4d5b53}
+/* Escudos: el mismo dibujo de delante, con el texto en una cartela */
+.cve .cv-b{padding:13cqw 12cqw 12cqw;border:0;background:none;box-shadow:none;color:#2b2416}
+.cve .cv-b .eb-bg{position:absolute;inset:0;z-index:-2;border-radius:inherit}
+.cve .cv-b::before{content:"";position:absolute;inset:8cqw;z-index:-1;background:rgba(253,249,238,.95);box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.35)}
+.cve .cv-b b{font-size:12cqw}.cve .cv-b .k{padding-right:0;font-size:5.2cqw;letter-spacing:.03em}.cve .cv-b .pie{font-size:5.6cqw}
+.cve .cv-b .cv-agua{filter:none;opacity:.14;right:12cqw;bottom:22cqw;width:30cqw}
+.cve.esc-neo .cv-b b,.cve.esc-neo .cv-b .k{color:#1b2a4a}.cve.esc-oro .cv-b b,.cve.esc-oro .cv-b .k{color:#7a5a14}
+/* Trofeos: el marco verde y dorado de la vitrina */
+.cv.cvt .cv-b{background:#f3e7c4;border:0;box-shadow:inset 0 0 0 2cqw #c9a03a,inset 0 0 0 7cqw #0f3d24,inset 0 0 0 7.8cqw #c9a03a,0 4px 10px rgba(70,45,10,.35);padding:11cqw 11cqw 10cqw}
+.cv.cvt .cv-b .cv-bn{right:11cqw;top:10cqw;font-size:12cqw}
+/* Destacados: el color de su temporada con filo dorado */
+.cvd .cv-b.dk.dks{background:radial-gradient(circle at 50% 30%,var(--c1),var(--c2) 80%);border:0;box-shadow:inset 0 0 0 2.4cqw #d9b44a,inset 0 0 0 3cqw rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.4);border-radius:4cqw;padding:9cqw 8.5cqw 8cqw}
+.cvd .cv-b.dk .k{font-size:min(10.5px,5.3cqw);letter-spacing:.03em}
+.cvpp.ppt .cv-b.ppb{border:0;border-radius:1cqw;background:radial-gradient(ellipse at 50% 35%,#cdb893,#8d7450);box-shadow:inset 0 0 0 2.4cqw #d9b44a,inset 0 0 0 3cqw #3a2a10,0 3px 8px rgba(0,0,0,.45);color:#23180a;padding:7cqw 7cqw 6cqw;gap:2.4cqw;font-size:max(12px,6cqw)}
+.cvpp.ppt .cv-b.ppb b{font-size:12cqw;color:#1b1206}.cvpp.ppt .cv-b.ppb .k{color:#6d1418;font-size:max(9px,4.4cqw)}.cvpp.ppt .cv-b.ppb .cv-bn{color:#6d1418;right:7cqw;top:6cqw}.cvpp.ppt .cv-b.ppb .pie{color:#3a2a10}
+/* Recuerdos y recortes: el mismo papel de álbum antiguo */
+.pprec .cv-b.ppb{background:radial-gradient(ellipse at 70% 20%,rgba(255,255,255,.5),transparent 60%),repeating-linear-gradient(0deg,rgba(120,90,40,.05) 0 2px,transparent 2px 4px),#f4ecd8;border:0;color:#33260f;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pprec .cv-b.ppb b{font:italic 700 10.5cqw/1.05 Georgia,serif;text-transform:none;color:#2a1c02}
+.pprec .cv-b.ppb .k{color:#7a5c20;font-family:Barlow,sans-serif;font-size:5cqw}.pprec .cv-b.ppb .pie{color:#7a5c20}
+.pprec .cv-b.ppb .cv-bn{width:15cqw;height:15cqw;right:5cqw;top:5cqw;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe38a,#d9a72c);border:.8cqw solid #7a5510;color:#3a2606;font-size:8.5cqw}
+.cvpp.pph .cv-b.ppb{border:0;border-radius:2cqw;box-shadow:inset 0 0 0 2.2cqw #d9b44a,inset 0 0 0 3cqw #0d2a18,0 3px 8px rgba(0,0,0,.45);background:repeating-conic-gradient(from 0deg at 50% 45%,#1b4d2d 0 10deg,#143b22 10deg 20deg);padding:8cqw 8cqw 7cqw}
+.cvpp.pph .cv-b.ppb .cv-bn{right:8cqw;top:7cqw}
+/* 2026-27: blanco con rayas grises, dorsal rojo y verde y banda verde */
+.cmv{container-type:inline-size}.scd>.cmv,.cmv{width:100%}
+.cm-r:not(.ley){background:repeating-linear-gradient(135deg,rgba(13,92,52,.05) 0 2px,transparent 2px 10px) padding-box,linear-gradient(200deg,#f3f6f2,#dfe9e1) padding-box;border:2.6cqw solid #fff;isolation:isolate;padding:7cqw 6cqw 25cqw;gap:3cqw;font:500 max(11.5px,6.2cqw)/1.35 Barlow,system-ui,sans-serif;color:#1d2a22}
+.cm-r:not(.ley) .cv-bn{position:absolute;left:auto;right:3cqw;top:2cqw;font:900 34cqw/.85 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.04em;background:linear-gradient(90deg,#d42a33 50%,#0f6a3c 50%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 1cqw}
+.cm-r:not(.ley) .k{padding-right:42cqw;font-size:5cqw;color:#d42a33;min-height:20cqw;line-height:1.25;white-space:nowrap;letter-spacing:.04em}
+.cm-r:not(.ley) b{padding-right:0;font-size:13cqw;color:#0f5c34}
+.cm-r:not(.ley) .cv-agua{filter:none;opacity:.12;width:34cqw;right:4cqw;bottom:20cqw;z-index:-1}
+.cm-r:not(.ley) .pie{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;margin:0;padding:4cqw 4cqw 3.6cqw;border-radius:4cqw;background:linear-gradient(90deg,#d42a33 0 50%,#2fb06a 50%) 0 0/100% 1.6cqw no-repeat #0f5c34;color:#fff;font:700 5cqw/1 Barlow,system-ui,sans-serif;font-style:normal}
+.cmv.oro .cm-r:not(.ley){border-color:#d9b44a;background:linear-gradient(135deg,#e2b548,#f8e29a 40%,#e0b244 70%,#fbe9ae) padding-box;color:#33230a}
+.cmv.oro .cm-r:not(.ley) .cv-bn{background-image:linear-gradient(90deg,#8a1a20 50%,#0b4a2a 50%)}
+.cmv.oro .cm-r:not(.ley) .k{color:#7a1319}.cmv.oro .cm-r:not(.ley) b{color:#2a1c04}
+.cmv.oro .cm-r:not(.ley) .pie{background:linear-gradient(90deg,#3a2606,#6b4a10);color:#ffe3a0}
 /* NAVIDAD (26/12/2026): portada nevada con el Olentzero y nieve suave. Se quita sola el 7 de enero. Todo va con .hero.navidad */
 .hero.navidad{background:#dfe8ee}
 .hero.navidad #sky stop:first-child{stop-color:#d3e1ea}.hero.navidad #sky stop:last-child{stop-color:#f1f3f2}
@@ -8927,13 +9044,13 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const RAYC={'2003-04':['#0f6a3c','#f4f6f5'],'2006-07':['#0b4a2a','#eef3f0'],'1971-72':['#1e7a3e','#f4e696'],'1974-75':['#c9272e','#c4e0ee'],'1961-62':['#1e7a3e','#f3d24b'],'1964-65':['#c9272e','#f6efdd'],'1962-63':['#1e7a3e','#fbf6e8'],'1963-64':['#1e7a3e','#d9eef6'],'1964-65':['#c9272e','#f6efdd'],'1965-66':['#1e6b3a','#fdf8ea']};
   const escH=T=>({id:T.t+'/escudo',t:T.t});
   const destH=T=>(T.dest||[]).map((d,i)=>({id:T.t+'/dest-'+(i+1),n:d[0],f:d[1],txt:d[2],k:i+1,top:d[3],pie:d[4],full:d[5],hz:d[6],ex:d[7],nl:(prepH(T).find(x=>x.f===d[1])||{}).nl||d[0]}));
-  const cardE=T=>{const st=ESCST(EST[T.t],T.t),c=RAYC[T.t]||['#1e7a3e','#f6efdd'];return `<button type="button" class="cv cve esc-${st}" aria-pressed="false" aria-label="Cromo del escudo, temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx" style="--c1:${c[0]};--c2:${c[1]}">${st==='lau'?LAU:''}${st==='m04'?BAN04:''}<img class="ee" src="escudo.png" alt="" width="70" height="75"><span class="et">ESCUDO</span><span class="el">S.D. ARBUYO<small>${T.t}</small></span></span><span class="cv-b"><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="k">Cromo raro · ${T.t}</span><b>El escudo</b><span>El escudo de la Sociedad Deportiva Arbuyo, fundada en 1929, con el acabado de los cromos de la temporada ${T.t}.</span><span class="pie">Es de los que cuestan de conseguir.</span></span></span></button>`};
+  const cardE=T=>{const st=ESCST(EST[T.t],T.t),c=RAYC[T.t]||['#1e7a3e','#f6efdd'];return `<button type="button" class="cv cve esc-${st}" aria-pressed="false" aria-label="Cromo del escudo, temporada ${T.t}. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f fx" style="--c1:${c[0]};--c2:${c[1]}">${st==='lau'?LAU:''}${st==='m04'?BAN04:''}<img class="ee" src="escudo.png" alt="" width="70" height="75"><span class="et">ESCUDO</span><span class="el">S.D. ARBUYO<small>${T.t}</small></span></span><span class="cv-b"><span class="fx eb-bg" style="--c1:${c[0]};--c2:${c[1]}" aria-hidden="true"></span><img class="cv-agua" src="escudo.png" alt="" width="70" height="75"><span class="k">Cromo raro · ${T.t}</span><b>El escudo</b><span>El escudo de la Sociedad Deportiva Arbuyo, fundada en 1929, con el acabado de los cromos de la temporada ${T.t}.</span><span class="pie">Es de los que cuestan de conseguir.</span></span></span></button>`};
   /* Destacados con estilo de cromo estrella (08/12/2026): marco de oro, rayos y foto en arco; cada temporada su color */
   const DSC={'1966-67':['#2c5a3c','#0b2416'],'1967-68':['#22406e','#08142a'],'1968-69':['#6a1f24','#2a0a0d'],'1969-70':['#4a2f6e','#150a26'],_:['#2c5a3c','#0b2416']};
   /* Cromo premium (20/12/2026): para los que la Cantera Deportiva eligió más veces el mejor del Arbuyo (años de la Cantera). Diseño propio: fondo de anillos cromados con reflejos de colores */
   const PREM=new Set(['2006-07']);
   const cardP=(T,d)=>`<button type="button" class="cv cvd cvp" aria-pressed="false" aria-label="Cromo premium de ${esc(d.nl)}, temporada ${T.t}, de los más difíciles. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f p07"><span class="pm-bg"></span><span class="pm-ir"></span><span class="pm-fr"></span><span class="pm-ph"><img src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" width="360" height="480" loading="lazy"></span><img class="pm-esc" src="escudo.png" alt=""><span class="pm-t">${T.t}</span>${d.top?`<span class="pm-x">★ ${esc(d.top)} ★</span>`:''}<span class="pm-s">Lo mejor de la Cantera</span><span class="pm-n"><b${d.n.length>7?' class="lg"':''}>${esc(d.n)}</b></span><span class="ds-brillo"></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Lo mejor de la Cantera · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Cromo premium: de los más difíciles del álbum.</span></span></span></button>`;
-  const cardD=(T,d)=>d.full?`<button type="button" class="cv cvd dfull${d.hz?' hz':''}" aria-pressed="false" aria-label="Cromo especial de ${esc(d.nl)}, ${d.top?esc(d.top.replace(/★/g,'').trim().toLowerCase())+', ':'campeones de '}${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><img src="${d.full}" alt="" loading="lazy" width="600" height="840"><span class="ds-brillo"></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">${d.top?esc(d.top.replace(/★/g,'').trim()):'Campeones'} · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">${d.pie||''}</span></span></span></button>`:EST[T.t]==='m04'?`<button type="button" class="cv cvd est-m04 d04" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in">${F04(`<img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" loading="lazy" width="360" height="480">`,esc(d.n),d.n.length>9?' lg':'','<img class="fx-esc" src="escudo.png" alt="" width="70" height="75">',T.t,'',1)}<span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`:PREM.has(T.t)?cardP(T,d):/^s7/.test(EST[T.t]||'')?`<button type="button" class="cv cvd est-${EST[T.t]} d70" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in">${F70(`<img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" loading="lazy" width="360" height="480">`,esc(d.n),d.n.length>9?' lg':'','<img class="fx-esc" src="escudo.png" alt="" width="70" height="75">',T.t,/Primera/.test(T.cat)?'1.ª Regional':'2.ª Regional',1,(prepH(T).find(x=>x.f===d.f)||{}).fila==='pie')}<span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`:`<button type="button" class="cv cvd" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f dsa" style="--c1:${(DSC[T.t]||DSC._)[0]};--c2:${(DSC[T.t]||DSC._)[1]}"><span class="ds-in"><span class="ds-rays"></span><span class="ds-top">${d.top||'★ Destacado ★'}</span><span class="ds-arco"><img src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" width="360" height="480" loading="lazy"></span><img class="ds-esc" src="escudo.png" alt=""><span class="ds-temp">Temporada ${T.t}</span><span class="ds-nom"><b${d.n.length>7?' class="lg"':''}>${esc(d.n)}</b></span><span class="ds-pie"><i>★</i> Muy raro <i>★</i></span><span class="ds-brillo"></span></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">${d.pie||'Uno de los destacados de la temporada. Muy difícil de conseguir.'}</span></span></span></button>`;
+  const cardD=(T,d)=>d.full?`<button type="button" class="cv cvd dfull${d.hz?' hz':''}" aria-pressed="false" aria-label="Cromo especial de ${esc(d.nl)}, ${d.top?esc(d.top.replace(/★/g,'').trim().toLowerCase())+', ':'campeones de '}${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f"><img src="${d.full}" alt="" loading="lazy" width="600" height="840"><span class="ds-brillo"></span></span><span class="cv-b dk"><span class="cv-bn">★</span><span class="k">${d.top?esc(d.top.replace(/★/g,'').trim()):'Campeones'} · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">${d.pie||''}</span></span></span></button>`:EST[T.t]==='m04'?`<button type="button" class="cv cvd est-m04 d04" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in">${F04(`<img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" loading="lazy" width="360" height="480">`,esc(d.n),d.n.length>9?' lg':'','<img class="fx-esc" src="escudo.png" alt="" width="70" height="75">',T.t,'',1)}<span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`:PREM.has(T.t)?cardP(T,d):/^s7/.test(EST[T.t]||'')?`<button type="button" class="cv cvd est-${EST[T.t]} d70" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in">${F70(`<img class="fx-img" src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" loading="lazy" width="360" height="480">`,esc(d.n),d.n.length>9?' lg':'','<img class="fx-esc" src="escudo.png" alt="" width="70" height="75">',T.t,/Primera/.test(T.cat)?'1.ª Regional':'2.ª Regional',1,(prepH(T).find(x=>x.f===d.f)||{}).fila==='pie')}<span class="cv-b dk"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">Uno de los destacados de la temporada. Muy difícil de conseguir.</span></span></span></button>`:`<button type="button" class="cv cvd" aria-pressed="false" aria-label="Cromo destacado de ${esc(d.nl)}, temporada ${T.t}, muy raro. Toca para darle la vuelta"><span class="cv-in"><span class="cv-f dsa" style="--c1:${(DSC[T.t]||DSC._)[0]};--c2:${(DSC[T.t]||DSC._)[1]}"><span class="ds-in"><span class="ds-rays"></span><span class="ds-top">${d.top||'★ Destacado ★'}</span><span class="ds-arco"><img src="fotos/cromos/${T.t}/${d.f}.jpg${T.v?'?v='+T.v:''}" alt="" width="360" height="480" loading="lazy"></span><img class="ds-esc" src="escudo.png" alt=""><span class="ds-temp">Temporada ${T.t}</span><span class="ds-nom"><b${d.n.length>7?' class="lg"':''}>${esc(d.n)}</b></span><span class="ds-pie"><i>★</i> Muy raro <i>★</i></span><span class="ds-brillo"></span></span></span><span class="cv-b dk dks" style="--c1:${(DSC[T.t]||DSC._)[0]};--c2:${(DSC[T.t]||DSC._)[1]}"><span class="cv-bn">★</span><span class="k">Destacado · ${T.t}</span><b>${esc(d.nl)}</b><span>${d.txt}</span><span class="pie">${d.pie||'Uno de los destacados de la temporada. Muy difícil de conseguir.'}</span></span></span></button>`;
   const FPOS=['0% 0%','100% 0%','0% 100%','100% 100%'];
   const fotoH=(fid,src,t,txt,mod,nom)=>{nom=nom||'Foto del equipo '+t;const todo=MODO==='todo',has=[1,2,3,4].map(k=>todo||COL.has(fid+'/'+k)),n=has.filter(Boolean).length;
    if(n===4)return `<figure class="alb-foto${mod?' mod':''}"><img src="${src}" alt="${esc(nom)}" loading="lazy">${todo?'':'<span class="f4-ok">★ Foto completa ★</span>'}<p>${txt}</p></figure>`;
@@ -9825,7 +9942,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-174338';
+ const V='20261231-180256';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10224,6 +10341,14 @@ window.HD_VOTO=true;
  new MutationObserver(()=>{if(!ov.hidden)carga()}).observe(ov,{attributes:true,attributeFilter:['hidden']});
  let kA=clave(),t=0;setInterval(()=>{if(ov.hidden)return;const k=clave();if(k!==kA){kA=k;carga();return}if(++t%4===0&&E&&E.abierto&&!conf&&!document.hidden)carga()},1500);
 })();
+</script>
+<script>/* Reversos de los cromos (31/12/2026): si un texto largo no cabe por detrás, baja la letra de ese cromo hasta que quepa */
+(()=>{const alto=e=>{let m=0;for(const x of e.children){if(x.matches('.cv-agua,.cv-bn,.eb-bg'))continue;if(x.matches('.pie')&&getComputedStyle(x).position==='absolute')continue;m=Math.max(m,x.offsetTop+x.offsetHeight)}return m};
+ const ajusta=r=>r.querySelectorAll('.cv-b:not(.jb),.cm-r').forEach(e=>{const W=e.clientWidth,H=e.clientHeight;if(!W||e.dataset.aj===String(W))return;e.dataset.aj=W;e.style.fontSize='';const b=e.querySelector('b');if(b)b.style.fontSize='';
+  const cs=getComputedStyle(e),lim=H-parseFloat(cs.paddingBottom);let f=parseFloat(cs.fontSize),fb=b?parseFloat(getComputedStyle(b).fontSize):0,n=0;
+  while(alto(e)>lim+1&&n++<26){if(f>8.2){f-=.5;e.style.fontSize=f+'px'}if(b&&fb>13&&n%2===0){fb-=1;b.style.fontSize=fb+'px'}}
+  n=0;while(b&&b.scrollWidth>b.clientWidth+1&&fb>9&&n++<14){fb-=1;b.style.fontSize=fb+'px'}});
+ ['alb','sobre-escena'].forEach(id=>{const r=document.getElementById(id);if(!r)return;let p=0;const ya=()=>{if(p)return;p=requestAnimationFrame(()=>{p=0;ajusta(r)})};new MutationObserver(ya).observe(r,{childList:true,subtree:true});if(window.ResizeObserver)new ResizeObserver(ya).observe(r);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{r.querySelectorAll('[data-aj]').forEach(e=>e.removeAttribute('data-aj'));ya()})})})();
 </script>
 <script>/* NAVIDAD (26/12/2026): portada nevada, el Olentzero y nieve que cae despacio. Se quita sola el 7 de enero de 2027 (o se ve antes con ?navidad) */
 (()=>{const fin=new Date('2027-01-07T00:00:00+01:00');if(new Date()>=fin&&!/[?&]navidad/.test(location.search))return;
