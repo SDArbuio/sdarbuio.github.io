@@ -1260,6 +1260,7 @@ body.vc #cromos.vint{--papel:#e8dcbc;background:#e8dcbc url("data:image/svg+xml,
 .est-p84 .ec .fx-esc{position:static;width:66%}
 .est-p84 .cv-rol{bottom:4cqw;background:#c8202f}
 /* Cromos en horizontal (20/12/2026): ocupan dos columnas del álbum */
+#cromos .alb-vsub{margin:-6px 0 12px;font-weight:600;color:#fff}
 .cv.hz,.cvh.hz{aspect-ratio:7/5}.alb-vg>.hz{grid-column:span 2}
 /* 2006-07: cromo de mediados de los 2000, diseño propio: cartulina blanca, franja verde con estrellas y la temporada, foto con esquinas redondeadas, nombre grande abajo y escudo en la esquina */
 .est-m07 .fx{background:#fff;border-radius:2.4cqw;box-shadow:inset 0 0 0 .6cqw #e4e7e5,0 3px 8px rgba(0,0,0,.35)}
@@ -8820,7 +8821,6 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    const otros=PLANTILLA.filter(p=>!orden.includes(p.grupo));if(otros.length)grupos.unshift(['Plantilla',otros]);
    html+=grupos.map(([g,l])=>`<h3 class="alb-g">${g}</h3><div class="alb-grid mod">${l.map(p=>(todo||COL.has(ACTID(p)))?lleno(p,n++,!todo&&COL.has('oro/'+ACTID(p))):`<div class="cm vacio${p.leyenda?' ly-h':''}" aria-label="Te falta el cromo de ${esc(p.nombre)}${p.leyenda?' (leyenda, muy difícil)':''}">${p.leyenda?'<em>★ Leyenda ★</em>':''}<b>${p.dorsal!=null?esc(p.dorsal):'?'}</b><i>${esc(p.nombre)}</i></div>`).join('')}</div>`).join('');
    if(PLANTILLA.length<HUECOS)html+=`<h3 class="alb-g">Próximamente</h3><div class="alb-grid mod">${Array.from({length:HUECOS-PLANTILLA.length},(_,i)=>hueco(PLANTILLA.length+i)).join('')}</div>`;
-   if(DERBI.listo)html+=`<h3 class="alb-g">Victorias</h3><div class="alb-vg">${DERBI_X.map(x=>(todo||COL.has(x.id))?cardD(x.T,x.d):`<div class="cvh cvdh${x.d.hz?' hz':''}" aria-label="Te falta el cromo exclusivo ${esc(x.d.nl)}"><b>★</b><span>${esc(x.d.n)}</span><em>Exclusivo</em></div>`).join('')}</div>`;
    const cont=todo?`<b>${PLANTILLA.length}/${HUECOS}</b><span>cromos</span>`:`<b>${tiene}/${PLANTILLA.length}</b><span>pegados</span>`;
    return {html,cont,nota:'El álbum se irá llenando con el resto de jugadores y el cuerpo técnico de esta temporada.'};
   };
@@ -9008,12 +9008,13 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    <p class="vermas"><a class="btn" href="#capitulos">Leer la historia del club</a></p>`;
    $('alb-nota').innerHTML='La foto se consigue por trozos, como las de los equipos. Toca un cromo para darle la vuelta.'};
   const verT=t=>{
-   const sec=$('cromos'),T=HIST.find(x=>x.t===t),CPg=Object.hasOwn(CPD,t||''),RK=t==='ranking',AM=t==='ambigu',JG=t==='joyas'||RK,PPg=t==='pachuco'||CPg||JG||AM;
-   document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T||PPg?t:'actual'))));
+   const sec=$('cromos'),T=HIST.find(x=>x.t===t),CPg=Object.hasOwn(CPD,t||''),RK=t==='ranking',AM=t==='ambigu',JG=t==='joyas'||RK,PPg=t==='pachuco'||CPg||JG||AM,VI=t==='victorias'&&VICTORIAS().length>0;
+   document.querySelectorAll('#alb-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(T||PPg||VI?t:'actual'))));
    {const on=document.querySelector('#alb-tabs [aria-pressed="true"]');if(on){const c=$('alb-tabs');c.scrollLeft=on.offsetLeft-c.offsetLeft-c.clientWidth/2+on.offsetWidth/2}}
    sec.classList.toggle('vint',!!T||PPg);sec.classList.toggle('ppg',PPg);sec.classList.toggle('joy',JG);sec.classList.toggle('amb',AM);
-   CUR=T||PPg?t:'actual';const SEC=SECS.includes(CUR);sec.classList.toggle('seccion',SEC);if(!SEC)HOJA=CUR;barra();
+   CUR=T||PPg||VI?t:'actual';const SEC=SECS.includes(CUR);sec.classList.toggle('seccion',SEC);if(!SEC)HOJA=CUR;barra();
    if(AM){verA();return}if(RK){verR();return}if(JG){verJ();return}if(CPg){verCP(t);return}if(PPg){verPP();return}
+   if(VI){fondo(null);const A=renderVict();$('alb-sub').textContent='S.D. Arbuio · Las victorias de 2026-27';$('alb').innerHTML=A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
    if(!T){fondo(null);const A=renderActual();$('alb-sub').textContent='S.D. Arbuio · Temporada 2026-27';$('alb').innerHTML=intro()+A.html;$('alb-cont').innerHTML=A.cont;$('alb-nota').textContent=A.nota;return}
    const cr=prepH(T),tr=troH(T),todos=[...cr,...tr,escH(T),...destH(T)];const todo=MODO==='todo';const cardA=x=>(todo||COL.has(x.id))?card(x):`<div class="cvh" aria-label="Te falta el cromo ${x.num}: ${esc(x.nl)}"><b>${x.num}</b><span>${esc(x.n)}</span></div>`;
    const card=x=>cardH(T,x);
@@ -9046,7 +9047,12 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const DERBI_X=[
    {n:'La victoria',nl:'La victoria en el derbi',k:1,top:'La victoria del derbi',hz:1,ex:1,full:'fotos/cromos/2026-27/derbi-victoria.webp',txt:'El equipo que ganó el derbi al Larramendi B en Basteita, el domingo 3 de enero de 2027.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi-foto'},
    {n:'El derbi',nl:'El derbi',k:2,top:'Arbuio – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
-  ].map(d=>({id:d.id,t:'2026-27',T:{t:'2026-27'},d,dest:1}));
+  ].map(d=>({id:d.id,t:'2026-27',T:{t:'2026-27'},d,dest:1,go:'victorias'}));
+  /* Página «Victorias» del álbum, a continuación de 2026-27 (idea del usuario, 31/12/2026). Al acabar la temporada, su contenido pasa debajo de la plantilla en 2026-27 y la página se quita. Cada victoria nueva se añade arriba. */
+  const VICTORIAS=()=>DERBI.listo?[{tit:'Arbuio – Larramendi B',sub:'Jornada 11 · 3 de enero de 2027',x:DERBI_X}]:[];
+  const renderVict=()=>{const todo=MODO==='todo',V=VICTORIAS(),L=V.flatMap(v=>v.x),n=L.filter(x=>COL.has(x.id)).length;
+   return {html:V.map(v=>`<h3 class="alb-g">${esc(v.tit)}</h3><p class="alb-vsub">${esc(v.sub)}</p><div class="alb-vg">${v.x.map(x=>(todo||COL.has(x.id))?cardD(x.T,x.d):`<div class="cvh cvdh${x.d.hz?' hz':''}" aria-label="Te falta el cromo exclusivo ${esc(x.d.nl)}"><b>★</b><span>${esc(x.d.n)}</span><em>Exclusivo</em></div>`).join('')}</div>`).join(''),
+    cont:todo?`<b>${L.length}</b><span>cromos</span>`:`<b>${n}/${L.length}</b><span>pegados</span>`,nota:'Cada victoria del Arbuio tiene sus cromos. Solo salen en el sobre que regala el club cuando ganamos: entra después del partido para no perderlo.'}};
   const TROZOS=[];FOTOS.forEach(f=>[1,2,3,4].forEach(k=>TROZOS.push({id:f.id+'/'+k,t:f.t,foto:f,k,trozo:1})));
   const PPI=[];[PPD.prats].forEach(x=>PPI.push({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));const PPR=PPD.recs.map(x=>({id:x.id,t:'Pachuco Prats',go:'pachuco',x,pp:1}));
   TROS.push({id:PPD.trofeo.id,t:'Pachuco Prats',go:'pachuco',x:PPD.trofeo,pp:1});DESTS.push(...PPI);PLANTILLA.filter(p=>p.leyenda).forEach(p=>DESTS.push({id:ACTID(p),t:'2026-27',p}));
@@ -9191,7 +9197,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    $('sobre-escena').innerHTML=`<div class="sobre-rayos" aria-hidden="true"></div><div class="sobre-cartas">${sale.map((it,i)=>`<div class="scd${it.trozo?' foto':''}${it.dest||it.tro||(it.pp&&it.x&&(it.x.hz||it.x.rol||it.x.id==='pachuco/trofeo'))?' brill':''}" style="animation-delay:${i*.28}s"><span class="sc-et ${it.oro?'n oro':it.nuevo?'n':'r'}">${it.oro?(it.nuevo?'¡DORADO!':'DORADO REPETIDO'):it.nuevo?'¡NUEVO!':'REPETIDO'}</span>${cartaHTML(it)}<span class="sc-t">${it.trozo?'':it.t}</span></div>`).join('')}</div>`;
    const nn=sale.filter(x=>x.nuevo).length;
    $('sobre-sub').textContent=txt||(nn?`${nn} nuevo${nn>1?'s':''} para tu álbum.`:'Esta vez todos son repetidos. ¡Guárdalos para cambiarlos!');
-   const t=(sale.find(x=>x.nuevo)||sale[0]);const dest=t.go||(t.foto?t.foto.go||t.foto.t:t.t);
+   const t=(sale.find(x=>x.go==='victorias')||sale.find(x=>x.nuevo)||sale[0]);const dest=t.go||(t.foto?t.foto.go||t.foto.t:t.t);
    if(sale.codNuevo||EN_PRUEBA)$('sobre-escena').insertAdjacentHTML('beforeend',`<div class="sobre-cod"><span class="sc-pin">📌 ¡Guárdalo!</span><p>Este es tu <strong>código de coleccionista</strong>${EN_PRUEBA?' (ejemplo de prueba)':''}:</p><b id="sobre-codtxt">${EN_PRUEBA?nuevoCod():COL.s.cod}</b><button type="button" data-a="copcod">Copiar código</button><p>Apúntalo o hazle una captura de pantalla. <strong>Sin él no podrás recuperar tus cromos</strong> si cambias de móvil o se borran los datos del navegador.</p></div>`);
    /* Aviso tras abrir el sobre (18/12/2026): a quien abre su primer sobre (y luego, como mucho una vez por semana) y aún no tiene los avisos */
    if(!txt&&!EN_PRUEBA&&window.avPuede){const q=window.avPuede();let ult=0;try{ult=+localStorage.getItem('arbuioAvSobre')||0}catch(_){}
@@ -9269,7 +9275,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   if(PRUEBA){const d=document.createElement('div');d.className='sobre-prueba';d.innerHTML='<b>Modo prueba</b><button type="button" data-p="n">Sobre normal</button><button type="button" data-p="1">Especial: foto</button><button type="button" data-p="2">Especial: destacado</button>';document.body.appendChild(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)verSobre(true,b.dataset.p==='n'?0:+b.dataset.p)})}
   $('sobre-fab').hidden=!(PRUEBA||disp());
-  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>';
+  $('alb-tabs').innerHTML='<span>Temporadas:</span>'+[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).map(T=>`<button type="button" data-t="${T.t}" aria-pressed="false">${T.t}</button>`).join('')+'<button type="button" data-t="actual" aria-pressed="false">2026-27</button>'+(VICTORIAS().length?'<button type="button" data-t="victorias" aria-pressed="false">🏆 Victorias</button>':'');
   {const b29=document.querySelector('#alb-tabs [data-t="1929-30"]');if(b29)b29.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1929" aria-pressed="false">'+CPD['inaug-1929'].tab+'</button>')}
   {const b61=document.querySelector('#alb-tabs [data-t="1961-62"]');if(b61)b61.insertAdjacentHTML('beforebegin','<button type="button" class="tab-pp" data-t="inaug-1960" aria-pressed="false">'+CPD['inaug-1960'].tab+'</button>')}
   {const b69=document.querySelector('#alb-tabs [data-t="1968-69"]');if(b69)b69.insertAdjacentHTML('afterend','<button type="button" class="tab-pp" data-t="pachuco" aria-pressed="false">★ Pachuco Prats</button>')}
@@ -9563,7 +9569,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
    try{const q=await NUBE.rpc('ps_pregunta_hoy',{p_codigo:c});if(q&&!q.ya){psSale(q);psEstado()}}catch(_){}};
   psApodo();setTimeout(()=>{psMira();if(!PSP&&psCod())psEstado().then(()=>cargaRank()).then(()=>barra()).then(()=>ambCarga())},1200);
   const DEF=PLANTILLA.length?'actual':[...HIST].sort((a,b)=>a.t.localeCompare(b.t)).pop().t;
-  window.albumVer=t=>verT(t&&t!=='actual'&&t!=='pachuco'&&t!=='joyas'&&t!=='ranking'&&t!=='ambigu'&&!Object.hasOwn(CPD,t)&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
+  window.albumVer=t=>verT(t&&t!=='actual'&&t!=='pachuco'&&t!=='joyas'&&t!=='ranking'&&t!=='ambigu'&&t!=='victorias'&&!Object.hasOwn(CPD,t)&&!HIST.some(T=>T.t===t)?DEF:(t||DEF));
   {const h0=location.hash.slice(1);albumVer(h0.startsWith('cromos-')?h0.slice(7):'')}
  }
 }
@@ -9820,7 +9826,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-172558';
+ const V='20261231-173317';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
