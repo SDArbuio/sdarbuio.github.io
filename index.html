@@ -9942,7 +9942,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-180256';
+ const V='20261231-181842';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10310,7 +10310,7 @@ window.HD_VOTO=true;
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const clave=()=>{try{return sessionStorage.getItem('arbuioClave')||''}catch(_){return ''}};
  const st=document.createElement('style');st.textContent=`.bmb-n{font:900 52px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}.bmb-g{border:2px solid #0d5c34;border-radius:12px;padding:10px 12px;margin:10px 0}.bmb-g b{font:900 30px/1.05 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34;display:block;overflow-wrap:anywhere}.bmb-ov{position:fixed;inset:0;z-index:120;background:#0d5c34;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font-family:Barlow,system-ui,sans-serif}.bmb-ov[hidden]{display:none}.bmb-ov p{font-size:22px;font-weight:700;margin:0}.bmb-ov .q{font:900 clamp(52px,15vw,140px)/1 "Big Shoulders Display",Impact,sans-serif;overflow-wrap:anywhere;max-width:100%}.bmb-ov.fin{background:#d7262e}.bmb-ov button{font:700 20px Barlow,sans-serif;background:#fff;color:#13251a;border:0;border-radius:12px;padding:14px 26px;cursor:pointer}`;document.head.appendChild(st);
- const s=document.createElement('section');s.className='adm-c';s.id='adm-bombo';s.innerHTML='<h3>🎟️ El bombo</h3><p>La gente escanea el cartel en Basteita y se mete gratis en el sorteo. Ábrelo al empezar a llegar la gente y saca los dos premios cuando quieras.</p><div id="bmb-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="bmb-m" role="status"></p>';
+ const s=document.createElement('section');s.className='adm-c';s.id='adm-bombo';s.innerHTML='<h3>🎟️ El bombo</h3><p>La gente escanea el cartel en Basteita y se mete gratis en el sorteo. Al que le toque le llega un aviso al móvil si lo ha activado, y le sale en la web y en el juego. Ábrelo al empezar a llegar la gente y saca los dos premios cuando quieras.</p><div id="bmb-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="bmb-m" role="status"></p>';
  const ref=document.getElementById('adm-hd');ref?ref.before(s):caja.appendChild(s);
  const pant=document.createElement('div');pant.className='bmb-ov';pant.hidden=true;pant.setAttribute('role','dialog');pant.setAttribute('aria-modal','true');pant.setAttribute('aria-label','Sorteo');document.body.appendChild(pant);
  const P=s.querySelector('#bmb-p'),M=s.querySelector('#bmb-m');let E=null,conf='',ocup=false;
@@ -10325,7 +10325,10 @@ window.HD_VOTO=true;
    +`<div class="adm-fila">${E.abierto?bt('cerrar','Cerrar el bombo',0,'adm-borra'):(E.premios||[]).length?'':bt('reabrir','Volver a abrirlo',0,'adm-borra')}${bt('abrir','Empezar un bombo nuevo',0,'adm-borra')}</div>`};
  const carga=async()=>{const k=clave();if(!k){P.innerHTML='<p>Pon la clave del club arriba para verlo.</p>';E=null;return}if(ocup)return;
   try{E=await rpc('club_bombo',{p_clave:k,p_accion:'estado'});pinta()}catch(e){if(!E)P.innerHTML=/clave/.test(e.message)&&!/schema|function/.test(e.message)?'<p>La clave no es correcta.</p>':'<p>No se ha podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL del bombo.</p>'}};
- const enGrande=(n,gira)=>{const g=gan(n);if(!g)return;const fin=()=>{pant.classList.add('fin');pant.innerHTML=`<p>${tit(n)}</p><div class="q">${esc(nom(g))}</div>${g.nombre?`<p>Número ${g.num}</p>`:''}<button type="button">Cerrar</button>`;const b=pant.querySelector('button');b.onclick=()=>{pant.hidden=true;document.body.style.overflow=''};b.focus()};
+ const FN='https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos';
+ const avisa=async n=>{let ok=false;try{const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'bombo',clave:clave(),premio:n})}).then(r=>r.json());ok=r&&r.ok&&r.n>0}catch(_){}
+  const g=gan(n);M.textContent=ok?'📲 Le ha llegado el aviso al móvil a '+(g?nom(g):'la persona premiada')+'. Dilo también en voz alta.':'📣 No tiene los avisos puestos: di en voz alta el nombre y el número.'};
+ const enGrande=(n,gira)=>{const g=gan(n);if(!g)return;const fin=()=>{if(gira)avisa(n);pant.classList.add('fin');pant.innerHTML=`<p>${tit(n)}</p><div class="q">${esc(nom(g))}</div>${g.nombre?`<p>Número ${g.num}</p>`:''}<button type="button">Cerrar</button>`;const b=pant.querySelector('button');b.onclick=()=>{pant.hidden=true;document.body.style.overflow=''};b.focus()};
   pant.classList.remove('fin');pant.hidden=false;
   let L=(E.nombres||[]).slice();if(!gira||L.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
   pant.innerHTML=`<p>${tit(n)}</p><div class="q" aria-hidden="true"></div><p>El bombo está girando…</p>`;const q=pant.querySelector('.q');let i=0,d=60;
@@ -10369,6 +10372,7 @@ window.HD_VOTO=true;
  const arranca=()=>{if(!raf&&!document.hidden){ult=performance.now();raf=requestAnimationFrame(paso)}};
  mide();addEventListener('resize',()=>{mide()});document.addEventListener('visibilitychange',arranca);
  arranca()})();</script>
+<script src="bombo-aviso.js" defer></script>
 </body>
 
 
