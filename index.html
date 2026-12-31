@@ -9460,7 +9460,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   pintaCod();
   if(COL.s.cod&&!COL.s.codOk){const prov=COL.s.cod;codLibre().then(c=>{if(COL.s.cod!==prov)return;COL.s.cod=c;COL.s.codOk=true;COL.save();pintaCod();barra()})}
   else if(COL.s.cod)NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(o){mezcla(o);migra();_save();albumVer(CUR);csPend();barra()}NUBE_YA=true;subir()}).catch(()=>{NUBE_YA=true});
-  if(nPend('pirri')){repasaReg();if(!nPend('pirri')){_save();csPend();barra()}}
+  if(nPend('pirri')){repasaReg();if(!nPend('pirri')){_save();setTimeout(()=>{csPend();barra()},0)}}
   /* al volver a la web, mira si has abierto algo en otro aparato */
   let sincT=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-sincT<20000||!NUBE_YA||!COL.s.cod||!COL.s.codOk||!$('sobre-ov').hidden)return;sincT=Date.now();
    NUBE.rpc('cargar_coleccion',{p_codigo:COL.s.cod}).then(o=>{if(!o||!$('sobre-ov').hidden)return;const a=JSON.stringify(COL.s);mezcla(o);migra();if(JSON.stringify(COL.s)===a)return;_save();csPend();barra();if(document.body.classList.contains('vc'))albumVer(CUR)}).catch(()=>{})});
@@ -10018,7 +10018,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-192156';
+ const V='20261231-193555';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
