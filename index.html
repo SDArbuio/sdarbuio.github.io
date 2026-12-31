@@ -9809,7 +9809,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261228-120139';
+ const V='20261231-163111';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10166,6 +10166,47 @@ window.HD_VOTO=true;
     else if(c)t+=` La porra de la jornada ${c[0]} se abrirá cuando pongas la hora.`;
     msg(t);CONV=null;carga();window.hdRecarga&&hdRecarga()}catch(er){msg(/todavia no/.test(er.message)?'Ese partido todavía no se ha jugado.':'No se ha podido guardar.')}return}});
  new MutationObserver(()=>{if(!$('adm-ov').hidden)carga()}).observe($('adm-ov'),{attributes:true,attributeFilter:['hidden']});
+ let kAnt=clave();setInterval(()=>{const k=clave();if(k!==kAnt){kAnt=k;if(!$('adm-ov').hidden)carga()}},1500);
+})();
+</script>
+<script>/* EL BOMBO (31/12/2026): sorteo gratis de los sobres en Basteita. La gente entra en bombo.html (QR del cartel) y el club saca los premios desde aquí */
+(()=>{let vt=false;try{vt=localStorage.getItem('arbuioVerTodo')==='1'}catch(_){}
+ const caja=document.querySelector('#adm-ov .adm-box'),ov=document.getElementById('adm-ov');if(!vt||!caja)return;
+ const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
+ const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t||r.status);return JSON.parse(t)});
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const clave=()=>{try{return sessionStorage.getItem('arbuioClave')||''}catch(_){return ''}};
+ const st=document.createElement('style');st.textContent=`.bmb-n{font:900 52px/1 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34}.bmb-g{border:2px solid #0d5c34;border-radius:12px;padding:10px 12px;margin:10px 0}.bmb-g b{font:900 30px/1.05 "Big Shoulders Display",Impact,sans-serif;color:#0d5c34;display:block;overflow-wrap:anywhere}.bmb-ov{position:fixed;inset:0;z-index:120;background:#0d5c34;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font-family:Barlow,system-ui,sans-serif}.bmb-ov[hidden]{display:none}.bmb-ov p{font-size:22px;font-weight:700;margin:0}.bmb-ov .q{font:900 clamp(52px,15vw,140px)/1 "Big Shoulders Display",Impact,sans-serif;overflow-wrap:anywhere;max-width:100%}.bmb-ov.fin{background:#d7262e}.bmb-ov button{font:700 20px Barlow,sans-serif;background:#fff;color:#13251a;border:0;border-radius:12px;padding:14px 26px;cursor:pointer}`;document.head.appendChild(st);
+ const s=document.createElement('section');s.className='adm-c';s.id='adm-bombo';s.innerHTML='<h3>🎟️ El bombo</h3><p>La gente escanea el cartel en Basteita y se mete gratis en el sorteo. Ábrelo al empezar a llegar la gente y saca los dos premios cuando quieras.</p><div id="bmb-p"><p>Pon la clave del club arriba para verlo.</p></div><p class="adm-msg" id="bmb-m" role="status"></p>';
+ const ref=document.getElementById('adm-hd');ref?ref.before(s):caja.appendChild(s);
+ const pant=document.createElement('div');pant.className='bmb-ov';pant.hidden=true;pant.setAttribute('role','dialog');pant.setAttribute('aria-modal','true');pant.setAttribute('aria-label','Sorteo');document.body.appendChild(pant);
+ const P=s.querySelector('#bmb-p'),M=s.querySelector('#bmb-m');let E=null,conf='',ocup=false;
+ const nom=g=>g.nombre||'N.º '+g.num,tit=n=>n===1?'Primer premio':'Segundo premio',gan=n=>(E.premios||[]).find(x=>x.premio===n&&x.estado==='ganador');
+ const partido=()=>{const h=new Date().toLocaleDateString('sv',{timeZone:'Europe/Madrid'}),p=(window.ARB_CAL||[]).find(x=>x[1]&&x[1]>=h);return p&&p[1]===h?p[3]+' – '+p[4]:''};
+ const bt=(x,t,n,c)=>`<button type="button" data-bm="${x}"${n?` data-n="${n}"`:''}${c?` class="${c}"`:''}>${conf===x+(n||'')?'Pulsa otra vez: ':''}${t}</button>`;
+ const pinta=()=>{if(!E.hay){P.innerHTML=`<p>El bombo está cerrado.</p><div class="adm-fila">${bt('abrir','Abrir el bombo')}</div>`;return}
+  const fila=n=>{const g=gan(n);return g?`<div class="bmb-g">${tit(n)}<b>${esc(nom(g))}</b>Número <strong>${g.num}</strong> · en su móvil tiene que salir la clave <strong>${esc(g.clave)}</strong><div class="adm-fila">${bt('ver','Enseñar en grande',n)}${bt('ausente','No aparece, sacar otro',n,'adm-borra')}</div></div>`:`<div class="adm-fila">${bt('sacar','Sacar el '+tit(n).toLowerCase(),n)}</div>`};
+  const aus=(E.premios||[]).filter(x=>x.estado==='ausente');
+  P.innerHTML=`<p><span class="bmb-n">${E.total}</span> ${E.total===1?'persona':'personas'} en el bombo${E.partido?' · '+esc(E.partido):''}</p><p class="adm-nota">${E.abierto?'Está abierto: se puede entrar. Al sacar el primer premio se cierra solo.':'Está cerrado: ya no entra nadie más.'}</p>`
+   +(E.total?fila(1)+fila(2):'')+(aus.length?`<p class="adm-nota">No aparecieron: ${aus.map(x=>x.nombre?esc(x.nombre)+' (n.º '+x.num+')':'n.º '+x.num).join(', ')}.</p>`:'')
+   +`<div class="adm-fila">${E.abierto?bt('cerrar','Cerrar el bombo',0,'adm-borra'):(E.premios||[]).length?'':bt('reabrir','Volver a abrirlo',0,'adm-borra')}${bt('abrir','Empezar un bombo nuevo',0,'adm-borra')}</div>`};
+ const carga=async()=>{const k=clave();if(!k){P.innerHTML='<p>Pon la clave del club arriba para verlo.</p>';E=null;return}if(ocup)return;
+  try{E=await rpc('club_bombo',{p_clave:k,p_accion:'estado'});pinta()}catch(e){if(!E)P.innerHTML=/clave/.test(e.message)&&!/schema|function/.test(e.message)?'<p>La clave no es correcta.</p>':'<p>No se ha podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL del bombo.</p>'}};
+ const enGrande=(n,gira)=>{const g=gan(n);if(!g)return;const fin=()=>{pant.classList.add('fin');pant.innerHTML=`<p>${tit(n)}</p><div class="q">${esc(nom(g))}</div>${g.nombre?`<p>Número ${g.num}</p>`:''}<button type="button">Cerrar</button>`;const b=pant.querySelector('button');b.onclick=()=>{pant.hidden=true;document.body.style.overflow=''};b.focus()};
+  pant.classList.remove('fin');pant.hidden=false;
+  let L=(E.nombres||[]).slice();if(!gira||L.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
+  pant.innerHTML=`<p>${tit(n)}</p><div class="q" aria-hidden="true"></div><p>El bombo está girando…</p>`;const q=pant.querySelector('.q');let i=0,d=60;
+  const paso=()=>{q.textContent=L[i++%L.length];d*=1.09;d<520?setTimeout(paso,d):setTimeout(fin,650)};paso()};
+ s.addEventListener('click',async e=>{const b=e.target.closest('[data-bm]');if(!b||ocup)return;const x=b.dataset.bm,n=+b.dataset.n||null,k=x+(n||'');
+  if(x==='ver')return enGrande(n,false);
+  if((x==='ausente'||(x==='abrir'&&E&&E.hay))&&conf!==k){conf=k;pinta();return}
+  conf='';ocup=true;b.disabled=true;M.textContent='';
+  try{const r=await rpc('club_bombo',{p_clave:clave(),p_accion:x,p_premio:n,p_partido:x==='abrir'?partido():''});ocup=false;
+   if(!r.ok){M.textContent=r.motivo==='vacio'?'Ya no queda nadie más en el bombo.':r.motivo==='sorteado'?'Ya se ha sacado un premio: no se puede volver a abrir.':'No se ha podido hacer.';await carga();return}
+   E=r;pinta();if(x==='sacar'||x==='ausente')enGrande(n,true)}
+  catch(_){ocup=false;M.textContent='No se ha podido hacer. Mira la conexión y prueba otra vez.';if(E)pinta()}});
+ new MutationObserver(()=>{if(!ov.hidden)carga()}).observe(ov,{attributes:true,attributeFilter:['hidden']});
+ let kA=clave(),t=0;setInterval(()=>{if(ov.hidden)return;const k=clave();if(k!==kA){kA=k;carga();return}if(++t%4===0&&E&&E.abierto&&!conf&&!document.hidden)carga()},1500);
 })();
 </script>
 <script>/* NAVIDAD (26/12/2026): portada nevada, el Olentzero y nieve que cae despacio. Se quita sola el 7 de enero de 2027 (o se ve antes con ?navidad) */
