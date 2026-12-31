@@ -9046,7 +9046,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
   const DERBI={rival:/larramendi/i,ini:'2027-01-02T00:00:00+01:00',fin:'2027-01-05T00:00:00+01:00',listo:false};
   const DERBI_X=[
    {n:'La victoria',nl:'La victoria en el derbi',k:1,top:'La victoria del derbi',hz:1,ex:1,full:'fotos/cromos/2026-27/derbi-victoria.webp',txt:'El equipo que ganó el derbi al Larramendi B en Basteita, el domingo 3 de enero de 2027.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi-foto'},
-   {n:'El derbi',nl:'El derbi',k:2,top:'Arbuio – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
+   {n:'El derbi',nl:'El derbi',k:2,top:'Arbuyo – Larramendi',ex:1,full:'fotos/cromos/2026-27/derbi.webp',txt:'Los dos equipos del pueblo. En 1966 el Hierro comparaba su rivalidad con la del Sevilla y el Betis, y contaba que fuera del campo se llevaban muy bien.',pie:'Edición exclusiva. Solo en el sobre de la victoria del 03-01-2027.',id:'2026-27/derbi'}
   ].map(d=>({id:d.id,t:'2026-27',T:{t:'2026-27'},d,dest:1,go:'victorias'}));
   /* Página «Victorias» del álbum, a continuación de 2026-27 (idea del usuario, 31/12/2026). Al acabar la temporada, su contenido pasa debajo de la plantilla en 2026-27 y la página se quita. Cada victoria nueva se añade arriba. */
   const VICTORIAS=()=>DERBI.listo?[{tit:'Arbuio – Larramendi B',sub:'Jornada 11 · 3 de enero de 2027',x:DERBI_X}]:[];
@@ -9826,7 +9826,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20261231-173317';
+ const V='20261231-173842';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
