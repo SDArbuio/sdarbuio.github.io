@@ -65,13 +65,13 @@
   foco=document.activeElement;ant='';P.hidden=false;document.body.style.overflow='hidden';pintaP(1);const q=P.querySelector('#bmb-h');if(q)q.focus()};
  const cierra=()=>{if(!P||P.hidden)return;P.hidden=true;document.body.style.overflow='';if(foco&&foco.isConnected)foco.focus()};
  /* día de partido en casa, con el bombo abierto y sin número: botón para escanear el cartel desde aquí */
- let S=null,puesto=false;const unaVez=()=>{if(!puesto){puesto=true;estilo()}};
+ let S=null,puesto=false,vez=0;const unaVez=()=>{if(!puesto){puesto=true;estilo()}};
  const escanea=v=>{if(!v||!window.arbEscanea){if(S){S.remove();S=null}return}if(S)return;unaVez();S=document.createElement('button');S.type='button';S.className='bmb-fab esc';S.dataset.escanea='1';S.innerHTML='<small>¿Estás en Basteita?</small><b>📷 Escanea el bombo</b>';sobre.after(S)};
  const hoyCasa=()=>{try{if(localStorage.getItem('arbuioVerTodo')==='1')return true}catch(_){} /* modo club: para poder probarlo cualquier día */
   const h=new Date().toLocaleDateString('sv',{timeZone:'Europe/Madrid'});return (window.ARB_CAL||[]).some(p=>p[1]===h&&/arbu[iy]o/i.test(p[3]))};
  const marca=()=>{t=Date.now();try{localStorage.setItem('arbuioBombo',id);localStorage.setItem('arbuioBomboT',t)}catch(_){}};
  /* lo llama el escáner al leer el cartel */
- window.bomboEntra=async()=>{const q=yo()||nuevo();try{const r=await rpc('bombo_entrar',{p_id:q});if(!r||!r.ok)return {ok:false,motivo:r&&r.motivo};id=q;marca();fin=false;E=r;guarda();escanea(false);boleto();yaAv();return {ok:true,abre}}catch(_){return {ok:false,motivo:'red'}}};
+ window.bomboEntra=async()=>{const q=yo()||nuevo();try{const r=await rpc('bombo_entrar',{p_id:q});if(!r||!r.ok)return {ok:false,motivo:r&&r.motivo};vez++;id=q;marca();fin=false;E=r;guarda();escanea(false);boleto();yaAv();return {ok:true,abre}}catch(_){return {ok:false,motivo:'red'}}};
  const boleto=()=>{if(!E||!E.num){if(F){F.remove();F=null}cierra();return}
   if(!F){unaVez();F=document.createElement('button');F.type='button';F.className='bmb-fab';F.id='bmb-fab';F.onclick=abre;sobre.after(F)}
   const g=!!E.premio,h=`<small>${g?'¡Te ha tocado!':'Tu número del bombo'}</small><b>${E.num}</b>`;F.classList.toggle('gana',g);if(F.innerHTML!==h)F.innerHTML=h;F.setAttribute('aria-label',(g?'¡Te ha tocado en el bombo! Número ':'Tu número del bombo: ')+E.num+'. Toca para verlo en grande');pintaP();
@@ -86,10 +86,14 @@
    await rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:c});await enlaza(s)}catch(_){AV='mal';pintaP(1)}};
 
  const guarda=()=>{try{E&&E.num?localStorage.setItem('arbuioBomboN',JSON.stringify(E)):localStorage.removeItem('arbuioBomboN')}catch(_){}};
- const mira=async()=>{if(document.hidden||Date.now()-ult<5000)return;if(!activo()||fin){if(!sobre||!hoyCasa()||(ult&&Date.now()-ult<55000))return;ult=Date.now();try{const q=yo(),e=await rpc('bombo_estado',{p_id:q||'nadie'});if(activo()&&!fin)return;if(e&&e.hay&&e.num&&q){id=q;marca();fin=false;E=e;guarda();escanea(false);boleto();return}escanea(!!(e&&e.hay&&e.abierto))}catch(_){}return}
-  ult=Date.now();try{const e=await rpc('bombo_estado',{p_id:id});E=e&&e.hay&&e.num?e:null;if(!e.hay)fin=true;guarda();sobre?boleto():franja(E);if(E&&sobre)yaAv()}catch(_){}};
+ /* vez: si mientras se pregunta te metes en el bombo, la respuesta atrasada no cuenta */
+ const mira=async ya=>{if(document.hidden||(!ya&&Date.now()-ult<5000))return;const casa=!!sobre&&hoyCasa();if(!casa&&!ya&&(!activo()||fin))return;
+  ult=Date.now();const n=++vez,q=yo();try{const e=await rpc('bombo_estado',{p_id:q||'nadie'});if(n!==vez||!e)return;
+   E=e.hay&&e.num&&q?e:null;fin=!e.hay;if(E&&!activo()){id=q;marca()}guarda();
+   if(!sobre)return franja(E);boleto();escanea(!E&&casa&&!!e.hay&&!!e.abierto);if(E)yaAv()}catch(_){}};
+ window.bomboMira=()=>mira(1);
  /* lo último que se supo sale al momento, aunque no haya cobertura */
  if(C&&C.num&&sobre){E=C;boleto();if(pide&&(!P||P.hidden))abre()}
- else if(pide)mira().then(()=>{if(E)abre();else location.replace('bombo.html')});
- setTimeout(mira,pide?0:1200);setInterval(mira,15000);document.addEventListener('visibilitychange',mira);
+ else if(pide)mira(1).then(()=>{if(E)abre();else location.replace('bombo.html')});
+ setTimeout(()=>mira(),pide?0:1200);setInterval(()=>mira(),15000);document.addEventListener('visibilitychange',()=>mira());
  addEventListener('hashchange',()=>{if(location.hash==='#bombo'){quitaH();if(E)abre()}})})();
