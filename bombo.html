@@ -43,24 +43,16 @@ const ID=yo();let E=null,ant='';
 const marca=()=>{if(E&&E.num)try{localStorage.setItem('arbuioBombo',ID);localStorage.setItem('arbuioBomboT',Date.now())}catch(_){}};
 const pinta=f=>{if(f)ant='';const e=E;$('part').textContent=e.hay&&e.partido?e.partido:'';let h='';
  if(e.premio)h=`<div class="bola gana"><p class="t">¡Te ha tocado!</p><p>${e.premio===1?'Primer':'Segundo'} premio</p><p class="n">${e.num}</p><p class="clave">Tu clave<b>${esc(e.clave)}</b></p></div><p>Enseña esta pantalla a la gente del club y recoge tu sobre de cromos.</p>`;
- else if(e.num)h=`<div class="bola"><p>${e.apodo?esc(e.apodo)+', tu número es el':'Tu número es el'}</p><p class="n">${e.num}</p><p>${e.abierto?'Estás dentro del bombo':'El bombo está cerrado'}</p></div><p>${(e.salidos||[]).length>1?'Esta vez no ha habido suerte. ¡En el próximo partido, más!':'<b>📸 Haz una captura de esta pantalla</b> para acordarte de tu número. El sorteo es en el descanso y diremos el ganador en voz alta. Hay que estar en Basteita para recoger el premio.'}</p>${(e.salidos||[]).length>1?'':avH()}`;
+ else if(e.num)h=`<div class="bola"><p>${e.apodo?esc(e.apodo)+', tu número es el':'Tu número es el'}</p><p class="n">${e.num}</p><p>${e.abierto?'Estás dentro del bombo':'El bombo está cerrado'}</p></div><p>${(e.salidos||[]).length>1?'Esta vez no ha habido suerte. ¡En el próximo partido, más!':'Abriendo la web del Arbuio: tu número se queda guardado allí, abajo a la derecha.'}</p>`;
  else if(e.abierto)h=`<p>Hoy sorteamos <b>dos sobres de cromos</b> entre los que habéis venido al campo. Es gratis.</p><button type="button" id="ent">Meterme en el bombo</button><p class="nota">Una vez por persona. Para recoger el premio hay que estar en Basteita. No te pedimos ningún dato: sales con tu apodo del álbum o con un número.</p>`;
  else h=`<p><b>${e.hay?'El bombo de hoy ya está cerrado.':'El bombo está cerrado.'}</b></p><p>Se abre los días de partido en Basteita. Ven a ver al Arbuio, escanea el cartel y entras gratis en el sorteo.</p>`;
  if((e.salidos||[]).length)h+=`<div class="sal">${e.salidos.map(x=>`<p>${x.premio===1?'Primer':'Segundo'} premio: <b>n.º ${x.num}</b></p>`).join('')}</div>`;
- if(h!==ant){ant=h;$('caja').innerHTML=h;const b=$('ent');if(b)b.onclick=entra;const v=$('avb');if(v)v.onclick=pideAv}};
-/* Aviso al móvil si te toca: usa los avisos del club (sw.js) */
-const FN='https://oqkhitesgqrwufqqofca.supabase.co/functions/v1/avisos',ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),vale='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;let AV='';
+ if(h!==ant){ant=h;$('caja').innerHTML=h;const b=$('ent');if(b)b.onclick=entra;}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const avH=()=>AV==='si'?'<p class="av ok">🔔 Si te toca, te llegará un aviso a este móvil. Ya puedes cerrar la página.</p>':!vale||(vale&&Notification.permission==='denied')?'<p class="av">'+(ios?'Vuelve a entrar aquí en el descanso para ver si te ha tocado.':'Este navegador no puede avisarte: vuelve a entrar aquí en el descanso.')+'</p>':'<div class="av"><button type="button" id="avb">🔔 Avísame si me toca</button><p class="nota">Así puedes cerrar esta página. También te llegarán los avisos del club: sobres, pregunta sorpresa y porra.</p><p class="nota" id="avm" role="status">'+(AV==='mal'?'No se ha podido activar. Vuelve a entrar aquí en el descanso.':'')+'</p></div>';
-const b64=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
-const enlaza=async s=>{const r=await rpc('bombo_aviso',{p_id:ID,p_endpoint:s.endpoint});if(r&&r.ok){AV='si';if(E)pinta()}else throw 0};
-const yaAv=async()=>{if(AV||!vale||Notification.permission!=='granted'||!E||!E.num)return;try{const s=await (await navigator.serviceWorker.ready).pushManager.getSubscription();if(s)await enlaza(s)}catch(_){}};
-const pideAv=async()=>{const b=$('avb');b.disabled=true;b.textContent='Un momento…';try{const p=await Notification.requestPermission();if(p!=='granted'){pinta(1);return}
-  const {publicKey}=await fetch(FN).then(r=>r.json()),r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();if(!s)s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(publicKey)});
-  let c=null;try{c=JSON.parse(localStorage.getItem('arbuioColeccion')||'{}').cod||null}catch(_){}
-  await rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:c});await enlaza(s)}catch(_){AV='mal';pinta(1)}};
-const mira=async()=>{try{E=await rpc('bombo_estado',{p_id:ID});marca();yaAv();pinta()}catch(_){if(!E){ant='';$('caja').innerHTML='<p><b>No hay conexión con el bombo.</b> Lo volvemos a intentar en unos segundos.</p>'}}};
-const entra=async()=>{const b=$('ent');b.disabled=true;b.textContent='Un momento…';try{const r=await rpc('bombo_entrar',{p_id:ID});if(r.ok){try{localStorage.setItem('arbuioBombo',ID)}catch(_){}E=r;marca();pinta();yaAv();return}
+/* con número, a la web: allí se queda abajo a la derecha hasta que se den los premios */
+let fuera=false;const aWeb=()=>{if(!E||!E.num||fuera)return;fuera=true;try{localStorage.setItem('arbuioBomboN',JSON.stringify(E));if(localStorage.getItem('arbuioBombo')!==ID)return}catch(_){return}location.replace('./#bombo')};
+const mira=async()=>{try{E=await rpc('bombo_estado',{p_id:ID});marca();pinta();aWeb()}catch(_){if(!E){ant='';$('caja').innerHTML='<p><b>No hay conexión con el bombo.</b> Lo volvemos a intentar en unos segundos.</p>'}}};
+const entra=async()=>{const b=$('ent');b.disabled=true;b.textContent='Un momento…';try{const r=await rpc('bombo_entrar',{p_id:ID});if(r.ok){try{localStorage.setItem('arbuioBombo',ID)}catch(_){}E=r;marca();pinta();aWeb();return}
   if(r.motivo==='cerrado'){await mira();return}throw 0}catch(_){b.disabled=false;b.textContent='No ha ido. Prueba otra vez'}};
 mira();let vuelta=0;setInterval(()=>{vuelta++;if(!document.hidden&&(!E||E.hay||vuelta%3===0))mira()},6000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mira()})})();
