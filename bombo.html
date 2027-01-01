@@ -39,12 +39,13 @@ const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"
 let mem='';const yo=()=>{try{const o=JSON.parse(localStorage.getItem('arbuioColeccion')||'{}'),d=localStorage.getItem('arbuioBombo');if(d)return d;
   let id=o.cod&&o.codOk&&/^[A-Za-z0-9-]{4,60}$/.test(o.cod)?o.cod:'';if(!id)id=nuevo();return id}catch(_){return mem||(mem=nuevo())}};
 const nuevo=()=>'movil-'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const IOS=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!navigator.standalone;
 const ID=yo();let E=null,ant='';
 const marca=()=>{if(E&&E.num)try{localStorage.setItem('arbuioBombo',ID);localStorage.setItem('arbuioBomboT',Date.now())}catch(_){}};
 const pinta=f=>{if(f)ant='';const e=E;$('part').textContent=e.hay&&e.partido?e.partido:'';let h='';
  if(e.premio)h=`<div class="bola gana"><p class="t">¡Te ha tocado!</p><p>${e.premio===1?'Primer':'Segundo'} premio</p><p class="n">${e.num}</p><p class="clave">Tu clave<b>${esc(e.clave)}</b></p></div><p>Enseña esta pantalla a la gente del club y recoge tu sobre de cromos.</p>`;
  else if(e.num)h=`<div class="bola"><p>${e.apodo?esc(e.apodo)+', tu número es el':'Tu número es el'}</p><p class="n">${e.num}</p><p>${e.abierto?'Estás dentro del bombo':'El bombo está cerrado'}</p></div><p>${(e.salidos||[]).length>1?'Esta vez no ha habido suerte. ¡En el próximo partido, más!':'Abriendo la web del Arbuio: tu número se queda guardado allí, abajo a la derecha.'}</p>`;
- else if(e.abierto)h=`<p>Hoy sorteamos <b>dos sobres de cromos</b> entre los que habéis venido al campo. Es gratis.</p><button type="button" id="ent">Meterme en el bombo</button><p class="nota">Una vez por persona. Para recoger el premio hay que estar en Basteita. No te pedimos ningún dato: sales con tu apodo del álbum o con un número.</p>`;
+ else if(e.abierto)h=`<p>Hoy sorteamos <b>dos sobres de cromos</b> entre los que habéis venido al campo. Es gratis.</p><button type="button" id="ent">Meterme en el bombo</button>${IOS?'<p class="av ok">📱 <b>¿Tienes la app del Arbuio?</b> Mejor entra desde ella: ábrela y pulsa «Escanea el bombo». Así tu número se queda en la app.</p>':''}<p class="nota">Una vez por persona. Para recoger el premio hay que estar en Basteita. No te pedimos ningún dato: sales con tu apodo del álbum o con un número.</p>`;
  else h=`<p><b>${e.hay?'El bombo de hoy ya está cerrado.':'El bombo está cerrado.'}</b></p><p>Se abre los días de partido en Basteita. Ven a ver al Arbuio, escanea el cartel y entras gratis en el sorteo.</p>`;
  if((e.salidos||[]).length)h+=`<div class="sal">${e.salidos.map(x=>`<p>${x.premio===1?'Primer':'Segundo'} premio: <b>n.º ${x.num}</b></p>`).join('')}</div>`;
  if(h!==ant){ant=h;$('caja').innerHTML=h;const b=$('ent');if(b)b.onclick=entra;}};

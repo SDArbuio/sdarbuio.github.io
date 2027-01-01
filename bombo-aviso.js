@@ -4,13 +4,17 @@
    - En el juego: solo una franja si te toca.
    Solo pregunta al servidor quien se ha metido en el bombo en las últimas 20 horas. */
 (()=>{let id='',t=0,C=null;try{id=localStorage.getItem('arbuioBombo')||'';t=+localStorage.getItem('arbuioBomboT')||0;C=JSON.parse(localStorage.getItem('arbuioBomboN')||'null')}catch(_){}
+ const activo=()=>!!id&&Date.now()-t<72e6;
+ const yo=()=>{if(id)return id;try{const o=JSON.parse(localStorage.getItem('arbuioColeccion')||'{}');if(o.cod&&o.codOk&&/^[A-Za-z0-9-]{4,60}$/.test(o.cod))return o.cod}catch(_){}return ''};
+ const nuevo=()=>'movil-'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>x.toString(16).padStart(2,'0')).join('');
  const quitaH=()=>{if(location.hash==='#bombo')history.replaceState(null,'',location.pathname+location.search)};
  const pide=location.hash==='#bombo';if(pide)quitaH();
- if(!id||Date.now()-t>72e6){if(pide)location.replace('bombo.html');return}
+ const sobre=document.getElementById('sobre-fab');
+ if(!activo()){if(pide){location.replace('bombo.html');return}if(!sobre)return;C=null}
  const U='https://oqkhitesgqrwufqqofca.supabase.co/rest/v1/rpc/',K='sb_publishable_jYwp77CISNIIuKKOuq1I7w_0XewPWcC';
  const rpc=(f,b)=>fetch(U+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(new Error(r.status)));
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const sobre=document.getElementById('sobre-fab');let ult=0,fin=false,E=null,F=null,P=null,AV='',foco=null;
+ let ult=0,fin=false,E=null,F=null,P=null,AV='',foco=null;
 
  /* ---- En el juego: la franja de siempre, solo para quien gana ---- */
  const franja=e=>{const k=e&&e.premio?'p'+e.bombo+e.premio:'';let c='',v=document.getElementById('bmb-av');try{c=sessionStorage.getItem('arbuioBomboX')||''}catch(_){}
@@ -27,6 +31,7 @@
 .bmb-fab small{font:700 14px/1.15 Barlow,system-ui,sans-serif;max-width:86px}
 .bmb-fab b{font:900 44px/.9 "Big Shoulders Display",Impact,sans-serif;color:#d7262e;border-left:2px dashed #b9ae8d;padding-left:12px;font-variant-numeric:tabular-nums}
 .bmb-fab.gana{color:#fff;background:#d7262e;border-radius:14px;padding:13px 18px;animation:bmbG 1.1s ease-in-out infinite alternate}.bmb-fab.gana small{font:900 25px/1 "Big Shoulders Display",Impact,sans-serif;max-width:150px}.bmb-fab.gana b{color:#ffd23f;border-color:rgba(255,255,255,.6)}
+.bmb-fab.esc{background:#fbf6e6;border-radius:14px;padding:11px 16px}.bmb-fab.esc small{max-width:74px}.bmb-fab.esc b{font-size:23px;line-height:1;color:#0d5c34;max-width:150px}
 @keyframes bmbG{to{transform:scale(1.06)}}
 .bmb-fab:focus-visible,.bmb-pan button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .sobre-fab:not([hidden])~.bmb-fab{bottom:106px}
@@ -59,8 +64,16 @@
    P.addEventListener('keydown',ev=>{if(ev.key==='Escape')return cierra();if(ev.key!=='Tab')return;const L=[...P.querySelectorAll('button:not([disabled])')],a=L[0],z=L[L.length-1];if(ev.shiftKey&&(document.activeElement===a||document.activeElement.id==='bmb-h')){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}})}
   foco=document.activeElement;ant='';P.hidden=false;document.body.style.overflow='hidden';pintaP(1);const q=P.querySelector('#bmb-h');if(q)q.focus()};
  const cierra=()=>{if(!P||P.hidden)return;P.hidden=true;document.body.style.overflow='';if(foco&&foco.isConnected)foco.focus()};
+ /* día de partido en casa, con el bombo abierto y sin número: botón para escanear el cartel desde aquí */
+ let S=null,puesto=false;const unaVez=()=>{if(!puesto){puesto=true;estilo()}};
+ const escanea=v=>{if(!v||!window.arbEscanea){if(S){S.remove();S=null}return}if(S)return;unaVez();S=document.createElement('button');S.type='button';S.className='bmb-fab esc';S.dataset.escanea='1';S.innerHTML='<small>¿Estás en Basteita?</small><b>📷 Escanea el bombo</b>';sobre.after(S)};
+ const hoyCasa=()=>{try{if(localStorage.getItem('arbuioVerTodo')==='1')return true}catch(_){} /* modo club: para poder probarlo cualquier día */
+  const h=new Date().toLocaleDateString('sv',{timeZone:'Europe/Madrid'});return (window.ARB_CAL||[]).some(p=>p[1]===h&&/arbu[iy]o/i.test(p[3]))};
+ const marca=()=>{t=Date.now();try{localStorage.setItem('arbuioBombo',id);localStorage.setItem('arbuioBomboT',t)}catch(_){}};
+ /* lo llama el escáner al leer el cartel */
+ window.bomboEntra=async()=>{const q=yo()||nuevo();try{const r=await rpc('bombo_entrar',{p_id:q});if(!r||!r.ok)return {ok:false,motivo:r&&r.motivo};id=q;marca();fin=false;E=r;guarda();escanea(false);boleto();yaAv();return {ok:true,abre}}catch(_){return {ok:false,motivo:'red'}}};
  const boleto=()=>{if(!E||!E.num){if(F){F.remove();F=null}cierra();return}
-  if(!F){estilo();F=document.createElement('button');F.type='button';F.className='bmb-fab';F.id='bmb-fab';F.onclick=abre;sobre.after(F)}
+  if(!F){unaVez();F=document.createElement('button');F.type='button';F.className='bmb-fab';F.id='bmb-fab';F.onclick=abre;sobre.after(F)}
   const g=!!E.premio,h=`<small>${g?'¡Te ha tocado!':'Tu número del bombo'}</small><b>${E.num}</b>`;F.classList.toggle('gana',g);if(F.innerHTML!==h)F.innerHTML=h;F.setAttribute('aria-label',(g?'¡Te ha tocado en el bombo! Número ':'Tu número del bombo: ')+E.num+'. Toca para verlo en grande');pintaP();
   /* la primera vez que se ve que ha tocado, se abre solo */
   if(g){const k='p'+E.bombo+E.premio;let y='';try{y=localStorage.getItem('arbuioBomboG')||''}catch(_){}if(y!==k&&!document.querySelector('#sobre-ov:not([hidden]),#adm-ov:not([hidden])')){try{localStorage.setItem('arbuioBomboG',k)}catch(_){}vibra();if(!P||P.hidden)abre()}}};
@@ -73,7 +86,8 @@
    await rpc('ps_guardar_aviso',{p_sub:s.toJSON(),p_codigo:c});await enlaza(s)}catch(_){AV='mal';pintaP(1)}};
 
  const guarda=()=>{try{E&&E.num?localStorage.setItem('arbuioBomboN',JSON.stringify(E)):localStorage.removeItem('arbuioBomboN')}catch(_){}};
- const mira=async()=>{if(fin||document.hidden||Date.now()-ult<5000)return;ult=Date.now();try{const e=await rpc('bombo_estado',{p_id:id});E=e&&e.hay&&e.num?e:null;if(!e.hay)fin=true;guarda();sobre?boleto():franja(E);if(E&&sobre)yaAv()}catch(_){}};
+ const mira=async()=>{if(document.hidden||Date.now()-ult<5000)return;if(!activo()||fin){if(!sobre||!hoyCasa()||(ult&&Date.now()-ult<55000))return;ult=Date.now();try{const q=yo(),e=await rpc('bombo_estado',{p_id:q||'nadie'});if(activo()&&!fin)return;if(e&&e.hay&&e.num&&q){id=q;marca();fin=false;E=e;guarda();escanea(false);boleto();return}escanea(!!(e&&e.hay&&e.abierto))}catch(_){}return}
+  ult=Date.now();try{const e=await rpc('bombo_estado',{p_id:id});E=e&&e.hay&&e.num?e:null;if(!e.hay)fin=true;guarda();sobre?boleto():franja(E);if(E&&sobre)yaAv()}catch(_){}};
  /* lo último que se supo sale al momento, aunque no haya cobertura */
  if(C&&C.num&&sobre){E=C;boleto();if(pide&&(!P||P.hidden))abre()}
  else if(pide)mira().then(()=>{if(E)abre();else location.replace('bombo.html')});

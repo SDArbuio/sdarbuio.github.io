@@ -10024,7 +10024,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20270101-172210';
+ const V='20270101-173458';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10455,7 +10455,8 @@ window.HD_VOTO=true;
  const arranca=()=>{if(!raf&&!document.hidden){ult=performance.now();raf=requestAnimationFrame(paso)}};
  mide();addEventListener('resize',()=>{mide()});document.addEventListener('visibilitychange',arranca);
  arranca()})();</script>
-<script src="bombo-aviso.js?v=2" defer></script>
+<script src="escaner.js?v=1" defer></script>
+<script src="bombo-aviso.js?v=3" defer></script>
 <script>
 /* PARTIDO EN DIRECTO, PREVIA Y GOLEADORES (31/12/2026) */
 (()=>{
