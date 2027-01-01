@@ -10024,7 +10024,7 @@ addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageEleme
 /* Versión nueva de la web (07/12/2026): si se ha publicado un cambio, la web se recarga sola
    (al abrirla o al volver a la app). Si la persona está a medias con algo, se le ofrece «Actualizar». */
 (()=>{
- const V='20270101-173458';
+ const V='20270101-174028';
  if(!/^\d/.test(V)||!/(^|\.)sdarbuio\.com$/i.test(location.hostname))return;
  let ult=0,avisado=false;
  const ocupado=()=>[...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getClientRects().length)
@@ -10404,7 +10404,7 @@ window.HD_VOTO=true;
   const aus=(E.premios||[]).filter(x=>x.estado==='ausente');
   P.innerHTML=`<p><span class="bmb-n">${E.total}</span> ${E.total===1?'persona':'personas'} en el bombo${E.partido?' · '+esc(E.partido):''}</p><p class="adm-nota">${E.abierto?'Está abierto: se puede entrar. Al sacar el primer premio se cierra solo.':'Está cerrado: ya no entra nadie más.'}</p>`
    +(E.total?fila(1)+fila(2):'')+(aus.length?`<p class="adm-nota">No aparecieron: ${aus.map(x=>x.nombre?esc(x.nombre)+' (n.º '+x.num+')':'n.º '+x.num).join(', ')}.</p>`:'')
-   +((E.premios||[]).length?`<div class="adm-fila">${bt('terminar',gan(1)&&gan(2)?'🏁 Premios entregados: terminar':'🏁 Terminar sin sacar el que falta')}</div>`:'')
+   +((E.premios||[]).length?`<div class="adm-fila">${bt('terminar',gan(1)&&gan(2)?'🏁 Premios entregados: terminar':'🏁 Terminar sin sacar el que falta')}</div>`:`<div class="adm-fila">${bt('terminar','Cancelar el bombo',0,'adm-borra')}</div>`)
    +`<div class="adm-fila">${E.abierto?bt('cerrar','Cerrar el bombo',0,'adm-borra'):(E.premios||[]).length?'':bt('reabrir','Volver a abrirlo',0,'adm-borra')}${bt('abrir','Empezar un bombo nuevo',0,'adm-borra')}</div>`};
  const carga=async()=>{const k=clave();if(!k){P.innerHTML='<p>Pon la clave del club arriba para verlo.</p>';E=null;return}if(ocup)return;
   try{E=await rpc('club_bombo',{p_clave:k,p_accion:'estado'});pinta()}catch(e){if(!E)P.innerHTML=/clave/.test(e.message)&&!/schema|function/.test(e.message)?'<p>La clave no es correcta.</p>':'<p>No se ha podido cargar. Si es la primera vez, falta ejecutar en Supabase el SQL del bombo.</p>'}};
@@ -10419,10 +10419,10 @@ window.HD_VOTO=true;
  s.addEventListener('click',async e=>{const b=e.target.closest('[data-bm]');if(!b||ocup)return;const x=b.dataset.bm,n=+b.dataset.n||null,k=x+(n||'');
   if(x==='ver')return enGrande(n,false);
   if((x==='ausente'||x==='terminar'||(x==='abrir'&&E&&E.hay))&&conf!==k){conf=k;pinta();return}
-  conf='';ocup=true;b.disabled=true;M.textContent='';
+  conf='';ocup=true;b.disabled=true;M.textContent='';const sinP=!(E&&(E.premios||[]).length);
   try{const r=await rpc('club_bombo',{p_clave:clave(),p_accion:x,p_premio:n,p_partido:x==='abrir'?partido():''});ocup=false;
    if(!r.ok){M.textContent=r.motivo==='vacio'?'Ya no queda nadie más en el bombo.':r.motivo==='sorteado'?'Ya se ha sacado un premio: no se puede volver a abrir.':'No se ha podido hacer.';await carga();return}
-   E=r;pinta();if(x==='terminar')M.textContent=r.hay?'No se ha podido terminar: falta ejecutar en Supabase el SQL de «Premios entregados».':'✓ Bombo terminado. El número desaparece de los móviles en unos segundos.';if(x==='sacar'||x==='ausente')enGrande(n,true)}
+   E=r;pinta();if(x==='terminar')M.textContent=r.hay?'No se ha podido: falta ejecutar en Supabase el SQL de «Premios entregados».':sinP?'✓ Bombo cancelado. Si alguien se había metido, su número desaparece en unos segundos.':'✓ Bombo terminado. El número desaparece de los móviles en unos segundos.';if(x==='sacar'||x==='ausente')enGrande(n,true)}
   catch(_){ocup=false;M.textContent='No se ha podido hacer. Mira la conexión y prueba otra vez.';if(E)pinta()}});
  new MutationObserver(()=>{if(!ov.hidden)carga()}).observe(ov,{attributes:true,attributeFilter:['hidden']});
  let kA=clave(),t=0;setInterval(()=>{if(ov.hidden)return;const k=clave();if(k!==kA){kA=k;carga();return}if(++t%4===0&&E&&E.abierto&&!conf&&!document.hidden)carga()},1500);
